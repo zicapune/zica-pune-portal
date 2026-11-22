@@ -1,6 +1,7 @@
 // ZICA Pune Portal · Admin panel
 import { sb, rpc, $, $$, esc, toast, modal, confirmBox, errText, device, topBar, signInScreen, signOut,
-         fmtDate, fmtTime, fmtRange, fmtDT, ago, mmss, initials } from './common.js?v=24';
+         fmtDate, fmtTime, fmtRange, fmtDT, ago, mmss, initials } from './common.js?v=25';
+import { adminDeg } from './degree.js?v=25';
 
 const root = $('#admin');
 let META = null, ME = null, timer = null;
@@ -35,14 +36,14 @@ function bindTop() {
   $$('.tourbtn').forEach((b) => (b.onclick = () => runTour(true)));
 }
 async function runTour(force) {
-  const T = await import('./tour.js?v=24');
+  const T = await import('./tour.js?v=25');
   const key = 'adm_' + (ME?.me || ''), steps = META?.is_admin ? T.ADMIN_TOUR : T.STAFF_TOUR;
   if (META?.is_admin && force && S.tab !== 'dash') { location.hash = '#/dash'; setTimeout(() => T.startTour(key, steps, { force }), 1400); return; }
   T.startTour(key, steps, { force });
 }
 
-const ADMIN_TABS = [['dash', 'Dashboard'], ['wall', 'Live cameras'], ['requests', 'Requests'], ['approve', 'Approvals'], ['students', 'Students'], ['slots', 'Slots'], ['prac', 'Practicals'], ['subs', 'Assignments'], ['banks', 'Question banks'], ['reports', 'Reports'], ['settings', 'Settings']];
-const STAFF_TABS = [['prac', 'Practical marking'], ['subs', 'Assignment reviews']];
+const ADMIN_TABS = [['dash', 'Dashboard'], ['wall', 'Live cameras'], ['requests', 'Requests'], ['approve', 'Approvals'], ['students', 'Students'], ['slots', 'Slots'], ['prac', 'Practicals'], ['subs', 'Assignments'], ['deg', 'Degree'], ['banks', 'Question banks'], ['reports', 'Reports'], ['settings', 'Settings']];
+const STAFF_TABS = [['prac', 'Practical marking'], ['subs', 'Assignment reviews'], ['deg', 'Degree reviews']];
 const tabs = () => (META?.is_admin ? ADMIN_TABS : STAFF_TABS);
 function frame(inner) {
   const c = ME?.counts || {}, live = c.live || 0, req = (c.requests || 0) + (c.claims || 0), sub = c.submissions || 0;
@@ -62,7 +63,7 @@ function route() {
   if (p[0] === 'prac' && p[1] === 'papers') return pracPapers();
   if (p[0] === 'prac' && p[1]) return pracMark(p[1]);
   if (S.tab !== 'wall' && LIVE) { LIVE.stop(); LIVE = null; }
-  ({ dash, wall, requests, approve, students, slots, prac, subs, banks, reports, settings })[S.tab]();
+  ({ dash, wall, requests, approve, students, slots, prac, subs, deg, banks, reports, settings })[S.tab]();
 }
 const subjName = (id) => META.subjects.find((s) => s.id === id)?.name || id;
 const subjShort = (id) => META.subjects.find((s) => s.id === id)?.short || id;
@@ -99,7 +100,7 @@ async function wall() {
       <div class="row" style="gap:8px"><button class="btn" id="wR">↻ Refresh</button><button class="btn pri" id="wAll">🎤 Hold to talk to all</button></div></div>
     <div class="lwall mt16" id="wg"><div class="spin"></div></div>
     <p class="tiny dim mt16">🎙 on a tile = times speech was heard in that exam; the clips play in the student's report. Students see a “being watched” badge while you view them.</p>`);
-  let mod; try { mod = await import('./live.js?v=24'); } catch (e) { return toast('Live view could not load.', 'bad'); }
+  let mod; try { mod = await import('./live.js?v=25'); } catch (e) { return toast('Live view could not load.', 'bad'); }
   const tiles = {};
   const upd = (key, u) => {
     const t = tiles[key]; if (!t) return;
@@ -460,7 +461,7 @@ function cellModal(s, sid, after) {
   m.el.querySelector('[data-min]')?.addEventListener('click', () => { if (!confirm(`Mark the assignment minimum as complete for ${s.name} · ${subjName(sid)}?`)) return; m.close();
     run(() => rpc('exam_admin_assign_skip', { p_student: s.id, p_subject: sid, p_skip: true }), 'Marked — the exam is open for booking', after); });
   m.el.querySelector('[data-brief]')?.addEventListener('click', async (e) => { e.target.disabled = true;
-    try { const d = await rpc('exam_admin_assignments', { p_subject: sid }); const { briefPDF } = await import('./pdf.js?v=24'); await briefPDF({ subject: d.subject, items: d.items, student: s }); }
+    try { const d = await rpc('exam_admin_assignments', { p_subject: sid }); const { briefPDF } = await import('./pdf.js?v=25'); await briefPDF({ subject: d.subject, items: d.items, student: s }); }
     catch (er) { toast(errText(er), 'bad'); } e.target.disabled = false; });
   m.el.querySelector('[data-setx]')?.addEventListener('click', () => { m.close();
     const subs = Object.entries(s.cells || {}).map(([id, x]) => ({ id, name: subjName(id), state: x.live ? 'live' : x.best ? (x.best.p ? 'done' : 'book') : x.u ? 'ready' : 'locked', used: x.n || 0, max_attempts: x.ma || 2, done_external: !!x.ext }));
@@ -804,6 +805,11 @@ async function requests() {
 }
 
 // ================================================================= assignment reviews (admins + faculty)
+async function deg() {
+  await counts();
+  frame('<div id="dgRoot"></div>');
+  adminDeg($('#dgRoot'), META);
+}
 async function subs() {
   await counts();
   const mine = META.my_subjects; // null = all
@@ -1043,7 +1049,7 @@ async function pracPapers() {
       toast('Preparing the PDF…');
       try { const d = await rpc('exam_admin_prac_option', { p_option: +b.dataset.prev });
         const now = new Date();
-        const { practicalPDF } = await import('./pdf.js?v=24');
+        const { practicalPDF } = await import('./pdf.js?v=25');
         await practicalPDF({ ...d, level: 'medium', started_at: now.toISOString(), deadline_at: new Date(now.getTime() + (d.paper.window_min || 480) * 60000).toISOString(),
           student: { name: 'Sample Student', code: 'PREVIEW' } });
       } catch (e) { toast(errText(e), 'bad'); } }));
@@ -1139,8 +1145,8 @@ async function groupExam(after, pre) {
 
 // ================================================================= Reports · schedule PDF + WhatsApp · notice-board results · downloads
 const dIn = (days) => istLocal(new Date(Date.now() + days * 864e5).toISOString(), 'date');
-const docs = () => import('./docs.js?v=24');
-const waMod = () => import('./wa.js?v=24');
+const docs = () => import('./docs.js?v=25');
+const waMod = () => import('./wa.js?v=25');
 // after anything is scheduled: WhatsApp draft for those slot(s)
 async function waForSlots(ids, { title = 'Exam schedule' } = {}) {
   try {

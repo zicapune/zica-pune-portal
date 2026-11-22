@@ -1,10 +1,11 @@
 // ZICA Pune Portal · Student exam app
 import { sb, rpc, DEMO, $, $$, esc, toast, modal, confirmBox, errText, device, topBar, signInScreen, signOut,
-         fmtDate, fmtTime, fmtRange, fmtDT, mmss, initials, CFG, swTile, SW } from './common.js?v=24';
-import { Cam, watchFaces } from './proctor.js?v=24';
-import { mock } from './demo.js?v=24';
-import { voiceWatch, clipper, uploadClip } from './voice.js?v=24';
-import { startTour, STUDENT_TOUR } from './tour.js?v=24';
+         fmtDate, fmtTime, fmtRange, fmtDT, mmss, initials, CFG, swTile, SW } from './common.js?v=25';
+import { Cam, watchFaces } from './proctor.js?v=25';
+import { mock } from './demo.js?v=25';
+import { voiceWatch, clipper, uploadClip } from './voice.js?v=25';
+import { startTour, STUDENT_TOUR } from './tour.js?v=25';
+import { degTile, degView } from './degree.js?v=25';
 const tourKey = () => 'stu_' + (ME?.student?.email || ME?.email || 'x');
 const TOUR_BTN = `<button class="btn sm ghost tourbtn" data-tour="tourbtn" title="Show me around"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17h.01"/></svg> Tour</button>`;
 
@@ -150,6 +151,7 @@ function route() {
   if (p[0] === 'p' && p[1]) return pracView(p[1]);
   if (p[0] === 'r' && p[1]) return resultView(p[1]);
   if (p[0] === 'review' && p[1]) return reviewView(p[1]);
+  if (p[0] === 'deg') return degView(shell, api);
   return homeView();
 }
 
@@ -188,7 +190,7 @@ async function homeView() {
     ${ackBlock()}
     ${ME.courses.length ? `<div class="spread mt24"><h3 style="margin:0">Your progress</h3><button class="btn sm ghost" id="helpB">🙋 Need help?</button></div>${progressStrip()}` : ''}
     ${canNowBlock()}
-    ${ME.courses.length ? `<div class="spread mt32" data-tour="courses"><h3 style="margin:0">Your courses & assignments</h3><span class="small muted">Open a course for its exams, assignment briefs and practical papers</span></div><div class="grid courses mt16">${cards}</div>`
+    ${ME.courses.length || ME.degree ? `<div class="spread mt32" data-tour="courses"><h3 style="margin:0">Your courses & assignments</h3><span class="small muted">Open a course for its exams, assignment briefs and practical papers</span></div><div class="grid courses mt16">${degTile(ME.degree)}${cards}</div>`
       : `<div class="empty mt24">No courses are linked to your account yet. Please contact the Academic Head.</div>`}
     ${historyBlock()}
     ${howItWorks()}
@@ -548,14 +550,14 @@ function assignCard(a) {
     <div class="spread"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="pill">${esc(a.code)}</span>${a.level ? `<span class="pill">${esc(LVL_PILL[a.level] || a.level)}</span>` : ''}
       ${sp ? `<span class="pill ${sp[0]}">${sp[1]}</span>` : ''}</div>
       <div class="row" style="gap:6px"><button class="btn sm ghost" data-dl="${a.id}" title="Download this brief">⬇ PDF</button>
-        ${my?.status === 'approved' ? '' : `<button class="btn sm ${my ? '' : 'pri'}" data-sub="${a.id}">${my ? 'Update link' : 'Submit link'}</button>`}</div></div>
+        ${my?.status === 'approved' || my?.via ? '' : `<button class="btn sm ${my ? '' : 'pri'}" data-sub="${a.id}">${my ? 'Update link' : 'Submit link'}</button>`}</div></div>
     <h3 class="mt8">${esc(a.title)}</h3>
     <div class="asgb"><div class="brief">${esc(a.brief || '')}</div>
       ${a.deliver ? `<div class="mt16"><b class="small">Deliverables</b><div class="small muted pre">${esc(a.deliver)}</div></div>` : ''}
       ${a.specs ? `<div class="mt16"><b class="small">Specs</b><div class="small muted pre">${esc(a.specs)}</div></div>` : ''}
       ${a.refs?.length ? `<div class="mt16"><b class="small">Watch & learn</b><div class="refs">${refLinks(a.refs)}</div></div>` : ''}</div>
     <button class="btn sm ghost mt8" data-more>Read brief</button>
-    ${my ? `<div class="small mt8"><a href="${esc(my.link)}" target="_blank" rel="noopener">Your submission ↗</a> · ${fmtDT(my.at)}${my.marks != null ? ` · Marks ${my.marks}` : ''}</div>
+    ${my?.via ? `<div class="small mt8 okt">✔ Already submitted in your degree submissions — counts here, nothing more to do.</div>` : my ? `<div class="small mt8"><a href="${esc(my.link)}" target="_blank" rel="noopener">Your submission ↗</a> · ${fmtDT(my.at)}${my.marks != null ? ` · Marks ${my.marks}` : ''}</div>
       ${my.feedback ? `<div class="ex mt8">💬 ${esc(my.feedback)}</div>` : ''}` : ''}
   </div>`;
 }
@@ -576,7 +578,7 @@ function submitModal(a, done) {
 }
 async function printBriefs(sj, items) {
   const t = toast('Preparing your PDF…');
-  try { const { briefPDF } = await import('./pdf.js?v=24'); const f = await briefPDF({ subject: sj, items, student: ME.student }); toast('Downloaded ' + f, 'ok'); }
+  try { const { briefPDF } = await import('./pdf.js?v=25'); const f = await briefPDF({ subject: sj, items, student: ME.student }); toast('Downloaded ' + f, 'ok'); }
   catch (e) { toast(errText(e), 'bad'); }
 }
 
@@ -755,7 +757,7 @@ function startExam(p, course) {
     <div class="mobbar"><button class="btn" id="mPrev">‹ Prev</button><button class="btn" id="mPal">Palette</button><button class="btn pri" id="mNext">Save & Next ›</button></div>
   </div>`;
   cam.attach($('#pvid'));
-  if (p.live_key && !DEMO) import('./live.js?v=24').then(({ studentLive }) => {
+  if (p.live_key && !DEMO) import('./live.js?v=25').then(({ studentLive }) => {
     const stop = studentLive(p.live_key, () => cam.stream, (on) => {
       X.talking = on;
       let b = $('#talkB'); if (!b) { b = document.createElement('div'); b.id = 'talkB'; b.className = 'talkbar'; b.textContent = '🔊 The Academic Head is speaking to you'; document.body.appendChild(b); }
@@ -1335,7 +1337,7 @@ async function pracView(id) {
         <label class="lb">Note to the examiner (optional)</label><textarea class="inp" id="pnt" rows="2" maxlength="1000">${esc(d.submit_note || '')}</textarea>
         <button class="btn pri mt16" id="psub">${d.submitted_at ? 'Update submission' : 'Submit practical'}</button>` : ''}</div>
   `, P.family);
-  $('#pdl').onclick = async () => { toast('Preparing your PDF…'); try { const { practicalPDF } = await import('./pdf.js?v=24'); toast('Downloaded ' + (await practicalPDF(d)), 'ok'); } catch (e) { toast(errText(e), 'bad'); } };
+  $('#pdl').onclick = async () => { toast('Preparing your PDF…'); try { const { practicalPDF } = await import('./pdf.js?v=25'); toast('Downloaded ' + (await practicalPDF(d)), 'ok'); } catch (e) { toast(errText(e), 'bad'); } };
   $$('[data-cp]').forEach((b) => (b.onclick = () => {
     const mm = modal(`<h2>Check-in ${+b.dataset.cp + 1}</h2><p class="muted small">Upload a screenshot to Drive (Anyone with the link can view) and paste the link.</p>
       <input class="inp" id="cpl" placeholder="https://drive.google.com/…"><div class="row mt24" style="justify-content:flex-end"><button class="btn ghost" data-x>Cancel</button><button class="btn pri" data-ok>Send</button></div>`);

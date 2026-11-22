@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121419">
+<meta name="robots" content="noindex">
+<title>Upload pages · ZICA Pune Portal</title>
+<link rel="icon" type="image/png" href="assets/brand/icon-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=25">
+<style>.upw{max-width:520px;margin:0 auto;padding:28px 16px}.upbig{display:block;width:100%;height:120px;border-radius:18px;font-size:18px}.upl{list-style:none;padding:0;margin:14px 0 0}.upl li{padding:8px 0;border-bottom:1px solid var(--line)}</style>
+</head>
+<body>
+<div class="upw" id="u"><div class="spin"></div></div>
+<script type="module">
+import { sendFiles } from './assets/degree.js?v=25';
+const q = new URLSearchParams(location.hash.slice(1)), key = q.get('k'), url = q.get('u');
+const U = document.getElementById('u');
+if (!key || !url || !/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) {
+  U.innerHTML = '<h2>Link not valid</h2><p class="muted">Open “Upload photos” on the exam portal again and scan the new QR code.</p>';
+} else {
+  U.innerHTML = `<div class="small muted">ZICA Pune · Degree submissions</div><h1 style="margin:6px 0 4px">Upload your pages</h1>
+    <p class="muted">Photograph each page in good light, flat and fully in the frame. Pages are saved in the order you add them. This link works for 30 minutes.</p>
+    <label class="btn pri upbig mt16" style="display:flex;align-items:center;justify-content:center">📷 Take or choose photos
+      <input type="file" id="f" accept="image/*,application/pdf" multiple hidden></label>
+    <div id="p" class="mt16 small"></div><ul class="upl" id="l"></ul>
+    <p class="tiny dim mt24">When you are done, go back to the portal on your computer and press Done. You can close this page.</p>`;
+  let total = 0;
+  document.getElementById('f').onchange = async (e) => {
+    const files = [...e.target.files]; if (!files.length) return;
+    const P = document.getElementById('p');
+    const r = await sendFiles(url, key, files, (i, n) => (P.textContent = i < n ? `Uploading ${i + 1} of ${n}… please keep this page open` : ''));
+    total += r.ok;
+    document.getElementById('l').insertAdjacentHTML('beforeend', `<li>${r.ok ? '✅' : '⚠️'} ${r.ok} of ${files.length} uploaded${r.count ? ` · ${r.count} pages saved for this task` : ''}</li>`);
+    P.innerHTML = r.expired ? '<b>This link has expired.</b> Open “Upload photos” on the portal again.' : total ? `<b class="okt">Saved.</b> Add more pages or close this page.` : '';
+    e.target.value = '';
+  };
+}
+</script>
+</body>
+</html>
