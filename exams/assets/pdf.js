@@ -8,7 +8,8 @@ const C = {
 };
 const LEVEL = { basic: 'Basic', intermediate: 'Intermediate', advanced: 'Advanced', easy: 'Basic', medium: 'Intermediate', hard: 'Advanced' };
 const lvl = (l) => ({ easy: 'basic', medium: 'intermediate', hard: 'advanced' }[l] || (['basic', 'intermediate', 'advanced'].includes(l) ? l : 'basic'));
-const FOOTER = 'Academic Head · ZICA Pune · 2027';
+const AY = (() => { const d = new Date(), y = d.getFullYear() - (d.getMonth() < 5 ? 1 : 0); return `${y}-${String(y + 1).slice(2)}`; })();   // academic year starts in June
+const FOOTER = `Academic Head · ZICA Pune · ${AY}`;
 
 function loadScript(src) {
   return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load the PDF tool. Check your internet and try again.')); document.head.appendChild(s); });
@@ -21,7 +22,7 @@ async function img(url) {
 const clean = (s) => String(s ?? '').replace(/→/g, '->').replace(/←/g, '<-').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/[✓✔]/g, '')
   .replace(/[–]/g, '-').replace(/[^\x00-\xFF—’‘“”•…]/g, '');
 
-export async function briefPDF({ subject, items, student }) {
+export async function briefPDF({ subject, items, student, course }) {
   if (!window.jspdf) await loadScript(JSPDF_URL);
   const { jsPDF } = window.jspdf;
   const [logo, mark, zee] = await Promise.all([img(BRAND + 'zica-horizontal-dark.png'), img(BRAND + 'zica-mark.png'), img(BRAND + 'zeelearn.png')]);
@@ -37,7 +38,8 @@ export async function briefPDF({ subject, items, student }) {
   doc.setFillColor(...C.orange); doc.rect(0, 62, W, 1.6, 'F');
   doc.addImage(logo, 'PNG', M, 11, 58, 58 / 4.85);
   doc.addImage(zee, 'PNG', W - M - 22, 11.5, 22, 22 / 2.16);
-  font(10); col([200, 197, 190]); doc.text('Assignment briefs', M, 38);
+  font(10); col([200, 197, 190]);
+  { const ct = course ? clean(`Assignment briefs · ${course}`) : 'Assignment briefs'; doc.text(doc.splitTextToSize(ct, student?.name ? CW - 62 : CW)[0], M, 38); }
   font(24, 'bold'); col(C.white); doc.text(subj, M, 49);
   const lv = { basic: 0, intermediate: 0, advanced: 0 };
   items.forEach((a) => { lv[lvl(a.level)]++; });

@@ -1,6 +1,6 @@
 // ZICA Pune Portal · Degree submissions (B.Voc / APP A & VFX)
 // Student tile + page, phone photo upload (QR), and the faculty / Academic Head review page.
-import { rpc, $, $$, esc, toast, modal, errText, fmtDT, confirmBox } from './common.js?v=25';
+import { rpc, $, $$, esc, toast, modal, errText, fmtDT, confirmBox } from './common.js?v=26';
 
 export const UP_PAGE = () => new URL('up.html', location.href.split('#')[0]).href;
 const SEM_TXT = { done: 'Completed', now: 'Current semester', open: 'Open', later: 'Coming up' };

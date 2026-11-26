@@ -8,13 +8,13 @@
 <title>Upload pages · ZICA Pune Portal</title>
 <link rel="icon" type="image/png" href="assets/brand/icon-64.png">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=25">
+<link rel="stylesheet" href="assets/app.css?v=26">
 <style>.upw{max-width:520px;margin:0 auto;padding:28px 16px}.upbig{display:block;width:100%;height:120px;border-radius:18px;font-size:18px}.upl{list-style:none;padding:0;margin:14px 0 0}.upl li{padding:8px 0;border-bottom:1px solid var(--line)}</style>
 </head>
 <body>
 <div class="upw" id="u"><div class="spin"></div></div>
 <script type="module">
-import { sendFiles } from './assets/degree.js?v=25';
+import { sendFiles } from './assets/degree.js?v=26';
 const q = new URLSearchParams(location.hash.slice(1)), key = q.get('k'), url = q.get('u');
 const U = document.getElementById('u');
 if (!key || !url || !/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) {

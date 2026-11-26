@@ -1,7 +1,7 @@
 // ZICA Pune Portal · Admin panel
 import { sb, rpc, $, $$, esc, toast, modal, confirmBox, errText, device, topBar, signInScreen, signOut,
-         fmtDate, fmtTime, fmtRange, fmtDT, ago, mmss, initials } from './common.js?v=25';
-import { adminDeg } from './degree.js?v=25';
+         fmtDate, fmtTime, fmtRange, fmtDT, ago, mmss, initials } from './common.js?v=26';
+import { adminDeg } from './degree.js?v=26';
 
 const root = $('#admin');
 let META = null, ME = null, timer = null;
@@ -17,7 +17,7 @@ const IC = {
 
 async function boot() {
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) return signInScreen(root, 'Exam <span>Admin</span>', 'Academic Head and admin accounts only.');
+  if (!session) { signInScreen(root, 'Exam <span>Admin</span>', 'Academic Head, admin and faculty accounts only.'); return facultySignIn(); }
   try {
     META = await rpc('exam_admin_meta');
     ME = META.is_admin ? await rpc('exam_admin_overview') : { me: META.me, counts: {} };
@@ -31,18 +31,36 @@ async function boot() {
   window.addEventListener('hashchange', route);
   route();
 }
+// faculty without a Gmail sign in with the username and password the Academic Head gave them
+function facultySignIn() {
+  const g = $('#gsign'); if (!g) return;
+  g.insertAdjacentHTML('afterend', `<form id="fsign" class="card mt16" style="max-width:420px;padding:16px">
+    <b class="small">Faculty · sign in with username</b>
+    <input class="inp mt8" id="fsU" autocomplete="username" placeholder="Username" required>
+    <input class="inp mt8" id="fsP" type="password" autocomplete="current-password" placeholder="Password" required>
+    <button class="btn pri mt8" style="width:100%">Sign in</button>
+    <div class="tiny dim mt8">Forgot it? Ask the Academic Head to reset your password.</div></form>`);
+  $('#fsign').onsubmit = async (e) => {
+    e.preventDefault();
+    const u = $('#fsU').value.trim().toLowerCase(), email = u.includes('@') ? u : u + '@faculty.zicapune.in';
+    const b = e.target.querySelector('button'); b.disabled = true;
+    const { error } = await sb.auth.signInWithPassword({ email, password: $('#fsP').value });
+    if (error) { b.disabled = false; return toast(/invalid/i.test(error.message) ? 'Username or password is not right.' : errText(error), 'bad'); }
+    location.reload();
+  };
+}
 function bindTop() {
   $$('[data-signout]').forEach((b) => (b.onclick = signOut));
   $$('.tourbtn').forEach((b) => (b.onclick = () => runTour(true)));
 }
 async function runTour(force) {
-  const T = await import('./tour.js?v=25');
+  const T = await import('./tour.js?v=26');
   const key = 'adm_' + (ME?.me || ''), steps = META?.is_admin ? T.ADMIN_TOUR : T.STAFF_TOUR;
   if (META?.is_admin && force && S.tab !== 'dash') { location.hash = '#/dash'; setTimeout(() => T.startTour(key, steps, { force }), 1400); return; }
   T.startTour(key, steps, { force });
 }
 
-const ADMIN_TABS = [['dash', 'Dashboard'], ['wall', 'Live cameras'], ['requests', 'Requests'], ['approve', 'Approvals'], ['students', 'Students'], ['slots', 'Slots'], ['prac', 'Practicals'], ['subs', 'Assignments'], ['deg', 'Degree'], ['banks', 'Question banks'], ['reports', 'Reports'], ['settings', 'Settings']];
+const ADMIN_TABS = [['dash', 'Dashboard'], ['wall', 'Live cameras'], ['requests', 'Requests'], ['approve', 'Approvals'], ['students', 'Students'], ['batches', 'Batches'], ['slots', 'Slots'], ['prac', 'Practicals'], ['subs', 'Assignments'], ['deg', 'Degree'], ['banks', 'Question banks'], ['reports', 'Reports'], ['settings', 'Settings']];
 const STAFF_TABS = [['prac', 'Practical marking'], ['subs', 'Assignment reviews'], ['deg', 'Degree reviews']];
 const tabs = () => (META?.is_admin ? ADMIN_TABS : STAFF_TABS);
 function frame(inner) {
@@ -63,7 +81,7 @@ function route() {
   if (p[0] === 'prac' && p[1] === 'papers') return pracPapers();
   if (p[0] === 'prac' && p[1]) return pracMark(p[1]);
   if (S.tab !== 'wall' && LIVE) { LIVE.stop(); LIVE = null; }
-  ({ dash, wall, requests, approve, students, slots, prac, subs, deg, banks, reports, settings })[S.tab]();
+  ({ dash, wall, requests, approve, students, batches, slots, prac, subs, deg, banks, reports, settings })[S.tab]();
 }
 const subjName = (id) => META.subjects.find((s) => s.id === id)?.name || id;
 const subjShort = (id) => META.subjects.find((s) => s.id === id)?.short || id;
@@ -100,7 +118,7 @@ async function wall() {
       <div class="row" style="gap:8px"><button class="btn" id="wR">↻ Refresh</button><button class="btn pri" id="wAll">🎤 Hold to talk to all</button></div></div>
     <div class="lwall mt16" id="wg"><div class="spin"></div></div>
     <p class="tiny dim mt16">🎙 on a tile = times speech was heard in that exam; the clips play in the student's report. Students see a “being watched” badge while you view them.</p>`);
-  let mod; try { mod = await import('./live.js?v=25'); } catch (e) { return toast('Live view could not load.', 'bad'); }
+  let mod; try { mod = await import('./live.js?v=26'); } catch (e) { return toast('Live view could not load.', 'bad'); }
   const tiles = {};
   const upd = (key, u) => {
     const t = tiles[key]; if (!t) return;
@@ -348,6 +366,91 @@ async function run(fn, okMsg, after) {
   try { await fn(); if (okMsg) toast(okMsg, 'ok'); after && (await after()); } catch (e) { toast(errText(e), 'bad'); }
 }
 
+// ================================================================= batches (from the Subject Ledger) + batch notices
+const CLOSE_LINE = 'We would be grateful if you could reply to this email, or let your faculty or the Academic Head know, once you have seen these updates.';
+const bName = (t) => String(t || '').replace(/\s*\([^)]*\)\s*$/, '');
+const dd = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit' }) : '—');
+async function batches() {
+  S.bsc = S.bsc || 'current';
+  frame(`<div class="phead"><h1>Batches</h1><div class="small muted">From the Subject Ledger (“Ledger Subjects”), refreshed by ExamSync. Open a batch to see its students and send them a notice — each student gets their own email.</div></div>
+    <div class="toolbar"><select class="inp" id="bsc"><option value="current" ${S.bsc === 'current' ? 'selected' : ''}>Running & upcoming</option><option value="all" ${S.bsc === 'all' ? 'selected' : ''}>All batches</option></select>
+      <input class="inp" id="bq" placeholder="Search batch, subject or faculty" style="flex:1" value="${esc(S.bq || '')}"></div>
+    <div id="bl"><div class="spin"></div></div><h3 class="mt32">Notices sent</h3><div id="blog"><div class="spin"></div></div>`);
+  $('#bsc').onchange = (e) => { S.bsc = e.target.value; batches(); };
+  let d; try { d = await rpc('exam_admin_batches'); } catch (e) { $('#bl').innerHTML = `<div class="empty">${esc(errText(e))}</div>`; return; }
+  const draw = () => {
+    const q = (S.bq || '').toLowerCase();
+    const L = d.batches.filter((b) => (S.bsc === 'all' || b.cur) && (!q || [b.tab, b.subject, b.faculty].join(' ').toLowerCase().includes(q)));
+    $('#bl').innerHTML = !d.gen ? '<div class="empty">No batches yet. Paste the new ExamSync.gs and run <b>batchSyncNow</b> once.</div>' : `<div class="tiny dim">Last ledger sync ${d.synced ? ago(d.synced) : '—'} · ${L.length} batch(es)</div>
+      <div class="tscroll mt8" style="max-height:none"><table class="tbl"><tr><th>Batch</th><th>Subject</th><th>Faculty</th><th>Dates</th><th>Status</th><th>Students</th><th></th></tr>
+      ${L.map((b) => `<tr><td><b>${esc(bName(b.tab))}</b></td><td class="small">${esc(b.subject || '')}</td><td class="small">${esc(b.faculty || '—')}</td>
+        <td class="small">${dd(b.starts)} → ${dd(b.ends)}</td><td><span class="pill ${b.cur ? 'ok' : ''}">${esc(b.status || '—')}</span></td>
+        <td class="small">${b.members}${b.linked < b.members ? ` <span class="dim">(${b.members - b.linked} not on portal)</span>` : ''} · ${b.logged_in} signed in</td>
+        <td><button class="btn sm pri" data-bt="${esc(b.tab)}">Open</button></td></tr>`).join('') || '<tr><td colspan="7" class="dim">No batches match.</td></tr>'}</table></div>`;
+    $$('[data-bt]').forEach((x) => (x.onclick = () => batchModal(d.batches.find((b) => b.tab === x.dataset.bt))));
+  };
+  $('#bq').oninput = (e) => { S.bq = e.target.value; draw(); };
+  draw();
+  notesLog('#blog');
+}
+async function notesLog(sel) {
+  try {
+    const L = await rpc('exam_admin_notes_log');
+    $(sel).innerHTML = L.length ? `<div class="tscroll" style="max-height:340px"><table class="tbl"><tr><th>When</th><th>To</th><th>Subject</th><th>Sent</th></tr>
+      ${L.map((n) => `<tr><td class="small">${fmtDT(n.at)}</td><td class="small">${n.kind === 'staff' ? '👤 Faculty · ' : '👥 '}${esc(bName(n.target))}</td><td class="small"><b>${esc(n.subject)}</b><div class="tiny dim">${esc(String(n.body || '').slice(0, 140))}</div></td>
+        <td class="small">${n.sent}${(n.skipped || []).length ? `<div class="tiny dim">skipped: ${n.skipped.map(esc).join(', ')}</div>` : ''}</td></tr>`).join('')}</table></div>` : '<div class="empty">Nothing sent yet.</div>';
+  } catch (e) { $(sel).innerHTML = `<div class="empty">${esc(errText(e))}</div>`; }
+}
+async function batchModal(b) {
+  const m = modal(`<div class="spin"></div>`, 'wide');
+  let mem; try { mem = await rpc('exam_admin_batch', { p_tab: b.tab }); } catch (e) { m.close(); return toast(errText(e), 'bad'); }
+  const nm = bName(b.tab);
+  m.el.querySelector('.modal').innerHTML = `<h2>${esc(nm)}</h2><div class="small muted">${esc(b.subject || '')} · ${esc(b.faculty || 'no faculty')} · ${dd(b.starts)} → ${dd(b.ends)} · ${esc(b.status || '')}${b.link ? ` · <a href="${esc(b.link)}" target="_blank" rel="noopener">attendance sheet ↗</a>` : ''}</div>
+    <div class="spread mt16"><b class="small">Students (${mem.length})</b><label class="small row" style="gap:6px"><input type="checkbox" id="bmAll" checked> Select all who can be emailed</label></div>
+    <div class="picklist" style="max-height:220px">${mem.map((x, i) => `<label title="${esc(x.email || '')}"><input type="checkbox" data-mi="${i}" ${x.contact ? 'checked' : 'disabled'}> ${esc(x.name)}
+      <span class="tiny dim">${!x.student_id ? '· not on the portal' : !x.contact ? '· no contact' : x.logins ? '· signed in' : '· never signed in'}${x.attendance != null ? ' · ' + Math.round(x.attendance) + '%' : ''}</span></label>`).join('')}</div>
+    <label class="lb">Email subject</label><input class="inp" id="bmS" maxlength="140" value="${esc(`${b.subject || 'Batch'} · update for your batch`)}">
+    <label class="lb">Message (each student gets their own email, starting “Dear &lt;name&gt;,”)</label>
+    <textarea class="inp" id="bmB" rows="7" maxlength="4000" placeholder="What is new for this batch — e.g. new assignments are on the portal, exam dates are open, a class change…"></textarea>
+    <div class="tiny dim mt8">Added at the end automatically: “${esc(CLOSE_LINE)}”</div>
+    <div class="row mt24" style="justify-content:flex-end;flex-wrap:wrap;gap:8px"><button class="btn ghost" data-x>Close</button><button class="btn" id="bmW">Copy WhatsApp text</button><button class="btn" id="bmP">Preview email</button><button class="btn pri" id="bmG">Send emails</button></div>`;
+  const pick = () => $$('[data-mi]', m.el).filter((x) => x.checked).map((x) => mem[+x.dataset.mi]);
+  $('#bmAll', m.el).onchange = (e) => $$('[data-mi]', m.el).forEach((x) => { if (!x.disabled) x.checked = e.target.checked; });
+  m.el.querySelector('[data-x]').onclick = m.close;
+  const body = () => $('#bmB', m.el).value.trim();
+  $('#bmP', m.el).onclick = () => {
+    const first = pick()[0];
+    const pm = modal(`<div class="small muted">Preview · to ${esc(first?.email || 'student')}</div><h2>${esc($('#bmS', m.el).value)}</h2>
+      <div class="card mt8" style="white-space:pre-wrap">Dear ${esc(first?.name || 'Student')},
+
+${esc(body() || '(your message)')}
+
+<span class="small muted">Batch: ${esc(nm)}${b.faculty ? ' · Faculty: ' + esc(b.faculty) : ''}</span>
+
+${esc(CLOSE_LINE)}
+
+Warm regards,
+Academic Head · ZICA Pune</div>
+      <div class="row mt16" style="justify-content:flex-end"><button class="btn pri" data-x>Back</button></div>`);
+    pm.el.querySelector('[data-x]').onclick = pm.close;
+  };
+  $('#bmW', m.el).onclick = async () => {
+    const names = pick().map((x) => '• ' + x.name).join('\n');
+    const t = `*${nm}*\n\n${body() || ''}\n\n${names}\n\n${CLOSE_LINE}\n— Academic Head, ZICA Pune`;
+    try { await navigator.clipboard.writeText(t); toast('WhatsApp text copied. Tag each student by name in the group.', 'ok'); } catch { toast('Could not copy — select and copy manually.', 'bad'); }
+  };
+  $('#bmG', m.el).onclick = async () => {
+    const L = pick();
+    if (!L.length) return toast('Select at least one student.', 'bad');
+    if (!body()) return toast('Write the message first.', 'bad');
+    if (!(await confirmBox(`Send to ${L.length} student(s)?`, `Each gets a separate email. About ${L.length} of today's ~100 Gmail emails; anything over the limit goes out automatically the next day.`, 'Send'))) return;
+    try {
+      const r = await rpc('exam_admin_batch_notify', { p_tab: b.tab, p_subject: $('#bmS', m.el).value.trim(), p_body: body(), p_ids: L.map((x) => x.student_id) });
+      m.close(); toast(`Queued ${r.sent} email(s)${r.skipped.length ? ` · skipped ${r.skipped.length} (no contact)` : ''}.`, 'ok'); notesLog('#blog');
+    } catch (e) { toast(errText(e), 'bad'); }
+  };
+}
+
 // ================================================================= students matrix
 async function students() {
   frame(`<div class="phead"><h1>Students & exam unlocks</h1><div class="small muted">Tap a cell to unlock / lock, set a fixed level or give an extra attempt. Tap a name for the full record.</div></div>
@@ -461,7 +564,7 @@ function cellModal(s, sid, after) {
   m.el.querySelector('[data-min]')?.addEventListener('click', () => { if (!confirm(`Mark the assignment minimum as complete for ${s.name} · ${subjName(sid)}?`)) return; m.close();
     run(() => rpc('exam_admin_assign_skip', { p_student: s.id, p_subject: sid, p_skip: true }), 'Marked — the exam is open for booking', after); });
   m.el.querySelector('[data-brief]')?.addEventListener('click', async (e) => { e.target.disabled = true;
-    try { const d = await rpc('exam_admin_assignments', { p_subject: sid }); const { briefPDF } = await import('./pdf.js?v=25'); await briefPDF({ subject: d.subject, items: d.items, student: s }); }
+    try { const d = await rpc('exam_admin_assignments', { p_subject: sid }); const { briefPDF } = await import('./pdf.js?v=26'); await briefPDF({ subject: d.subject, items: d.items, student: s }); }
     catch (er) { toast(errText(er), 'bad'); } e.target.disabled = false; });
   m.el.querySelector('[data-setx]')?.addEventListener('click', () => { m.close();
     const subs = Object.entries(s.cells || {}).map(([id, x]) => ({ id, name: subjName(id), state: x.live ? 'live' : x.best ? (x.best.p ? 'done' : 'book') : x.u ? 'ready' : 'locked', used: x.n || 0, max_attempts: x.ma || 2, done_external: !!x.ext }));
@@ -882,8 +985,10 @@ function bindDl() {
     try { await doDownload(b.dataset.dlb, null); toast('Downloaded', 'ok'); } catch (e) { toast(errText(e), 'bad'); } b.disabled = false; b.textContent = t; }));
 }
 
+let LOGINS = [];
 async function settings() {
   META = await rpc('exam_admin_meta').catch(() => META);
+  LOGINS = await rpc('exam_admin_logins').catch(() => []);
   const st = META.settings;
   const yn = (id, v, y, n) => `<select class="inp" id="${id}"><option value="true" ${v ? 'selected' : ''}>${y}</option><option value="false" ${!v ? 'selected' : ''}>${n}</option></select>`;
   frame(`<div class="phead"><h1>Settings</h1><div class="small muted">Changes apply immediately to new exams and bookings.</div></div>
@@ -908,11 +1013,16 @@ async function settings() {
       <div><label class="lb">Email students on every approval of assignments</label>${yn('nr', st.notify_reviews, 'Yes', 'No — only for redo')}</div>
       <div><label class="lb">Admin alert emails go to</label><input class="inp" id="an" value="${esc((st.admin_notify || []).join(', '))}"></div>
     </div><button class="btn pri mt24" id="sv">Save settings</button></div>
-    <div class="card mt16"><div class="spread"><h3>Faculty logins</h3><button class="btn sm" id="addF">+ Add faculty</button></div>
+    <div class="card mt16"><div class="spread"><h3>Faculty logins</h3><div class="row" style="gap:8px"><button class="btn sm" id="mailF">✉ Email faculty</button><button class="btn sm" id="addF">+ Add faculty</button></div></div>
       <p class="small muted">Staff sign in at this admin link. <b>Faculty</b> review and mark only their ticked subjects · <b>Viewer</b> sees their subjects, read-only · <b>Manager</b> sees all normal subjects and can mark · <b>Observer</b> sees all normal subjects, read-only. Only admins schedule, unlock or change settings. Private (APP) subjects are visible only if ticked.</p>
-      <div class="tscroll mt8" style="max-height:none"><table class="tbl"><tr><th>Name</th><th>Email</th><th>Role</th><th>Subjects</th><th>Active</th><th></th></tr>
-      ${META.staff.map((f) => `<tr><td><b>${esc(f.name || '')}</b></td><td class="small">${esc(f.email)}${(f.alt_emails || []).length ? `<div class="tiny dim">also ${f.alt_emails.map(esc).join(', ')}</div>` : ''}</td><td><span class="pill">${esc(f.role || 'faculty')}</span></td><td class="small">${f.subjects.length ? f.subjects.map((x) => esc(subjShort(x))).join(', ') : `<span class="dim">${['manager', 'observer'].includes(f.role) ? 'all normal subjects' : 'none'}</span>`}</td>
-        <td>${f.active ? '<span class="pill ok">yes</span>' : '<span class="pill">no</span>'}</td><td><button class="btn sm" data-ef="${esc(f.email)}">Edit</button></td></tr>`).join('')}</table></div></div>
+      <p class="small muted">Faculty never get emails from the portal on their own — only what you send with <b>Email faculty</b>, and the copy (CC) of help messages from students in their batches. Recordings and camera photos are visible to admins only.</p>
+      <div class="tscroll mt8" style="max-height:none"><table class="tbl"><tr><th>Name</th><th>Email</th><th>Role</th><th>Subjects</th><th>Username login</th><th>Active</th><th></th></tr>
+      ${META.staff.map((f) => { const L = LOGINS.find((l) => l.staff_email === f.email);
+        return `<tr><td><b>${esc(f.name || '')}</b></td><td class="small">${/@faculty\.zicapune\.in$/.test(f.email) ? '<span class="dim">username only</span>' : esc(f.email)}${(f.alt_emails || []).filter((x) => !/@faculty\.zicapune\.in$/.test(x)).length ? `<div class="tiny dim">also ${f.alt_emails.filter((x) => !/@faculty\.zicapune\.in$/.test(x)).map(esc).join(', ')}</div>` : ''}</td><td><span class="pill">${esc(f.role || 'faculty')}</span></td><td class="small">${f.subjects.length ? f.subjects.map((x) => esc(subjShort(x))).join(', ') : `<span class="dim">${['manager', 'observer'].includes(f.role) ? 'all normal subjects' : 'none'}</span>`}</td>
+        <td class="small">${L ? `<div><b>${esc(L.username)}</b> · <code>${esc(L.password)}</code></div><div class="row mt8" style="gap:6px"><button class="btn sm ghost" data-lc="${esc(f.email)}">Copy</button><button class="btn sm ghost" data-lr="${esc(f.email)}">Reset password</button></div>`
+          : `<button class="btn sm" data-lr="${esc(f.email)}">Create login</button>`}</td>
+        <td>${f.active ? '<span class="pill ok">yes</span>' : '<span class="pill">no</span>'}</td><td><button class="btn sm" data-ef="${esc(f.email)}">Edit</button></td></tr>`; }).join('')}</table></div>
+      <div class="tiny dim mt8">Faculty sign in at <b>${esc(location.origin + location.pathname)}</b> → “Faculty · sign in with username”.</div></div>
     <div class="card mt16"><h3>Levels & grades</h3><p class="small muted">Easy ${st.levels.easy.E}/${st.levels.easy.M}/${st.levels.easy.H} (max ${st.levels.easy.cap}) · Medium ${st.levels.medium.E}/${st.levels.medium.M}/${st.levels.medium.H} (max ${st.levels.medium.cap}) · Hard ${st.levels.hard.E}/${st.levels.hard.M}/${st.levels.hard.H} (max ${st.levels.hard.cap}) · Marks ${st.marks.E}/${st.marks.M}/${st.marks.H}</p>
       <div class="bands">${st.bands.map((b) => `<span><b>${b[0]}</b>${b[1]}%+</span>`).join('')}</div></div>
     <div class="card mt16"><h3>Admins</h3><p class="small muted">${META.admins.map(esc).join(' · ')}</p></div>`);
@@ -922,7 +1032,45 @@ async function settings() {
     book_days: +$('#bd').value || 30, book_window_min: +$('#bw').value || 120, book_hours: [+$('#bh0').value, +$('#bh1').value], book_auto: $('#ba').value === 'true',
     notify_reviews: $('#nr').value === 'true', admin_notify: $('#an').value.split(',').map((x) => x.trim().toLowerCase()).filter((x) => x.includes('@')) } }), 'Settings saved', settings);
   $('#addF').onclick = () => staffForm({ subjects: [], active: true });
+  $('#mailF').onclick = staffMail;
+  $$('[data-lc]').forEach((b) => (b.onclick = async () => { const L = LOGINS.find((l) => l.staff_email === b.dataset.lc), f = META.staff.find((x) => x.email === b.dataset.lc);
+    const t = `ZICA Pune exam portal — faculty login\n${location.origin + location.pathname}\nUsername: ${L.username}\nPassword: ${L.password}\n(Use “Faculty · sign in with username”.)`;
+    try { await navigator.clipboard.writeText(t); toast(`Login for ${f?.name || L.username} copied.`, 'ok'); } catch { toast('Could not copy.', 'bad'); } }));
+  $$('[data-lr]').forEach((b) => (b.onclick = () => loginForm(META.staff.find((f) => f.email === b.dataset.lr))));
   $$('[data-ef]').forEach((b) => (b.onclick = () => staffForm(META.staff.find((f) => f.email === b.dataset.ef))));
+}
+function loginForm(f) {
+  const L = LOGINS.find((l) => l.staff_email === f.email);
+  const sug = L?.username || String(f.name || f.email.split('@')[0]).trim().toLowerCase().split(/\s+/).slice(0, 2).join('.').replace(/[^a-z0-9.]/g, '');
+  const m = modal(`<h2>${L ? 'Reset password' : 'Create login'} · ${esc(f.name || f.email)}</h2>
+    <label class="lb">Username</label><input class="inp" id="lgU" value="${esc(sug)}" ${L ? 'disabled' : ''}>
+    <label class="lb">Password (leave empty for a new random one, or at least 8 characters)</label><input class="inp" id="lgP" placeholder="auto">
+    <div class="tiny dim mt8">They see only the subjects ticked for them. You can copy, reset or check this login here any time.</div>
+    <div class="row mt24" style="justify-content:flex-end"><button class="btn ghost" data-x>Cancel</button><button class="btn pri" data-ok>${L ? 'Reset' : 'Create'}</button></div>`);
+  m.el.querySelector('[data-x]').onclick = m.close;
+  m.el.querySelector('[data-ok]').onclick = async (e) => {
+    e.target.disabled = true;
+    const { data, error } = await sb.functions.invoke('faculty-login', { body: { username: $('#lgU', m.el).value.trim(), password: $('#lgP', m.el).value.trim() || null, staff_email: f.email } });
+    let msg = data?.error;
+    if (error) { try { msg = (await error.context.json()).error; } catch { msg = errText(error); } }
+    if (msg) { e.target.disabled = false; return toast(msg, 'bad'); }
+    m.close(); toast(`Login ready · ${data.username} / ${data.password}`, 'ok'); settings();
+  };
+}
+function staffMail() {
+  const L = META.staff.filter((f) => f.active && f.role !== 'observer');
+  const real = (f) => !/@faculty\.zicapune\.in$/.test(f.email) || (f.alt_emails || []).some((x) => !/@faculty\.zicapune\.in$/.test(x));
+  const m = modal(`<h2>Email faculty</h2><p class="small muted">Only the people you tick get this. Each gets a separate email.</p>
+    <div class="picklist" style="max-height:200px">${L.map((f) => `<label><input type="checkbox" value="${esc(f.email)}" ${real(f) ? '' : 'disabled'}> ${esc(f.name || f.email)} ${real(f) ? '' : '<span class="tiny dim">· no Gmail on record</span>'}</label>`).join('')}</div>
+    <label class="lb">Subject</label><input class="inp" id="smS" maxlength="140">
+    <label class="lb">Message</label><textarea class="inp" id="smB" rows="7" maxlength="4000"></textarea>
+    <div class="row mt24" style="justify-content:flex-end"><button class="btn ghost" data-x>Cancel</button><button class="btn pri" data-ok>Send</button></div>`, 'wide');
+  m.el.querySelector('[data-x]').onclick = m.close;
+  m.el.querySelector('[data-ok]').onclick = () => {
+    const to = $$('.picklist input:checked', m.el).map((x) => x.value);
+    if (!to.length) return toast('Tick at least one person.', 'bad');
+    m.close(); run(async () => { const r = await rpc('exam_admin_staff_mail', { p_emails: to, p_subject: $('#smS', m.el).value.trim(), p_body: $('#smB', m.el).value.trim() }); toast(`Queued ${r.sent} email(s).`, 'ok'); });
+  };
 }
 function staffForm(f) {
   const cur = new Set(f.subjects || []);
@@ -1049,7 +1197,7 @@ async function pracPapers() {
       toast('Preparing the PDF…');
       try { const d = await rpc('exam_admin_prac_option', { p_option: +b.dataset.prev });
         const now = new Date();
-        const { practicalPDF } = await import('./pdf.js?v=25');
+        const { practicalPDF } = await import('./pdf.js?v=26');
         await practicalPDF({ ...d, level: 'medium', started_at: now.toISOString(), deadline_at: new Date(now.getTime() + (d.paper.window_min || 480) * 60000).toISOString(),
           student: { name: 'Sample Student', code: 'PREVIEW' } });
       } catch (e) { toast(errText(e), 'bad'); } }));
@@ -1145,8 +1293,8 @@ async function groupExam(after, pre) {
 
 // ================================================================= Reports · schedule PDF + WhatsApp · notice-board results · downloads
 const dIn = (days) => istLocal(new Date(Date.now() + days * 864e5).toISOString(), 'date');
-const docs = () => import('./docs.js?v=25');
-const waMod = () => import('./wa.js?v=25');
+const docs = () => import('./docs.js?v=26');
+const waMod = () => import('./wa.js?v=26');
 // after anything is scheduled: WhatsApp draft for those slot(s)
 async function waForSlots(ids, { title = 'Exam schedule' } = {}) {
   try {

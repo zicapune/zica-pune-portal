@@ -1,11 +1,11 @@
 // ZICA Pune Portal · Student exam app
 import { sb, rpc, DEMO, $, $$, esc, toast, modal, confirmBox, errText, device, topBar, signInScreen, signOut,
-         fmtDate, fmtTime, fmtRange, fmtDT, mmss, initials, CFG, swTile, SW } from './common.js?v=25';
-import { Cam, watchFaces } from './proctor.js?v=25';
-import { mock } from './demo.js?v=25';
-import { voiceWatch, clipper, uploadClip } from './voice.js?v=25';
-import { startTour, STUDENT_TOUR } from './tour.js?v=25';
-import { degTile, degView } from './degree.js?v=25';
+         fmtDate, fmtTime, fmtRange, fmtDT, mmss, initials, CFG, swTile, SW } from './common.js?v=26';
+import { Cam, watchFaces } from './proctor.js?v=26';
+import { mock } from './demo.js?v=26';
+import { voiceWatch, clipper, uploadClip } from './voice.js?v=26';
+import { startTour, STUDENT_TOUR } from './tour.js?v=26';
+import { degTile, degView } from './degree.js?v=26';
 const tourKey = () => 'stu_' + (ME?.student?.email || ME?.email || 'x');
 const TOUR_BTN = `<button class="btn sm ghost tourbtn" data-tour="tourbtn" title="Show me around"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17h.01"/></svg> Tour</button>`;
 
@@ -163,6 +163,7 @@ async function homeView() {
   shell('<div class="spin"></div>');
   try { await refresh(); } catch (e) { return fatal(errText(e)); }
   if (!DEMO && !ME.extra) ME.extra = await api('exam_feed_extra').catch(() => []);
+  if (!DEMO && !ME.batches) ME.batches = await api('exam_my_batches').catch(() => []);
   const first = (ME.student.name || '').split(' ')[0];
   const live = allSubjects().find((s) => s.state === 'live');
   const cards = ME.courses.map((c) => {
@@ -190,6 +191,7 @@ async function homeView() {
     ${ackBlock()}
     ${ME.courses.length ? `<div class="spread mt24"><h3 style="margin:0">Your progress</h3><button class="btn sm ghost" id="helpB">🙋 Need help?</button></div>${progressStrip()}` : ''}
     ${canNowBlock()}
+    ${batchBlock()}
     ${ME.courses.length || ME.degree ? `<div class="spread mt32" data-tour="courses"><h3 style="margin:0">Your courses & assignments</h3><span class="small muted">Open a course for its exams, assignment briefs and practical papers</span></div><div class="grid courses mt16">${degTile(ME.degree)}${cards}</div>`
       : `<div class="empty mt24">No courses are linked to your account yet. Please contact the Academic Head.</div>`}
     ${historyBlock()}
@@ -229,6 +231,19 @@ function progressStrip() {
           <div class="cl cx">${ex}</div></div></a>`; }).join('')}</div></div>`;
   }).join('') + ((ME.extra || []).length ? `<div class="pstrip"><b class="pt">Also part of your programme</b><div class="small muted" style="margin:2px 0 10px">No exam on the portal for these.</div>
     <div class="cps">${ME.extra.map((x) => `<div class="cp later" style="opacity:.85"><span class="cn">•</span><div><b>${esc(x.subject)}</b><div class="cl cx">${esc(x.note || (x.access === 'No exam' ? 'No exam — for your information.' : 'Details will follow.'))}</div></div></div>`).join('')}</div></div>` : '');
+}
+// ---- the batches the student is in (from the Subject Ledger)
+function batchBlock() {
+  const B = ME.batches || [];
+  if (!B.length) return '';
+  const run = (b) => /ongoing|running|active/i.test(b.status || ''), soon = (b) => /upcoming|planned/i.test(b.status || '');
+  const fd = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '');
+  const row = (b) => `<div class="cp ${run(b) ? 'open' : soon(b) ? 'later' : 'done'}" style="cursor:default"><span class="cn">${run(b) ? '●' : soon(b) ? '◌' : '✓'}</span><div><b>${esc(b.subject || '')}</b>
+      <div class="cl cx">${esc(b.batch || '')}${b.faculty ? ' · ' + esc(b.faculty) : ''}</div>
+      <div class="cl"><i class="${run(b) ? 'w' : soon(b) ? '' : 'g'}"></i>${run(b) ? 'Batch running' : soon(b) ? 'Starting soon' : 'Lectures completed'}${b.start ? ' · from ' + fd(b.start) : ''}${b.end ? (run(b) || soon(b) ? ' · planned till ' : ' · till ') + fd(b.end) : ''}${b.attendance != null ? ' · attendance ' + Math.round(b.attendance) + '%' : ''}</div></div></div>`;
+  const cur = B.filter((b) => run(b) || soon(b)), past = B.filter((b) => !run(b) && !soon(b));
+  return `<div class="pstrip mt16"><b class="pt">Your batches</b><div class="small muted" style="margin:2px 0 10px">${cur.length ? `You are in ${cur.length} running batch${cur.length === 1 ? '' : 'es'} right now.` : 'No batch is running for you right now.'} Keep submitting assignments as each batch goes on — that is what opens your exams.</div>
+    <div class="cps">${cur.map(row).join('')}${past.length ? `<details style="grid-column:1/-1"><summary class="small muted" style="cursor:pointer;margin:4px 0 8px">Completed batches (${past.length})</summary><div class="cps">${past.map(row).join('')}</div></details>` : ''}</div></div>`;
 }
 function ackBlock() {
   const L = allSubjects().filter((s) => s.assign?.ack_needed);
@@ -519,13 +534,15 @@ async function assignView(cid, sid) {
   shell('<div class="spin"></div>');
   let d; try { d = await api('exam_assignments', { p_subject: sid }); } catch (e) { return fatal(errText(e)); }
   const c = findCourse(cid); const P = d.progress || { req: 0 };
+  const forC = c?.name || d.course || '';
   const got = P.mode === 'submitted' ? P.submitted : P.approved;
   const pct = P.req ? Math.round((got / P.req) * 100) : 0;
   const mods = [...new Set(d.items.map((a) => a.module || 'Assignments'))];
   shell(`
     <div class="phead"><div class="crumb"><a href="#/">Home</a> › ${c ? `<a href="#/c/${encodeURIComponent(cid)}">${esc(c.name)}</a> › ` : ''}<span>${esc(d.subject?.name)} assignments</span></div>
       <div class="spread"><div class="row">${swTile(d.subject?.id, d.subject?.short || '')}<div><h1>${esc(d.subject?.name)} · Assignments</h1>
-        <div class="muted small">Client-style briefs. Do the work, upload to Google Drive (link: “Anyone with the link can view”) and submit the link here.</div></div></div>
+        <div class="muted small">Client-style briefs. Do the work, upload to Google Drive (link: “Anyone with the link can view”) and submit the link here.</div>
+        ${forC ? `<div class="mt8"><span class="pill info">For ${esc(forC)}</span></div>` : ''}</div></div>
         ${d.items.length ? `<button class="btn pri glowbtn" id="dlAll">⬇ Download assignment PDF</button>` : ''}</div></div>
     ${P.req ? `<div class="card"><div class="spread"><h3>${got} of ${P.req} ${P.mode === 'submitted' ? 'submitted' : 'approved'}</h3>
         <span class="pill ${got >= P.need ? 'ok' : 'warn'}">${got >= P.need ? '✓ Exam requirement met' : `${P.need} needed for the exam (${P.pct}%)`}</span></div>
@@ -536,9 +553,9 @@ async function assignView(cid, sid) {
       : '<div class="empty mt24">Assignments for this subject will appear here soon.</div>'}
   `, d.subject?.family || c?.family);
   $$('[data-sub]').forEach((b) => (b.onclick = () => submitModal(d.items.find((x) => x.id === +b.dataset.sub), () => assignView(cid, sid))));
-  $$('[data-dl]').forEach((b) => (b.onclick = () => printBriefs(d.subject, d.items.filter((x) => x.id === +b.dataset.dl))));
+  $$('[data-dl]').forEach((b) => (b.onclick = () => printBriefs(d.subject, d.items.filter((x) => x.id === +b.dataset.dl), forC)));
   $$('[data-more]').forEach((b) => (b.onclick = () => { const el = b.closest('.asg'); el.classList.toggle('open'); b.textContent = el.classList.contains('open') ? 'Hide brief' : 'Read brief'; }));
-  $('#dlAll') && ($('#dlAll').onclick = () => printBriefs(d.subject, d.items));
+  $('#dlAll') && ($('#dlAll').onclick = () => printBriefs(d.subject, d.items, forC));
 }
 function refLinks(refs) {
   return (refs || []).map((r) => typeof r === 'string' ? { t: r, u: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(r) } : r)
@@ -576,9 +593,9 @@ function submitModal(a, done) {
     catch (er) { toast(errText(er), 'bad'); e.target.disabled = false; }
   };
 }
-async function printBriefs(sj, items) {
+async function printBriefs(sj, items, course) {
   const t = toast('Preparing your PDF…');
-  try { const { briefPDF } = await import('./pdf.js?v=25'); const f = await briefPDF({ subject: sj, items, student: ME.student }); toast('Downloaded ' + f, 'ok'); }
+  try { const { briefPDF } = await import('./pdf.js?v=26'); const f = await briefPDF({ subject: sj, items, student: ME.student, course }); toast('Downloaded ' + f, 'ok'); }
   catch (e) { toast(errText(e), 'bad'); }
 }
 
@@ -757,7 +774,7 @@ function startExam(p, course) {
     <div class="mobbar"><button class="btn" id="mPrev">‹ Prev</button><button class="btn" id="mPal">Palette</button><button class="btn pri" id="mNext">Save & Next ›</button></div>
   </div>`;
   cam.attach($('#pvid'));
-  if (p.live_key && !DEMO) import('./live.js?v=25').then(({ studentLive }) => {
+  if (p.live_key && !DEMO) import('./live.js?v=26').then(({ studentLive }) => {
     const stop = studentLive(p.live_key, () => cam.stream, (on) => {
       X.talking = on;
       let b = $('#talkB'); if (!b) { b = document.createElement('div'); b.id = 'talkB'; b.className = 'talkbar'; b.textContent = '🔊 The Academic Head is speaking to you'; document.body.appendChild(b); }
@@ -1337,7 +1354,7 @@ async function pracView(id) {
         <label class="lb">Note to the examiner (optional)</label><textarea class="inp" id="pnt" rows="2" maxlength="1000">${esc(d.submit_note || '')}</textarea>
         <button class="btn pri mt16" id="psub">${d.submitted_at ? 'Update submission' : 'Submit practical'}</button>` : ''}</div>
   `, P.family);
-  $('#pdl').onclick = async () => { toast('Preparing your PDF…'); try { const { practicalPDF } = await import('./pdf.js?v=25'); toast('Downloaded ' + (await practicalPDF(d)), 'ok'); } catch (e) { toast(errText(e), 'bad'); } };
+  $('#pdl').onclick = async () => { toast('Preparing your PDF…'); try { const { practicalPDF } = await import('./pdf.js?v=26'); toast('Downloaded ' + (await practicalPDF(d)), 'ok'); } catch (e) { toast(errText(e), 'bad'); } };
   $$('[data-cp]').forEach((b) => (b.onclick = () => {
     const mm = modal(`<h2>Check-in ${+b.dataset.cp + 1}</h2><p class="muted small">Upload a screenshot to Drive (Anyone with the link can view) and paste the link.</p>
       <input class="inp" id="cpl" placeholder="https://drive.google.com/…"><div class="row mt24" style="justify-content:flex-end"><button class="btn ghost" data-x>Cancel</button><button class="btn pri" data-ok>Send</button></div>`);
