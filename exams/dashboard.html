@@ -16,7 +16,6 @@
   --ok:#2bbd62; --warn:#e5a033; --bad:#f0556f; --vio:#7c5cff; --cy:#00c6a7;
   --a1:#ec6a22; --a2:#ffa04d;
   --r:12px; --r2:14px;
-  --sh:0 14px 38px rgba(0,0,0,.38);
   --font:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --disp:'Jost','Figtree',system-ui,sans-serif;
   color-scheme:dark;
@@ -39,9 +38,11 @@ h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.008em;font-weight:600
 h1{font-weight:500}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,textarea{font:inherit;color:var(--ink)}
 :focus-visible{outline:2px solid var(--zica2);outline-offset:2px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 18px}
 .muted{color:var(--mute)} .dim{color:var(--dim)} .small{font-size:13px} .tiny{font-size:12px}
+.hide{display:none!important}
 
 .top{position:sticky;top:0;z-index:30;background:rgba(18,20,25,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:60px}
@@ -51,32 +52,35 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .brand .tag b{display:block;font-weight:600;color:var(--ink)}
 .top .sp{flex:1}
 .who{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink2)}
-.av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:12px;background:linear-gradient(140deg,var(--zica),var(--zica2));color:#fff;flex:none}
+.av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:12px;background:linear-gradient(140deg,var(--zica),var(--zica2));color:#fff;flex:none;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
 @media (max-width:700px){.brand .tag{font-size:12px;padding-left:10px}.who span{display:none}}
 .btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:9px;background:transparent;border:1px solid var(--line2);font-weight:600;font-size:13px;transition:.16s}
 .btn:hover{border-color:var(--zica);color:var(--zica2)}
+.btn.pri{background:linear-gradient(140deg,var(--zica),var(--zica2));border-color:transparent;color:#fff}
+.btn.pri:hover{color:#fff;filter:brightness(1.07)}
 
-/* profile */
 .prof{display:flex;align-items:center;gap:18px;margin-top:26px;padding:20px 22px;
   background:linear-gradient(135deg,rgba(236,106,34,.10),transparent 58%),var(--card);
   border:1px solid var(--line);border-radius:var(--r2);flex-wrap:wrap}
 .pav{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-family:var(--disp);
-  font-size:20px;font-weight:600;background:linear-gradient(140deg,var(--zica),var(--zica2));color:#fff;flex:none}
+  font-size:20px;font-weight:600;background:linear-gradient(140deg,var(--zica),var(--zica2));color:#fff;flex:none;overflow:hidden}
+.pav img{width:100%;height:100%;object-fit:cover}
 .prof h1{font-size:25px;line-height:1.1}
 .prof .sub{margin-top:5px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .ch{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:6px;font-size:11.5px;
   font-weight:600;background:var(--card2);border:1px solid var(--line2);color:var(--ink2)}
 .ch.org{background:rgba(236,106,34,.14);border-color:rgba(236,106,34,.3);color:var(--zica2)}
+.prof .pr{margin-left:auto;text-align:right;flex:none}
+.ringv{font-family:var(--disp);font-size:22px;font-weight:600}
 
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px;margin-top:12px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px}
-.st .v{font-family:var(--disp);font-size:26px;font-weight:600;line-height:1}
+.st .v{font-family:var(--disp);font-size:25px;font-weight:600;line-height:1}
 .st .k{font-size:12px;color:var(--mute);margin-top:5px}
 .st .meter{height:4px;border-radius:99px;background:var(--line2);margin-top:10px;overflow:hidden}
 .st .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--zica),var(--zica2))}
 
-/* quick links */
 .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin-top:12px}
 .q{position:relative;display:flex;gap:13px;align-items:flex-start;padding:15px 16px;background:var(--card);
   border:1px solid var(--line);border-radius:var(--r);transition:.16s}
@@ -89,32 +93,61 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .bdg{position:absolute;top:13px;right:14px;min-width:21px;height:21px;padding:0 7px;border-radius:99px;
   background:var(--zica);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
 
-/* timeline */
-.sec{margin-top:30px}
-.sec .shd{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
-.sec h2{font-size:17px}
-.tl{position:relative;padding-left:22px}
-.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line2)}
-.ev{position:relative;display:flex;align-items:center;gap:13px;padding:11px 14px;margin-bottom:8px;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
-.ev::before{content:"";position:absolute;left:-21px;top:50%;transform:translateY(-50%);
-  width:9px;height:9px;border-radius:50%;background:var(--line2);border:2px solid var(--bg)}
-.ev.done::before{background:var(--ok)}
-.ev.earlier::before{background:var(--line2)}
-.ev.ongoing::before{background:var(--warn);box-shadow:0 0 0 4px rgba(229,160,51,.16)}
-.ev .sq{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-family:var(--disp);
-  font-weight:600;font-size:12.5px;background:linear-gradient(140deg,var(--a1),var(--a2));color:#0d0f13;flex:none}
-.ev .nm{font-weight:600;font-size:14.5px}
-.ev .mt{font-size:11.5px;color:var(--mute);margin-top:2px}
-.ev .rt{margin-left:auto;text-align:right;flex:none;display:flex;align-items:center;gap:12px}
-.pc{font-family:var(--disp);font-size:16px;font-weight:600}
-.pc.low{color:var(--bad)} .pc.mid{color:var(--warn)} .pc.hi{color:var(--ok)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:18px 20px}
+.panel .ph{display:flex;align-items:baseline;gap:9px;margin-bottom:12px}
+.panel h2{font-size:16px}
+.panel .ph .r{margin-left:auto;font-size:12px;color:var(--mute)}
+
+.chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.chk:last-of-type{border-bottom:0}
+.dot{width:17px;height:17px;border-radius:50%;flex:none;display:grid;place-items:center;
+  border:1.5px solid var(--line2);font-size:10px;color:#07210f}
+.dot.on{background:var(--ok);border-color:var(--ok)}
+.chk .lk{margin-left:auto;font-size:12px;color:var(--a1);font-weight:600}
+.chk .no{margin-left:auto;font-size:12px;color:var(--dim)}
+
+.frm{margin-top:12px;display:grid;gap:9px}
+.frm label{font-size:12px;color:var(--mute)}
+.frm input{width:100%;height:36px;padding:0 11px;border-radius:9px;background:var(--bg2);
+  border:1px solid var(--line2);font-size:13.5px}
+.frm input::placeholder{color:var(--dim)}
+
+.cert{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cert:last-child{border-bottom:0}
+.cert .ci{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:var(--card2);border:1px solid var(--line2)}
+.cert .nm{font-weight:600;font-size:14px}
+.cert .ds{font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.45}
+.cert .rt{margin-left:auto;flex:none}
 .tagx{display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:600;white-space:nowrap}
 .tagx.ok{background:rgba(43,189,98,.14);color:#5ee08a}
 .tagx.pro{background:rgba(229,160,51,.14);color:#f3c66a}
 .tagx.up{background:var(--card2);color:var(--mute);border:1px solid var(--line2)}
 .tagx.ack{background:rgba(236,106,34,.15);color:var(--zica2)}
-@media (max-width:620px){.ev .mt{display:none}.ev .rt{gap:8px}}
+.tagx.no{background:rgba(240,85,111,.13);color:#ff8095}
+
+.sec{margin-top:30px}
+.sec .shd{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.sec h2{font-size:17px}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line2)}
+.ev{position:relative;display:flex;align-items:center;gap:13px;padding:12px 14px;margin-bottom:8px;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.ev::before{content:"";position:absolute;left:-21px;top:50%;transform:translateY(-50%);
+  width:9px;height:9px;border-radius:50%;background:var(--line2);border:2px solid var(--bg)}
+.ev.done::before{background:var(--ok)}
+.ev.ongoing::before{background:var(--warn);box-shadow:0 0 0 4px rgba(229,160,51,.16)}
+.ev .sq{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-family:var(--disp);
+  font-weight:600;font-size:12.5px;background:linear-gradient(140deg,var(--a1),var(--a2));color:#0d0f13;flex:none}
+.ev .nm{font-weight:600;font-size:14.5px}
+.ev .mt{font-size:11.5px;color:var(--mute);margin-top:2px}
+.ev .bt{font-size:11.5px;color:var(--dim);margin-top:3px}
+.ev .rt{margin-left:auto;text-align:right;flex:none;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.pc{font-family:var(--disp);font-size:16px;font-weight:600}
+.pc.low{color:var(--bad)} .pc.mid{color:var(--warn)} .pc.hi{color:var(--ok)}
+@media (max-width:640px){.ev .mt,.ev .bt{display:none}}
 
 .gate{min-height:74vh;display:grid;place-items:center;padding:40px 0}
 .gate .inner{max-width:420px;text-align:center}
@@ -134,91 +167,88 @@ footer{padding:34px 0 48px;color:var(--dim);font-size:12.5px;text-align:center;l
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script>
 const CFG = {
-  url: 'https://nyqqfzdxzelweyztqoad.supabase.co',
-  key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55cXFmemR4emVsd2V5enRxb2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTU5MDMsImV4cCI6MjEwODUzMTkwM30.1o1oSCLwLcVigSszc-LmFhotoifcVcjjScff7kjn5a4',
+  url:'https://nyqqfzdxzelweyztqoad.supabase.co',
+  key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55cXFmemR4emVsd2V5enRxb2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTU5MDMsImV4cCI6MjEwODUzMTkwM30.1o1oSCLwLcVigSszc-LmFhotoifcVcjjScff7kjn5a4',
 };
 const DEMO = new URLSearchParams(location.search).has('demo')
           || !/(^|\.)github\.io$/.test(location.hostname);
-const LOGO = 'assets/brand/zica-horizontal-dark.png';
-const LINKS = {
-  exams:'./', ack:'./ack.html', faculty:'./faculty-syllabus.html',
-  production:'https://zicapune.github.io/zica-production-portal/',
-};
+const LOGO='assets/brand/zica-horizontal-dark.png';
+const LINKS={exams:'./',ack:'./ack.html',faculty:'./faculty-syllabus.html',
+             production:'https://zicapune.github.io/zica-production-portal/'};
 
-const sb = (!DEMO && window.supabase)
-  ? window.supabase.createClient(CFG.url, CFG.key, {
-      auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'zp-exams-auth'}})
-  : null;
+const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
+  {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'zp-exams-auth'}}):null;
 
-const $ = (s,r=document)=>r.querySelector(s);
-const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inits = n => String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const hello = () => { const h=new Date().getHours(); return h<12?'Good morning':h<17?'Good afternoon':'Good evening'; };
-const sv = v => v===null||v===undefined||v==='' ? null : Number(v);
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inits=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const hello=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening';};
+const sv=v=>v===null||v===undefined||v===''?null:Number(v);
+const dmy=d=>{ if(!d) return null; const t=new Date(d); return isNaN(t)?String(d)
+  :t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); };
 
-const sw = (d)=>`stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"`;
-const I = {
-  ack:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw()}><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
-  exam:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw()}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7"/></svg>`,
-  film:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw()}><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M7 4v16M17 4v16M2.5 12h19M2.5 8h4.5M2.5 16h4.5M17 8h4.5M17 16h4.5"/></svg>`,
-  pc:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw()}><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>`,
-  teach:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw()}><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>`,
+const sw=`stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"`;
+const I={
+ ack:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+ exam:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7"/></svg>`,
+ film:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M7 4v16M17 4v16M2.5 12h19M2.5 8h4.5M2.5 16h4.5M17 8h4.5M17 16h4.5"/></svg>`,
+ pc:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg>`,
+ teach:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>`,
+ seal:`<svg width="16" height="16" viewBox="0 0 24 24" ${sw}><circle cx="12" cy="9" r="6"/><path d="M8.2 14.3 7 22l5-2.5L17 22l-1.2-7.7"/></svg>`,
+ card:`<svg width="16" height="16" viewBox="0 0 24 24" ${sw}><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><path d="M14 10h4M14 14h4M5 16c.8-1.4 2-2 3.5-2s2.7.6 3.5 2"/></svg>`,
 };
 
 const DEMO_ME={signed_in:true,role:'student',status:'active',name:'Aditya Jaiswal',email:'s@e.com',is_admin:false};
-const DEMO_D={ok:true, me:{name:'Aditya Jaiswal',code:'26521691',org:'ZICA',status:'In Progress'},
-  programmes:['APP A & VFX 2024 (3 Years)','Program in Game Art (6 Months)'],
-  softwares:[
-   {subject:'Autodesk Maya',subject_id:'maya',short:'My',family:'anim',programme:'Program in Game Art (6 Months)',attendance:42,done_on:null,access:'Locked',exam_type:'Theory + Practical',batch_status:'Ongoing',state:'ongoing'},
-   {subject:'Adobe Audition',subject_id:'audition',short:'Au',family:'motion',programme:'APP A & VFX 2024 (3 Years)',attendance:55,done_on:null,access:'Locked',exam_type:'Theory only',batch_status:'Ongoing',state:'ongoing'},
-   {subject:'Adobe After Effects',subject_id:'after_effects',short:'Ae',family:'motion',programme:'APP A & VFX 2024 (3 Years)',attendance:null,done_on:null,access:'Locked',exam_type:'Theory only',batch_status:'Not started',state:'upcoming'},
-   {subject:'Nuke',subject_id:'nuke',short:'Nk',family:'vfx',programme:'APP A & VFX 2024 (3 Years)',attendance:null,done_on:null,access:'Locked',exam_type:'Theory only',batch_status:'Not started',state:'upcoming'},
-   {subject:'Adobe Photoshop',subject_id:'photoshop',short:'Ps',family:'design',programme:'Program in Game Art (6 Months)',attendance:82.5,done_on:'30 May 2025',access:'Unlocked',exam_type:'Theory + Practical',batch_status:'Done',state:'done'},
-   {subject:'Adobe Illustrator',subject_id:'illustrator',short:'Ai',family:'design',programme:'APP A & VFX 2024 (3 Years)',attendance:87.5,done_on:'16 Oct 2024',access:'Unlocked',exam_type:'Theory only',batch_status:'Done',state:'done'},
-   {subject:'3ds Max',subject_id:'max3ds',short:'3ds',family:'anim',programme:'APP A & VFX 2024 (3 Years)',attendance:96,done_on:'16 Mar 2026',access:'Unlocked',exam_type:'Theory only',batch_status:'Done',state:'done'},
-   {subject:'Adobe Premiere Pro',subject_id:'premiere',short:'Pr',family:'motion',programme:'APP A & VFX 2024 (3 Years)',attendance:null,done_on:null,access:'Locked',exam_type:'Theory only',batch_status:'Done (admission file)',state:'earlier'},
-  ],
-  live:[{subject_id:'maya',tab:'3 PM Maya Oct 2026',attendance:42,sessions:5,open_ack:11},
-        {subject_id:'audition',tab:'12 PM Audition Oct 2026',attendance:55,sessions:9,open_ack:2}]};
+const DEMO_D={ok:true,me:{name:'Aditya Jaiswal',code:'26521691',org:'ZICA',status:'In Progress'},
+ programmes:['APP A & VFX 2024 (3 Years)','Program in Game Art (6 Months)'],
+ profile:{photo_url:null,resume_url:'https://drive.google.com/x',portfolio_url:null,showreel_url:null,id_proof_url:null,id_card_collected:true,id_card_on:'2026-07-11',goal:'3D environment artist'},
+ presentations:2,
+ certificate:{assignments_total:18,assignments_done:11,exams_total:9,exams_passed:4},
+ softwares:[
+  {subject:'Autodesk Maya',subject_id:'maya',short:'My',family:'anim',programme:'Program in Game Art (6 Months)',attendance:42,done_on:null,exam_type:'Theory + Practical',batch_status:'Ongoing',state:'ongoing'},
+  {subject:'Adobe Audition',subject_id:'audition',short:'Au',family:'motion',programme:'APP A & VFX 2024 (3 Years)',attendance:55,done_on:null,exam_type:'Theory only',batch_status:'Ongoing',state:'ongoing'},
+  {subject:'Nuke',subject_id:'nuke',short:'Nk',family:'vfx',programme:'APP A & VFX 2024 (3 Years)',attendance:null,done_on:null,exam_type:'Theory only',batch_status:'Not started',state:'upcoming'},
+  {subject:'Adobe Photoshop',subject_id:'photoshop',short:'Ps',family:'design',programme:'Program in Game Art (6 Months)',attendance:82.5,done_on:'30 May 2025',exam_type:'Theory + Practical',batch_status:'Done',state:'done'},
+  {subject:'3ds Max',subject_id:'max3ds',short:'3ds',family:'anim',programme:'APP A & VFX 2024 (3 Years)',attendance:96,done_on:'16 Mar 2026',exam_type:'Theory only',batch_status:'Done',state:'done'},
+ ],
+ live:[{subject_id:'maya',tab:'3 PM Maya Oct 2026',faculty:'Arijit Datta',starts:'2026-10-16',ends:'2026-11-04',planned_end:null,attendance:42,sessions:5,open_ack:11},
+       {subject_id:'audition',tab:'12 PM Audition Oct 2026',faculty:'Arijit Datta',starts:'2026-10-16',ends:'2026-11-18',planned_end:'2027-02-12',attendance:55,sessions:9,open_ack:2}]};
 
-let ME=null, D=null;
+let ME=null,D=null,EDIT=false;
 
 async function boot(){
-  if (DEMO){ ME=DEMO_ME; D=DEMO_D; return render(); }
-  if (!sb) return gate('Could not load the sign-in library. Check your connection and refresh.');
-  const {data:{session}} = await sb.auth.getSession();
-  if (!session) return gate();
-  const {data:me,error} = await sb.rpc('acad_whoami');
-  if (error) return gate('Something went wrong signing you in. Please try again.');
-  ME = me||{};
-  if (!ME.signed_in) return gate();
-  if (ME.status==='pending') return msg('Almost there','Your sign-in is waiting for the Academic Head to approve it.');
-  if (ME.role==='student'){ const {data:d}=await sb.rpc('acad_my_dashboard'); D=d||{ok:false}; }
+  if(DEMO){ME=DEMO_ME;D=DEMO_D;return render();}
+  if(!sb) return gate('Could not load the sign-in library. Check your connection and refresh.');
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session) return gate();
+  const {data:me,error}=await sb.rpc('acad_whoami');
+  if(error) return gate('Something went wrong signing you in. Please try again.');
+  ME=me||{};
+  if(!ME.signed_in) return gate();
+  if(ME.status==='pending') return msg('Almost there','Your sign-in is waiting for the Academic Head to approve it.');
+  if(ME.role==='student'){const {data:d}=await sb.rpc('acad_my_dashboard');D=d||{ok:false};}
   render();
 }
-
 function gate(m){
   $('#app').innerHTML=`<div class="gate"><div class="inner">
     <img src="${LOGO}" alt="ZICA" onerror="this.style.display='none'">
-    <h1>Your ZICA dashboard</h1>
-    <p>Sign in with the email address registered with the institute.</p>
+    <h1>Your ZICA dashboard</h1><p>Sign in with the email address registered with the institute.</p>
     ${m?`<p class="small" style="color:var(--bad)">${esc(m)}</p>`:''}
     <button class="gbtn" id="gi"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#4285F4" d="M45 24c0-1.6-.1-2.7-.4-4H24v7.5h12c-.2 2-1.6 5-4.5 7l6.9 5.3C42.5 36.3 45 30.7 45 24z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.2l-6.9-5.3c-1.9 1.3-4.4 2.2-7.6 2.2-5.8 0-10.7-3.8-12.5-9.1l-7.1 5.5C7.9 41.1 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.5 28.6c-.5-1.4-.7-2.9-.7-4.6s.3-3.2.7-4.6l-7.1-5.5C2.9 16.9 2 20.3 2 24s.9 7.1 2.4 10.1l7.1-5.5z"/><path fill="#EA4335" d="M24 10.2c3.2 0 6 1.1 8.3 3.3l6.1-6.1C34.9 3.9 29.9 2 24 2 15.4 2 7.9 6.9 4.4 13.9l7.1 5.5C13.3 14 18.2 10.2 24 10.2z"/></svg> Continue with Google</button>
-    <p class="tiny dim" style="margin-top:18px">The same account you use for the exam portal.</p>
-  </div></div>`;
+    <p class="tiny dim" style="margin-top:18px">The same account you use for the exam portal.</p></div></div>`;
   $('#gi').onclick=()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('?')[0],queryParams:{prompt:'select_account'}}});
 }
 function topbar(){
-  const n=ME&&(ME.name||ME.email);
+  const n=ME&&(ME.name||ME.email); const ph=D&&D.profile&&D.profile.photo_url;
   return `<div class="top"><div class="wrap">
     <div class="brand"><img src="${LOGO}" alt="ZICA" onerror="this.style.display='none'"><span class="tag">My<b>Dashboard</b></span></div>
     <div class="sp"></div>
-    ${n?`<div class="who"><span>${esc(n)}</span><div class="av">${inits(n)}</div></div>`:''}
+    ${n?`<div class="who"><span>${esc(n)}</span><div class="av">${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()">`:inits(n)}</div></div>`:''}
     <button class="btn" id="out">Sign out</button></div></div>`;
 }
-function foot(){ return `<footer><div class="wrap">ZICA Pune Kothrud · If anything here looks wrong, tell the Academic Head.</div></footer>`; }
-function wireTop(){ const b=$('#out'); if(b) b.onclick=async()=>{ if(sb) await sb.auth.signOut(); location.reload(); }; }
-function msg(t,b){ $('#app').innerHTML=topbar()+`<div class="wrap"><div class="prof"><div><h1>${esc(t)}</h1><p class="muted" style="margin:8px 0 0">${esc(b)}</p></div></div></div>`+foot(); wireTop(); }
+function foot(){return `<footer><div class="wrap">ZICA Pune Kothrud · If anything here looks wrong, tell the Academic Head.</div></footer>`;}
+function wireTop(){const b=$('#out');if(b)b.onclick=async()=>{if(sb)await sb.auth.signOut();location.reload();};}
+function msg(t,b){$('#app').innerHTML=topbar()+`<div class="wrap"><div class="prof"><div><h1>${esc(t)}</h1><p class="muted" style="margin:8px 0 0">${esc(b)}</p></div></div></div>`+foot();wireTop();}
 
 function q(href,fam,icon,title,text,badge,off){
   return `<a class="q${off?' off':''}" ${off?'':`href="${href}"`} data-fam="${fam}" style="color:var(--ink)">
@@ -226,84 +256,155 @@ function q(href,fam,icon,title,text,badge,off){
     <span class="ic" style="color:var(--a1)">${icon}</span>
     <span><h3>${esc(title)}</h3><p>${esc(text)}</p></span></a>`;
 }
+function row(on,label,url,missing){
+  return `<div class="chk"><span class="dot${on?' on':''}">${on?'✓':''}</span><span>${esc(label)}</span>
+    ${on&&url?`<a class="lk" href="${esc(url)}" target="_blank" rel="noopener">Open</a>`
+            :`<span class="no">${esc(missing||'Not added')}</span>`}</div>`;
+}
 
 function render(){
-  const roles=ME.roles||[];
-  const isStu = ME.role==='student';
-  const teaches = ME.is_admin||ME.role==='faculty'||roles.includes('faculty')||roles.includes('academic_head');
-  const d = D||{};
-  const me = d.me||{};
-  const sws = d.softwares||[];
-  const live = d.live||[];
-  const openAck = live.reduce((a,b)=>a+(b.open_ack||0),0);
-  const done = sws.filter(s=>s.state==='done'||s.state==='earlier').length;
-  const att = (()=>{ const v=sws.map(s=>sv(s.attendance)).filter(x=>x!=null); return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null; })();
-  const name = me.name || ME.name || ME.email;
+  const roles=ME.roles||[], isStu=ME.role==='student';
+  const teaches=ME.is_admin||ME.role==='faculty'||roles.includes('faculty')||roles.includes('academic_head');
+  const d=D||{}, me=d.me||{}, p=d.profile||{}, sws=d.softwares||[], live=d.live||[];
+  const cert=d.certificate||{};
+  const openAck=live.reduce((a,b)=>a+(b.open_ack||0),0);
+  const done=sws.filter(s=>s.state==='done'||s.state==='earlier').length;
+  const att=(()=>{const v=sws.map(s=>sv(s.attendance)).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;})();
+  const name=me.name||ME.name||ME.email;
 
-  const prof = isStu ? `<div class="prof">
-      <div class="pav">${inits(name)}</div>
-      <div>
-        <h1>${hello()}, ${esc(String(name).split(' ')[0])}</h1>
+  const fields=[['photo_url','Profile photo'],['resume_url','Resume'],['portfolio_url','Portfolio'],
+                ['showreel_url','Showreel'],['id_proof_url','ID proof']];
+  const filled=fields.filter(f=>p[f[0]]).length;
+  const pct=Math.round(filled*100/fields.length);
+
+  const aPend=Math.max(0,(cert.assignments_total||0)-(cert.assignments_done||0));
+  const ePend=Math.max(0,(cert.exams_total||0)-(cert.exams_passed||0));
+  const eligible=isStu&&(cert.assignments_total||0)>0&&aPend===0&&ePend===0;
+
+  const prof=isStu?`<div class="prof">
+      <div class="pav">${p.photo_url?`<img src="${esc(p.photo_url)}" alt="" onerror="this.remove()">`:inits(name)}</div>
+      <div><h1>${hello()}, ${esc(String(name).split(' ')[0])}</h1>
         <div class="sub">
           ${me.code?`<span class="ch">ID ${esc(me.code)}</span>`:''}
           ${me.org?`<span class="ch org">${esc(me.org)}</span>`:''}
-          ${(d.programmes||[]).map(p=>`<span class="ch">${esc(p)}</span>`).join('')}
+          ${(d.programmes||[]).map(x=>`<span class="ch">${esc(x)}</span>`).join('')}
           ${me.status?`<span class="ch">${esc(me.status)}</span>`:''}
-        </div>
-      </div>
-    </div>` : `<div class="prof"><div class="pav">${inits(name)}</div>
-      <div><h1>${hello()}, ${esc(String(name).split(' ')[0])}</h1>
+        </div></div>
+      <div class="pr"><div class="ringv">${pct}%</div><div class="tiny dim">profile complete</div></div>
+    </div>`
+   :`<div class="prof"><div class="pav">${inits(name)}</div><div><h1>${hello()}, ${esc(String(name).split(' ')[0])}</h1>
       <div class="sub"><span class="ch org">${esc((roles[0]||ME.role||'staff').replace('_',' '))}</span></div></div></div>`;
 
-  const stats = isStu && sws.length ? `<div class="stats">
+  const stats=isStu?`<div class="stats">
       <div class="st"><div class="v">${done}<span class="dim" style="font-size:15px">/${sws.length}</span></div>
-        <div class="k">softwares completed</div>
-        <div class="meter"><i style="width:${Math.round(done*100/Math.max(sws.length,1))}%"></i></div></div>
+        <div class="k">softwares completed</div><div class="meter"><i style="width:${sws.length?Math.round(done*100/sws.length):0}%"></i></div></div>
       <div class="st"><div class="v">${att==null?'—':att+'%'}</div><div class="k">average attendance</div>
         <div class="meter"><i style="width:${att||0}%"></i></div></div>
       <div class="st"><div class="v">${openAck}</div><div class="k">topics to confirm</div></div>
-    </div>` : '';
+      <div class="st"><div class="v">${d.presentations||0}</div><div class="k">presentations given</div></div>
+    </div>`:'';
 
-  const links = [
-    isStu?q(LINKS.ack,'vfx',I.ack,'Syllabus acknowledgement',
-      openAck?'Confirm what was covered in class.':'Nothing waiting just now.',openAck||0,false):'',
+  const links=[
+    isStu?q(LINKS.ack,'vfx',I.ack,'Syllabus acknowledgement',openAck?'Confirm what was covered in class.':'Nothing waiting just now.',openAck||0,false):'',
     teaches?q(LINKS.faculty,'motion',I.teach,'Syllabus coverage','Mark what you have taught.',0,false):'',
     q(LINKS.exams,'motion',I.exam,'Exams & assignments','Book exams, get assignment sheets.',0,false),
     q(LINKS.production,'anim',I.film,'Production projects','3D War Room and 2D Movie Fiesta.',0,false),
     q('#','uiux',I.pc,'Lab support','Report a lab PC problem. Not switched on yet.',0,true),
   ].filter(Boolean).join('');
 
-  const liveBy = {}; live.forEach(l=>{ liveBy[l.subject_id]=l; });
-  const order = {ongoing:0, upcoming:1, done:2, earlier:3};
-  const rows = [...sws].sort((a,b)=>(order[a.state]??9)-(order[b.state]??9)||a.subject.localeCompare(b.subject));
+  const panels=isStu?`<div class="cols">
+    <div class="panel">
+      <div class="ph"><h2>My profile</h2><span class="r">${filled} of ${fields.length} added</span></div>
+      ${fields.map(f=>row(!!p[f[0]],f[1],p[f[0]])).join('')}
+      <div class="chk"><span class="dot${p.id_card_collected?' on':''}">${p.id_card_collected?'✓':''}</span>
+        <span>ID card collected</span>
+        <span class="no">${p.id_card_collected?(p.id_card_on?esc(dmy(p.id_card_on)):'Yes'):'Not yet — collect from the office'}</span></div>
+      <button class="btn pri" id="edp" style="margin-top:13px">${EDIT?'Close':'Update my links'}</button>
+      <div class="frm ${EDIT?'':'hide'}" id="frm">
+        ${[['f_photo','Profile photo link',p.photo_url],['f_resume','Resume link',p.resume_url],
+           ['f_port','Portfolio link',p.portfolio_url],['f_reel','Showreel link',p.showreel_url],
+           ['f_id','ID proof link',p.id_proof_url],['f_goal','What do you want to become?',p.goal]]
+          .map(x=>`<div><label for="${x[0]}">${esc(x[1])}</label>
+             <input id="${x[0]}" value="${esc(x[2]||'')}" placeholder="${x[0]==='f_goal'?'e.g. 3D environment artist':'Paste a Google Drive link'}"></div>`).join('')}
+        <button class="btn pri" id="svp">Save</button>
+        <p class="tiny dim" style="margin:0">Your parent's contact cannot be changed here — tell the Academic Head, who will verify it by phone.</p>
+      </div>
+    </div>
 
-  const tl = rows.length ? rows.map(s=>{
-    const a = sv(s.attendance);
-    const cls = a==null?'':(a<50?'low':a<75?'mid':'hi');
-    const lv = liveBy[s.subject_id];
-    const tag = s.state==='done' ? `<span class="tagx ok">Completed${s.done_on?' · '+esc(s.done_on):''}</span>`
-              : s.state==='earlier' ? `<span class="tagx up">Completed earlier</span>`
-              : s.state==='ongoing' ? `<span class="tagx pro">In progress</span>`
-              : `<span class="tagx up">Not started</span>`;
+    <div class="panel">
+      <div class="ph"><h2>Certificates</h2></div>
+      <div class="cert">
+        <span class="ci" style="color:var(--zica2)">${I.seal}</span>
+        <div><div class="nm">ZEE / ZICA course certificate</div>
+          <div class="ds">${eligible
+            ? 'All assignments approved and all exams passed. You can apply.'
+            : `${aPend} assignment${aPend===1?'':'s'} and ${ePend} exam${ePend===1?'':'s'} still pending. You become eligible once both reach zero.`}</div></div>
+        <span class="rt">${eligible?'<span class="tagx ok">Eligible</span>':'<span class="tagx no">Not yet eligible</span>'}</span>
+      </div>
+      <div class="cert">
+        <span class="ci" style="color:var(--cy)">${I.card}</span>
+        <div><div class="nm">Bonafide certificate</div>
+          <div class="ds">For a bus pass, metro pass or bank. Pick a reason and generate it.</div></div>
+        <span class="rt"><span class="tagx up">Coming soon</span></span>
+      </div>
+      <div class="cert">
+        <span class="ci" style="color:var(--vio)">${I.seal}</span>
+        <div><div class="nm">Portfolio batch</div>
+          <div class="ds">Apply to join the portfolio and showreel batch.</div></div>
+        <span class="rt"><span class="tagx up">Coming soon</span></span>
+      </div>
+      <p class="tiny dim" style="margin:12px 0 0">Assignments approved: <b style="color:var(--ink2)">${cert.assignments_done||0} of ${cert.assignments_total||0}</b> · Exams passed: <b style="color:var(--ink2)">${cert.exams_passed||0} of ${cert.exams_total||0}</b></p>
+    </div>
+  </div>`:'';
+
+  const liveBy={}; live.forEach(l=>{ if(!liveBy[l.subject_id]) liveBy[l.subject_id]=[]; liveBy[l.subject_id].push(l); });
+  const order={ongoing:0,upcoming:1,done:2,earlier:3};
+  const rows=[...sws].sort((a,b)=>(order[a.state]??9)-(order[b.state]??9)||a.subject.localeCompare(b.subject));
+  const tl=rows.length?rows.map(s=>{
+    const a=sv(s.attendance), cls=a==null?'':(a<50?'low':a<75?'mid':'hi');
+    const bs=liveBy[s.subject_id]||[];
+    const ack=bs.reduce((x,y)=>x+(y.open_ack||0),0);
+    const bt=bs.map(b=>{
+      const d1=dmy(b.starts), d2=dmy(b.ends||b.planned_end);
+      return `${esc(b.tab)}${b.faculty?' · '+esc(b.faculty):''}${d1?' · '+d1+(d2?' to '+d2:''):''}`;
+    }).join(' | ');
+    const tag=s.state==='done'?`<span class="tagx ok">Completed${s.done_on?' · '+esc(s.done_on):''}</span>`
+      :s.state==='earlier'?`<span class="tagx up">Completed earlier</span>`
+      :s.state==='ongoing'?`<span class="tagx pro">In progress</span>`:`<span class="tagx up">Not started</span>`;
     return `<div class="ev ${esc(s.state)}" data-fam="${esc(s.family||'')}">
       <div class="sq">${esc(s.short||s.subject.slice(0,2))}</div>
       <div><div class="nm">${esc(s.subject)}</div>
-        <div class="mt">${esc(s.programme||'')}${s.exam_type?' · '+esc(s.exam_type):''}</div></div>
-      <div class="rt">
-        ${lv&&lv.open_ack?`<span class="tagx ack">${lv.open_ack} to confirm</span>`:''}
-        ${tag}
-        ${a==null?'':`<span class="pc ${cls}">${Math.round(a)}%</span>`}
-      </div></div>`;
-  }).join('') : `<div class="ev"><div>Your curriculum has not reached the portal yet. It arrives from the Subject Ledger feed.</div></div>`;
+        <div class="mt">${esc(s.programme||'')}${s.exam_type?' · '+esc(s.exam_type):''}</div>
+        ${bt?`<div class="bt">${bt}</div>`:''}</div>
+      <div class="rt">${ack?`<span class="tagx ack">${ack} to confirm</span>`:''}${tag}
+        ${a==null?'':`<span class="pc ${cls}">${Math.round(a)}%</span>`}</div></div>`;
+  }).join(''):`<div class="ev"><div>Your curriculum has not reached the portal yet. It arrives from the Subject Ledger feed.</div></div>`;
 
-  $('#app').innerHTML = topbar()+`<div class="wrap">
-    ${prof}${stats}
-    <div class="qs">${links}</div>
+  $('#app').innerHTML=topbar()+`<div class="wrap">
+    ${prof}${stats}<div class="qs">${links}</div>${panels}
     ${isStu?`<div class="sec"><div class="shd"><h2>My course timeline</h2>
       <span class="tiny dim">in progress first, then what is still to come</span></div>
       <div class="tl">${tl}</div></div>`:''}
   </div>`+foot();
   wireTop();
+
+  const ed=$('#edp');
+  if(ed) ed.onclick=()=>{EDIT=!EDIT;render();};
+  const sp=$('#svp');
+  if(sp) sp.onclick=async()=>{
+    const v=id=>{const e=$('#'+id);return e?e.value.trim():null;};
+    const args={p_photo:v('f_photo'),p_resume:v('f_resume'),p_portfolio:v('f_port'),
+                p_showreel:v('f_reel'),p_id_proof:v('f_id'),p_goal:v('f_goal')};
+    if(!DEMO&&sb){
+      const {error}=await sb.rpc('acad_save_profile',args);
+      if(error){alert('That did not save: '+(error.message||'please try again'));return;}
+      const {data:nd}=await sb.rpc('acad_my_dashboard'); D=nd||D;
+    }else{
+      D.profile=Object.assign({},D.profile,{photo_url:args.p_photo,resume_url:args.p_resume,
+        portfolio_url:args.p_portfolio,showreel_url:args.p_showreel,id_proof_url:args.p_id_proof,goal:args.p_goal});
+    }
+    EDIT=false; render();
+  };
 }
 boot();
 </script>
