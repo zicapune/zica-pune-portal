@@ -109,7 +109,10 @@ textarea{font:inherit;color:var(--ink)}
 .mod .tp{padding-left:20px}
 .pts{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.6}
 .pts li{margin:1px 0}
-.tgl{font-size:12.5px;color:var(--a1);font-weight:600;margin-top:7px;display:inline-block}
+.tgl{font-size:12.5px;color:var(--a1);font-weight:600;margin-top:6px;display:inline-block;cursor:pointer;
+  padding:3px 9px;border-radius:8px;border:1px solid transparent;transition:.15s}
+.tgl:hover{background:color-mix(in srgb,var(--a1) 14%,transparent);border-color:color-mix(in srgb,var(--a1) 35%,transparent)}
+.pts li.hide{display:none}
 
 /* answer control */
 .ans{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
@@ -346,8 +349,10 @@ function topicRow(r, i){
     </div>
     ${r.taught_by?`<div class="tiny dim" style="margin:5px 0 0 32px">Taught by ${esc(r.taught_by)}</div>`:''}
     ${r.detail?`<div class="small muted" style="margin:6px 0 0 32px">${esc(r.detail).slice(0,180)}</div>`:''}
-    ${pts?`<div style="margin-left:32px"><span class="tgl" role="button" tabindex="0">Show the ${r.points.length} item${r.points.length===1?'':'s'}</span>
-      <ul class="pts hide">${r.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`:''}
+    ${pts?`<div style="margin-left:32px">
+      <ul class="pts">${r.points.map((p,n)=>`<li class="${n>1?'more hide':''}">${esc(p)}</li>`).join('')}</ul>
+      ${r.points.length>2?`<button type="button" class="tgl">+${r.points.length-2} more</button>`:''}
+    </div>`:''}
     <div class="ans" style="margin-left:32px">
       <div class="seg">
         <button data-v="covered"     aria-pressed="${r.my_state==='covered'}">Covered</button>
@@ -371,11 +376,12 @@ function wireRows(){
     nb.onclick = () => { remBox.classList.remove('hide'); nb.classList.add('hide'); remBox.focus(); };
     const tgl = tp.querySelector('.tgl');
     if (tgl){
-      const open = () => { const ul = tp.querySelector('.pts'); ul.classList.toggle('hide');
-        const n = ul.children.length;
-        tgl.textContent = ul.classList.contains('hide') ? `Show the ${n} item${n===1?'':'s'}` : 'Hide items'; };
-      tgl.onclick = open;
-      tgl.onkeydown = e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } };
+      const more = tp.querySelectorAll('.pts li.more');
+      tgl.onclick = () => {
+        const wasHidden = more[0].classList.contains('hide');
+        more.forEach(li => li.classList.toggle('hide', !wasHidden));
+        tgl.textContent = wasHidden ? 'Show less' : `+${more.length} more`;
+      };
     }
     tp.querySelectorAll('.seg button').forEach(b=>{
       b.onclick = () => {
