@@ -131,6 +131,19 @@ textarea{font:inherit;color:var(--ink)}
 .notebtn{font-size:12.5px;font-weight:600;color:var(--mute);padding:6px 10px;border-radius:9px;border:1px dashed var(--line2);transition:.15s}
 .notebtn:hover{color:var(--ink2);border-color:var(--ink2)}
 .notebtn.hide{display:none}
+.abar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 2px;padding:12px 16px;
+  background:var(--card);border:1px solid var(--line2);border-radius:14px}
+.tag2{font-family:var(--disp);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 9px;border-radius:7px;background:linear-gradient(135deg,var(--zica),var(--zica2));color:#fff}
+.abar select{height:38px;min-width:230px;max-width:100%;padding:0 10px;border-radius:10px;
+  background:var(--bg2);color:var(--ink);border:1px solid var(--line2);font:inherit;font-size:14px;cursor:pointer}
+.abar .rdo{margin-left:auto}
+@media (max-width:620px){.abar .rdo{margin-left:0}}
+.lockmsg{margin:11px 0 0 32px;font-size:12.5px;color:var(--mute);
+  border-left:2px solid var(--line2);padding-left:10px}
+.ans.locked{opacity:.45}
+.seg button:disabled,.stars button:disabled{cursor:not-allowed}
+.stars button:disabled:hover{color:var(--line2);transform:none}
 .saved{font-size:12px;color:var(--ok);opacity:0;transition:opacity .25s}
 .saved.show{opacity:1}
 
@@ -193,6 +206,10 @@ const DEMO_ROWS = [
     tab:'3 PM Maya Oct 2026', batch_status:'Left',
     module:r[0], topic_id:100+i, title:r[1], points:r[2], seq:(i+1)*10,
     batch_state:r[3], in_syllabus:r[4],
+    can_ack: r[3]==='covered' || r[3]==='in_progress',
+    course_names: r[4]===false
+      ? ['PCDP · 3D Animation & VFX (3 Years)','PDP · 3D Animation & VFX (2 Years)',
+         'Professional Program in 3D Animation','PDP · Filmmaking VFX (2 Years)'] : null,
     taught_by: r[3]==='covered' ? 'Mrunal Bhise (before handover to Arijit Datta)' : null,
     my_state:null, my_stars:null, my_remark:null
   })),
@@ -203,7 +220,7 @@ const DEMO_ROWS = [
     tab:'12 PM Audition Oct 2026', batch_status:'Ongoing',
     module:'Audio Editing by Audition', topic_id:200+i, title:r[0], points:r[1], seq:(i+1)*10,
     batch_state: i===0?'covered' : i===1?'in_progress':'upcoming', taught_by:null,
-    in_syllabus: i===2 ? null : true,
+    in_syllabus: i===2 ? null : true, can_ack: i<2, course_names:null,
     my_state: i===0?'covered':null, my_stars: i===0?5:null, my_remark:null
   }))
 ];
@@ -211,7 +228,7 @@ const DEMO_ROWS = [
 const STATE_LABEL = {covered:'Covered in class', in_progress:'In progress', upcoming:'Not started yet', skipped:'Skipped'};
 const STATE_CLS   = {covered:'ok', in_progress:'pro', upcoming:'up', skipped:'up'};
 
-let ME=null, ROWS=[];
+let ME=null, ROWS=[], STUDENTS=[], VIEW=null, READONLY=false;
 
 async function boot(){
   if (DEMO){ ME=DEMO_ME; ROWS=DEMO_ROWS; return render(); }
@@ -222,16 +239,33 @@ async function boot(){
   if (error) return gate('Something went wrong signing you in. Please try again.');
   ME = me || {};
   if (!ME.signed_in) return gate();
-  if (ME.status !== 'active' || ME.role !== 'student'){
-    return message('Your account is not set up for this yet',
-      ME.status === 'pending'
-        ? 'Your sign-in has been received and is waiting for the Academic Head to approve it. You will be able to use this page once that is done.'
-        : 'This page is for students. If you believe this is a mistake, please contact the Academic Head.');
+
+  if (ME.is_admin){
+    const {data:list} = await sb.rpc('acad_view_as_list');
+    STUDENTS = list || [];
   }
-  const {data:rows, error:e2} = await sb.rpc('acad_my_topics');
-  if (e2) return message('Could not load your subjects', 'Please refresh the page in a moment.');
-  ROWS = rows || [];
-  render();
+  if (ME.status === 'active' && ME.role === 'student') return loadOwn();
+  if (ME.is_admin){ READONLY = true; return render(); }
+
+  return message('Your account is not set up for this yet',
+    ME.status === 'pending'
+      ? 'Your sign-in has been received and is waiting for the Academic Head to approve it. You will be able to use this page once that is done.'
+      : 'This page is for students. If you believe this is a mistake, please contact the Academic Head.');
+}
+
+async function loadOwn(){
+  READONLY = false; VIEW = null;
+  const {data:rows, error} = await sb.rpc('acad_my_topics');
+  if (error) return message('Could not load your subjects', 'Please refresh the page in a moment.');
+  ROWS = rows || []; render();
+}
+
+// Admin looking through a student's eyes. Always read-only.
+async function loadAs(sid){
+  READONLY = true; VIEW = sid;
+  const {data:rows, error} = await sb.rpc('acad_topics_as', {p_student: sid});
+  if (error) return message('Could not load that student', 'Please try another.');
+  ROWS = rows || []; render();
 }
 
 function gate(msg){
@@ -271,6 +305,26 @@ function foot(){
 }
 function wireOut(){ const b=$('#out'); if(b) b.onclick=async()=>{ if(sb){await sb.auth.signOut();} sessionStorage.clear(); location.reload(); }; }
 
+function adminBar(){
+  if (!ME || !ME.is_admin) return '';
+  const opts = STUDENTS.map(s =>
+    `<option value="${esc(s.student_id)}"${s.student_id===VIEW?' selected':''}>${esc(s.name)}${s.batches?` · ${s.batches} batch${s.batches===1?'':'es'}`:''}</option>`).join('');
+  return `<div class="abar">
+    <span class="tag2">Academic Head</span>
+    <label class="small muted" for="vas">View as student</label>
+    <select id="vas"><option value="">— choose a student —</option>${opts}</select>
+    ${ME.role==='student' ? '<button class="btn sm" id="mine">My own page</button>' : ''}
+    <span class="tiny dim rdo">Read-only preview</span>
+  </div>`;
+}
+
+function wireAdmin(){
+  const sel = $('#vas');
+  if (sel) sel.onchange = () => { if (sel.value) loadAs(sel.value); };
+  const mine = $('#mine');
+  if (mine) mine.onclick = () => loadOwn();
+}
+
 function render(){
   const subs = [];
   for (const r of ROWS){
@@ -297,19 +351,32 @@ function render(){
         </section>`;
       }).join('');
 
+  const who = STUDENTS.find(s => s.student_id === VIEW);
+  const hero = READONLY
+    ? `<div class="hero">
+         <h1>${who ? esc(who.name) : 'Preview a student'}</h1>
+         <p>${who
+             ? 'This is the page exactly as this student sees it. Nothing here can be changed from this view.'
+             : 'Pick a student above to see the acknowledgement page through their eyes.'}</p>
+         ${who?`<p class="small muted">They have answered <b style="color:var(--ink)">${done}</b> of ${total}.</p>`:''}
+       </div>`
+    : `<div class="hero">
+         <h1>Which topics were actually covered?</h1>
+         <p>Please confirm, topic by topic, what was taught in your batch. If something was only partly covered or was never taught, say so — that is exactly what we need to know.</p>
+         <p class="small muted">You have answered <b style="color:var(--ink)">${done}</b> of ${total}. You can change any answer later.</p>
+         <div class="note">
+           <div class="d"><b>This is not a test.</b> Your answers go only to the Academic Head. Your faculty is never shown your rating, and an honest "not covered" will never count against you — it helps us arrange the remaining sessions before your exams.</div>
+         </div>
+       </div>`;
+
   $('#app').innerHTML = topbar() + `<div class="wrap">
-    <div class="hero">
-      <h1>Which topics were actually covered?</h1>
-      <p>Please confirm, topic by topic, what was taught in your batch. If something was only partly covered or was never taught, say so — that is exactly what we need to know.</p>
-      <p class="small muted">You have answered <b style="color:var(--ink)">${done}</b> of ${total}. You can change any answer later.</p>
-      <div class="note">
-        <div class="d"><b>This is not a test.</b> Your answers go only to the Academic Head. Your faculty is never shown your rating, and an honest "not covered" will never count against you — it helps us arrange the remaining sessions before your exams.</div>
-      </div>
-    </div>
-    ${body}
+    ${adminBar()}
+    ${hero}
+    ${READONLY && !who ? '' : body}
   </div>` + foot();
 
   wireOut();
+  wireAdmin();
   wireRows();
 }
 
@@ -338,6 +405,8 @@ function moduleBlocks(rows){
 function topicRow(r, i){
   const st = r.batch_state || 'upcoming';
   const pts = Array.isArray(r.points) && r.points.length;
+  const lock = r.can_ack === false;          // faculty has not marked it taught
+  const dis = (lock || READONLY) ? 'disabled' : '';
   return `<div class="tp" data-topic="${r.topic_id}" data-tab="${esc(r.tab)}">
     <div class="t1">
       <span class="n">${String(i+1).padStart(2,'0')}</span>
@@ -348,19 +417,23 @@ function topicRow(r, i){
         : ''}
     </div>
     ${r.taught_by?`<div class="tiny dim" style="margin:5px 0 0 32px">Taught by ${esc(r.taught_by)}</div>`:''}
+    ${r.in_syllabus === false && Array.isArray(r.course_names) && r.course_names.length
+      ? `<div class="tiny" style="margin:5px 0 0 32px;color:#b9a4ff">Part of ${esc(r.course_names.slice(0,2).join(', '))}${r.course_names.length>2?` and ${r.course_names.length-2} other course${r.course_names.length-2===1?'':'s'}`:''} — yours to learn later if you take one of those.</div>`
+      : ''}
     ${r.detail?`<div class="small muted" style="margin:6px 0 0 32px">${esc(r.detail).slice(0,180)}</div>`:''}
     ${pts?`<div style="margin-left:32px">
       <ul class="pts">${r.points.map((p,n)=>`<li class="${n>1?'more hide':''}">${esc(p)}</li>`).join('')}</ul>
       ${r.points.length>2?`<button type="button" class="tgl">+${r.points.length-2} more</button>`:''}
     </div>`:''}
-    <div class="ans" style="margin-left:32px">
+    ${lock ? `<div class="lockmsg">Waiting for your faculty to mark this as taught. You will be able to answer then.</div>` : ''}
+    <div class="ans${lock?' locked':''}" style="margin-left:32px">
       <div class="seg">
-        <button data-v="covered"     aria-pressed="${r.my_state==='covered'}">Covered</button>
-        <button data-v="partial"     aria-pressed="${r.my_state==='partial'}">Partly covered</button>
-        <button data-v="not_covered" aria-pressed="${r.my_state==='not_covered'}">Not covered</button>
+        <button data-v="covered"     ${dis} aria-pressed="${r.my_state==='covered'}">Covered</button>
+        <button data-v="partial"     ${dis} aria-pressed="${r.my_state==='partial'}">Partly covered</button>
+        <button data-v="not_covered" ${dis} aria-pressed="${r.my_state==='not_covered'}">Not covered</button>
       </div>
-      <div class="stars" title="How well was it taught?">${[1,2,3,4,5].map(n=>`<button data-s="${n}" class="${r.my_stars>=n?'on':''}">★</button>`).join('')}</div>
-      <button class="notebtn" type="button">Add a note</button>
+      <div class="stars" title="How well was it taught?">${[1,2,3,4,5].map(n=>`<button data-s="${n}" ${dis} class="${r.my_stars>=n?'on':''}">★</button>`).join('')}</div>
+      ${(lock||READONLY)?'':'<button class="notebtn" type="button">Add a note</button>'}
       <span class="saved">Saved</span>
     </div>
     <textarea class="rem ${r.my_remark?'':'hide'}" rows="1"
@@ -372,8 +445,10 @@ function wireRows(){
   document.querySelectorAll('.tp').forEach(tp=>{
     const id = Number(tp.dataset.topic), tab = tp.dataset.tab;
     const nb = tp.querySelector('.notebtn'), remBox = tp.querySelector('.rem');
-    if (!remBox.classList.contains('hide')) nb.classList.add('hide');
-    nb.onclick = () => { remBox.classList.remove('hide'); nb.classList.add('hide'); remBox.focus(); };
+    if (nb && remBox){
+      if (!remBox.classList.contains('hide')) nb.classList.add('hide');
+      nb.onclick = () => { remBox.classList.remove('hide'); nb.classList.add('hide'); remBox.focus(); };
+    }
     const tgl = tp.querySelector('.tgl');
     if (tgl){
       const more = tp.querySelectorAll('.pts li.more');
@@ -409,6 +484,7 @@ function wireRows(){
 }
 
 async function save(tp, topic_id, tab){
+  if (READONLY) return;                       // admin preview never writes
   const pressed = tp.querySelector('.seg button[aria-pressed=true]');
   if (!pressed) return;
   const stars = tp.querySelectorAll('.stars button.on').length || null;
