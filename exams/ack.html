@@ -100,6 +100,13 @@ textarea{font:inherit;color:var(--ink)}
 .chip.ok{background:var(--ok-bg);color:#5ee08a}
 .chip.pro{background:var(--warn-bg);color:#f7c75b}
 .chip.up{background:var(--card2);color:var(--mute);border:1px solid var(--line2)}
+.chip.extra{background:rgba(124,92,255,.14);color:#b9a4ff;border:1px solid rgba(124,92,255,.3)}
+.mod{border-bottom:1px solid var(--line)}
+.mod:last-child{border-bottom:0}
+.modhd{display:flex;align-items:center;gap:10px;padding:12px 20px 10px;background:var(--bg2)}
+.modhd .mt{font-family:var(--disp);font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ink2)}
+.modhd .mc{margin-left:auto;font-size:12px;color:var(--dim);white-space:nowrap}
+.mod .tp{padding-left:20px}
 .pts{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.6}
 .pts li{margin:1px 0}
 .tgl{font-size:12.5px;color:var(--a1);font-weight:600;margin-top:7px;display:inline-block}
@@ -164,21 +171,36 @@ const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 const initials = n => String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 
 const DEMO_ME = {signed_in:true, role:'student', status:'active', name:'Aditya Jaiswal', email:'student@example.com'};
+const D_MAYA = [
+  ['Modelling by using Maya','User Interface',['Introduction to Maya interface'],'covered',true],
+  ['Modelling by using Maya','Curves',['Difference between EP & CV'],'covered',true],
+  ['Modelling by using Maya','Surface',['Types of surface (loft, Revolve etc.)','Inorganic model using Surface'],'covered',true],
+  ['Texturing (Maya)','Hypershade',['Basic overview of hypershade'],'covered',true],
+  ['Texturing (Maya)','UV Mapping',['Introduction to UV Mapping','Character Face UV Unwrap','Character Body UV Unwrap'],'covered',true],
+  ['Lighting','Maya Lighting - Introduction',['Maya Basic Lights','Light Nodes & its attributes'],'covered',true],
+  ['Rigging: Maya','Introduction',['Introduction to Rigging'],'in_progress',true],
+  ['Rigging: Maya','Skeleton',['Introduction to Joints and IK Handles','Creating a Leg Set-up','Arm Set-up: FK/IK Blend and Stretchy'],'upcoming',true],
+  ['Rigging: Maya','Skinning',['Skin Binding and Painting Weights'],'upcoming',true],
+  ['Dynamics : Maya','nParticles',['Intro to nParticle','Giving collision to nParticles'],'upcoming',false],
+  ['Dynamics : Maya','Fluid Effect',['Creating fire, smoke','Boat on an Ocean'],'upcoming',false],
+];
 const DEMO_ROWS = [
-  ...['Modelling','Texturing & UV','Lighting','Rigging','Animation','Effects (FX)','Bifrost / Fluids'].map((t,i)=>({
-    subject_id:'maya', subject:'Autodesk Maya', short:'My', family:'anim', tab:'3 PM Maya Oct 2026', batch_status:'Left',
-    topic_id:100+i, code:['MD','TX','LT','RG','AN','FX','BF'][i], title:t, seq:(i+1)*10,
-    points: i===0?['Computer table','Bedroom','Hall','Kitchen','Exterior','Interior game environment','Exterior game environment','Game prop','Product model','Character model']
-          : i===3?['Pendulum rig','Ball rig with squash & stretch','Snake / spine rig','Character rig']
-          : i===4?['Bouncing ball','Pendulum','Walk cycle','Jump','Push a heavy object','Back flip'] : null,
-    batch_state: i<3 ? 'covered' : 'upcoming',
-    taught_by: i<3 ? 'Mrunal Bhise (before handover to Arijit Datta)' : null,
+  ...D_MAYA.map((r,i)=>({
+    subject_id:'maya', subject:'Autodesk Maya', short:'My', family:'anim',
+    tab:'3 PM Maya Oct 2026', batch_status:'Left',
+    module:r[0], topic_id:100+i, title:r[1], points:r[2], seq:(i+1)*10,
+    batch_state:r[3], in_syllabus:r[4],
+    taught_by: r[3]==='covered' ? 'Mrunal Bhise (before handover to Arijit Datta)' : null,
     my_state:null, my_stars:null, my_remark:null
   })),
-  ...['Clean up a noisy voice recording','30-second radio ad','Edit a 10-minute podcast','Foley for a silent clip','ADR / dubbing a film scene','Short-film mix to broadcast spec'].map((t,i)=>({
-    subject_id:'audition', subject:'Adobe Audition', short:'Au', family:'motion', tab:'12 PM Audition Oct 2026', batch_status:'Ongoing',
-    topic_id:200+i, code:'AU-0'+(i+1), title:t, seq:(i+1)*10, points:null,
-    batch_state: i<2?'covered' : i===2?'in_progress':'upcoming', taught_by:null,
+  ...[['Interface and tools',['Using the workspace of Adobe Audition','Importing and recording in Adobe Audition']],
+      ['Audio editing',['Editing audio']],
+      ['Restoring audio',['Cleaning and restoring audio','Using shared elements']]].map((r,i)=>({
+    subject_id:'audition', subject:'Adobe Audition', short:'Au', family:'motion',
+    tab:'12 PM Audition Oct 2026', batch_status:'Ongoing',
+    module:'Audio Editing by Audition', topic_id:200+i, title:r[0], points:r[1], seq:(i+1)*10,
+    batch_state: i===0?'covered' : i===1?'in_progress':'upcoming', taught_by:null,
+    in_syllabus: i===2 ? null : true,
     my_state: i===0?'covered':null, my_stars: i===0?5:null, my_remark:null
   }))
 ];
@@ -268,7 +290,7 @@ function render(){
             <div><h2>${esc(s.subject)}</h2><div class="meta">${esc(s.tab)}${s.batch_status?' · '+esc(s.batch_status==='Left'?'faculty changed mid-batch':s.batch_status):''}</div></div>
             <div class="ring"><div class="bar"><i style="width:${pc}%"></i></div><div class="pc">${d}<span class="dim" style="font-size:13px">/${t}</span></div></div>
           </div>
-          ${s.rows.map((r,i)=>topicRow(r,i)).join('')}
+          ${moduleBlocks(s.rows)}
         </section>`;
       }).join('');
 
@@ -288,6 +310,28 @@ function render(){
   wireRows();
 }
 
+function moduleBlocks(rows){
+  const mods = [];
+  for (const r of rows){
+    const name = r.module || '';
+    let m = mods.find(x => x.name === name);
+    if (!m){ m = {name, rows:[]}; mods.push(m); }
+    m.rows.push(r);
+  }
+  return mods.map(m => {
+    const d = m.rows.filter(r=>r.my_state).length;
+    const allCovered = m.rows.every(r=>r.batch_state==='covered');
+    return `<div class="mod">
+      <div class="modhd">
+        <span class="mt">${esc(m.name)}</span>
+        ${allCovered?'<span class="chip ok">All covered</span>':''}
+        <span class="mc">${d}/${m.rows.length} answered</span>
+      </div>
+      ${m.rows.map((r,i)=>topicRow(r,i)).join('')}
+    </div>`;
+  }).join('');
+}
+
 function topicRow(r, i){
   const st = r.batch_state || 'upcoming';
   const pts = Array.isArray(r.points) && r.points.length;
@@ -296,10 +340,13 @@ function topicRow(r, i){
       <span class="n">${String(i+1).padStart(2,'0')}</span>
       <span class="ti">${esc(r.title)}</span>
       <span class="chip ${STATE_CLS[st]}">${esc(STATE_LABEL[st]||st)}</span>
+      ${r.in_syllabus === false
+        ? '<span class="chip extra" title="Taught in your batch, but not listed in your own course syllabus">Extra for your course</span>'
+        : ''}
     </div>
     ${r.taught_by?`<div class="tiny dim" style="margin:5px 0 0 32px">Taught by ${esc(r.taught_by)}</div>`:''}
     ${r.detail?`<div class="small muted" style="margin:6px 0 0 32px">${esc(r.detail).slice(0,180)}</div>`:''}
-    ${pts?`<div style="margin-left:32px"><span class="tgl" role="button" tabindex="0">Show the ${r.points.length} items</span>
+    ${pts?`<div style="margin-left:32px"><span class="tgl" role="button" tabindex="0">Show the ${r.points.length} item${r.points.length===1?'':'s'}</span>
       <ul class="pts hide">${r.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`:''}
     <div class="ans" style="margin-left:32px">
       <div class="seg">
@@ -325,7 +372,8 @@ function wireRows(){
     const tgl = tp.querySelector('.tgl');
     if (tgl){
       const open = () => { const ul = tp.querySelector('.pts'); ul.classList.toggle('hide');
-        tgl.textContent = ul.classList.contains('hide') ? `Show the ${ul.children.length} items` : 'Hide items'; };
+        const n = ul.children.length;
+        tgl.textContent = ul.classList.contains('hide') ? `Show the ${n} item${n===1?'':'s'}` : 'Hide items'; };
       tgl.onclick = open;
       tgl.onkeydown = e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } };
     }
