@@ -48,13 +48,16 @@ input,textarea{font:inherit;color:var(--ink)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:60px}
 .brand{display:flex;align-items:center;gap:13px}
 .brand img{height:32px;display:block}
-.brand .tag{font-family:var(--disp);font-size:13.5px;font-weight:500;color:var(--ink2);padding-left:13px;border-left:1px solid var(--line2);line-height:1.15;white-space:nowrap}
-.brand .tag b{display:block;font-weight:600;color:var(--ink)}
+.tag{font-family:var(--disp);font-size:13.5px;font-weight:500;color:var(--ink2);padding-left:13px;border-left:1px solid var(--line2);line-height:1.15;white-space:nowrap}
+.tag{text-decoration:none;transition:color .15s}
+.tag:hover{color:var(--ink)}
+.btn.ghost{color:var(--ink2)}
+.tag b{display:block;font-weight:600;color:var(--ink)}
 .top .sp{flex:1}
 .who{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink2)}
 .av{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;font-size:12px;background:linear-gradient(140deg,var(--zica),var(--zica2));color:#fff;flex:none;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
-@media (max-width:700px){.brand .tag{font-size:12px;padding-left:10px}.who span{display:none}}
+@media (max-width:700px){.tag{font-size:12px;padding-left:10px}.who span{display:none}}
 .btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:9px;background:transparent;border:1px solid var(--line2);font-weight:600;font-size:13px;transition:.16s}
 .btn:hover{border-color:var(--zica);color:var(--zica2)}
 .btn.pri{background:linear-gradient(140deg,var(--zica),var(--zica2));border-color:transparent;color:#fff}
@@ -241,8 +244,10 @@ function gate(m){
 function topbar(){
   const n=ME&&(ME.name||ME.email); const ph=D&&D.profile&&D.profile.photo_url;
   return `<div class="top"><div class="wrap">
-    <div class="brand"><img src="${LOGO}" alt="ZICA" onerror="this.style.display='none'"><span class="tag">My<b>Dashboard</b></span></div>
+    <a class="brand" href="./dashboard.html" title="My dashboard"><img src="${LOGO}" alt="ZICA" onerror="this.style.display='none'"></a>
+    <a class="tag" href="./dashboard.html">My<b>Dashboard</b></a>
     <div class="sp"></div>
+    <a class="btn ghost" href="./" title="ZICA Pune exam portal">Exam portal</a>
     ${n?`<div class="who"><span>${esc(n)}</span><div class="av">${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()">`:inits(n)}</div></div>`:''}
     <button class="btn" id="out">Sign out</button></div></div>`;
 }

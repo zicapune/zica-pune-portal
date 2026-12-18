@@ -50,12 +50,15 @@ textarea{font:inherit;color:var(--ink)}
 .top .wrap{display:flex;align-items:center;gap:14px;height:62px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
 .brand img.full{height:34px;width:auto;display:block}
-.brand .tag{font-family:var(--disp);font-size:14px;font-weight:500;color:var(--ink2);padding-left:14px;border-left:1px solid var(--line2);line-height:1.15;white-space:nowrap}
-.brand .tag b{display:block;font-weight:600;color:var(--ink)}
+.tag{font-family:var(--disp);font-size:14px;font-weight:500;color:var(--ink2);padding-left:14px;border-left:1px solid var(--line2);line-height:1.15;white-space:nowrap}
+.tag{text-decoration:none;transition:color .15s}
+.tag:hover{color:var(--ink)}
+.btn.ghost{color:var(--ink2)}
+.tag b{display:block;font-weight:600;color:var(--ink)}
 .top .sp{flex:1}
 .who{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink2)}
 .avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:linear-gradient(135deg,var(--zica),var(--zica2));color:#fff;flex:none}
-@media (max-width:700px){.brand .tag{font-size:12.5px;padding-left:10px}.who span{display:none}}
+@media (max-width:700px){.tag{font-size:12.5px;padding-left:10px}.who span{display:none}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;
@@ -291,9 +294,11 @@ function message(title, body){
 function topbar(){
   const who = ME && ME.email ? `<div class="who"><span>${esc(ME.name||ME.email)}</span><div class="avatar">${initials(ME.name||ME.email)}</div></div>` : '';
   return `<div class="top"><div class="wrap">
-    <a class="brand" href="./"><img class="full" src="${LOGO}" alt="ZICA" onerror="this.style.display='none'">
-      <span class="tag">Syllabus<b>Acknowledgement</b></span></a>
-    <div class="sp"></div>${who}
+    <a class="brand" href="./dashboard.html" title="My dashboard"><img class="full" src="${LOGO}" alt="ZICA" onerror="this.style.display='none'"></a>
+    <a class="tag" href="./ack.html" title="Reload this page">Syllabus<b>Acknowledgement</b></a>
+    <div class="sp"></div>
+    <a class="btn sm ghost" href="./" title="ZICA Pune exam portal">Exam portal</a>
+    ${who}
     ${ME&&ME.email?'<button class="btn sm" id="out">Sign out</button>':''}
   </div></div>`;
 }
