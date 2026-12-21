@@ -252,6 +252,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .ptm .e::before{content:"";position:absolute;left:-18px;top:14px;width:7px;height:7px;
   border-radius:50%;background:var(--vio)}
 .ptm .e.first::before{background:var(--zica)}
+.ptm .e.meet::before{background:var(--ok)}
+.kind{display:inline-block;padding:1px 6px;border-radius:5px;font-size:10px;font-weight:700;
+  letter-spacing:.03em;background:rgba(124,92,255,.22);color:#c9b8ff;margin-right:6px}
+.kind.k2{background:var(--ok-bg);color:#5ee08a}
 .ptm .w{font-size:12px;color:var(--mute)}
 .ptm .d{font-size:13px;margin-top:3px}
 .ptm .r{font-size:13px;color:var(--ink2);margin-top:4px;font-style:italic}
@@ -921,12 +925,16 @@ const DEMO_CARD = {
     {tab:'11 AM Audition Nov 2026', subject:'Adobe Audition', faculty:'Arijit Datta',
      days:15, p:11, a:3, l:1, o:0, last_lecture:'2026-12-18'}],
   ptm:[
-    {id:'1', at:'2026-12-19T06:10:00Z', tab:'3 PM Maya Oct 2026', by:'Shikha Bangroo',
-     called_student:true, called_parent:true, problem_reported:true,
+    {kind:'call', id:'1', at:'2026-12-19T11:40:00', batch:'3 PM Maya Oct 2026',
+     by:'Shikha Bangroo', called_student:true, called_parent:true, problem_reported:true,
      remark:'Father says she has been unwell since the 10th. Will send a medical letter.'},
-    {id:'2', at:'2026-12-15T05:30:00Z', tab:'3 PM Maya Oct 2026', by:'Arijit Datta',
-     called_student:true, called_parent:false, problem_reported:false,
-     remark:'No answer, left a message.'}]
+    {kind:'call', id:'2', at:'2026-12-15T11:00:00', batch:'3 PM Maya Oct 2026',
+     by:'Arijit Datta', called_student:true, called_parent:false, problem_reported:false,
+     remark:'No answer, left a message.'},
+    {kind:'meeting', id:'3', at:'2026-04-16', time:'11:00 AM', mode:'Offline',
+     by:"Pradnya Ma'am, Shikha Ma'am", who_came:'Mother', batch:'MAYA',
+     before:'Attendance dropping since March.',
+     remark:'Parent agreed to a fixed 3 PM slot. Student to submit pending assignments by month end.'}]
 };
 
 async function openCard(sid){
@@ -952,17 +960,32 @@ function renderCard(){
     </div>`;
   }).join('') || '<div class="tiny dim">No batches recorded.</div>';
 
+  const when = e => {
+    if (!e.at) return 'Date not recorded';
+    const d = new Date(e.at.length>10 ? e.at : e.at+'T00:00:00');
+    if (isNaN(d)) return esc(e.at);
+    return d.toLocaleString('en-IN', e.at.length>10
+      ? {dateStyle:'medium', timeStyle:'short'} : {dateStyle:'medium'});
+  };
+
   const ptm = (c.ptm||[]).map((e,i)=>{
-    const did = [e.called_student?'student called':'', e.called_parent?'parent called':'',
-                 e.problem_reported?'problem reported':''].filter(Boolean).join(' · ');
-    return `<div class="e ${i===0?'first':''}">
-      <div class="w">${esc(new Date(e.at).toLocaleString('en-IN',
-        {dateStyle:'medium', timeStyle:'short'}))} · ${esc(e.by||'—')}${
-        e.tab?` · ${esc(e.tab)}`:''}</div>
-      <div class="d">${esc(did || 'logged, nothing ticked')}</div>
+    const meet = e.kind === 'meeting';
+    const did = meet
+      ? [e.who_came?`${esc(e.who_came)} attended`:'', e.mode?esc(e.mode):'',
+         e.upgrade?`upgrade suggested${e.upgrade_for?' — '+esc(e.upgrade_for):''}`:'']
+          .filter(Boolean).join(' · ')
+      : [e.called_student?'student called':'', e.called_parent?'parent called':'',
+         e.problem_reported?'problem reported':''].filter(Boolean).join(' · ');
+    return `<div class="e ${i===0?'first':''} ${meet?'meet':''}">
+      <div class="w">
+        <span class="kind ${meet?'k2':''}">${meet?'PTM':'Call'}</span>
+        ${when(e)}${e.time?' · '+esc(e.time):''} · ${esc(e.by||'—')}${
+        e.batch?` · ${esc(e.batch)}`:''}</div>
+      <div class="d">${esc(did) || 'logged, nothing ticked'}</div>
+      ${e.before?`<div class="r">Before: “${esc(e.before)}”</div>`:''}
       ${e.remark?`<div class="r">“${esc(e.remark)}”</div>`:''}
     </div>`;
-  }).join('') || '<div class="tiny dim">No parent contact has been logged for this student yet.</div>';
+  }).join('') || '<div class="tiny dim">No parent meeting or call has been recorded for this student yet.</div>';
 
   const ov = document.createElement('div');
   ov.className = 'ov';
