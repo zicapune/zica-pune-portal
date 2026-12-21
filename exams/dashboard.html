@@ -162,6 +162,43 @@ input,textarea{font:inherit;color:var(--ink)}
 footer{padding:34px 0 48px;color:var(--dim);font-size:12.5px;text-align:center;line-height:1.7}
 .spin{width:19px;height:19px;border:2px solid var(--line2);border-top-color:var(--zica);border-radius:50%;animation:s .7s linear infinite;display:inline-block;vertical-align:-4px}
 @keyframes s{to{transform:rotate(360deg)}}
+/* ---- view as ----------------------------------------------------------- */
+.vbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding:11px 14px;
+  border:1px solid var(--line2);border-radius:13px;background:var(--card2)}
+.vbar.on{border-color:#7c5cff;background:linear-gradient(180deg,rgba(124,92,255,.14),var(--card2))}
+.vbar .lbl{font-size:12px;color:var(--mute);font-weight:600}
+.vbar select{background:var(--bg2);border:1px solid var(--line2);color:var(--ink);border-radius:9px;
+  padding:7px 9px;font:inherit;font-size:13px;max-width:260px}
+.vbar .sp{flex:1}
+.vnote{font-size:12px;color:#b9a4ff;font-weight:600}
+.vchip{display:inline-flex;align-items:center;gap:7px;height:27px;padding:0 6px 0 10px;border-radius:99px;
+  background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.45);color:#c9b8ff;
+  font-size:12px;white-space:nowrap}
+.vchip b{font-weight:700;color:#b9a4ff}
+.vchip button{font:inherit;border:0;background:none;cursor:pointer;color:#c9b8ff;font-size:12px;
+  line-height:1;padding:3px 5px;border-radius:50%}
+.vchip button:hover{background:rgba(124,92,255,.3);color:#fff}
+@media (max-width:700px){.vchip b{display:none}}
+
+/* ---- students to ring -------------------------------------------------- */
+.ring2{margin-top:16px;border:1px solid rgba(255,77,106,.38);border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,77,106,.09),var(--card))}
+.ring2 .rhd{display:flex;align-items:center;gap:11px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ring2 .rhd h2{font-size:15px;margin:0}
+.rdot{width:9px;height:9px;border-radius:50%;background:#ff4d6a;flex:none;
+  box-shadow:0 0 0 0 rgba(255,77,106,.6);animation:rp 2.4s infinite}
+@keyframes rp{70%{box-shadow:0 0 0 9px rgba(255,77,106,0)}100%{box-shadow:0 0 0 0 rgba(255,77,106,0)}}
+.rrow{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);
+  text-decoration:none;color:var(--ink);transition:.15s}
+.rrow:last-child{border-bottom:0}
+.rrow:hover{background:rgba(255,77,106,.07)}
+.rn{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none;
+  background:rgba(255,77,106,.18);color:#ff8095;font-weight:700;font-size:13px}
+.rs{display:flex;flex-direction:column;gap:1px;min-width:0;flex:none;max-width:290px}
+.rs b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rgo{font-size:12px;font-weight:600;color:#ff8095;white-space:nowrap}
+@media (max-width:760px){.rw{display:none}.rs{max-width:none;flex:1}}
 </style>
 </head>
 <body>
@@ -201,8 +238,18 @@ const I={
  card:`<svg width="16" height="16" viewBox="0 0 24 24" ${sw}><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><path d="M14 10h4M14 14h4M5 16c.8-1.4 2-2 3.5-2s2.7.6 3.5 2"/></svg>`,
 };
 
-const DEMO_ME={signed_in:true,role:'student',status:'active',name:'Aditya Jaiswal',email:'s@e.com',is_admin:false};
-const DEMO_D={ok:true,me:{name:'Aditya Jaiswal',code:'26521691',org:'ZICA',status:'In Progress'},
+/* Preview only. Invented names and numbers — this file is served publicly.
+   is_admin is on so the view-as bar and the to-ring strip are visible here. */
+const DEMO_ME={signed_in:true,role:'student',status:'active',
+               name:'Asha Example',email:'preview@example.com',is_admin:true};
+const DEMO_ALERTS=[
+  {student_id:'d1',name:'Asha Example',tab:'3 PM Maya Oct 2026',subject:'Autodesk Maya',
+   faculty:'Arijit Datta',why:'5 of last 6 lectures'},
+  {student_id:'d2',name:'Rohit Sample',tab:'3 PM Maya Oct 2026',subject:'Autodesk Maya',
+   faculty:'Arijit Datta',why:'4 in a row'},
+  {student_id:'d3',name:'Imran Placeholder',tab:'11 AM Audition Nov 2026',subject:'Adobe Audition',
+   faculty:'Arijit Datta',why:'3 absences this week'}];
+const DEMO_D={ok:true,me:{name:'Asha Example',code:'000001',org:'ZICA',status:'In Progress'},
  programmes:['APP A & VFX 2024 (3 Years)','Program in Game Art (6 Months)'],
  profile:{photo_url:null,resume_url:'https://drive.google.com/x',portfolio_url:null,showreel_url:null,id_proof_url:null,id_card_collected:true,id_card_on:'2026-07-11',goal:'3D environment artist'},
  presentations:2,
@@ -217,10 +264,15 @@ const DEMO_D={ok:true,me:{name:'Aditya Jaiswal',code:'26521691',org:'ZICA',statu
  live:[{subject_id:'maya',tab:'3 PM Maya Oct 2026',faculty:'Arijit Datta',starts:'2026-10-16',ends:'2026-11-04',planned_end:null,attendance:42,sessions:5,open_ack:11},
        {subject_id:'audition',tab:'12 PM Audition Oct 2026',faculty:'Arijit Datta',starts:'2026-10-16',ends:'2026-11-18',planned_end:'2027-02-12',attendance:55,sessions:9,open_ack:2}]};
 
-let ME=null,D=null,EDIT=false;
+let ME=null,D=null,EDIT=false,VOPTS=null,VIEWING=null,ALERTS=[];
+
+const DEMO_VOPTS={faculty:[{email:'f1@example.com',name:'Arijit Datta',batches:4},
+                          {email:'f2@example.com',name:'Chetan Nikam',batches:1}],
+                  students:[{id:'d1',name:'Asha Example',code:'000001'}],
+                  roles:['management','sales'],current:null};
 
 async function boot(){
-  if(DEMO){ME=DEMO_ME;D=DEMO_D;return render();}
+  if(DEMO){ME=DEMO_ME;D=DEMO_D;VOPTS=DEMO_VOPTS;ALERTS=DEMO_ALERTS;return render();}
   if(!sb) return gate('Could not load the sign-in library. Check your connection and refresh.');
   const {data:{session}}=await sb.auth.getSession();
   if(!session) return gate();
@@ -229,8 +281,63 @@ async function boot(){
   ME=me||{};
   if(!ME.signed_in) return gate();
   if(ME.status==='pending') return msg('Almost there','Your sign-in is waiting for the Academic Head to approve it.');
-  if(ME.role==='student'){const {data:d}=await sb.rpc('acad_my_dashboard');D=d||{ok:false};}
+
+  const roles=ME.roles||[];
+  const teaches=ME.is_admin||ME.role==='faculty'||roles.includes('faculty')
+              ||roles.includes('academic_head')||roles.includes('management')||roles.includes('sales');
+
+  const jobs=[];
+  jobs.push(ME.is_admin ? sb.rpc('acad_view_as_options') : Promise.resolve({data:null}));
+  jobs.push(teaches     ? sb.rpc('acad_my_alerts')       : Promise.resolve({data:[]}));
+  jobs.push(ME.role==='student' ? sb.rpc('acad_my_dashboard') : Promise.resolve({data:null}));
+  const [vo,al,dd]=await Promise.all(jobs);
+
+  if(vo&&vo.data){VOPTS=vo.data;VIEWING=(vo.data.current&&vo.data.current.kind)?vo.data.current:null;}
+  ALERTS=(al&&al.data)||[];
+  // while viewing as a student, whoami still reports the admin, so load their dashboard
+  if(VIEWING&&VIEWING.kind==='student'){const {data:sd}=await sb.rpc('acad_my_dashboard');D=sd||null;}
+  else if(dd&&dd.data){D=dd.data;}
   render();
+}
+
+function viewBar(){
+  if(!ME||!ME.is_admin||!VOPTS) return '';
+  const f=(VOPTS.faculty||[]).map(x=>
+    `<option value="faculty:${esc(x.email)}" ${VIEWING&&VIEWING.staff_email===x.email?'selected':''}>${esc(x.name)}${x.batches?` (${x.batches})`:''}</option>`).join('');
+  const s=(VOPTS.students||[]).map(x=>
+    `<option value="student:${esc(x.id)}" ${VIEWING&&VIEWING.student_id===x.id?'selected':''}>${esc(x.name)}${x.code?` · ${esc(x.code)}`:''}</option>`).join('');
+  const on=!!VIEWING;
+  return `<div class="vbar ${on?'on':''}">
+    <span class="lbl">View as</span>
+    <select id="vas">
+      <option value="self">Myself — Academic Head</option>
+      <optgroup label="Roles">
+        <option value="management" ${VIEWING&&VIEWING.kind==='management'?'selected':''}>Management</option>
+        <option value="sales" ${VIEWING&&VIEWING.kind==='sales'?'selected':''}>Sales</option>
+      </optgroup>
+      <optgroup label="Faculty">${f}</optgroup>
+      <optgroup label="Students">${s}</optgroup>
+    </select>
+    ${on?`<span class="vnote">Seeing the portal as ${esc(VIEWING.label||VIEWING.kind)} — read only</span>
+          <div class="sp"></div><button class="btn" id="vclr">Back to myself</button>`
+        :`<span class="tiny dim">Your Academic Head accounts only. Nothing can be edited while viewing.</span>`}
+  </div>`;
+}
+
+function wireViewBar(){
+  const sel=$('#vas');
+  if(sel) sel.onchange=async()=>{
+    const [kind,val]=sel.value.split(':');
+    if(!DEMO&&sb){
+      const {error}=await sb.rpc('acad_view_as_set',{p_kind:kind,
+        p_staff_email:kind==='faculty'?val:null, p_student:kind==='student'?val:null});
+      if(error) return alert('Could not switch: '+(error.message||'please try again'));
+    }
+    D=null;boot();
+  };
+  const c=$('#vclr'),q2=$('#vquit');
+  const clear=async()=>{if(!DEMO&&sb)await sb.rpc('acad_view_as_clear');D=null;VIEWING=null;boot();};
+  if(c)c.onclick=clear; if(q2)q2.onclick=clear;
 }
 function gate(m){
   $('#app').innerHTML=`<div class="gate"><div class="inner">
@@ -248,12 +355,35 @@ function topbar(){
     <a class="tag" href="./dashboard.html">My<b>Dashboard</b></a>
     <div class="sp"></div>
     <a class="btn ghost" href="./" title="ZICA Pune exam portal">Exam portal</a>
+    ${VIEWING?`<span class="vchip" title="Seeing the portal as someone else. Nothing can be changed."><b>Viewing as</b> ${esc(VIEWING.label||VIEWING.kind)}<button id="vquit" title="Back to myself">✕</button></span>`:''}
     ${n?`<div class="who"><span>${esc(n)}</span><div class="av">${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()">`:inits(n)}</div></div>`:''}
     <button class="btn" id="out">Sign out</button></div></div>`;
 }
 function foot(){return `<footer><div class="wrap">ZICA Pune Kothrud · If anything here looks wrong, tell the Academic Head.</div></footer>`;}
-function wireTop(){const b=$('#out');if(b)b.onclick=async()=>{if(sb)await sb.auth.signOut();location.reload();};}
+function wireTop(){const b=$('#out');if(b)b.onclick=async()=>{if(sb)await sb.auth.signOut();location.reload();};wireViewBar();}
 function msg(t,b){$('#app').innerHTML=topbar()+`<div class="wrap"><div class="prof"><div><h1>${esc(t)}</h1><p class="muted" style="margin:8px 0 0">${esc(b)}</p></div></div></div>`+foot();wireTop();}
+
+/* who needs a call, grouped by batch, straight on the dashboard */
+function ringStrip(){
+  if(!ALERTS.length) return '';
+  const by={};
+  ALERTS.forEach(a=>{(by[a.tab]=by[a.tab]||{subject:a.subject,faculty:a.faculty,n:0,who:[]});
+                     by[a.tab].n++; by[a.tab].who.push(a.name);});
+  const rows=Object.keys(by).map(tab=>{
+    const g=by[tab];
+    return `<a class="rrow" href="${LINKS.faculty}">
+      <span class="rn">${g.n}</span>
+      <span class="rs"><b>${esc(g.subject||tab)}</b>
+        <span class="tiny dim">${esc(tab)}${g.faculty?' · '+esc(g.faculty):''}</span></span>
+      <span class="rw tiny dim">${esc(g.who.slice(0,3).join(', '))}${g.who.length>3?` +${g.who.length-3}`:''}</span>
+      <span class="rgo">Open →</span></a>`;
+  }).join('');
+  return `<section class="ring2">
+    <div class="rhd"><span class="rdot"></span>
+      <h2>${ALERTS.length} student${ALERTS.length>1?'s':''} to ring</h2>
+      <span class="tiny dim" style="margin-left:auto">3 absences in a week, 3 in a row, or 3 of the last 7</span></div>
+    ${rows}</section>`;
+}
 
 function q(href,fam,icon,title,text,badge,off){
   return `<a class="q${off?' off':''}" ${off?'':`href="${href}"`} data-fam="${fam}" style="color:var(--ink)">
@@ -386,7 +516,7 @@ function render(){
   }).join(''):`<div class="ev"><div>Your curriculum has not reached the portal yet. It arrives from the Subject Ledger feed.</div></div>`;
 
   $('#app').innerHTML=topbar()+`<div class="wrap">
-    ${prof}${stats}<div class="qs">${links}</div>${panels}
+    ${prof}${viewBar()}${ringStrip()}${stats}<div class="qs">${links}</div>${panels}
     ${isStu?`<div class="sec"><div class="shd"><h2>My course timeline</h2>
       <span class="tiny dim">in progress first, then what is still to come</span></div>
       <div class="tl">${tl}</div></div>`:''}

@@ -189,7 +189,7 @@ const $ = (s,r=document)=>r.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const initials = n => String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 
-const DEMO_ME = {signed_in:true, role:'student', status:'active', name:'Aditya Jaiswal', email:'student@example.com'};
+const DEMO_ME = {signed_in:true, role:'student', status:'active', name:'Asha Example', email:'student@example.com'};
 const D_MAYA = [
   ['Modelling by using Maya','User Interface',['Introduction to Maya interface'],'covered',true],
   ['Modelling by using Maya','Curves',['Difference between EP & CV'],'covered',true],
