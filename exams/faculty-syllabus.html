@@ -303,13 +303,13 @@ const DEMO_ME = {signed_in:true, role:'academic_head', roles:['academic_head','a
                  email:'academics@example.com', is_admin:true};
 const DEMO_BATCHES = [
   {tab:'3 PM Maya Oct 2026', subject_id:'maya', subject:'Autodesk Maya', short:'My', family:'anim',
-   faculty:'Arijit Datta', status:'Left', starts:'2026-10-16', students:12, topics:54, marked:11,
+   faculty:'A. Example', status:'Left', starts:'2026-10-16', students:12, topics:54, marked:11,
    replied:0, finished:false, live:true, last_lecture:'2026-12-18', days:12, from_sheet:true, may_mark:true},
   {tab:'12 PM Audition Oct 2026', subject_id:'audition', subject:'Adobe Audition', short:'Au', family:'motion',
-   faculty:'Arijit Datta', status:'Ongoing', starts:'2026-10-16', students:18, topics:3, marked:0,
+   faculty:'A. Example', status:'Ongoing', starts:'2026-10-16', students:18, topics:3, marked:0,
    replied:0, finished:false, live:true, last_lecture:'2026-12-17', days:9, from_sheet:true, may_mark:true},
   {tab:'5 PM After Effects Oct 2026', subject_id:'after_effects', subject:'Adobe After Effects', short:'Ae', family:'motion',
-   faculty:'Arijit Datta', status:'Left', starts:'2026-10-16', students:9, topics:16, marked:0,
+   faculty:'A. Example', status:'Left', starts:'2026-10-16', students:9, topics:16, marked:0,
    replied:0, finished:true, live:false, last_lecture:'2026-11-26', days:12, from_sheet:true, may_mark:true},
 ];
 const DEMO_TOPICS = {'3 PM Maya Oct 2026':[
@@ -351,11 +351,11 @@ const DEMO_ALERTS = [
    subject:'Autodesk Maya', run:4, week:0, last7:5, of7:6, still_absent:true, batch_pct:16.7,
    why:'4 in a row · 5 of last 6 lectures', absent_on:['1 Dec','27 Nov','26 Nov','25 Nov'],
    student_phone:'9000000003', parent_phone:'', parent_name:'', parent_verified:false,
-   last_contact:{at:'2026-12-18T11:20:00Z', by:'Shikha Bangroo', student:true, parent:false,
+   last_contact:{at:'2026-12-18T11:20:00Z', by:'S. Manager', student:true, parent:false,
                  reported:false, remark:'Student says he has viral fever, will send a letter.'}}
 ];
 const DEMO_ATT = {
-  tab:'3 PM Maya Oct 2026', subject:'Autodesk Maya', faculty:'Arijit Datta',
+  tab:'3 PM Maya Oct 2026', subject:'Autodesk Maya', faculty:'A. Example',
   status:'Left', may_mark:true,
   days:[{d:'2026-11-23'},{d:'2026-11-25'},{d:'2026-11-26'},{d:'2026-11-27'},
         {d:'2026-11-30'},{d:'2026-12-01'}],
@@ -376,9 +376,9 @@ let VIEW='syllabus', DAY=null, REGISTER=false, TOPICS_TAB=null;
 let VOPTS=null, VIEWING=null, CARD=null;
 
 const DEMO_VOPTS = {
-  faculty:[{email:'f1@example.com',name:'Arijit Datta',batches:4},
-           {email:'f2@example.com',name:'Chetan Nikam',batches:1},
-           {email:'f3@example.com',name:'Sudhanshu Surjase',batches:1}],
+  faculty:[{email:'f1@example.com',name:'A. Example',batches:4},
+           {email:'f2@example.com',name:'B. Sample',batches:1},
+           {email:'f3@example.com',name:'C. Specimen',batches:1}],
   students:[{id:'d1',name:'Asha Example',code:'000001'},
             {id:'d2',name:'Rohit Sample',code:'000002'}],
   roles:['management','sales'], current:null
@@ -767,7 +767,7 @@ async function loadTopics(tab){
       module:r[0], topic_id:900+i, title:r[1], points:r[2],
       applies_n:r[3], batch_n:r[4], state:r[5],
       course_names:COURSES_DEMO, ack_total:0, ack_covered:0, ack_partial:0, ack_not:0,
-      taught_by: r[5]==='covered' && r[0].match(/Modelling|Texturing/) ? 'Mrunal Bhise (before handover)' : null
+      taught_by: r[5]==='covered' && r[0].match(/Modelling|Texturing/) ? 'Previous faculty (before handover)' : null
     }));
     TOPICS_TAB = tab;
     return renderBatch();
@@ -920,19 +920,19 @@ const DEMO_CARD = {
   contact:{student_phone:'9000000001', parent_phone:'9000000002',
            parent_name:'Mr. Example', parent_verified:true},
   batches:[
-    {tab:'3 PM Maya Oct 2026', subject:'Autodesk Maya', faculty:'Arijit Datta',
+    {tab:'3 PM Maya Oct 2026', subject:'Autodesk Maya', faculty:'A. Example',
      days:12, p:2, a:10, l:0, o:0, last_lecture:'2026-12-18'},
-    {tab:'11 AM Audition Nov 2026', subject:'Adobe Audition', faculty:'Arijit Datta',
+    {tab:'11 AM Audition Nov 2026', subject:'Adobe Audition', faculty:'A. Example',
      days:15, p:11, a:3, l:1, o:0, last_lecture:'2026-12-18'}],
   ptm:[
     {kind:'call', id:'1', at:'2026-12-19T11:40:00', batch:'3 PM Maya Oct 2026',
-     by:'Shikha Bangroo', called_student:true, called_parent:true, problem_reported:true,
+     by:'S. Manager', called_student:true, called_parent:true, problem_reported:true,
      remark:'Father says she has been unwell since the 10th. Will send a medical letter.'},
     {kind:'call', id:'2', at:'2026-12-15T11:00:00', batch:'3 PM Maya Oct 2026',
-     by:'Arijit Datta', called_student:true, called_parent:false, problem_reported:false,
+     by:'A. Example', called_student:true, called_parent:false, problem_reported:false,
      remark:'No answer, left a message.'},
     {kind:'meeting', id:'3', at:'2026-04-16', time:'11:00 AM', mode:'Offline',
-     by:"Pradnya Ma'am, Shikha Ma'am", who_came:'Mother', batch:'MAYA',
+     by:'Director, Manager', who_came:'Mother', batch:'MAYA',
      before:'Attendance dropping since March.',
      remark:'Parent agreed to a fixed 3 PM slot. Student to submit pending assignments by month end.'}]
 };
