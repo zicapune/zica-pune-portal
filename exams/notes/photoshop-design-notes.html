@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photoshop &amp; Graphic Design — Study Notes · ZICA Pune</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-left: 5px solid #F5576C;
+        }
+        
+        .toc h2 {
+            color: #F5576C;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+        
+        .toc li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .toc li:last-child {
+            border-bottom: none;
+        }
+        
+        .toc a {
+            color: #F5576C;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .toc a:hover {
+            color: #F093FB;
+            padding-left: 10px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            scroll-margin-top: 20px;
+        }
+        
+        .section h2 {
+            color: #F5576C;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #F5576C;
+        }
+        
+        .section h3 {
+            color: #F093FB;
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .section h4 {
+            color: #555;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .definition {
+            background: #ffe8f0;
+            padding: 20px;
+            border-left: 5px solid #F5576C;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .definition strong {
+            color: #F5576C;
+            font-size: 1.1em;
+        }
+        
+        .key-point {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .key-point::before {
+            content: "💡 ";
+            font-size: 1.2em;
+        }
+        
+        .example {
+            background: #d4edda;
+            padding: 20px;
+            border-left: 5px solid #28a745;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .example::before {
+            content: "📋 Example: ";
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .tip {
+            background: #d1ecf1;
+            padding: 15px;
+            border-left: 5px solid #17a2b8;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .tip::before {
+            content: "💫 Pro Tip: ";
+            font-weight: bold;
+            color: #17a2b8;
+        }
+        
+        .note {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .note::before {
+            content: "⚠️ Note: ";
+            font-weight: bold;
+            color: #dc3545;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: linear-gradient(135deg, #F093FB, #F5576C);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .shortcut-box {
+            display: inline-block;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.9em;
+            margin: 0 5px;
+        }
+        
+        .tool-section {
+            background: linear-gradient(135deg, #F093FB15, #F5576C15);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+
+<!-- ZICA house style: loaded after the note's own styles so it retones it -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/zica-note.css?v=1">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎨 Adobe Photoshop & Graphic Design</h1>
+            <p>Complete Study Notes & Reference Guide</p>
+        </div>
+        
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h2>📚 Table of Contents</h2>
+                <ul>
+                    <li><a href="#week1">Week 1: Workspace & Fundamentals</a></li>
+                    <li><a href="#week2">Week 2: Layer Styles & Text</a></li>
+                    <li><a href="#week3">Week 3: Retouching & Masking</a></li>
+                    <li><a href="#week4">Week 4: Advanced Techniques</a></li>
+                    <li><a href="#shortcuts">Essential Shortcuts</a></li>
+                    <li><a href="#projects">Practice Projects</a></li>
+                </ul>
+            </div>
+
+            <!-- Week 1 -->
+            <div class="section" id="week1">
+                <h2>Week 1: Workspace & Fundamentals</h2>
+                
+                <h3>Introduction and Workspace Overview</h3>
+                
+                <h4>Photoshop Interface:</h4>
+                <ul>
+                    <li><strong>Menu Bar:</strong> File, Edit, Image, Layer, Select, Filter, View, Window, Help</li>
+                    <li><strong>Options Bar:</strong> Tool-specific settings (changes with each tool)</li>
+                    <li><strong>Tools Panel:</strong> Left side - all your tools</li>
+                    <li><strong>Panels:</strong> Right side - Layers, Properties, Adjustments, History</li>
+                    <li><strong>Canvas:</strong> Center - your working area</li>
+                </ul>
+                
+                <h4>Workspace Layouts:</h4>
+                <ul>
+                    <li><strong>Essentials:</strong> Default layout for general work</li>
+                    <li><strong>Photography:</strong> Optimized for photo editing</li>
+                    <li><strong>Painting:</strong> For digital painting</li>
+                    <li><strong>3D:</strong> For 3D work</li>
+                    <li><strong>Custom:</strong> Save your own layout (Window → Workspace → New Workspace)</li>
+                </ul>
+                
+                <div class="tip">
+                    Reset workspace if panels get messy: Window → Workspace → Reset Essentials
+                </div>
+                
+                <h3>Creating New Documents</h3>
+                
+                <h4>Document Settings:</h4>
+                <table>
+                    <tr>
+                        <th>Setting</th>
+                        <th>Options</th>
+                        <th>When to Use</th>
+                    </tr>
+                    <tr>
+                        <td>Width & Height</td>
+                        <td>Pixels, Inches, CM, MM</td>
+                        <td>Set based on final output</td>
+                    </tr>
+                    <tr>
+                        <td>Resolution</td>
+                        <td>72 PPI (screen), 300 PPI (print)</td>
+                        <td>72 for web, 300 for print</td>
+                    </tr>
+                    <tr>
+                        <td>Color Mode</td>
+                        <td>RGB, CMYK, Grayscale</td>
+                        <td>RGB for screen, CMYK for print</td>
+                    </tr>
+                    <tr>
+                        <td>Background</td>
+                        <td>White, Black, Transparent</td>
+                        <td>Transparent for compositing</td>
+                    </tr>
+                </table>
+                
+                <div class="definition">
+                    <strong>PPI (Pixels Per Inch):</strong> Resolution quality. Higher PPI = more detail but larger file size.
+                    <ul>
+                        <li>72 PPI: Standard for screens/web</li>
+                        <li>150 PPI: Minimum for decent printing</li>
+                        <li>300 PPI: Professional print quality</li>
+                    </ul>
+                </div>
+                
+                <h4>Common Document Sizes:</h4>
+                <ul>
+                    <li><strong>Social Media:</strong>
+                        <ul>
+                            <li>Instagram Post: 1080 x 1080 px</li>
+                            <li>Instagram Story: 1080 x 1920 px</li>
+                            <li>Facebook Cover: 820 x 312 px</li>
+                            <li>YouTube Thumbnail: 1280 x 720 px</li>
+                        </ul>
+                    </li>
+                    <li><strong>Print:</strong>
+                        <ul>
+                            <li>Business Card: 3.5 x 2 inches at 300 PPI</li>
+                            <li>Flyer: 8.5 x 11 inches at 300 PPI</li>
+                            <li>Poster: 24 x 36 inches at 150-300 PPI</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <h3>Understanding Layers</h3>
+                
+                <div class="definition">
+                    <strong>Layers:</strong> Like transparent sheets stacked on top of each other. You can edit each layer independently without affecting others.
+                </div>
+                
+                <h4>Layer Operations:</h4>
+                <ul>
+                    <li><strong>New Layer:</strong> <span class="shortcut-box">Cmd/Ctrl + Shift + N</span></li>
+                    <li><strong>Duplicate Layer:</strong> <span class="shortcut-box">Cmd/Ctrl + J</span></li>
+                    <li><strong>Delete Layer:</strong> Select layer and press <span class="shortcut-box">Delete</span></li>
+                    <li><strong>Merge Layers:</strong> <span class="shortcut-box">Cmd/Ctrl + E</span></li>
+                    <li><strong>Merge Visible:</strong> <span class="shortcut-box">Cmd/Ctrl + Shift + E</span></li>
+                </ul>
+                
+                <h4>Layer Organization:</h4>
+                <ul>
+                    <li><strong>Rename:</strong> Double-click layer name</li>
+                    <li><strong>Groups:</strong> Select layers → <span class="shortcut-box">Cmd/Ctrl + G</span></li>
+                    <li><strong>Color Code:</strong> Right-click → assign color for easy identification</li>
+                    <li><strong>Lock:</strong> Lock position, pixels, or entire layer</li>
+                </ul>
+                
+                <h4>Layer Arrangement:</h4>
+                <ul>
+                    <li><strong>Bring Forward:</strong> <span class="shortcut-box">Cmd/Ctrl + ]</span></li>
+                    <li><strong>Send Backward:</strong> <span class="shortcut-box">Cmd/Ctrl + [</span></li>
+                    <li><strong>Bring to Front:</strong> <span class="shortcut-box">Cmd/Ctrl + Shift + ]</span></li>
+                    <li><strong>Send to Back:</strong> <span class="shortcut-box">Cmd/Ctrl + Shift + [</span></li>
+                </ul>
+                
+                <h4>Layer Alignment:</h4>
+                <ul>
+                    <li>Select multiple layers</li>
+                    <li>Use align buttons in Options bar</li>
+                    <li>Align: Left, Center, Right, Top, Middle, Bottom</li>
+                    <li>Distribute: Evenly space selected layers</li>
+                </ul>
+                
+                <h3>Selection Tools</h3>
+                
+                <h4>1. Marquee Tools (M):</h4>
+                <ul>
+                    <li><strong>Rectangular Marquee:</strong> Square/rectangular selections</li>
+                    <li><strong>Elliptical Marquee:</strong> Circle/oval selections</li>
+                    <li><strong>Single Row/Column:</strong> 1-pixel selections</li>
+                    <li><strong>Tips:</strong>
+                        <ul>
+                            <li>Hold Shift for perfect square/circle</li>
+                            <li>Hold Alt/Option to draw from center</li>
+                            <li>Hold Space to reposition while drawing</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <h4>2. Lasso Tools (L):</h4>
+                <ul>
+                    <li><strong>Lasso Tool:</strong> Freehand selection (draw with mouse)</li>
+                    <li><strong>Polygonal Lasso:</strong> Straight-edge selection (click points)</li>
+                    <li><strong>Magnetic Lasso:</strong> Snaps to edges automatically</li>
+                    <li><strong>Tips:</strong>
+                        <ul>
+                            <li>Hold Alt/Option with Polygonal to switch to freehand</li>
+                            <li>Press Enter to complete selection</li>
+                            <li>Press Escape to cancel</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <h4>3. Magic Wand & Quick Selection (W):</h4>
+                <ul>
+                    <li><strong>Magic Wand:</strong> Select similar colors
+                        <ul>
+                            <li>Tolerance: 0-255 (how similar colors must be)</li>
+                            <li>Contiguous: Only connected areas</li>
+                        </ul>
+                    </li>
+                    <li><strong>Quick Selection:</strong> Paint to select areas
+                        <ul>
+                            <li>Brush size with [ and ]</li>
+                            <li>Add to selection: Click and drag</li>
+                            <li>Subtract: Hold Alt/Option</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <h4>Selection Modifiers:</h4>
+                <ul>
+                    <li><strong>Add to Selection:</strong> Hold Shift or click "Add" icon</li>
+                    <li><strong>Subtract:</strong> Hold Alt/Option or click "Subtract" icon</li>
+                    <li><strong>Intersect:</strong> Shift + Alt/Option or click "Intersect" icon</li>
+                    <li><strong>Feather:</strong> Soften edges (0-250 px)</li>
+                </ul>
+                
+                <h4>Selection to New Layer:</h4>
+                <ol>
+                    <li>Make selection</li>
+                    <li>Press <span class="shortcut-box">Cmd/Ctrl + J</span></li>
+                    <li>Selection is copied to new layer</li>
+                    <li>Rename layer for organization</li>
+                </ol>
+                
+                <h3>Transform Tools</h3>
+                
+                <h4>Free Transform (<span class="shortcut-box">Cmd/Ctrl + T</span>):</h4>
+                <ul>
+                    <li><strong>Scale:</strong> Drag corners (hold Shift for proportional)</li>
+                    <li><strong>Rotate:</strong> Cursor outside corners</li>
+                    <li><strong>Skew:</strong> Hold Cmd/Ctrl + drag corner</li>
+                    <li><strong>Distort:</strong> Hold Cmd/Ctrl + drag corner (moves one point)</li>
+                    <li><strong>Perspective:</strong> Cmd/Ctrl + Shift + Alt/Option + drag corner</li>
+                    <li><strong>Warp:</strong> Click Warp icon in Options bar</li>
+                </ul>
+                
+                <h4>Image Rotation:</h4>
+                <ul>
+                    <li><strong>Rotate Canvas:</strong> Image → Image Rotation
+                        <ul>
+                            <li>90° CW, 90° CCW, 180°</li>
+                            <li>Arbitrary (custom angle)</li>
+                            <li>Flip Horizontal/Vertical</li>
+                        </ul>
+                    </li>
+                    <li><strong>Rotate Layer:</strong> Edit → Transform → Rotate
+                        <ul>
+                            <li>90° CW, 90° CCW, 180°</li>
+                            <li>Flip Horizontal/Vertical</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="example">
+                    Creating a mockup: Place product image → Transform (Cmd/Ctrl + T) → Hold Cmd/Ctrl and drag corners to match perspective → Press Enter
+                </div>
+                
+                <h3>Color Theory Fundamentals</h3>
+                
+                <h4>Color Wheel:</h4>
+                <ul>
+                    <li><strong>Primary:</strong> Red, Yellow, Blue</li>
+                    <li><strong>Secondary:</strong> Orange, Green, Purple</li>
+                    <li><strong>Tertiary:</strong> Red-Orange, Yellow-Orange, etc.</li>
+                </ul>
+                
+                <h4>Color Picker:</h4>
+                <ul>
+                    <li>Click Foreground/Background color square</li>
+                    <li><strong>H:</strong> Hue (color)</li>
+                    <li><strong>S:</strong> Saturation (intensity)</li>
+                    <li><strong>B:</strong> Brightness (lightness)</li>
+                    <li><strong>RGB:</strong> Red, Green, Blue values (0-255)</li>
+                    <li><strong>Hex:</strong> Web color code (#FF5733)</li>
+                </ul>
+                
+                <h4>Eyedropper Tool (I):</h4>
+                <ul>
+                    <li>Click to sample color from image</li>
+                    <li>Hold Alt/Option to sample background color</li>
+                    <li>Sample Size: Point, 3x3, 5x5, 11x11, 51x51, 101x101</li>
+                </ul>
+                
+                <h3>Gradient Tool (G)</h3>
+                
+                <h4>Gradient Types:</h4>
+                <ul>
+                    <li><strong>Linear:</strong> Straight line transition</li>
+                    <li><strong>Radial:</strong> Circular transition from center</li>
+                    <li><strong>Angle:</strong> Sweep around center point</li>
+                    <li><strong>Reflected:</strong> Mirror on both sides</li>
+                    <li><strong>Diamond:</strong> Diamond shape from center</li>
+                </ul>
+                
+                <h4>Creating Gradients:</h4>
+                <ol>
+                    <li>Select Gradient Tool</li>
+                    <li>Click gradient preview in Options bar</li>
+                    <li>Choose preset or create custom</li>
+                    <li>Click and drag on canvas</li>
+                    <li>Hold Shift for straight lines</li>
+                </ol>
+                
+                <h4>Custom Gradients:</h4>
+                <ul>
+                    <li>Click color stops under gradient bar</li>
+                    <li>Add stops by clicking below bar</li>
+                    <li>Adjust opacity stops above bar</li>
+                    <li>Move stops by dragging</li>
+                    <li>Delete stops by dragging away</li>
+                </ul>
+                
+                <div class="tip">
+                    For professional gradients, use 2-3 colors maximum. Too many colors look messy!
+                </div>
+            </div>
+
+            <!-- Week 2 -->
+            <div class="section" id="week2">
+                <h2>Week 2: Layer Styles & Text</h2>
+                
+                <h3>Layer Styles (Blending Options)</h3>
+                
+                <p>Double-click layer or click "fx" icon at bottom of Layers panel</p>
+                
+                <h4>1. Drop Shadow:</h4>
+                <ul>
+                    <li><strong>Blend Mode:</strong> How shadow interacts (usually Multiply)</li>
+                    <li><strong>Opacity:</strong> Shadow transparency (50-75% common)</li>
+                    <li><strong>Angle:</strong> Light direction (120-135° standard)</li>
+                    <li><strong>Distance:</strong> How far shadow extends</li>
+                    <li><strong>Spread:</strong> How much shadow expands</li>
+                    <li><strong>Size:</strong> Blur amount (larger = softer)</li>
+                </ul>
+                
+                <div class="example">
+                    Realistic button shadow: Distance: 5px, Spread: 0, Size: 10px, Opacity: 25%
+                </div>
+                
+                <h4>2. Inner Shadow:</h4>
+                <ul>
+                    <li>Creates depth inside object</li>
+                    <li>Good for inset/pressed effects</li>
+                    <li>Same controls as Drop Shadow</li>
+                </ul>
+                
+                <h4>3. Outer Glow:</h4>
+                <ul>
+                    <li>Colored glow around object</li>
+                    <li>Choose Blend Mode (Screen for bright glow)</li>
+                    <li>Adjust Size for glow radius</li>
+                    <li>Use for neon effects, highlights</li>
+                </ul>
+                
+                <h4>4. Inner Glow:</h4>
+                <ul>
+                    <li>Glow from edges inward</li>
+                    <li>Source: Edge or Center</li>
+                    <li>Creates rim light effects</li>
+                </ul>
+                
+                <h4>5. Bevel & Emboss:</h4>
+                <ul>
+                    <li>Creates 3D raised/carved effect</li>
+                    <li><strong>Style:</strong> Outer Bevel, Inner Bevel, Emboss, Pillow Emboss</li>
+                    <li><strong>Depth:</strong> How pronounced (50-100%)</li>
+                    <li><strong>Size:</strong> Width of bevel</li>
+                    <li><strong>Soften:</strong> Edge smoothness</li>
+                    <li><strong>Angle & Altitude:</strong> Light direction</li>
+                </ul>
+                
+                <h4>6. Satin:</h4>
+                <ul>
+                    <li>Creates silky, flowing highlights</li>
+                    <li>Good for metallic effects</li>
+                    <li>Adjust contour for different patterns</li>
+                </ul>
+                
+                <h4>7. Color Overlay:</h4>
+                <ul>
+                    <li>Fill layer with solid color</li>
+                    <li>Choose Blend Mode</li>
+                    <li>Quick way to colorize</li>
+                </ul>
+                
+                <h4>8. Gradient Overlay:</h4>
+                <ul>
+                    <li>Fill with gradient</li>
+                    <li>Can rotate, scale, reverse</li>
+                    <li>Great for text effects</li>
+                </ul>
+                
+                <h4>9. Pattern Overlay:</h4>
+                <ul>
+                    <li>Fill with repeating pattern</li>
+                    <li>Adjust scale and blend mode</li>
+                    <li>Create custom patterns</li>
+                </ul>
+                
+                <h4>10. Stroke:</h4>
+                <ul>
+                    <li>Outline around shape</li>
+                    <li><strong>Size:</strong> Thickness in pixels</li>
+                    <li><strong>Position:</strong> Outside, Inside, Center</li>
+                    <li><strong>Fill Type:</strong> Color, Gradient, Pattern</li>
+                </ul>
+                
+                <div class="tip">
+                    Save Layer Styles as presets! Right-click on "fx" → Copy Layer Style, then paste to other layers
+                </div>
+                
+                <h3>Text and Paragraph Styling</h3>
+                
+                <h4>Type Tool (T):</h4>
+                <ul>
+                    <li><strong>Horizontal Type:</strong> Standard text</li>
+                    <li><strong>Vertical Type:</strong> Top-to-bottom text</li>
+                    <li><strong>Horizontal/Vertical Type Mask:</strong> Creates selection in shape of text</li>
+                </ul>
+                
+                <h4>Character Settings:</h4>
+                <ul>
+                    <li><strong>Font Family:</strong> Choose typeface</li>
+                    <li><strong>Font Style:</strong> Regular, Bold, Italic, etc.</li>
+                    <li><strong>Size:</strong> In points (pt)</li>
+                    <li><strong>Leading:</strong> Line spacing (120-150% of font size)</li>
+                    <li><strong>Kerning:</strong> Space between specific pairs</li>
+                    <li><strong>Tracking:</strong> Overall letter spacing</li>
+                    <li><strong>Color:</strong> Text color</li>
+                </ul>
+                
+                <h4>Paragraph Settings:</h4>
+                <ul>
+                    <li><strong>Alignment:</strong> Left, Center, Right, Justify</li>
+                    <li><strong>Indentation:</strong> First line, left, right</li>
+                    <li><strong>Space Before/After:</strong> Paragraph spacing</li>
+                    <li><strong>Hyphenation:</strong> Automatic word breaks</li>
+                </ul>
+                
+                <h4>Text on a Path:</h4>
+                <ol>
+                    <li>Create path with Pen Tool</li>
+                    <li>Select Type Tool</li>
+                    <li>Hover over path (cursor changes)</li>
+                    <li>Click and type</li>
+                    <li>Adjust position with Path Selection Tool</li>
+                </ol>
+                
+                <h4>Warp Text:</h4>
+                <ul>
+                    <li>Type → Warp Text</li>
+                    <li>Styles: Arc, Arch, Bulge, Flag, Wave, etc.</li>
+                    <li>Adjust Bend, Horizontal/Vertical Distortion</li>
+                </ul>
+                
+                <div class="key-point">
+                    Always keep text editable! Don't rasterize unless absolutely necessary for effects
+                </div>
+                
+                <h3>Green Screen & Blue Screen Removal</h3>
+                
+                <h4>Using Magic Wand Tool:</h4>
+                <ol>
+                    <li>Open image with green/blue screen</li>
+                    <li>Duplicate layer (Cmd/Ctrl + J) - always work on copy!</li>
+                    <li>Select Magic Wand Tool (W)</li>
+                    <li>Set Tolerance: 20-40 (adjust as needed)</li>
+                    <li>Check "Contiguous" for connected areas only</li>
+                    <li>Click on green/blue background</li>
+                    <li>If needed, add to selection (Shift + click)</li>
+                    <li>Press Delete or Backspace</li>
+                    <li>Refine edges: Select → Modify → Expand/Contract</li>
+                </ol>
+                
+                <h4>Using Color Range:</h4>
+                <ol>
+                    <li>Select → Color Range</li>
+                    <li>Click Eyedropper</li>
+                    <li>Click on green/blue screen</li>
+                    <li>Adjust Fuzziness slider</li>
+                    <li>Use + eyedropper to add more colors</li>
+                    <li>Click OK</li>
+                    <li>Delete selected area</li>
+                </ol>
+                
+                <h4>Refining Edges:</h4>
+                <ul>
+                    <li>Select → Select and Mask</li>
+                    <li><strong>Radius:</strong> How far to look for edges</li>
+                    <li><strong>Smooth:</strong> Reduce jagged edges</li>
+                    <li><strong>Feather:</strong> Soften edges</li>
+                    <li><strong>Contrast:</strong> Sharp transition</li>
+                    <li><strong>Shift Edge:</strong> Expand/contract selection</li>
+                    <li><strong>Output To:</strong> New Layer with Layer Mask (recommended)</li>
+                </ul>
+                
+                <div class="tip">
+                    For hair and fine details, use "Refine Edge Brush" in Select and Mask workspace
+                </div>
+                
+                <h3>Black and White to Color</h3>
+                
+                <h4>Method 1: Colorize with Hue/Saturation:</h4>
+                <ol>
+                    <li>Image → Adjustments → Hue/Saturation</li>
+                    <li>Check "Colorize"</li>
+                    <li>Adjust Hue (choose color)</li>
+                    <li>Adjust Saturation (intensity)</li>
+                    <li>Adjust Lightness if needed</li>
+                </ol>
+                
+                <h4>Method 2: Layer Blend Modes:</h4>
+                <ol>
+                    <li>Create new layer above B&W image</li>
+                    <li>Paint with color using Brush Tool</li>
+                    <li>Change layer blend mode to:
+                        <ul>
+                            <li><strong>Color:</strong> Most natural</li>
+                            <li><strong>Overlay:</strong> More vibrant</li>
+                            <li><strong>Soft Light:</strong> Subtle</li>
+                        </ul>
+                    </li>
+                    <li>Adjust layer opacity</li>
+                </ol>
+                
+                <h4>Method 3: Gradient Maps:</h4>
+                <ol>
+                    <li>Layer → New Adjustment Layer → Gradient Map</li>
+                    <li>Choose gradient (dark color to light color)</li>
+                    <li>Adjust opacity and blend mode</li>
+                    <li>Great for duotone effects</li>
+                </ol>
+                
+                <h4>Method 4: Solid Color Fill:</h4>
+                <ol>
+                    <li>Layer → New Fill Layer → Solid Color</li>
+                    <li>Choose color</li>
+                    <li>Change blend mode to Color or Overlay</li>
+                    <li>Adjust opacity (20-40%)</li>
+                </ol>
+                
+                <h3>Canvas Size</h3>
+                
+                <h4>Changing Canvas:</h4>
+                <ul>
+                    <li>Image → Canvas Size (<span class="shortcut-box">Cmd/Ctrl + Alt/Option + C</span>)</li>
+                    <li>Set new Width and Height</li>
+                    <li>Choose Anchor point (where to extend from)</li>
+                    <li>Choose Canvas extension color</li>
+                    <li>Click OK</li>
+                </ul>
+                
+                <div class="note">
+                    Canvas Size adds/removes space around image. Image Size (Cmd/Ctrl + Alt/Option + I) scales the actual image!
+                </div>
+                
+                <h4>Canvas vs Image Size:</h4>
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Canvas Size</th>
+                        <th>Image Size</th>
+                    </tr>
+                    <tr>
+                        <td>What it does</td>
+                        <td>Adds/crops workspace</td>
+                        <td>Scales entire image</td>
+                    </tr>
+                    <tr>
+                        <td>Image quality</td>
+                        <td>No quality loss</td>
+                        <td>Can lose quality if upscaling</td>
+                    </tr>
+                    <tr>
+                        <td>Use for</td>
+                        <td>Adding borders, extending background</td>
+                        <td>Resizing for web, print</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Week 3 -->
+            <div class="section" id="week3">
+                <h2>Week 3: Retouching & Masking</h2>
+                
+                <h3>Image Retouching Tools</h3>
+                
+                <h4>1. Spot Healing Brush (J):</h4>
+                <ul>
+                    <li>Best for: Small blemishes, spots, dust</li>
+                    <li>How: Click or paint over imperfection</li>
+                    <li>Automatically blends with surrounding area</li>
+                    <li>Content-Aware mode: Best results</li>
+                    <li>Adjust brush size with [ and ]</li>
+                </ul>
+                
+                <h4>2. Healing Brush (J):</h4>
+                <ul>
+                    <li>Best for: Larger imperfections, wrinkles</li>
+                    <li>How: Alt/Option + click to set source, then paint over</li>
+                    <li>Matches texture but preserves lighting</li>
+                    <li>Sample: Current Layer or All Layers</li>
+                </ul>
+                
+                <h4>3. Patch Tool (J):</h4>
+                <ul>
+                    <li>Best for: Large areas, smooth skin</li>
+                    <li>How: Draw around area, drag to clean source</li>
+                    <li>Content-Aware mode for best results</li>
+                    <li>Structure: 1-7 (how closely to follow source)</li>
+                </ul>
+                
+                <h4>4. Clone Stamp (S):</h4>
+                <ul>
+                    <li>Best for: Precise copying, removing objects</li>
+                    <li>How: Alt/Option + click source, paint to destination</li>
+                    <li>Copies exactly (no blending)</li>
+                    <li>Aligned: Maintains relationship</li>
+                    <li>Opacity: Lower for subtle blending</li>
+                </ul>
+                
+                <h4>5. Content-Aware Move:</h4>
+                <ul>
+                    <li>Best for: Moving/extending objects</li>
+                    <li>Select object with lasso</li>
+                    <li>Drag to new position</li>
+                    <li>Photoshop fills original area</li>
+                </ul>
+                
+                <div class="example">
+                    Removing a person from photo: Use Lasso to select → Edit → Fill → Content-Aware
+                </div>
+                
+                <h3>Portrait Retouching Workflow</h3>
+                
+                <h4>Step 1: Blemish Removal:</h4>
+                <ul>
+                    <li>Duplicate layer (Cmd/Ctrl + J)</li>
+                    <li>Use Spot Healing Brush on obvious spots</li>
+                    <li>Keep brush slightly larger than blemish</li>
+                    <li>Don't overdo - keep skin texture!</li>
+                </ul>
+                
+                <h4>Step 2: Skin Smoothing:</h4>
+                <ol>
+                    <li>Duplicate layer again</li>
+                    <li>Filter → Blur → Gaussian Blur (3-10px)</li>
+                    <li>Add Layer Mask (click mask icon)</li>
+                    <li>Fill mask with black (Edit → Fill → Black)</li>
+                    <li>Paint with white brush on mask over skin only</li>
+                    <li>Reduce layer opacity to 40-60%</li>
+                </ol>
+                
+                <h4>Step 3: Eyes Enhancement:</h4>
+                <ul>
+                    <li>Select eyes with Elliptical Marquee</li>
+                    <li>Image → Adjustments → Levels</li>
+                    <li>Brighten midtones slightly</li>
+                    <li>Use Sharpen tool gently on eyes</li>
+                    <li>Dodge Tool to brighten catchlights</li>
+                </ul>
+                
+                <h4>Step 4: Teeth Whitening:</h4>
+                <ol>
+                    <li>Select teeth with Lasso</li>
+                    <li>Image → Adjustments → Hue/Saturation</li>
+                    <li>Choose "Yellows" from dropdown</li>
+                    <li>Reduce Saturation (-20 to -40)</li>
+                    <li>Increase Lightness slightly (+5 to +10)</li>
+                </ol>
+                
+                <div class="note">
+                    Always work non-destructively! Use adjustment layers and duplicate layers so you can always go back
+                </div>
+                
+                <h3>Clean Plate Technique (VFX)</h3>
+                
+                <div class="definition">
+                    <strong>Clean Plate:</strong> Removing unwanted objects from scenes by reconstructing the background, commonly used in movies and VFX.
+                </div>
+                
+                <h4>Method 1: Clone Stamp:</h4>
+                <ol>
+                    <li>Analyze the scene and background pattern</li>
+                    <li>Create new layer for cloning</li>
+                    <li>Select Clone Stamp Tool</li>
+                    <li>Sample: "Current & Below" in options</li>
+                    <li>Alt/Option + click clean area as source</li>
+                    <li>Paint over unwanted object</li>
+                    <li>Work in small sections</li>
+                    <li>Vary source points to avoid repetition</li>
+                </ol>
+                
+                <h4>Method 2: Content-Aware Fill:</h4>
+                <ol>
+                    <li>Select object to remove with Lasso</li>
+                    <li>Expand selection (Select → Modify → Expand: 5-10px)</li>
+                    <li>Edit → Fill → Content-Aware</li>
+                    <li>Click OK</li>
+                    <li>Touch up with Clone Stamp if needed</li>
+                </ol>
+                
+                <h4>Method 3: Patch Tool:</h4>
+                <ol>
+                    <li>Select Patch Tool</li>
+                    <li>Draw around object to remove</li>
+                    <li>Drag selection to clean area</li>
+                    <li>Release to blend</li>
+                    <li>Adjust Structure and Color values</li>
+                </ol>
+                
+                <div class="tip">
+                    For movie scenes with camera movement, you may need multiple clean plates from different frames!
+                </div>
+                
+                <h3>Filters</h3>
+                
+                <h4>Blur Filters:</h4>
+                <ul>
+                    <li><strong>Gaussian Blur:</strong> Overall soft blur</li>
+                    <li><strong>Motion Blur:</strong> Directional blur (speed effect)</li>
+                    <li><strong>Radial Blur:</strong> Zoom or spin blur</li>
+                    <li><strong>Lens Blur:</strong> Simulates depth of field</li>
+                    <li><strong>Field Blur:</strong> Variable blur across image</li>
+                </ul>
+                
+                <h4>Sharpen Filters:</h4>
+                <ul>
+                    <li><strong>Sharpen/Sharpen More:</strong> Basic sharpening</li>
+                    <li><strong>Unsharp Mask:</strong> Professional sharpening
+                        <ul>
+                            <li>Amount: 50-150%</li>
+                            <li>Radius: 1-2px</li>
+                            <li>Threshold: 0-10</li>
+                        </ul>
+                    </li>
+                    <li><strong>Smart Sharpen:</strong> Advanced sharpening with noise reduction</li>
+                </ul>
+                
+                <h4>Distort Filters:</h4>
+                <ul>
+                    <li><strong>Liquify:</strong> Push, pull, twist pixels (great for body retouching)</li>
+                    <li><strong>Pinch:</strong> Squeeze inward</li>
+                    <li><strong>Spherize:</strong> Bulge outward</li>
+                    <li><strong>Twirl:</strong> Spiral effect</li>
+                    <li><strong>Wave/Ripple:</strong> Water effects</li>
+                </ul>
+                
+                <h4>Artistic Filters:</h4>
+                <ul>
+                    <li><strong>Oil Paint:</strong> Painting effect</li>
+                    <li><strong>Poster Edges:</strong> Posterize image</li>
+                    <li><strong>Cutout:</strong> Paper cutout effect</li>
+                    <li><strong>Watercolor:</strong> Watercolor painting</li>
+                </ul>
+                
+                <h4>Stylize Filters:</h4>
+                <ul>
+                    <li><strong>Emboss:</strong> 3D raised effect</li>
+                    <li><strong>Find Edges:</strong> Outline edges</li>
+                    <li><strong>Glowing Edges:</strong> Neon edge effect</li>
+                    <li><strong>Wind:</strong> Motion lines</li>
+                </ul>
+                
+                <div class="key-point">
+                    Always convert layer to Smart Object first (Right-click → Convert to Smart Object) to apply filters non-destructively!
+                </div>
+                
+                <h3>Types of Masking</h3>
+                
+                <h4>1. Layer Mask:</h4>
+                <ul>
+                    <li>Non-destructive hiding/showing</li>
+                    <li>Click mask icon at bottom of Layers panel</li>
+                    <li><strong>White:</strong> Reveals</li>
+                    <li><strong>Black:</strong> Hides</li>
+                    <li><strong>Gray:</strong> Partial transparency</li>
+                    <li>Paint on mask with Brush Tool</li>
+                    <li>Press X to swap foreground/background colors</li>
+                </ul>
+                
+                <h4>2. Clipping Mask:</h4>
+                <ul>
+                    <li>Uses shape of layer below as mask</li>
+                    <li>Right-click layer → Create Clipping Mask</li>
+                    <li>Or Alt/Option + click between layers</li>
+                    <li>Great for: Textures on text, images in shapes</li>
+                </ul>
+                
+                <div class="example">
+                    Image inside text: Create text layer → Place image above → Create Clipping Mask
+                </div>
+                
+                <h4>3. Vector Mask:</h4>
+                <ul>
+                    <li>Uses paths instead of pixels</li>
+                    <li>Layer → Vector Mask → Current Path</li>
+                    <li>Infinitely scalable</li>
+                    <li>Sharp, precise edges</li>
+                    <li>Edit with Pen Tool</li>
+                </ul>
+                
+                <h4>4. Alpha Channel Mask:</h4>
+                <ul>
+                    <li>Saved selections in Channels panel</li>
+                    <li>Make selection → Select → Save Selection</li>
+                    <li>Load later: Select → Load Selection</li>
+                    <li>Can be edited in Channels panel</li>
+                </ul>
+                
+                <h4>5. Quick Mask Mode (Q):</h4>
+                <ul>
+                    <li>Paint selection with brush</li>
+                    <li>Press Q to enter Quick Mask</li>
+                    <li>Paint with black to add to mask (red overlay)</li>
+                    <li>Paint with white to remove from mask</li>
+                    <li>Press Q again to convert to selection</li>
+                </ul>
+                
+                <h4>Mask Operations:</h4>
+                <ul>
+                    <li><strong>View Mask:</strong> Alt/Option + click mask thumbnail</li>
+                    <li><strong>Disable/Enable:</strong> Shift + click mask</li>
+                    <li><strong>Delete:</strong> Drag mask to trash (keep or apply first)</li>
+                    <li><strong>Density:</strong> Adjust mask strength in Properties panel</li>
+                    <li><strong>Feather:</strong> Soften mask edges</li>
+                    <li><strong>Refine:</strong> Select mask → Select and Mask</li>
+                </ul>
+                
+                <div class="tip">
+                    Use soft brushes for organic masking (hair, clouds) and hard brushes for geometric masking (buildings, products)
+                </div>
+            </div>
+
+            <!-- Week 4 -->
+            <div class="section" id="week4">
+                <h2>Week 4: Advanced Techniques</h2>
+                
+                <h3>Color Correction</h3>
+                
+                <h4>Understanding Color Correction:</h4>
+                <ul>
+                    <li><strong>Color Correction:</strong> Fixing color problems (white balance, tint)</li>
+                    <li><strong>Color Grading:</strong> Creative color styling (mood, atmosphere)</li>
+                </ul>
+                
+                <h4>1. Levels (Cmd/Ctrl + L):</h4>
+                <ul>
+                    <li><strong>Input Sliders:</strong>
+                        <ul>
+                            <li>Left (Black): Sets darkest point</li>
+                            <li>Middle (Gray): Adjusts midtones</li>
+                            <li>Right (White): Sets brightest point</li>
+                        </ul>
+                    </li>
+                    <li><strong>Output Sliders:</strong> Reduce contrast</li>
+                    <li><strong>Eyedroppers:</strong>
+                        <ul>
+                            <li>Black: Click darkest point in image</li>
+                            <li>Gray: Click neutral gray for white balance</li>
+                            <li>White: Click brightest point</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <h4>2. Curves (Cmd/Ctrl + M):</h4>
+                <ul>
+                    <li>Most powerful color correction tool</li>
+                    <li>Click on curve to add points</li>
+                    <li>Drag points up to lighten, down to darken</li>
+                    <li>S-curve for contrast (brighten highlights, darken shadows)</li>
+                    <li>Work on individual channels (Red, Green, Blue)</li>
+                    <li>Use On-Image tool to adjust specific tones</li>
+                </ul>
+                
+                <h4>3. Hue/Saturation (Cmd/Ctrl + U):</h4>
+                <ul>
+                    <li><strong>Hue:</strong> Shift colors</li>
+                    <li><strong>Saturation:</strong> Intensity (-100 = grayscale, +100 = extreme)</li>
+                    <li><strong>Lightness:</strong> Brightness (use sparingly)</li>
+                    <li>Choose specific color range to adjust</li>
+                    <li>Colorize: Convert to single hue</li>
+                </ul>
+                
+                <h4>4. Color Balance (Cmd/Ctrl + B):</h4>
+                <ul>
+                    <li>Adjust color in Shadows, Midtones, Highlights separately</li>
+                    <li>Cyan ↔ Red</li>
+                    <li>Magenta ↔ Green</li>
+                    <li>Yellow ↔ Blue</li>
+                    <li>Good for correcting color casts</li>
+                    <li>Check "Preserve Luminosity" to maintain brightness</li>
+                </ul>
+                
+                <h4>5. Vibrance:</h4>
+                <ul>
+                    <li><strong>Vibrance:</strong> Smart saturation (protects skin tones)</li>
+                    <li><strong>Saturation:</strong> Universal intensity boost</li>
+                    <li>Vibrance is safer for portraits</li>
+                </ul>
+                
+                <h4>6. Photo Filter:</h4>
+                <ul>
+                    <li>Simulates camera lens filters</li>
+                    <li>Warming Filter (85): Add warmth</li>
+                    <li>Cooling Filter (80): Add coolness</li>
+                    <li>Adjust Density (strength)</li>
+                    <li>Preserve Luminosity</li>
+                </ul>
+                
+                <h4>7. Match Color:</h4>
+                <ul>
+                    <li>Image → Adjustments → Match Color</li>
+                    <li>Match colors from another image</li>
+                    <li>Great for consistency across photos</li>
+                    <li>Adjust Luminance, Color Intensity, Fade</li>
+                </ul>
+                
+                <div class="example">
+                    Correct yellow indoor lighting: Use Photo Filter → Cooling Filter (80) at 25% density
+                </div>
+                
+                <h3>Working with 3D in Photoshop</h3>
+                
+                <h4>Creating 3D Objects:</h4>
+                <ul>
+                    <li><strong>From Text:</strong> 3D → New 3D Extrusion from Selected Layer</li>
+                    <li><strong>From Shape:</strong> Any vector shape can be extruded</li>
+                    <li><strong>From Path:</strong> Create depth from custom paths</li>
+                    <li><strong>Primitives:</strong> Sphere, Cube, Cylinder, Cone, Pyramid</li>
+                </ul>
+                
+                <h4>3D Workspace:</h4>
+                <ul>
+                    <li><strong>Properties Panel:</strong> Adjust extrusion depth, bevel, inflate</li>
+                    <li><strong>3D Panel:</strong> All 3D objects and lights</li>
+                    <li><strong>Move Tool:</strong> 3D controls appear when 3D layer selected</li>
+                </ul>
+                
+                <h4>3D Controls:</h4>
+                <ul>
+                    <li><strong>Rotate:</strong> Spin object</li>
+                    <li><strong>Roll:</strong> Tilt on axis</li>
+                    <li><strong>Pan:</strong> Move left/right, up/down</li>
+                    <li><strong>Slide:</strong> Move closer/farther</li>
+                    <li><strong>Scale:</strong> Resize object</li>
+                </ul>
+                
+                <h4>Materials and Textures:</h4>
+                <ul>
+                    <li>Click material in 3D panel</li>
+                    <li><strong>Diffuse:</strong> Base color/texture</li>
+                    <li><strong>Specular:</strong> Shininess</li>
+                    <li><strong>Illumination:</strong> Glow</li>
+                    <li><strong>Bump:</strong> Surface texture detail</li>
+                    <li><strong>Opacity:</strong> Transparency</li>
+                    <li><strong>Reflection:</strong> Mirror-like properties</li>
+                </ul>
+                
+                <h4>Lighting:</h4>
+                <ul>
+                    <li><strong>Infinite Light:</strong> Directional (like sun)</li>
+                    <li><strong>Spot Light:</strong> Cone of light</li>
+                    <li><strong>Point Light:</strong> Light bulb effect</li>
+                    <li>Adjust Intensity, Color, Shadows</li>
+                </ul>
+                
+                <h4>Rendering:</h4>
+                <ul>
+                    <li>3D → Render 3D Layer</li>
+                    <li>Can take several minutes</li>
+                    <li>Press Esc to stop</li>
+                    <li>Higher quality = longer render time</li>
+                </ul>
+                
+                <div class="note">
+                    3D features require adequate GPU. Check Edit → Preferences → Performance to enable GPU acceleration
+                </div>
+                
+                <h3>Animation with Timeline</h3>
+                
+                <h4>Opening Timeline:</h4>
+                <ul>
+                    <li>Window → Timeline</li>
+                    <li>Click "Create Video Timeline"</li>
+                    <li>All layers appear as tracks</li>
+                </ul>
+                
+                <h4>Frame Animation:</h4>
+                <ul>
+                    <li>Switch to "Create Frame Animation"</li>
+                    <li>Each frame is a snapshot</li>
+                    <li>Duplicate frames to add more</li>
+                    <li>Toggle layer visibility for changes</li>
+                    <li>Set frame delay (0.1s, 0.5s, etc.)</li>
+                    <li>Loop options: Once, Forever, Custom</li>
+                </ul>
+                
+                <h4>Video Timeline:</h4>
+                <ul>
+                    <li>Click stopwatch icon to enable keyframes</li>
+                    <li>Move playhead to new time</li>
+                    <li>Change property (position, opacity, style)</li>
+                    <li>Keyframe automatically created</li>
+                    <li>Photoshop interpolates between keyframes</li>
+                </ul>
+                
+                <h4>Animatable Properties:</h4>
+                <ul>
+                    <li><strong>Position:</strong> Move across canvas</li>
+                    <li><strong>Opacity:</strong> Fade in/out</li>
+                    <li><strong>Style:</strong> Layer effects</li>
+                    <li><strong>Transform:</strong> Scale, rotate</li>
+                    <li><strong>Text Warp:</strong> Animated text distortion</li>
+                </ul>
+                
+                <h4>Creating Simple Animation:</h4>
+                <ol>
+                    <li>Create text or shape layer</li>
+                    <li>Open Timeline</li>
+                    <li>Click stopwatch on Position</li>
+                    <li>Move playhead to 2 seconds</li>
+                    <li>Move layer to new position</li>
+                    <li>Press Space to preview</li>
+                    <li>File → Export → Render Video or Save for Web (GIF)</li>
+                </ol>
+                
+                <h4>Export Options:</h4>
+                <ul>
+                    <li><strong>Video:</strong> MP4, MOV (File → Export → Render Video)</li>
+                    <li><strong>GIF:</strong> File → Export → Save for Web (Legacy)</li>
+                    <li>Set frame rate (24fps standard)</li>
+                    <li>Choose quality settings</li>
+                </ul>
+                
+                <div class="example">
+                    Create loading spinner: Make circle shape → Rotate it in 1 second → Loop forever → Export as GIF
+                </div>
+                
+                <h3>Image Manipulation Techniques</h3>
+                
+                <h4>Part 1: Photo Compositing</h4>
+                <ol>
+                    <li><strong>Plan Your Composition:</strong>
+                        <ul>
+                            <li>Sketch or reference other work</li>
+                            <li>Consider lighting direction</li>
+                            <li>Match perspective</li>
+                            <li>Gather all source images</li>
+                        </ul>
+                    </li>
+                    <li><strong>Cut Out Subjects:</strong>
+                        <ul>
+                            <li>Use Pen Tool for precision</li>
+                            <li>Or Quick Selection + Refine Edge</li>
+                            <li>Save as layer mask or alpha channel</li>
+                        </ul>
+                    </li>
+                    <li><strong>Place and Position:</strong>
+                        <ul>
+                            <li>Drag layers into main document</li>
+                            <li>Transform to fit (Cmd/Ctrl + T)</li>
+                            <li>Arrange layer order</li>
+                        </ul>
+                    </li>
+                    <li><strong>Match Lighting:</strong>
+                        <ul>
+                            <li>Analyze light direction in background</li>
+                            <li>Add shadows with black brush at low opacity</li>
+                            <li>Add highlights with white brush or Dodge Tool</li>
+                            <li>Use Curves to match tonal range</li>
+                        </ul>
+                    </li>
+                    <li><strong>Match Colors:</strong>
+                        <ul>
+                            <li>Use Color Balance adjustment</li>
+                            <li>Or Hue/Saturation to shift colors</li>
+                            <li>Match overall color temperature</li>
+                        </ul>
+                    </li>
+                    <li><strong>Blend Edges:</strong>
+                        <ul>
+                            <li>Feather layer masks slightly</li>
+                            <li>Paint on mask with soft brush</li>
+                            <li>Add subtle Gaussian Blur if needed</li>
+                        </ul>
+                    </li>
+                    <li><strong>Add Atmosphere:</strong>
+                        <ul>
+                            <li>Create new layer</li>
+                            <li>Fill with fog/haze color</li>
+                            <li>Set to Soft Light or Screen, 10-20% opacity</li>
+                            <li>Erase from foreground objects</li>
+                        </ul>
+                    </li>
+                    <li><strong>Unify with Final Adjustments:</strong>
+                        <ul>
+                            <li>Add overall color grade (Photo Filter)</li>
+                            <li>Slight vignette (Lens Correction)</li>
+                            <li>Final sharpening</li>
+                        </ul>
+                    </li>
+                </ol>
+                
+                <h4>Part 2: Surreal Manipulation</h4>
+                <ul>
+                    <li><strong>Double Exposure:</strong> Blend portrait with landscape using masks</li>
+                    <li><strong>Dispersion Effect:</strong> Fragment subject into particles</li>
+                    <li><strong>Levitation:</strong> Remove supports, add shadows</li>
+                    <li><strong>Miniature Tilt-Shift:</strong> Use Lens Blur with gradient</li>
+                    <li><strong>Replace Sky:</strong> Select → Sky → Replace Sky</li>
+                </ul>
+                
+                <h4>Advanced Blending Modes:</h4>
+                <table>
+                    <tr>
+                        <th>Mode</th>
+                        <th>Effect</th>
+                        <th>Use Case</th>
+                    </tr>
+                    <tr>
+                        <td>Multiply</td>
+                        <td>Darkens</td>
+                        <td>Shadows, dark textures</td>
+                    </tr>
+                    <tr>
+                        <td>Screen</td>
+                        <td>Lightens</td>
+                        <td>Light effects, glows</td>
+                    </tr>
+                    <tr>
+                        <td>Overlay</td>
+                        <td>Contrast boost</td>
+                        <td>Textures, color grading</td>
+                    </tr>
+                    <tr>
+                        <td>Soft Light</td>
+                        <td>Subtle lighting</td>
+                        <td>Gentle color adjustments</td>
+                    </tr>
+                    <tr>
+                        <td>Hard Light</td>
+                        <td>Strong lighting</td>
+                        <td>Dramatic effects</td>
+                    </tr>
+                    <tr>
+                        <td>Color</td>
+                        <td>Changes hue only</td>
+                        <td>Colorizing, tinting</td>
+                    </tr>
+                    <tr>
+                        <td>Luminosity</td>
+                        <td>Changes brightness only</td>
+                        <td>Dodging/burning</td>
+                    </tr>
+                </table>
+                
+                <div class="tip">
+                    Study real-world lighting and physics! The more realistic your shadows and reflections, the more believable your composite
+                </div>
+                
+                <h3>Special Effects Techniques</h3>
+                
+                <h4>1. Text Effects:</h4>
+                <ul>
+                    <li><strong>Gold Text:</strong> Gradient overlay (gold colors) + Bevel & Emboss</li>
+                    <li><strong>Chrome:</strong> Black/white gradient + Curves adjustment</li>
+                    <li><strong>Neon:</strong> Outer glow + Inner glow + bright colors</li>
+                    <li><strong>Fire:</strong> Warp text + red/orange/yellow gradient + Outer Glow</li>
+                    <li><strong>Glass:</strong> Low opacity + Inner Shadow + Bevel</li>
+                </ul>
+                
+                <h4>2. Light Effects:</h4>
+                <ul>
+                    <li><strong>Lens Flare:</strong> Filter → Render → Lens Flare (on gray layer in Screen mode)</li>
+                    <li><strong>Light Rays:</strong> Radial Blur (Zoom) on light source</li>
+                    <li><strong>Bokeh:</strong> Lens Blur with custom bokeh shape</li>
+                    <li><strong>Glow:</strong> Duplicate layer + Gaussian Blur + Screen mode</li>
+                </ul>
+                
+                <h4>3. Texture Application:</h4>
+                <ol>
+                    <li>Place texture above subject layer</li>
+                    <li>Change blend mode (Overlay, Soft Light, Multiply)</li>
+                    <li>Adjust opacity (20-40%)</li>
+                    <li>Create clipping mask if needed</li>
+                    <li>Mask out areas that shouldn't have texture</li>
+                </ol>
+                
+                <h4>4. Rain Effect:</h4>
+                <ol>
+                    <li>Create new layer, fill with black</li>
+                    <li>Filter → Noise → Add Noise (Amount: 25%, Gaussian)</li>
+                    <li>Filter → Blur → Motion Blur (Angle: 65-75°, Distance: 20-30px)</li>
+                    <li>Image → Adjustments → Levels (increase contrast)</li>
+                    <li>Change blend mode to Screen</li>
+                    <li>Duplicate and vary for depth</li>
+                </ol>
+                
+                <h4>5. Vintage Photo Effect:</h4>
+                <ol>
+                    <li>Duplicate layer</li>
+                    <li>Desaturate slightly (Hue/Saturation: -30)</li>
+                    <li>Add Photo Filter (Sepia or Warming Filter)</li>
+                    <li>Add noise (Filter → Noise → Add Noise: 3-5%)</li>
+                    <li>Reduce contrast slightly with Curves</li>
+                    <li>Add vignette (darkened edges)</li>
+                    <li>Optional: Add scratches/dust</li>
+                </ol>
+            </div>
+
+            <!-- Shortcuts Section -->
+            <div class="section" id="shortcuts">
+                <h2>Essential Photoshop Shortcuts</h2>
+                
+                <h3>Navigation</h3>
+                <table>
+                    <tr>
+                        <th>Action</th>
+                        <th>Windows</th>
+                        <th>Mac</th>
+                    </tr>
+                    <tr>
+                        <td>Zoom In</td>
+                        <td>Ctrl + +</td>
+                        <td>Cmd + +</td>
+                    </tr>
+                    <tr>
+                        <td>Zoom Out</td>
+                        <td>Ctrl + -</td>
+                        <td>Cmd + -</td>
+                    </tr>
+                    <tr>
+                        <td>Fit to Screen</td>
+                        <td>Ctrl + 0</td>
+                        <td>Cmd + 0</td>
+                    </tr>
+                    <tr>
+                        <td>100% View</td>
+                        <td>Ctrl + 1</td>
+                        <td>Cmd + 1</td>
+                    </tr>
+                    <tr>
+                        <td>Hand Tool (Pan)</td>
+                        <td>Hold Space</td>
+                        <td>Hold Space</td>
+                    </tr>
+                    <tr>
+                        <td>Zoom Tool</td>
+                        <td>Hold Space + Ctrl</td>
+                        <td>Hold Space + Cmd</td>
+                    </tr>
+                </table>
+                
+                <h3>File Operations</h3>
+                <table>
+                    <tr>
+                        <th>Action</th>
+                        <th>Windows</th>
+                        <th>Mac</th>
+                    </tr>
+                    <tr>
+                        <td>New Document</td>
+                        <td>Ctrl + N</td>
+                        <td>Cmd + N</td>
+                    </tr>
+                    <tr>
+                        <td>Open</td>
+                        <td>Ctrl + O</td>
+                        <td>Cmd + O</td>
+                    </tr>
+                    <tr>
+                        <td>Save</td>
+                        <td>Ctrl + S</td>
+                        <td>Cmd + S</td>
+                    </tr>
+                    <tr>
+                        <td>Save As</td>
+                        <td>Ctrl + Shift + S</td>
+                        <td>Cmd + Shift + S</td>
+                    </tr>
+                    <tr>
+                        <td>Export As</td>
+                        <td>Ctrl + Alt + Shift + W</td>
+                        <td>Cmd + Option + Shift + W</td>
+                    </tr>
+                    <tr>
+                        <td>Close</td>
+                        <td>Ctrl + W</td>
+                        <td>Cmd + W</td>
+                    </tr>
+                </table>
+                
+                <h3>Layers</h3>
+                <table>
+                    <tr>
+                        <th>Action</th>
+                        <th>Windows</th>
+                        <th>Mac</th>
+                    </tr>
+                    <tr>
+                        <td>New Layer</td>
+                        <td>Ctrl + Shift + N</td>
+                        <td>Cmd + Shift + N</td>
+                    </tr>
+                    <tr>
+                        <td>Duplicate Layer</td>
+                        <td>Ctrl + J</td>
+                        <td>Cmd + J</td>
+                    </tr>
+                    <tr>
+                        <td>Group Layers</td>
+                        <td>Ctrl + G</td>
+                        <td>Cmd + G</td>
+                    </tr>
+                    <tr>
+                        <td>Ungroup</td>
+                        <td>Ctrl + Shift + G</td>
+                        <td>Cmd + Shift + G</td>
+                    </tr>
+                    <tr>
+                        <td>Merge Down</td>
+                        <td>Ctrl + E</td>
+                        <td>Cmd + E</td>
+                    </tr>
+                    <tr>
+                        <td>Merge Visible</td>
+                        <td>Ctrl + Shift + E</td>
+                        <td>Cmd + Shift + E</td>
+                    </tr>
+                    <tr>
+                        <td>Bring Forward</td>
+                        <td>Ctrl + ]</td>
+                        <td>Cmd + ]</td>
+                    </tr>
+                    <tr>
+                        <td>Send Backward</td>
+                        <td>Ctrl + [</td>
+                        <td>Cmd + [</td>
+                    </tr>
+                </table>
+                
+                <h3>Selection & Editing</h3>
+                <table>
+                    <tr>
+                        <th>Action</th>
+                        <th>Windows</th>
+                        <th>Mac</th>
+                    </tr>
+                    <tr>
+                        <td>Select All</td>
+                        <td>Ctrl + A</td>
+                        <td>Cmd + A</td>
+                    </tr>
+                    <tr>
+                        <td>Deselect</td>
+                        <td>Ctrl + D</td>
+                        <td>Cmd + D</td>
+                    </tr>
+                    <tr>
+                        <td>Reselect</td>
+                        <td>Ctrl + Shift + D</td>
+                        <td>Cmd + Shift + D</td>
+                    </tr>
+                    <tr>
+                        <td>Inverse Selection</td>
+                        <td>Ctrl + Shift + I</td>
+                        <td>Cmd + Shift + I</td>
+                    </tr>
+                    <tr>
+                        <td>Free Transform</td>
+                        <td>Ctrl + T</td>
+                        <td>Cmd + T</td>
+                    </tr>
+                    <tr>
+                        <td>Fill</td>
+                        <td>Shift + F5</td>
+                        <td>Shift + F5</td>
+                    </tr>
+                    <tr>
+                        <td>Content-Aware Fill</td>
+                        <td>Shift + Backspace</td>
+                        <td>Shift + Delete</td>
+                    </tr>
+                </table>
+                
+                <h3>Tools (Press Key)</h3>
+                <table>
+                    <tr>
+                        <th>Tool</th>
+                        <th>Shortcut</th>
+                    </tr>
+                    <tr>
+                        <td>Move Tool</td>
+                        <td>V</td>
+                    </tr>
+                    <tr>
+                        <td>Marquee Tools</td>
+                        <td>M</td>
+                    </tr>
+                    <tr>
+                        <td>Lasso Tools</td>
+                        <td>L</td>
+                    </tr>
+                    <tr>
+                        <td>Magic Wand/Quick Selection</td>
+                        <td>W</td>
+                    </tr>
+                    <tr>
+                        <td>Crop Tool</td>
+                        <td>C</td>
+                    </tr>
+                    <tr>
+                        <td>Eyedropper</td>
+                        <td>I</td>
+                    </tr>
+                    <tr>
+                        <td>Healing Brush Tools</td>
+                        <td>J</td>
+                    </tr>
+                    <tr>
+                        <td>Brush Tool</td>
+                        <td>B</td>
+                    </tr>
+                    <tr>
+                        <td>Clone Stamp</td>
+                        <td>S</td>
+                    </tr>
+                    <tr>
+                        <td>Eraser</td>
+                        <td>E</td>
+                    </tr>
+                    <tr>
+                        <td>Gradient Tool</td>
+                        <td>G</td>
+                    </tr>
+                    <tr>
+                        <td>Dodge/Burn/Sponge</td>
+                        <td>O</td>
+                    </tr>
+                    <tr>
+                        <td>Pen Tool</td>
+                        <td>P</td>
+                    </tr>
+                    <tr>
+                        <td>Type Tool</td>
+                        <td>T</td>
+                    </tr>
+                    <tr>
+                        <td>Shape Tools</td>
+                        <td>U</td>
+                    </tr>
+                    <tr>
+                        <td>Hand Tool</td>
+                        <td>H</td>
+                    </tr>
+                    <tr>
+                        <td>Zoom Tool</td>
+                        <td>Z</td>
+                    </tr>
+                </table>
+                
+                <h3>Adjustments</h3>
+                <table>
+                    <tr>
+                        <th>Action</th>
+                        <th>Windows</th>
+                        <th>Mac</th>
+                    </tr>
+                    <tr>
+                        <td>Levels</td>
+                        <td>Ctrl + L</td>
+                        <td>Cmd + L</td>
+                    </tr>
+                    <tr>
+                        <td>Curves</td>
+                        <td>Ctrl + M</td>
+                        <td>Cmd + M</td>
+                    </tr>
+                    <tr>
+                        <td>Hue/Saturation</td>
+                        <td>Ctrl + U</td>
+                        <td>Cmd + U</td>
+                    </tr>
+                    <tr>
+                        <td>Color Balance</td>
+                        <td>Ctrl + B</td>
+                        <td>Cmd + B</td>
+                    </tr>
+                    <tr>
+                        <td>Desaturate</td>
+                        <td>Ctrl + Shift + U</td>
+                        <td>Cmd + Shift + U</td>
+                    </tr>
+                    <tr>
+                        <td>Invert</td>
+                        <td>Ctrl + I</td>
+                        <td>Cmd + I</td>
+                    </tr>
+                </table>
+                
+                <h3>Brush Controls</h3>
+                <table>
+                    <tr>
+                        <th>Action</th>
+                        <th>Shortcut</th>
+                    </tr>
+                    <tr>
+                        <td>Decrease Brush Size</td>
+                        <td>[</td>
+                    </tr>
+                    <tr>
+                        <td>Increase Brush Size</td>
+                        <td>]</td>
+                    </tr>
+                    <tr>
+                        <td>Decrease Hardness</td>
+                        <td>{</td>
+                    </tr>
+                    <tr>
+                        <td>Increase Hardness</td>
+                        <td>}</td>
+                    </tr>
+                    <tr>
+                        <td>Opacity (10%, 20%, etc.)</td>
+                        <td>1, 2, 3...9, 0</td>
+                    </tr>
+                    <tr>
+                        <td>Swap Fore/Background Colors</td>
+                        <td>X</td>
+                    </tr>
+                    <tr>
+                        <td>Default Colors (Black/White)</td>
+                        <td>D</td>
+                    </tr>
+                </table>
+                
+                <h3>Miscellaneous</h3>
+                <table>
+                    <tr>
+                        <th>Action</th>
+                        <th>Windows</th>
+                        <th>Mac</th>
+                    </tr>
+                    <tr>
+                        <td>Undo</td>
+                        <td>Ctrl + Z</td>
+                        <td>Cmd + Z</td>
+                    </tr>
+                    <tr>
+                        <td>Step Backward</td>
+                        <td>Ctrl + Alt + Z</td>
+                        <td>Cmd + Option + Z</td>
+                    </tr>
+                    <tr>
+                        <td>Step Forward</td>
+                        <td>Ctrl + Shift + Z</td>
+                        <td>Cmd + Shift + Z</td>
+                    </tr>
+                    <tr>
+                        <td>Quick Mask Mode</td>
+                        <td>Q</td>
+                        <td>Q</td>
+                    </tr>
+                    <tr>
+                        <td>Full Screen Mode</td>
+                        <td>F</td>
+                        <td>F</td>
+                    </tr>
+                    <tr>
+                        <td>Hide/Show Panels</td>
+                        <td>Tab</td>
+                        <td>Tab</td>
+                    </tr>
+                </table>
+                
+                <div class="key-point">
+                    Master these shortcuts to work 10x faster! Print this page and keep it nearby while practicing
+                </div>
+            </div>
+
+            <!-- Practice Projects -->
+            <div class="section" id="projects">
+                <h2>Practice Projects</h2>
+                
+                <h3>Beginner Projects</h3>
+                
+                <h4>1. Social Media Graphics:</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Learn document setup, text, and basic design</li>
+                    <li><strong>Tasks:</strong>
+                        <ul>
+                            <li>Create Instagram post (1080x1080)</li>
+                            <li>Add background (solid color or gradient)</li>
+                            <li>Add text with good typography</li>
+                            <li>Add logo or watermark</li>
+                            <li>Export as PNG</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skills:</strong> Document setup, layers, text, colors, export</li>
+                </ul>
+                
+                <h4>2. Photo Restoration:</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Learn retouching tools</li>
+                    <li><strong>Tasks:</strong>
+                        <ul>
+                            <li>Find an old photo with scratches/damage</li>
+                            <li>Remove scratches with Clone Stamp</li>
+                            <li>Fix color with Color Balance</li>
+                            <li>Sharpen details</li>
+                            <li>Compare before/after</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skills:</strong> Clone Stamp, Healing Brush, color correction</li>
+                </ul>
+                
+                <h4>3. Logo Design:</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Learn shapes, text, and layer styles</li>
+                    <li><strong>Tasks:</strong>
+                        <ul>
+                            <li>Create simple geometric logo</li>
+                            <li>Use Shape Tools</li>
+                            <li>Add text</li>
+                            <li>Apply layer styles (gradient, shadow)</li>
+                            <li>Export as PNG with transparent background</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skills:</strong> Shapes, text, layer styles, transparency</li>
+                </ul>
+                
+                <h3>Intermediate Projects</h3>
+                
+                <h4>4. Product Mockup:</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Learn Smart Objects and transforms</li>
+                    <li><strong>Tasks:</strong>
+                        <ul>
+                            <li>Download mockup template (phone, t-shirt, mug)</li>
+                            <li>Double-click Smart Object</li>
+                            <li>Place your design</li>
+                            <li>Save and close</li>
+                            <li>Design automatically appears on mockup</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skills:</strong> Smart Objects, transforms, mockups</li>
+                </ul>
+                
+                <h4>5. Movie Poster:</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Learn compositing and effects</li>
+                    <li><strong>Tasks:</strong>
+                        <ul>
+                            <li>Create 24x36 inch poster at 150 PPI</li>
+                            <li>Composite multiple images</li>
+                            <li>Match lighting and colors</li>
+                            <li>Add dramatic text</li>
+                            <li>Apply cinematic color grade</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skills:</strong> Compositing, masking, color grading, typography</li>
+                </ul>
+                
+                <h4>6. Magazine Cover:</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Professional layout and typography</li>
+                    <li><strong>Tasks:</strong>
+                        <ul>
+                            <li>Use portrait photo</li>
+                            <li>Add magazine nameplate</li>
+                            <li>Create cover lines (headlines)</li>
+                            <li>Add barcode and date</li>
+                            <li>Professional typography hierarchy</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skills:</strong> Layout, typography, photo editing</li>
+                </ul>
+                
+                <h3>Advanced Projects</h3>
+                
+                <h4>7. Fantasy Photo Manipulation:</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Master advanced compositing</li>
+                    <li><strong>Tasks:</strong>
+                        <ul>
+                            <li>Create surreal scene (person flying, giant animals, etc.)</li>
+                            <li>Composite 5+ images</li>
+                            <li>Match all lighting</li>
+                            <li>Add shadows and reflections</li>
+                            <li>Add atmospheric effects</li>
+                            <li>Final color grade</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skills:</strong> Advanced masking, lighting, shadows, effects</li>
+                </ul>
+                
+                <h4>8. 3D Typography Poster:</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Learn 3D features</li>
+                    <li><strong>Tasks:</strong>
+                        <ul>
+                            <li>Create text layer</li>
+                            <li>Convert to 3D</li>
+                            <li>Adjust extrusion and bevel</li>
+                            <li>Add textures to 3D surfaces</li>
+                            <li>Set up lighting</li>
+                            <li>Render</li>
+                            <li>Add 2D elements</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skills:</strong> 3D, lighting, rendering, mixed media</li>
+                </ul>
+                
+                <h4>9. Animated GIF Banner:</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Learn animation</li>
+                    <li><strong>Tasks:</strong>
+                        <ul>
+                            <li>Create 728x90 web banner</li>
+                            <li>Animate text or logo entrance</li>
+                            <li>Add product image</li>
+                            <li>Animate call-to-action button</li>
+                            <li>Loop 3 times then stop</li>
+                            <li>Export as GIF under 200kb</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skills:</strong> Timeline, keyframes, optimization, export</li>
+                </ul>
+                
+                <h4>10. Professional Retouching Portfolio:</h4>
+                <ul>
+                    <li><strong>Goal:</strong> Master retouching workflow</li>
+                    <li><strong>Tasks:</strong>
+                        <ul>
+                            <li>Retouch 5 portraits professionally</li>
+                            <li>Frequency separation technique</li>
+                            <li>Dodge and burn for dimension</li>
+                            <li>Color grade consistently</li>
+                            <li>Create before/after comparisons</li>
+                        </ul>
+                    </li>
+                    <li><strong>Skills:</strong> Professional retouching, consistency, portfolio quality</li>
+                </ul>
+                
+                <div class="tool-section">
+                    <h3>Project Tips:</h3>
+                    <ul>
+                        <li>✅ Always save PSD with all layers</li>
+                        <li>✅ Use non-destructive techniques (adjustment layers, masks)</li>
+                        <li>✅ Name your layers clearly</li>
+                        <li>✅ Save multiple versions as you progress</li>
+                        <li>✅ Get feedback from others</li>
+                        <li>✅ Study professional work for inspiration</li>
+                        <li>✅ Practice daily, even for 20 minutes</li>
+                    </ul>
+                </div>
+                
+                <h3>Where to Find Practice Resources:</h3>
+                <ul>
+                    <li><strong>Free Stock Photos:</strong>
+                        <ul>
+                            <li>Unsplash.com</li>
+                            <li>Pexels.com</li>
+                            <li>Pixabay.com</li>
+                        </ul>
+                    </li>
+                    <li><strong>Mockups:</strong>
+                        <ul>
+                            <li>Freepik.com</li>
+                            <li>Mockup.world</li>
+                        </ul>
+                    </li>
+                    <li><strong>Textures:</strong>
+                        <ul>
+                            <li>TextureKing.com</li>
+                            <li>FreestockTextures.com</li>
+                        </ul>
+                    </li>
+                    <li><strong>Tutorials:</strong>
+                        <ul>
+                            <li>Adobe's official tutorials</li>
+                            <li>YouTube channels (PHLEARN, Piximperfect)</li>
+                            <li>Skillshare, Udemy courses</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Footer -->
+            <div style="background: #f8f9fa; padding: 30px; text-align: center; margin-top: 50px; border-top: 3px solid #F5576C;">
+                <h3 style="color: #F5576C; margin-bottom: 15px;">🎓 Study Tips for Photoshop Success</h3>
+                <ul style="list-style: none; line-height: 2;">
+                    <li>✅ Practice keyboard shortcuts daily</li>
+                    <li>✅ Work on real projects, not just tutorials</li>
+                    <li>✅ Analyze professional work - how was it made?</li>
+                    <li>✅ Keep a folder of inspiration</li>
+                    <li>✅ Learn the "why" behind techniques, not just the "how"</li>
+                    <li>✅ Join design communities for feedback</li>
+                    <li>✅ Challenge yourself with new techniques</li>
+                    <li>✅ Build a portfolio as you learn</li>
+                </ul>
+                <p style="margin-top: 20px; color: #666;">
+                    <strong>Remember:</strong> Photoshop mastery takes time and practice. Be patient with yourself, stay curious, and keep creating! Every project makes you better. 🚀
+                </p>
+            </div>
+        </div>
+    </div>
+
+<script data-zica-note='{"slug": "photoshop-design-notes", "family": "design", "author_name": "Chaitanya Jadkar", "author_role": "Academic Head", "centre": "ZICA Pune Kothrud"}' src="../assets/zica-note.js?v=1"></script>
+</body>
+</html>

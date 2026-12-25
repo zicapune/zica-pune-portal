@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premiere Pro — Guide and Quiz · ZICA Pune</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c26;
+    --border: #2a2a3a;
+    --accent-pr: #ea77ff;
+    --accent-vfx: #00d4ff;
+    --text: #e8e8f0;
+    --muted: #9a9ab5;
+    --correct: #22c55e;
+    --wrong: #ef4444;
+    --v1-color: #4b6cb7;
+    --v2-color: #182848;
+    --a1-color: #00994d;
+    --a2-color: #004d26;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: clamp(13px, 2.5vw, 16px); }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+  header { padding: 1.5rem 1rem 0; text-align: center; }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ea77ff, #00d4ff, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header p { color: var(--muted); font-size: 0.85rem; margin-top: 0.5rem; }
+
+  .sw-tabs {
+    display: flex; gap: 0.5rem; padding: 1.2rem 1rem 0;
+    overflow-x: auto; scrollbar-width: none; justify-content: center;
+  }
+  .sw-tabs::-webkit-scrollbar { display: none; }
+  .sw-btn {
+    flex-shrink: 0;
+    font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    padding: 0.5rem 1rem; border-radius: 999px;
+    border: 1.5px solid var(--border); background: var(--surface);
+    color: var(--muted); cursor: pointer; transition: all .2s; white-space: nowrap;
+  }
+  .sw-btn.active { color: var(--accent-pr); border-color: var(--accent-pr); background: #ea77ff15; }
+
+  .mode-toggle {
+    display: flex; margin: 1.2rem 1rem 0;
+    background: var(--surface); border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border); overflow: hidden; max-width: 400px; margin-inline: auto;
+  }
+  .mode-btn {
+    flex: 1; padding: 0.6rem;
+    font-family: 'Syne', sans-serif; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    background: transparent; border: none; color: var(--muted); cursor: pointer; transition: all .2s;
+  }
+  .mode-btn.active { background: var(--surface2); color: var(--text); }
+
+  .panel { padding: 1.5rem 1rem 5rem; display: none; max-width: 900px; margin: 0 auto; }
+  .panel.active { display: block; }
+
+  /* Interactive Notes Cards */
+  .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1rem; }
+  .note-card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 1.2rem; display: flex; flex-direction: column;
+  }
+  .note-title {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700;
+    color: var(--accent-pr); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .note-desc { font-size: 0.85rem; color: var(--text); line-height: 1.6; font-weight: 300; margin-bottom: 1rem; flex-grow: 1; }
+  
+  .note-example {
+    background: var(--surface2); padding: 0.7rem; border-radius: var(--radius-sm);
+    font-size: 0.75rem; color: var(--muted); font-style: italic; border-left: 2px solid var(--accent-vfx);
+    margin-bottom: 1rem;
+  }
+
+  /* Mini Timeline Animations */
+  .mini-timeline {
+    background: #0d0d12; border: 1px solid var(--border); border-radius: 6px;
+    padding: 0.5rem; position: relative; overflow: hidden; cursor: pointer; user-select: none;
+  }
+  .mini-timeline::after {
+    content: 'Click to Pause/Play'; position: absolute; top: 4px; right: 6px;
+    font-size: 0.5rem; font-family: 'DM Mono'; color: var(--muted); opacity: 0.5;
+  }
+  .tl-track { height: 16px; margin-bottom: 4px; position: relative; display: flex; background: #1a1a24; border-radius: 3px; overflow: hidden; }
+  .tl-track:last-child { margin-bottom: 0; }
+  .tl-clip { height: 100%; display: flex; align-items: center; padding-left: 4px; font-family: 'DM Mono'; font-size: 0.5rem; color: rgba(255,255,255,0.7); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.2); }
+  
+  .playhead {
+    position: absolute; top: 0; bottom: 0; width: 2px; background: #ea77ff; z-index: 10;
+    box-shadow: 0 0 4px #ea77ff; animation: scan 4s linear infinite; pointer-events: none;
+  }
+  .mini-timeline.paused .playhead { animation-play-state: paused; }
+  @keyframes scan { 0% { left: 0%; } 100% { left: 100%; } }
+
+  /* Clip Colors */
+  .v1 { background: var(--v1-color); } .v2 { background: var(--v2-color); }
+  .a1 { background: var(--a1-color); } .a2 { background: var(--a2-color); }
+
+  /* Quiz Styles */
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+  .quiz-score { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--muted); }
+  .quiz-reset {
+    font-family: 'DM Mono', monospace; font-size: 0.75rem; padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  }
+
+  .question-card {
+    background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: var(--radius); padding: 1.2rem; margin-bottom: 1.2rem; transition: border-color .2s;
+  }
+  .question-card.correct { border-color: var(--correct); }
+  .question-card.wrong   { border-color: var(--wrong); }
+  .q-number { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--accent-vfx); margin-bottom: 0.5rem; }
+  .q-text   { font-size: 1rem; font-weight: 500; line-height: 1.5; margin-bottom: 1rem; }
+
+  .options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .option-btn {
+    text-align: left; background: var(--surface2); border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; padding: 0.7rem 2.5rem 0.7rem 1rem;
+    cursor: pointer; transition: all .15s; position: relative; line-height: 1.4;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--muted); }
+  .option-btn.selected-correct { background: #22c55e18; border-color: var(--correct); color: var(--correct); }
+  .option-btn.selected-wrong   { background: #ef444418; border-color: var(--wrong);   color: var(--wrong); }
+  .option-btn.reveal-correct   { background: #22c55e18; border-color: var(--correct); color: var(--correct); }
+  .option-btn:disabled { cursor: default; }
+  .option-icon { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); font-size: 1rem; }
+
+  .explanation {
+    margin-top: 1rem; padding: 0.8rem; background: var(--surface2); border-radius: var(--radius-sm);
+    font-size: 0.8rem; color: var(--text); line-height: 1.5; display: none; border-left: 3px solid var(--muted);
+  }
+  .explanation.show { display: block; }
+  .explanation strong { font-family: 'Syne'; display: block; margin-bottom: 0.3rem; }
+</style>
+
+<!-- ZICA house style: loaded after the note's own styles so it retones it -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/zica-note.css?v=1">
+</head>
+<body>
+
+<header>
+  <h1>Premiere Pro Master Guide</h1>
+  <p>The Ultimate Guide to Video Editing, Cuts, Color, and Workflow</p>
+</header>
+
+<div class="sw-tabs" id="catTabs">
+  <button class="sw-btn active" data-cat="workflow">Workflow & Tools</button>
+  <button class="sw-btn" data-cat="cuts">Video Cuts</button>
+  <button class="sw-btn" data-cat="color">Color, LUTs & RAW</button>
+</div>
+
+<div class="mode-toggle">
+  <button class="mode-btn active" data-mode="notes">📚 Study Notes</button>
+  <button class="mode-btn" data-mode="quiz">📝 Quiz</button>
+</div>
+
+<div id="contentPanel" class="panel active"></div>
+
+<script>
+const DATA = {
+  workflow: {
+    title: "Premiere Workflow & Tools",
+    notes: [
+      { title: "Interface & Basics", desc: "Overview of video editing workflows. Interface tour of Premiere Pro: panels, timeline, and basic tools. Timeline navigation uses basic editing tools like Selection, Razor, and Track Select." },
+      { title: "Transitions & Audio", desc: "Adding video/audio transitions (cross dissolve, dip to black, etc.). Using the Effects panel. Adjusting audio levels, adding audio transitions and crossfades, and integrating background music." },
+      { title: "Titles & Text", desc: "Creating simple and stylized titles using the Essential Graphics panel. Includes adding lower thirds and captions." },
+      { title: "Effects & Motion", desc: "Applying and customizing video effects. Basic keyframing for motion, including animating position, scale, and rotation over time." },
+      { title: "Speed Control", desc: "Controlling time with slow motion, fast motion, and reverse playback. Using keyframes for speed ramping (creating smooth transitions between slow and fast motion)." },
+      { title: "Keying", desc: "Basic chroma keying for green screen removal using the Ultra Key effect, managing spill suppression, and background replacement." },
+      { title: "Exporting", desc: "Managing export settings using Media Encoder and understanding formats like H.264 (best for web), MOV, and MP4 wrappers." }
+    ],
+    quiz: [
+      { q: "Which panel is primarily used to create stylized titles and lower thirds?", opts: ["Lumetri Color", "Essential Graphics", "Media Browser", "Audio Clip Mixer"], ans: 1, exp: "The Essential Graphics panel is your hub for creating simple and stylized titles, lower thirds, and captions." },
+      { q: "Which effect is standard for basic chroma keying (green screen removal)?", opts: ["Warp Stabilizer", "Gaussian Blur", "Ultra Key", "Luma Key"], ans: 2, exp: "The Ultra Key effect is standard for basic chroma keying and green screen removal in Premiere Pro." },
+      { q: "What is speed ramping?", opts: ["Rendering a video faster", "Using keyframes to transition between different playback speeds smoothly", "Increasing the frame rate of the sequence", "Fast exporting via Media Encoder"], ans: 1, exp: "Speed ramping utilizes time-remapping keyframes to control and smoothly transition playback speed (e.g., from real-time to slow motion)." },
+      { q: "If you want to move all clips on a track to the right of your playhead simultaneously, which tool is best?", opts: ["Selection Tool (V)", "Ripple Edit Tool (B)", "Track Select Forward Tool (A)", "Slip Tool (Y)"], ans: 2, exp: "The Track Select Forward Tool grabs everything from where you click onwards, saving you from having to lasso multiple clips." },
+      { q: "Which codec is generally considered the industry standard for exporting highly compressed, web-ready video?", opts: ["ProRes 422", "H.264", "DNxHD", "Animation"], ans: 1, exp: "H.264 is the standard codec for highly compressed, high-quality video intended for YouTube, social media, and web delivery." }
+    ]
+  },
+  cuts: {
+    title: "Types of Video Cuts",
+    notes: [
+      { 
+        title: "Standard / Hard Cut", 
+        desc: "A hard cut is the most basic cut there is. It is simply moving from one shot to the next with no transitional effect. Also called an 'I' cut.",
+        example: "Example: Any basic conversation scene where the camera cuts from Person A speaking to Person B speaking, cleanly.",
+        timeline: `<div class="tl-track"><div class="tl-clip v1" style="width: 50%;">V1</div><div class="tl-clip v2" style="width: 50%;">V2</div></div><div class="tl-track"><div class="tl-clip a1" style="width: 50%;">A1</div><div class="tl-clip a2" style="width: 50%;">A2</div></div>`
+      },
+      { 
+        title: "L Cut (Video Lead-in)", 
+        desc: "The audio from the preceding scene carries over, and then the visuals shift. The viewer hears Shot 1's audio while looking at Shot 2.",
+        example: "Example: 'The Social Network' opening scene. We hear Mark Zuckerberg talking while the camera cuts to look at his girlfriend's reaction.",
+        timeline: `<div class="tl-track"><div class="tl-clip v1" style="width: 40%;">V1</div><div class="tl-clip v2" style="width: 60%;">V2</div></div><div class="tl-track"><div class="tl-clip a1" style="width: 70%;">A1 (L-Cut extends)</div><div class="tl-clip a2" style="width: 30%;">A2</div></div>`
+      },
+      { 
+        title: "J Cut (Audio Lead-in)", 
+        desc: "The next scene's audio plays before the image changes. You hear what is going to happen before you see it.",
+        example: "Example: You are looking at a quiet landscape (Shot 1), but you start hearing the sound of a train approaching (Audio 2) right before the video cuts to the train (Shot 2).",
+        timeline: `<div class="tl-track"><div class="tl-clip v1" style="width: 60%;">V1</div><div class="tl-clip v2" style="width: 40%;">V2</div></div><div class="tl-track"><div class="tl-clip a1" style="width: 30%;">A1</div><div class="tl-clip a2" style="width: 70%;">A2 (J-Cut starts early)</div></div>`
+      },
+      { 
+        title: "Jump Cut", 
+        desc: "An edit to a single, sequential shot that makes the action appear to leap forward in time, causing the subject to abruptly jump to a different position.",
+        example: "Example: Fast-paced YouTube vlogs (like Emma Chamberlain or Casey Neistat) cutting out the breaths/pauses in a single talking-head shot.",
+        timeline: `<div class="tl-track"><div class="tl-clip v1" style="width: 30%;">V1a</div><div style="width: 5%"></div><div class="tl-clip v1" style="width: 30%;">V1b</div><div style="width: 5%"></div><div class="tl-clip v1" style="width: 30%;">V1c</div></div>`
+      },
+      { 
+        title: "Cross Cut / Parallel Editing", 
+        desc: "Switching back and forth between scenes, often giving the impression that action in different locations is unfolding at the exact same moment.",
+        example: "Example: 'The Dark Knight' interrogation scene, cutting back and forth between Batman interrogating the Joker and the police scrambling outside.",
+        timeline: `<div class="tl-track"><div class="tl-clip v1" style="width: 25%;">V1 (Loc A)</div><div class="tl-clip v2" style="width: 25%;">V2 (Loc B)</div><div class="tl-clip v1" style="width: 25%;">V1</div><div class="tl-clip v2" style="width: 25%;">V2</div></div>`
+      },
+      { 
+        title: "Match Cut", 
+        desc: "When a director cuts from one scene to a totally different one, but has objects in the two scenes 'matched' so they occupy the same visual space.",
+        example: "Example: '2001: A Space Odyssey' - A bone tossed in the air cuts to a spaceship floating in space of the exact same shape.",
+        timeline: ``
+      },
+      { 
+        title: "Action Cut", 
+        desc: "Cutting on action is when an editor cuts in the middle of a continuous action to another angle that matches the first shot's action perfectly.",
+        example: "Example: 'The Matrix'. A character starts throwing a punch in a wide shot, and the cut happens mid-punch to a close-up of the impact.",
+        timeline: ``
+      }
+    ],
+    quiz: [
+      { q: "Which cut is also known as a 'Video Lead-in' where the audio from the preceding scene carries over into the next visual?", opts: ["J Cut", "Match Cut", "L Cut", "Jump Cut"], ans: 2, exp: "With L cuts, the audio from the preceding scene carries over, and then the visuals shift. It looks like an 'L' shape on the timeline." },
+      { q: "You are editing a talking-head video for YouTube and cut out all the deep breaths and pauses from the single camera angle. What cut are you creating?", opts: ["Action Cut", "Reaction Cut", "Jump Cut", "Cross Cut"], ans: 2, exp: "Because you are breaking a single continuous shot into pieces, causing the subject to 'jump' forward in time, you are using a Jump Cut." },
+      { q: "A J Cut is also commonly referred to as:", opts: ["Video Lead-in", "Audio Lead-in", "Shot-Reverse-Shot", "I cut"], ans: 1, exp: "A J cut is an Audio Lead-in. You hear the next scene before you see it. It looks like a 'J' on the timeline." },
+      { q: "Which editing technique gives the audience the impression that two events in completely different locations are happening at the exact same time?", opts: ["Montage Cut", "Match Cut", "Cross Cut", "Action Cut"], ans: 2, exp: "Crosscutting (or parallel editing) switches back and forth between scenes to imply simultaneous action." },
+      { q: "In 'Lawrence of Arabia', a character blows out a match, and the film cuts instantly to a wide shot of a blazing desert sunrise. What kind of cut is this?", opts: ["Match Cut", "Jump Cut", "Invisible Cut", "L Cut"], ans: 0, exp: "This is a classic Match Cut. The visual theme/shape of the small flame matches the shape and theme of the rising sun." }
+    ]
+  },
+  color: {
+    title: "Color, LUTs & RAW",
+    notes: [
+      { title: "What is a LUT?", desc: "A Look-Up Table (LUT) is a mathematical formula that takes input color values and maps them to output values for color grading. A 1D LUT adjusts a single channel, while a 3D LUT maps colors in three dimensions (RGB) for complex cinematic transformations." },
+      { title: "Technical vs Creative LUTs", desc: "Technical LUTs convert footage from one color space to another (e.g., Log to Rec.709) for accurate reproduction. Creative LUTs apply stylistic changes for a specific mood (like a 'Teal & Orange' blockbuster look)." },
+      { title: "Log Formats in Production", desc: "Log profiles (S-Log, V-Log, C-Log) compress the dynamic range to fit more details into the image, preventing highlight clipping. Log footage looks completely flat/gray out of camera, requiring a Technical LUT in post to normalize it before grading." },
+      { title: "Why Shoot RAW?", desc: "RAW footage is captured directly from the sensor with minimal compression. Unlike MP4s, RAW does not bake-in white balance, ISO, or color profiles. Editors can completely change the exposure and white balance in post without destroying image quality. Used heavily in VFX pipelines." },
+      { title: "Color Spaces (Rec.709 vs Rec.2020)", desc: "Rec.709 is the standard color space for traditional HD monitors and web video. Rec.2020 (and P3) are wider color gamuts used for HDR (High Dynamic Range) displays, capable of showing vastly more shades of color." },
+      { title: "The ACES Pipeline", desc: "The Academy Color Encoding System (ACES) is an industry-standard color management system. It allows editors to mix footage from ARRI, RED, and Sony cameras into a single, massive, unified color space, ensuring colors match perfectly before grading begins." }
+    ],
+    quiz: [
+      { q: "What is the primary difference between a 1D LUT and a 3D LUT?", opts: ["1D LUTs are for audio, 3D are for video", "1D LUTs map colors in three dimensions, 3D LUTs adjust a single channel", "1D LUTs adjust a single channel, 3D LUTs map colors in three dimensions (RGB)", "3D LUTs can only be applied to RAW footage"], ans: 2, exp: "A 1D LUT adjusts the color for a single channel, whereas a 3D LUT maps colors in three dimensions (Red, Green, and Blue) offering complex cinematic transformations." },
+      { q: "Which type of LUT is specifically used to convert flat Log footage (like S-Log3) into a standard, viewable Rec.709 color space?", opts: ["Creative LUT", "Technical LUT", "Display LUT", "Monitor LUT"], ans: 1, exp: "Technical LUTs are 'utility' tables used to mathematically convert footage from one color space (Log) to another (Rec.709)." },
+      { q: "You shot a scene outside and accidentally set the camera's White Balance to 'Tungsten', making everything look incredibly blue. If you shot in this format, you can easily fix it in post without degrading the image:", opts: ["H.264 MP4", "ProRes 422", "RAW (like BRAW or R3D)", "Rec.709"], ans: 2, exp: "RAW footage does not bake-in the white balance or ISO settings, giving you full control to adjust them retroactively in the raw decode settings." },
+      { q: "What is the purpose of the ACES color management pipeline in high-end production?", opts: ["To compress video files for faster rendering", "To standardize color across different camera brands (RED, ARRI, Sony) into one unified space", "To automatically apply a teal and orange look", "To convert 3D LUTs into 1D LUTs"], ans: 1, exp: "ACES standardizes camera inputs so that a RED camera and a Sony camera match perfectly in the timeline before the colorist starts grading." },
+      { q: "Why does Log footage look gray and desaturated straight out of the camera?", opts: ["Because the camera sensor is broken", "Because it is highly compressed to save SD card space", "Because it flattens the image to retain maximum dynamic range in the highlights and shadows", "Because it automatically applies a 1D LUT"], ans: 2, exp: "Log profiles flatten the image purposely to compress the dynamic range, ensuring bright skies and dark shadows aren't lost (clipped) during recording." }
+    ]
+  }
+};
+
+let activeCat = "workflow";
+let activeMode = "notes";
+let quizState = {};
+
+function toggleTimeline(el) {
+  el.classList.toggle('paused');
+}
+
+function init() {
+  document.querySelectorAll('.sw-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderContent();
+    });
+  });
+  
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeMode = btn.dataset.mode;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderContent();
+    });
+  });
+  renderContent();
+}
+
+function renderNotes() {
+  const d = DATA[activeCat];
+  return `
+    <h2 style="margin-bottom: 1.5rem; color: var(--accent-pr); font-family: 'Syne';">${d.title} Notes</h2>
+    <div class="notes-grid">
+      ${d.notes.map(n => `
+        <div class="note-card">
+          <div class="note-title">✦ ${n.title}</div>
+          <div class="note-desc">${n.desc}</div>
+          ${n.example ? `<div class="note-example">${n.example}</div>` : ''}
+          ${n.timeline ? `<div class="mini-timeline" onclick="toggleTimeline(this)"><div class="playhead"></div>${n.timeline}</div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderQuiz() {
+  const d = DATA[activeCat];
+  if (!quizState[activeCat]) quizState[activeCat] = {};
+  const state = quizState[activeCat];
+  const answered = Object.keys(state).length;
+
+  let html = `
+    <h2 style="margin-bottom: 1rem; color: var(--accent-pr); font-family: 'Syne';">${d.title} Quiz</h2>
+    <div class="quiz-header">
+      <span class="quiz-score" id="quizScore">${answered} / ${d.quiz.length} answered</span>
+      <button class="quiz-reset" id="quizReset">↺ Reset Progress</button>
+    </div>
+  `;
+
+  d.quiz.forEach((q, qi) => {
+    const ans = state[qi];
+    let cardCls = ans !== undefined ? (ans.selected === q.ans ? 'correct' : 'wrong') : '';
+    html += `
+      <div class="question-card ${cardCls}" id="qcard_${qi}">
+        <div class="q-number">Question ${qi+1}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="options">
+          ${q.opts.map((opt, oi) => {
+            let cls = '', icon = '', dis = '';
+            if (ans !== undefined) {
+              dis = 'disabled';
+              if (oi === q.ans)      { cls = 'reveal-correct'; icon = '<span class="option-icon">✓</span>'; }
+              else if (oi === ans.selected) { cls = 'selected-wrong'; icon = '<span class="option-icon">✗</span>'; }
+            }
+            return `<button class="option-btn ${cls}" data-qi="${qi}" data-oi="${oi}" ${dis}>${opt}${icon}</button>`;
+          }).join('')}
+        </div>
+        <div class="explanation${ans !== undefined ? ' show' : ''}" id="exp_${qi}">
+          <strong>${ans !== undefined ? (ans.selected === q.ans ? 'Spot on!' : 'Not quite.') : ''}</strong>
+          ${q.exp}
+        </div>
+      </div>
+    `;
+  });
+  return html;
+}
+
+function attachQuizEvents() {
+  document.getElementById('quizReset')?.addEventListener('click', () => {
+    quizState[activeCat] = {};
+    renderContent();
+  });
+  
+  document.querySelectorAll('.option-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qi = +btn.dataset.qi, oi = +btn.dataset.oi;
+      if (quizState[activeCat][qi] !== undefined) return;
+      
+      quizState[activeCat][qi] = { selected: oi };
+      const d = DATA[activeCat];
+      const q = d.quiz[qi];
+      const card = document.getElementById(`qcard_${qi}`);
+      
+      card.querySelectorAll('.option-btn').forEach((b, boi) => {
+        b.disabled = true;
+        if (boi === q.ans)      { b.classList.add('reveal-correct'); b.innerHTML += '<span class="option-icon">✓</span>'; }
+        else if (boi === oi)    { b.classList.add('selected-wrong');  b.innerHTML += '<span class="option-icon">✗</span>'; }
+      });
+      
+      card.classList.add(oi === q.ans ? 'correct' : 'wrong');
+      const exp = document.getElementById(`exp_${qi}`);
+      exp.innerHTML = `<strong>${oi === q.ans ? 'Spot on!' : 'Not quite.'}</strong>${q.exp}`;
+      exp.classList.add('show');
+      
+      const answered = Object.keys(quizState[activeCat]).length;
+      document.getElementById('quizScore').textContent = `${answered} / ${d.quiz.length} answered`;
+    });
+  });
+}
+
+function renderContent() {
+  const panel = document.getElementById('contentPanel');
+  if (activeMode === 'notes') {
+    panel.innerHTML = renderNotes();
+  } else {
+    panel.innerHTML = renderQuiz();
+    attachQuizEvents();
+  }
+}
+
+init();
+</script>
+
+<script data-zica-note='{"slug": "premiere-pro-guide", "family": "motion", "author_name": "Chaitanya Jadkar", "author_role": "Academic Head", "centre": "ZICA Pune Kothrud"}' src="../assets/zica-note.js?v=1"></script>
+</body>
+</html>

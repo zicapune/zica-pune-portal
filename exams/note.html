@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reading · ZICA Pune</title>
+<link rel="icon" href="assets/brand/icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121419; --card:#1b1e25; --line:#262a33; --line2:#333845;
+  --ink:#f1efea; --ink2:#cfccc4; --mute:#97948c; --dim:#6a6863;
+  --zica:#ec6a22; --zica2:#ff8a4c; --bad:#f0556f;
+  --font:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --disp:'Jost','Figtree',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;
+  display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--zica2);outline-offset:2px}
+
+.bar{flex:none;display:flex;align-items:center;gap:12px;height:54px;padding:0 14px;
+  background:rgba(18,20,25,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:5}
+.back{display:inline-flex;align-items:center;gap:7px;height:33px;padding:0 12px 0 9px;border-radius:9px;
+  border:1px solid var(--line2);font-size:13px;font-weight:600;transition:.16s;white-space:nowrap}
+.back:hover{border-color:var(--zica);color:var(--zica2)}
+.ttl{min-width:0;line-height:1.15}
+.ttl b{display:block;font-family:var(--disp);font-size:14.5px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{display:block;font-size:11.5px;color:var(--mute);margin-top:1px}
+.bar .sp{flex:1}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:7px;font-size:11.5px;
+  font-weight:600;background:rgba(236,106,34,.13);border:1px solid rgba(236,106,34,.3);color:var(--zica2);white-space:nowrap}
+.chip.warn{background:rgba(229,160,51,.14);border-color:rgba(229,160,51,.34);color:#f0c070}
+@media(max-width:720px){.ttl span{display:none}.chip.hideSm{display:none}}
+
+#frame{flex:1;width:100%;border:0;display:block;background:#faf8f5}
+
+.pad{flex:1;display:grid;place-items:center;padding:30px}
+.panel{max-width:460px;text-align:center}
+.panel h1{font-family:var(--disp);font-size:22px;font-weight:500;margin:0 0 10px}
+.panel p{color:var(--mute);font-size:14.5px;line-height:1.6;margin:0 0 18px}
+.panel .btn{display:inline-flex;align-items:center;height:38px;padding:0 17px;border-radius:10px;
+  background:linear-gradient(140deg,var(--zica),var(--zica2));color:#fff;font-weight:600;font-size:14px}
+.spin{width:26px;height:26px;border:2.5px solid var(--line2);border-top-color:var(--zica);border-radius:50%;
+  animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  background:#22262f;border:1px solid var(--line2);border-radius:11px;padding:11px 16px;font-size:13.5px;
+  color:var(--ink2);box-shadow:0 18px 44px -16px rgba(0,0,0,.6);transition:.22s;max-width:min(92vw,420px);z-index:40}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="back" href="./notes.html">← All notes</a>
+  <div class="ttl"><b id="t">Opening…</b><span id="s"></span></div>
+  <div class="sp"></div>
+  <span class="chip hideSm" id="mode">Read on the portal</span>
+  <span id="sw"></span>
+</div>
+<div class="pad" id="pad"><div class="spin"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="assets/zica-switch.js?v=1"></script>
+<script>
+const CFG={url:'https://nyqqfzdxzelweyztqoad.supabase.co',
+  key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55cXFmemR4emVsd2V5enRxb2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTU5MDMsImV4cCI6MjEwODUzMTkwM30.1o1oSCLwLcVigSszc-LmFhotoifcVcjjScff7kjn5a4'};
+const DEMO=new URLSearchParams(location.search).has('demo')||!/(^|\.)github\.io$/.test(location.hostname);
+const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
+  {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'zp-exams-auth'}}):null;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SLUG=new URLSearchParams(location.search).get('n')||'';
+let ACCESS=null, LAST=0;
+
+function toast(m,ms=3200){const t=$('#toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms);}
+
+function panel(title,body,link,label){
+  $('#pad').innerHTML=`<div class="panel"><h1>${esc(title)}</h1><p>${esc(body)}</p>
+    ${link?`<a class="btn" href="${esc(link)}">${esc(label||'Go back')}</a>`:''}</div>`;
+}
+
+/* The student's reading time is reported by the note itself every twenty
+   seconds and once more as they leave, so the record says how long they
+   actually spent rather than only that a page was opened. */
+window.addEventListener('message', ev=>{
+  const d=ev.data||{};
+  if(d.zica==='print-attempt'){
+    toast('These notes stay on the portal — printing is not enabled. Read them here, or ask your faculty for a printed copy.',5200);
+    return;
+  }
+  if(d.zica==='note-seen' && ACCESS && !DEMO && sb){
+    const s=Math.round(d.seconds||0);
+    if(s>LAST+15){ LAST=s; sb.rpc('acad_note_seen',{p_access_id:ACCESS,p_seconds:s}); }
+  }
+});
+
+async function boot(){
+  if(!SLUG) return panel('Nothing to open','No note was named in the link.','./notes.html','All notes');
+
+  if(DEMO){
+    $('#t').textContent='Preview';
+    $('#s').textContent='Sign in on the live portal to read the real material';
+    panel('Preview only','On the live portal this is where the note opens, with your reading recorded against your name.','./notes.html','All notes');
+    if(window.ZicaSwitch) ZicaSwitch.mount({here:'notes',role:'student',into:$('#sw')});
+    return;
+  }
+  if(!sb) return panel('Could not start','The sign-in library did not load. Check your connection and refresh.');
+
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){
+    panel('Please sign in','Notes are for enrolled students, so the portal needs to know who you are.','./notes.html','Sign in');
+    return;
+  }
+
+  const {data,error}=await sb.rpc('acad_note_open',{p_slug:SLUG});
+  if(error) return panel('Could not open that','Something went wrong on our side. Please try again in a moment.','./notes.html','All notes');
+  if(!data||!data.ok) return panel('Not available to you',(data&&data.why)||'This note is not available.','./notes.html','All notes');
+
+  ACCESS=data.access_id;
+  document.title=data.title+' · ZICA Pune';
+  $('#t').textContent=data.title;
+  $('#s').textContent='by '+data.author_name+' · '+data.author_role+' · '+data.centre;
+  if(data.preview){ const m=$('#mode'); m.textContent='Preview — not recorded as a student read'; m.className='chip warn'; }
+
+  const f=document.createElement('iframe');
+  f.id='frame'; f.src=data.path; f.title=data.title;
+  f.setAttribute('referrerpolicy','no-referrer');
+  $('#pad').replaceWith(f);
+
+  const who=(await sb.rpc('acad_whoami')).data||{};
+  if(window.ZicaSwitch) ZicaSwitch.mount({here:'notes',
+    role:who.is_admin?'admin':(who.role||'student'),into:$('#sw')});
+}
+boot();
+</script>
+</body>
+</html>

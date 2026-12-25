@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI/UX Design — Complete Notes · ZICA Pune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #151820;
+    --surface2: #1c2030;
+    --surface3: #232840;
+    --border: #2a3050;
+    --accent: #f5a623;
+    --accent2: #4ecdc4;
+    --accent3: #ff6b6b;
+    --accent4: #a29bfe;
+    --text: #e8eaf6;
+    --text-muted: #8892b0;
+    --text-faint: #4a5568;
+    --correct: #43e97b;
+    --wrong: #f5576c;
+    --sidebar-w: 280px;
+    --radius: 12px;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ─── SIDEBAR ─────────────────────────────────────────── */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-header {
+    padding: 28px 24px 20px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+  }
+
+  .sidebar-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .sidebar-sub {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+  }
+
+  .sidebar-nav { padding: 16px 0; flex: 1; }
+
+  .nav-group-label {
+    font-size: 0.63rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-faint);
+    padding: 14px 24px 6px;
+    font-weight: 600;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 24px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.83rem;
+    font-weight: 400;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+    cursor: pointer;
+  }
+
+  .nav-link:hover, .nav-link.active {
+    color: var(--accent);
+    background: rgba(245,166,35,0.06);
+    border-left-color: var(--accent);
+  }
+
+  .nav-link .num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    min-width: 20px;
+  }
+
+  /* ─── HAMBURGER ─────────────────────────────────────────── */
+  #hamburger {
+    display: none;
+    position: fixed;
+    top: 16px; left: 16px;
+    z-index: 200;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  #hamburger span {
+    display: block;
+    width: 20px; height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  #overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 90;
+  }
+
+  /* ─── MAIN CONTENT ──────────────────────────────────────── */
+  #main {
+    margin-left: var(--sidebar-w);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* ─── HERO ──────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, #0d0f14 0%, #151c38 40%, #1a1030 100%);
+    padding: 80px 60px 70px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(78,205,196,0.08) 0%, transparent 70%);
+    bottom: -80px; left: 200px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(245,166,35,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-desc {
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .pill {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 0.77rem;
+    color: var(--text-muted);
+  }
+
+  /* ─── SECTION ───────────────────────────────────────────── */
+  .section {
+    padding: 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .section-title .accent { color: var(--accent); }
+
+  .section-intro {
+    margin-top: 12px;
+    color: var(--text-muted);
+    font-size: 0.97rem;
+    max-width: 680px;
+    line-height: 1.75;
+  }
+
+  /* ─── CONTENT BOXES ─────────────────────────────────────── */
+  .content-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .content-box h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .content-box p, .content-box li {
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.75;
+  }
+
+  .content-box ul, .content-box ol {
+    padding-left: 20px;
+    margin-top: 8px;
+  }
+
+  .content-box li { margin-bottom: 5px; }
+
+  /* ─── GRID LAYOUTS ──────────────────────────────────────── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+  /* ─── HEURISTIC CARDS ───────────────────────────────────── */
+  .heuristic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .heuristic-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(245,166,35,0.04));
+    pointer-events: none;
+  }
+
+  .heuristic-card:hover {
+    border-color: rgba(245,166,35,0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .h-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .h-icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .h-title {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .h-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .h-example {
+    margin-top: 10px;
+    background: rgba(245,166,35,0.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  /* ─── FLIP CARDS ────────────────────────────────────────── */
+  .flip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .flip-card {
+    perspective: 1000px;
+    height: 160px;
+    cursor: pointer;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s ease;
+  }
+
+  .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+
+  .flip-front, .flip-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px;
+  }
+
+  .flip-front {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: #fff;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .flip-front .flip-icon { font-size: 1.6rem; }
+
+  .flip-back {
+    background: linear-gradient(135deg, var(--surface2), var(--surface3));
+    border: 1px solid rgba(245,166,35,0.3);
+    transform: rotateY(180deg);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .flip-hint {
+    font-size: 0.65rem;
+    color: var(--text-faint);
+    margin-top: 6px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── QUIZ ──────────────────────────────────────────────── */
+  .quiz-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin: 28px 0;
+  }
+
+  .quiz-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .quiz-q {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+
+  .quiz-option {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+  }
+
+  .quiz-option:hover:not(.disabled) {
+    border-color: var(--accent);
+    color: var(--text);
+    background: rgba(245,166,35,0.05);
+  }
+
+  .quiz-option.correct {
+    border-color: var(--correct);
+    background: rgba(67,233,123,0.08);
+    color: var(--correct);
+  }
+
+  .quiz-option.wrong {
+    border-color: var(--wrong);
+    background: rgba(245,87,108,0.08);
+    color: var(--wrong);
+  }
+
+  .quiz-option.disabled { cursor: default; }
+
+  .opt-letter {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .quiz-option.correct .opt-letter { background: var(--correct); border-color: var(--correct); color: #000; }
+  .quiz-option.wrong .opt-letter { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+
+  .quiz-feedback {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(67,233,123,0.08); border: 1px solid rgba(67,233,123,0.25); color: var(--correct); }
+  .quiz-feedback.wrong-fb { background: rgba(245,87,108,0.08); border: 1px solid rgba(245,87,108,0.25); color: var(--wrong); }
+
+  .quiz-reset {
+    margin-top: 14px;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+    display: none;
+  }
+
+  .quiz-reset:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ─── PROCESS STEPS ─────────────────────────────────────── */
+  .steps {
+    display: flex;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+
+  .step {
+    flex: 1;
+    min-width: 160px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px 18px;
+    position: relative;
+  }
+
+  .step:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  .step:last-child { border-radius: 0 var(--radius) var(--radius) 0; }
+
+  .step + .step::before {
+    content: '→';
+    position: absolute;
+    left: -14px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 1.1rem;
+    z-index: 1;
+  }
+
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .step-icon { font-size: 1.5rem; margin-bottom: 8px; }
+
+  .step-name {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .step-desc {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  /* ─── CALLOUT ───────────────────────────────────────────── */
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: rgba(245,166,35,0.05);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  .callout.blue { border-color: var(--accent2); background: rgba(78,205,196,0.05); }
+  .callout.purple { border-color: var(--accent4); background: rgba(162,155,254,0.05); }
+  .callout.red { border-color: var(--accent3); background: rgba(255,107,107,0.05); }
+
+  .callout-title {
+    font-weight: 600;
+    font-size: 0.83rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .callout.blue .callout-title { color: var(--accent2); }
+  .callout.purple .callout-title { color: var(--accent4); }
+  .callout.red .callout-title { color: var(--accent3); }
+
+  .callout p { font-size: 0.87rem; color: var(--text-muted); line-height: 1.65; }
+
+  /* ─── TABLE ─────────────────────────────────────────────── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.85rem;
+  }
+
+  .data-table th {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .data-table td {
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  .data-table tr:hover td { background: rgba(245,166,35,0.02); }
+
+  /* ─── BADGE ─────────────────────────────────────────────── */
+  .badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 100px;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-amber { background: rgba(245,166,35,0.15); color: var(--accent); }
+  .badge-teal  { background: rgba(78,205,196,0.15); color: var(--accent2); }
+  .badge-red   { background: rgba(255,107,107,0.15); color: var(--accent3); }
+  .badge-purple{ background: rgba(162,155,254,0.15); color: var(--accent4); }
+
+  /* ─── EMPATHY MAP ───────────────────────────────────────── */
+  .empathy-map {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 4px;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .em-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px;
+    min-height: 160px;
+  }
+
+  .em-cell h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .em-cell p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+  .em-cell ul { padding-left: 16px; }
+  .em-cell ul li { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; }
+
+  .em-thinks h4 { color: #ffd93d; }
+  .em-feels h4 { color: #ff6b6b; }
+  .em-says h4 { color: #4ecdc4; }
+  .em-does h4 { color: #a29bfe; }
+
+  /* ─── JOURNEY MAP ───────────────────────────────────────── */
+  .journey {
+    overflow-x: auto;
+  }
+
+  .journey-table {
+    border-collapse: collapse;
+    min-width: 700px;
+    width: 100%;
+    font-size: 0.82rem;
+  }
+
+  .journey-table th, .journey-table td {
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    vertical-align: top;
+  }
+
+  .journey-table th {
+    background: var(--surface2);
+    color: var(--accent);
+    font-size: 0.73rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .journey-table td { color: var(--text-muted); }
+  .journey-table .row-label {
+    background: var(--surface2);
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    font-size: 0.78rem;
+  }
+
+  .emotion-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  /* ─── CARD SORT VISUAL ──────────────────────────────────── */
+  .card-sort-demo {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .sort-pile {
+    flex: 1;
+    min-width: 180px;
+    background: var(--surface2);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .sort-pile-title {
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .sort-card-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    cursor: default;
+  }
+
+  /* ─── SITEMAP ───────────────────────────────────────────── */
+  .sitemap {
+    overflow-x: auto;
+  }
+
+  .sitemap-tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 600px;
+    gap: 0;
+    padding: 10px;
+  }
+
+  .sitemap-node {
+    background: var(--surface2);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-align: center;
+    position: relative;
+  }
+
+  .sitemap-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    position: relative;
+  }
+
+  .sitemap-row .sitemap-node {
+    border-color: var(--border);
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  .sitemap-conn {
+    text-align: center;
+    color: var(--border);
+    font-size: 1.2rem;
+    line-height: 1.4;
+    padding: 4px 0;
+  }
+
+  .sitemap-sub-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .sitemap-sub-row .sitemap-node {
+    border-color: var(--surface3);
+    background: var(--surface3);
+    font-size: 0.73rem;
+    padding: 6px 12px;
+    color: var(--text-faint);
+  }
+
+  /* ─── USER FLOW ─────────────────────────────────────────── */
+  .flow-diagram {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+
+  .flow-node {
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.78rem;
+    color: var(--text);
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .flow-node.start-end {
+    border-radius: 100px;
+    background: rgba(67,233,123,0.1);
+    border-color: var(--correct);
+    color: var(--correct);
+  }
+
+  .flow-node.decision {
+    transform: rotate(45deg);
+    width: 80px; height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.68rem;
+  }
+
+  .flow-node.decision span { transform: rotate(-45deg); display: block; }
+
+  .flow-arrow {
+    color: var(--text-faint);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  /* ─── iOS DESIGN GRID ───────────────────────────────────── */
+  .ios-component {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    text-align: center;
+  }
+
+  .ios-component .component-name {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .ios-mock {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ─── DASHBOARD MOCK ────────────────────────────────────── */
+  .dash-mock {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    font-size: 0.82rem;
+  }
+
+  .dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .dash-title { font-family: var(--font-display); font-size: 1rem; color: #fff; }
+
+  .dash-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .kpi-card {
+    background: var(--surface2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 14px 12px;
+  }
+
+  .kpi-label { font-size: 0.7rem; color: var(--text-faint); margin-bottom: 4px; }
+  .kpi-value { font-family: var(--font-mono); font-size: 1.3rem; color: var(--accent); font-weight: 500; }
+  .kpi-change { font-size: 0.68rem; color: var(--correct); }
+
+  /* ─── HIGHLIGHT BOX ─────────────────────────────────────── */
+  .highlight-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+
+  .hb-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .hb-content h4 { font-size: 0.9rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .hb-content p { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── SEVERITY TABLE ────────────────────────────────────── */
+  .severity {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sev-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  .sev-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.1rem;
+    min-width: 28px;
+  }
+
+  .sev-bar {
+    height: 6px;
+    border-radius: 3px;
+    flex: 1;
+    max-width: 120px;
+  }
+
+  .sev-label { font-size: 0.83rem; color: var(--text-muted); flex: 1; }
+
+  /* ─── MOBILE RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 900px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    #hamburger { display: flex; }
+    #overlay.show { display: block; }
+
+    .section { padding: 48px 24px; }
+    .hero { padding: 60px 24px 48px; }
+
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+
+    .steps { flex-direction: column; }
+    .step { border-radius: var(--radius) !important; }
+    .step + .step::before { content: '↓'; left: 50%; top: -16px; transform: translateX(-50%); }
+
+    .empathy-map { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    .section-title { font-size: 1.5rem; }
+    .flip-card { height: 140px; }
+    .dash-kpi-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ─── DIVIDER ───────────────────────────────────────────── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 30px 0;
+  }
+
+  /* ─── TOP PROGRESS ──────────────────────────────────────── */
+  #progress-bar {
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-w);
+    right: 0;
+    height: 3px;
+    background: var(--border);
+    z-index: 50;
+    transition: left 0.3s;
+  }
+
+  #progress-bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    width: var(--progress, 0%);
+    transition: width 0.1s;
+  }
+
+  @media (max-width: 900px) {
+    #progress-bar { left: 0; }
+  }
+
+  /* ─── BACK TO TOP ───────────────────────────────────────── */
+  #back-top {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    z-index: 50;
+  }
+
+  #back-top.show { opacity: 1; pointer-events: all; }
+  #back-top:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  /* ─── PERSONA CARD ──────────────────────────────────────── */
+  .persona-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .persona-banner {
+    height: 80px;
+    background: linear-gradient(135deg, #1a1035, #2d1b69);
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    gap: 14px;
+  }
+
+  .persona-avatar {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent2), var(--accent4));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    border: 3px solid rgba(255,255,255,0.1);
+  }
+
+  .persona-name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .persona-role { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
+
+  .persona-body { padding: 20px; flex: 1; }
+
+  .persona-section-title {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent2);
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 14px;
+  }
+
+  .persona-section-title:first-child { margin-top: 0; }
+
+  .persona-body p, .persona-body li { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+  .persona-body ul { padding-left: 16px; }
+  .persona-body li { margin-bottom: 3px; }
+
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag { background: var(--surface2); border: 1px solid var(--border); border-radius: 100px; padding: 3px 10px; font-size: 0.73rem; color: var(--text-muted); }
+
+  /* ─── SECTION BOTTOM SPACING ────────────────────────────── */
+  section { scroll-margin-top: 20px; }
+</style>
+
+<!-- ZICA house style: loaded after the note's own styles so it retones it -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/zica-note.css?v=1">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">UI/UX Design</div>
+    <div class="sidebar-sub">Complete Course Notes</div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-group-label">Foundations</div>
+    <a class="nav-link" href="#heuristics-overview" onclick="closeSidebar()"><span class="num">01</span> Heuristic Evaluation</a>
+    <a class="nav-link" href="#heuristics-10" onclick="closeSidebar()"><span class="num">02</span> All 10 Heuristics</a>
+    <a class="nav-link" href="#severity" onclick="closeSidebar()"><span class="num">03</span> Severity Ratings</a>
+    <a class="nav-link" href="#mobile-design" onclick="closeSidebar()"><span class="num">04</span> Mobile Home Screen Design</a>
+    <div class="nav-group-label">Design Process</div>
+    <a class="nav-link" href="#design-thinking" onclick="closeSidebar()"><span class="num">05</span> UX & Design Thinking</a>
+    <a class="nav-link" href="#stakeholder" onclick="closeSidebar()"><span class="num">06</span> Stakeholder Interviews</a>
+    <a class="nav-link" href="#competitor" onclick="closeSidebar()"><span class="num">07</span> Competitor Analysis</a>
+    <div class="nav-group-label">User Research</div>
+    <a class="nav-link" href="#user-research" onclick="closeSidebar()"><span class="num">08</span> User Research</a>
+    <a class="nav-link" href="#user-persona" onclick="closeSidebar()"><span class="num">09</span> User Persona</a>
+    <a class="nav-link" href="#empathy-map" onclick="closeSidebar()"><span class="num">10</span> Empathy Map</a>
+    <div class="nav-group-label">UI Design</div>
+    <a class="nav-link" href="#dashboard" onclick="closeSidebar()"><span class="num">11</span> Dashboard UI Design</a>
+    <a class="nav-link" href="#ios-design" onclick="closeSidebar()"><span class="num">12</span> iOS Design System</a>
+    <a class="nav-link" href="#auto-layout" onclick="closeSidebar()"><span class="num">13</span> Auto Layout (Figma)</a>
+    <div class="nav-group-label">Mapping & Architecture</div>
+    <a class="nav-link" href="#journey-map" onclick="closeSidebar()"><span class="num">14</span> Customer Journey Mapping</a>
+    <a class="nav-link" href="#usability-testing" onclick="closeSidebar()"><span class="num">15</span> Usability Testing</a>
+    <a class="nav-link" href="#problem-statement" onclick="closeSidebar()"><span class="num">16</span> Problem Statement</a>
+    <a class="nav-link" href="#ia" onclick="closeSidebar()"><span class="num">17</span> Information Architecture</a>
+    <a class="nav-link" href="#card-sorting" onclick="closeSidebar()"><span class="num">18</span> Card Sorting</a>
+    <a class="nav-link" href="#sitemap" onclick="closeSidebar()"><span class="num">19</span> Site Map</a>
+    <a class="nav-link" href="#user-flow" onclick="closeSidebar()"><span class="num">20</span> User Flow Chart</a>
+  </div>
+</nav>
+
+<!-- HAMBURGER -->
+<button id="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">UI/UX Design Course</div>
+    <h1>The Complete <span>Design</span> Playbook</h1>
+    <p class="hero-desc">From heuristic evaluation to information architecture — everything you need to think, design, and ship products that people love.</p>
+    <div class="hero-pills">
+      <span class="pill">20 Topics</span>
+      <span class="pill">Interactive Quizzes</span>
+      <span class="pill">Flip Cards</span>
+      <span class="pill">Real Examples</span>
+      <span class="pill">Mobile Ready</span>
+    </div>
+  </div>
+
+  <!-- ░░░ 01 HEURISTIC EVALUATION OVERVIEW ░░░ -->
+  <section class="section" id="heuristics-overview">
+    <div class="section-header">
+      <div class="section-tag">01 — Evaluation Method</div>
+      <h2 class="section-title">Heuristic <span class="accent">Evaluation</span></h2>
+      <p class="section-intro">A fast, cost-effective usability inspection method where experts examine an interface and judge it against recognised usability principles called <em>heuristics</em>.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>What is it?</h3>
+        <p>Heuristic evaluation is a usability inspection method introduced by Jakob Nielsen in collaboration with Rolf Molich in 1990. A small group of usability experts — typically 3 to 5 — independently examine an interface and identify violations of established usability principles. Their findings are then consolidated to produce a prioritised list of issues.</p>
+      </div>
+      <div class="content-box">
+        <h3>Why use it?</h3>
+        <p>It is one of the most efficient and cost-effective methods to catch usability problems early. It doesn't require end users, can be done at any stage of design, and surfaces issues before expensive user testing. Evaluators can typically review a product in 1–2 hours per session.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">💡 Key Insight</div>
+      <p>Research shows that a single evaluator only finds about 35% of usability problems. Using 3–5 evaluators independently will surface around 75% of issues — making it highly practical without requiring a huge team.</p>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">The Heuristic Evaluation Process</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">STEP 01</div>
+        <div class="step-icon">📋</div>
+        <div class="step-name">Prepare</div>
+        <div class="step-desc">Define scope, select evaluators (3–5), brief them on the heuristics</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 02</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-name">Inspect</div>
+        <div class="step-desc">Each evaluator independently examines the interface 2–3 times</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 03</div>
+        <div class="step-icon">📝</div>
+        <div class="step-name">Record</div>
+        <div class="step-desc">Log violations with heuristic number, description, and location</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 04</div>
+        <div class="step-icon">🗂️</div>
+        <div class="step-name">Consolidate</div>
+        <div class="step-desc">Merge all findings, remove duplicates, rate severity</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 05</div>
+        <div class="step-icon">🛠️</div>
+        <div class="step-name">Fix</div>
+        <div class="step-desc">Prioritise by severity and create design improvements</div>
+      </div>
+    </div>
+
+    <!-- QUIZ 1 -->
+    <div class="quiz-block" data-answer="B">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">How many evaluators are typically recommended for a heuristic evaluation to achieve the best cost-to-benefit ratio?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>1 expert evaluator</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>3 to 5 expert evaluators</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>10 or more evaluators</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>A full focus group of 20 participants</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! Research by Nielsen shows that 3–5 evaluators catch roughly 75% of usability issues while remaining cost-effective. Beyond 5, returns diminish significantly.</div>
+      <div class="quiz-feedback wrong-fb">❌ Not quite. Nielsen's research recommends 3–5 evaluators. A single evaluator only finds ~35% of problems, while 10+ provides diminishing returns relative to cost.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 02 ALL 10 HEURISTICS ░░░ -->
+  <section class="section" id="heuristics-10">
+    <div class="section-header">
+      <div class="section-tag">02 — Core Principles</div>
+      <h2 class="section-title">Nielsen's <span class="accent">10 Heuristics</span></h2>
+      <p class="section-intro">Developed by Jakob Nielsen in 1994 after a factor analysis of 249 usability problems. These 10 principles remain the gold standard for evaluating UI usability today.</p>
+    </div>
+
+    <div class="grid-auto">
+
+      <div class="heuristic-card">
+        <div class="h-num">H-01</div>
+        <div class="h-icon">📡</div>
+        <div class="h-title">Visibility of System Status</div>
+        <div class="h-desc">Always keep users informed about what is happening through appropriate, timely feedback.</div>
+        <div class="h-example">💡 Gmail's progress bar while loading inbox, upload percentage indicators</div>
+      </div>
+
+      <div class="heuristic-card">
+        <div class="h-num">H-02</div>
+        <div class="h-icon">🌍</div>
+        <div class="h-title">Match Between System & Real World</div>
+        <div class="h-desc">Speak the user's language. Use familiar words and concepts — not system-oriented jargon.</div>
+        <div class="h-example">💡 Trash bin icon for deleting, shopping cart icon for purchases</div>
+      </div>
+
+      <div class="heuristic-card">
+        <div class="h-num">H-03</div>
+        <div class="h-icon">🚪</div>
+        <div class="h-title">User Control & Freedom</div>
+        <div class="h-desc">Users make mistakes. Provide clearly marked "emergency exits" — undo, redo, cancel.</div>
+        <div class="h-example">💡 Ctrl+Z undo, "Discard Draft" button, Back navigation</div>
+      </div>
+
+      <div class="heuristic-card">
+        <div class="h-num">H-04</div>
+        <div class="h-icon">🧩</div>
+        <div class="h-title">Consistency & Standards</div>
+        <div class="h-desc">Users should not have to wonder if different words or actions mean the same thing. Follow platform conventions.</div>
+        <div class="h-example">💡 All primary buttons same colour, same icon means same action everywhere</div>
+      </div>
+
+      <div class="heuristic-card">
+        <div class="h-num">H-05</div>
+        <div class="h-icon">🛡️</div>
+        <div class="h-title">Error Prevention</div>
+        <div class="h-desc">Design carefully to prevent problems from occurring. Better than good error messages is no errors at all.</div>
+        <div class="h-example">💡 "Are you sure you want to delete?" confirmation dialogs, disabling buttons when form is incomplete</div>
+      </div>
+
+      <div class="heuristic-card">
+        <div class="h-num">H-06</div>
+        <div class="h-icon">👁️</div>
+        <div class="h-title">Recognition Rather than Recall</div>
+        <div class="h-desc">Minimise the user's memory load. Make options, actions, and objects visible rather than requiring memorisation.</div>
+        <div class="h-example">💡 Autocomplete in search, recently visited pages, visible navigation menus</div>
+      </div>
+
+      <div class="heuristic-card">
+        <div class="h-num">H-07</div>
+        <div class="h-icon">⚡</div>
+        <div class="h-title">Flexibility & Efficiency of Use</div>
+        <div class="h-desc">Accelerators — unseen by novice users — may speed up interaction for experts. Allow customisation for both types.</div>
+        <div class="h-example">💡 Keyboard shortcuts (Ctrl+S), bookmarks, user-configurable dashboards</div>
+      </div>
+
+      <div class="heuristic-card">
+        <div class="h-num">H-08</div>
+        <div class="h-icon">✨</div>
+        <div class="h-title">Aesthetic & Minimalist Design</div>
+        <div class="h-desc">Avoid irrelevant information. Every extra unit of information competes with and diminishes the visibility of relevant information.</div>
+        <div class="h-example">💡 Apple's product pages — clean, focused, no clutter</div>
+      </div>
+
+      <div class="heuristic-card">
+        <div class="h-num">H-09</div>
+        <div class="h-icon">🔧</div>
+        <div class="h-title">Help Users Recognise, Diagnose & Recover from Errors</div>
+        <div class="h-desc">Error messages should use plain language, indicate the problem precisely, and suggest a solution.</div>
+        <div class="h-example">💡 "Email address is invalid. Please use format: name@example.com"</div>
+      </div>
+
+      <div class="heuristic-card">
+        <div class="h-num">H-10</div>
+        <div class="h-icon">📚</div>
+        <div class="h-title">Help & Documentation</div>
+        <div class="h-desc">Even if a system can be used without documentation, provide searchable help focused on user tasks with concrete steps.</div>
+        <div class="h-example">💡 In-app tooltips, Help Center FAQs, interactive onboarding walkthroughs</div>
+      </div>
+
+    </div>
+
+    <!-- FLIP CARDS for heuristic quick recall -->
+    <h3 style="font-family:var(--font-display);color:#fff;margin:36px 0 16px;font-size:1.1rem;">Quick Recall — Flip to Reveal</h3>
+    <div class="flip-grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">📡</div>H-01<div class="flip-hint">tap to reveal</div></div>
+          <div class="flip-back"><strong style="color:#fff">Visibility of System Status</strong><br>Always tell users what's happening through timely feedback — loading bars, confirmations, notifications.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">🌍</div>H-02<div class="flip-hint">tap to reveal</div></div>
+          <div class="flip-back"><strong style="color:#fff">Match Real World</strong><br>Speak the user's language. Use words, icons, and metaphors they already understand — not tech jargon.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">🚪</div>H-03<div class="flip-hint">tap to reveal</div></div>
+          <div class="flip-back"><strong style="color:#fff">User Control & Freedom</strong><br>Provide emergency exits — undo, redo, cancel. Users must feel in control and safe to explore.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">🧩</div>H-04<div class="flip-hint">tap to reveal</div></div>
+          <div class="flip-back"><strong style="color:#fff">Consistency & Standards</strong><br>Same element should look and behave the same everywhere. Follow platform conventions.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">🛡️</div>H-05<div class="flip-hint">tap to reveal</div></div>
+          <div class="flip-back"><strong style="color:#fff">Error Prevention</strong><br>Design to prevent errors before they happen. Confirm before destructive actions. Better than any error message.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">👁️</div>H-06<div class="flip-hint">tap to reveal</div></div>
+          <div class="flip-back"><strong style="color:#fff">Recognition > Recall</strong><br>Show options; don't make users memorise. Visible menus, autocomplete, and recently used items help enormously.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">⚡</div>H-07<div class="flip-hint">tap to reveal</div></div>
+          <div class="flip-back"><strong style="color:#fff">Flexibility & Efficiency</strong><br>Support both beginners and experts. Shortcuts for power users; guided paths for new ones.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">✨</div>H-08<div class="flip-hint">tap to reveal</div></div>
+          <div class="flip-back"><strong style="color:#fff">Aesthetic & Minimalist</strong><br>Remove what isn't essential. Extra information competes with what matters. Clean design = focused users.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">🔧</div>H-09<div class="flip-hint">tap to reveal</div></div>
+          <div class="flip-back"><strong style="color:#fff">Help Recover from Errors</strong><br>Errors in plain English. Tell users what went wrong. Offer a solution — not just an error code.</div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-card-inner">
+          <div class="flip-front"><div class="flip-icon">📚</div>H-10<div class="flip-hint">tap to reveal</div></div>
+          <div class="flip-back"><strong style="color:#fff">Help & Documentation</strong><br>Make help easy to find, task-focused, and actionable. Step-by-step instructions beat long manuals.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ 2 -->
+    <div class="quiz-block" data-answer="C">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">A user clicks "Delete Account" and the account is immediately deleted with no warning. Which heuristic is violated?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>H-08: Aesthetic and Minimalist Design</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>H-09: Help Users Recover from Errors</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>H-05: Error Prevention</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>H-03: User Control and Freedom</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! H-05 Error Prevention is violated — the design should have added a confirmation step ("Are you sure?") before an irreversible action like deleting an account. H-03 is also partially violated but H-05 is the primary issue since there's no warning before the destructive action.</div>
+      <div class="quiz-feedback wrong-fb">❌ Close — H-05 Error Prevention is the primary heuristic violated here. Good design should prevent the catastrophic error from happening in the first place by adding a confirmation dialog for irreversible actions.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+
+    <!-- QUIZ 3 -->
+    <div class="quiz-block" data-answer="A">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">A search bar shows autocomplete suggestions based on recent queries. This is an example of which heuristic?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>H-06: Recognition Rather than Recall</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>H-07: Flexibility and Efficiency of Use</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>H-01: Visibility of System Status</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>H-02: Match Between System and Real World</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Exactly! H-06 Recognition Rather than Recall — autocomplete reduces cognitive load by showing options so users don't have to remember previous searches from memory. Making information visible replaces the need to recall it.</div>
+      <div class="quiz-feedback wrong-fb">❌ Not quite. This is H-06 Recognition Rather than Recall. By showing autocomplete options, the interface removes the need for the user to remember previous searches — recognition is far easier than recall.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 03 SEVERITY RATINGS ░░░ -->
+  <section class="section" id="severity">
+    <div class="section-header">
+      <div class="section-tag">03 — Prioritisation</div>
+      <h2 class="section-title">Severity <span class="accent">Ratings</span></h2>
+      <p class="section-intro">Not all usability problems are equally urgent. Nielsen's severity rating scale helps prioritise what to fix first based on frequency, impact, and persistence.</p>
+    </div>
+
+    <div class="severity">
+      <div class="sev-row">
+        <div class="sev-num" style="color:var(--text-faint)">0</div>
+        <div class="sev-bar" style="background:#4a5568;width:10%"></div>
+        <div class="sev-label"><strong style="color:var(--text)">Not a Usability Problem</strong> — No action needed. The item evaluated has no usability issue.</div>
+        <span class="badge badge-teal">None</span>
+      </div>
+      <div class="sev-row">
+        <div class="sev-num" style="color:#63b3ed">1</div>
+        <div class="sev-bar" style="background:#3182ce;width:25%"></div>
+        <div class="sev-label"><strong style="color:var(--text)">Cosmetic Problem</strong> — Fix only if time allows. Minor visual inconsistency, low impact on task completion.</div>
+        <span class="badge badge-teal">Low</span>
+      </div>
+      <div class="sev-row">
+        <div class="sev-num" style="color:var(--accent)">2</div>
+        <div class="sev-bar" style="background:var(--accent);width:50%"></div>
+        <div class="sev-label"><strong style="color:var(--text)">Minor Usability Problem</strong> — Low priority. Users can work around it, but it causes minor delay or confusion.</div>
+        <span class="badge badge-amber">Medium</span>
+      </div>
+      <div class="sev-row">
+        <div class="sev-num" style="color:#fc8181">3</div>
+        <div class="sev-bar" style="background:#e53e3e;width:75%"></div>
+        <div class="sev-label"><strong style="color:var(--text)">Major Usability Problem</strong> — High priority. Significantly impacts task completion. Should be fixed as soon as possible.</div>
+        <span class="badge badge-red">High</span>
+      </div>
+      <div class="sev-row">
+        <div class="sev-num" style="color:var(--accent3)">4</div>
+        <div class="sev-bar" style="background:var(--accent3);width:100%"></div>
+        <div class="sev-label"><strong style="color:var(--text)">Usability Catastrophe</strong> — Must fix before launch. Prevents task completion entirely. Critical blocker.</div>
+        <span class="badge badge-red">Critical</span>
+      </div>
+    </div>
+
+    <div class="callout blue" style="margin-top:24px">
+      <div class="callout-title">Severity = Frequency + Impact + Persistence</div>
+      <p>A problem is more severe when it occurs often (frequency), stops users from completing goals (impact), and persists even after users become familiar with the interface (persistence). Rate all three factors and average them to assign a severity score.</p>
+    </div>
+  </section>
+
+  <!-- ░░░ 04 MOBILE HOME SCREEN DESIGN ░░░ -->
+  <section class="section" id="mobile-design">
+    <div class="section-header">
+      <div class="section-tag">04 — Mobile Design</div>
+      <h2 class="section-title">Home Screen <span class="accent">Mobile Design</span> & Prototype</h2>
+      <p class="section-intro">A mobile home screen is the first interaction a user has with your app. It must communicate purpose, drive action, and feel effortless — all within seconds.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>Anatomy of a Mobile Home Screen</h3>
+        <ul>
+          <li><strong>Status Bar:</strong> Time, battery, signal — always respect this space</li>
+          <li><strong>Navigation Bar/Tabs:</strong> Bottom nav for iOS/Android — 3 to 5 items max</li>
+          <li><strong>Hero Content:</strong> The most important content at the top (above the fold)</li>
+          <li><strong>CTA (Call-to-Action):</strong> The most critical button — large, high-contrast, clear label</li>
+          <li><strong>Card Components:</strong> Modular chunks of content — easy to scan and tap</li>
+          <li><strong>Safe Areas:</strong> Respect iPhone notch, Dynamic Island, and Android gesture zones</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>Scrolling Prototype Principles</h3>
+        <ul>
+          <li><strong>Sticky Header:</strong> Keeps navigation accessible while scrolling</li>
+          <li><strong>Parallax Scrolling:</strong> Background scrolls at a different rate to foreground</li>
+          <li><strong>Infinite Scroll vs. Pagination:</strong> Infinite scroll for content feeds; pagination for structured data</li>
+          <li><strong>Scroll Snapping:</strong> Content snaps into place, gives a segmented feel (onboarding screens)</li>
+          <li><strong>Prototype in Figma:</strong> Use Smart Animate + scroll frames to simulate real scroll feel</li>
+          <li><strong>Overflow Content:</strong> Add horizontal scroll for card carousels</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-title">📐 Mobile Design Rules of Thumb</div>
+      <p>Minimum tap target size: <strong>44×44pt on iOS</strong>, <strong>48×48dp on Android</strong>. Keep primary content within the bottom two-thirds of the screen — thumbs can't reach the top easily. Use a base grid of <strong>8pt spacing</strong> for consistency across all elements.</p>
+    </div>
+
+    <!-- QUIZ 4 -->
+    <div class="quiz-block" data-answer="D">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">What is the recommended minimum tap target size for iOS to ensure usability for most users?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>20×20 pt</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>32×32 pt</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>60×60 pt</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>44×44 pt</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! Apple's Human Interface Guidelines specify a minimum tap target of 44×44pt to accommodate most finger sizes comfortably and reduce mis-taps.</div>
+      <div class="quiz-feedback wrong-fb">❌ The correct answer is 44×44pt. Apple's Human Interface Guidelines define this as the minimum interactive tap target size for comfortable use across different finger sizes.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 05 DESIGN THINKING ░░░ -->
+  <section class="section" id="design-thinking">
+    <div class="section-header">
+      <div class="section-tag">05 — UX Process</div>
+      <h2 class="section-title">UX & <span class="accent">Design Thinking</span></h2>
+      <p class="section-intro">Design Thinking is a human-centred, iterative problem-solving framework. It shifts the focus from "what do we want to build?" to "what do our users actually need?"</p>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-title">What is UX Design?</div>
+      <p>UX (User Experience) Design is the process of creating products that provide meaningful, relevant, and enjoyable experiences to users. It spans the entire journey of acquiring, integrating, and interacting with a product — including branding, design, usability, and function.</p>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">The 5 Stages of Design Thinking</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">STAGE 01</div>
+        <div class="step-icon">❤️</div>
+        <div class="step-name">Empathise</div>
+        <div class="step-desc">Understand users through research, interviews, observation. Put yourself in their shoes.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STAGE 02</div>
+        <div class="step-icon">🎯</div>
+        <div class="step-name">Define</div>
+        <div class="step-desc">Synthesise research into a clear problem statement. Define who you're designing for.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STAGE 03</div>
+        <div class="step-icon">💡</div>
+        <div class="step-name">Ideate</div>
+        <div class="step-desc">Brainstorm a wide range of creative solutions. Quantity over quality at this stage.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STAGE 04</div>
+        <div class="step-icon">🧪</div>
+        <div class="step-name">Prototype</div>
+        <div class="step-desc">Build quick, low-cost versions of your best ideas to explore and learn.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">STAGE 05</div>
+        <div class="step-icon">🔬</div>
+        <div class="step-name">Test</div>
+        <div class="step-desc">Test prototypes with real users, gather feedback, iterate and improve.</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <div class="callout-title">⚡ It's Not Linear!</div>
+      <p>Design Thinking is iterative, not sequential. Teams frequently loop back — for example, testing (Stage 5) might reveal you've defined the wrong problem (back to Stage 2), or prototyping might spark new ideation (back to Stage 3). The real power is in this continuous learning cycle.</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px">
+      <div class="content-box">
+        <h3>UX vs UI — Know the Difference</h3>
+        <p><strong style="color:var(--accent2)">UX (User Experience)</strong> — The overall experience of using a product. Focused on how things work, user journeys, research, and solving problems. Like an architect designing the floor plan of a building.</p>
+        <p style="margin-top:10px"><strong style="color:var(--accent4)">UI (User Interface)</strong> — The visual layer that users interact with. Colours, typography, icons, buttons, and layout. Like an interior designer decorating the same building.</p>
+      </div>
+      <div class="content-box">
+        <h3>Double Diamond Model</h3>
+        <p>The Double Diamond is another popular design framework with four phases:</p>
+        <ul style="margin-top:8px">
+          <li><strong>Discover</strong> — Research broadly to understand the full problem space</li>
+          <li><strong>Define</strong> — Narrow down to the right problem to solve</li>
+          <li><strong>Develop</strong> — Explore a wide range of potential solutions</li>
+          <li><strong>Deliver</strong> — Narrow down to the best solution and build it</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- QUIZ 5 -->
+    <div class="quiz-block" data-answer="B">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">In Design Thinking, during which stage do you build inexpensive, scaled-down versions of your ideas to explore possible solutions?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>Ideate</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>Prototype</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>Empathise</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>Test</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! The Prototype stage is where teams create quick, low-fidelity versions of their ideas — wireframes, paper prototypes, or clickable mockups — to explore and validate concepts before investing in full development.</div>
+      <div class="quiz-feedback wrong-fb">❌ That's not right. The Prototype stage is where you build scaled-down versions of ideas. Ideate is for brainstorming, Empathise is for research, and Test is for evaluating the prototype with real users.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 06 STAKEHOLDER INTERVIEWS ░░░ -->
+  <section class="section" id="stakeholder">
+    <div class="section-header">
+      <div class="section-tag">06 — Discovery</div>
+      <h2 class="section-title">Stakeholder <span class="accent">Interviews</span></h2>
+      <p class="section-intro">Before designing anything, understand the business. Stakeholder interviews align the design team with the organisation's goals, constraints, and expectations.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>Who Are Stakeholders?</h3>
+        <p>Anyone who has an interest in — or is affected by — the product:</p>
+        <ul>
+          <li>Product Managers / Project Owners</li>
+          <li>Business Executives / Founders</li>
+          <li>Marketing & Sales Teams</li>
+          <li>Developers & Engineers</li>
+          <li>Customer Support Teams</li>
+          <li>Legal & Compliance Teams</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>Why Interview Stakeholders?</h3>
+        <ul>
+          <li>Understand <strong>business goals</strong> and success metrics</li>
+          <li>Identify <strong>constraints</strong> — budget, timeline, technical limits</li>
+          <li>Align on <strong>what success looks like</strong></li>
+          <li>Uncover <strong>internal assumptions</strong> about users</li>
+          <li>Gain <strong>domain expertise</strong> and industry knowledge</li>
+          <li>Build trust and <strong>buy-in</strong> from the team</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">Key Interview Questions</h3>
+    <div class="grid-2">
+      <div class="highlight-box">
+        <div class="hb-icon">🎯</div>
+        <div class="hb-content">
+          <h4>Business Goals</h4>
+          <p>"What does success look like for this product in 6 months?" / "What metrics matter most to you?"</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div class="hb-icon">👥</div>
+        <div class="hb-content">
+          <h4>Users</h4>
+          <p>"Who are your primary users?" / "What do you know about their frustrations?" / "Who is NOT your user?"</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div class="hb-icon">⚠️</div>
+        <div class="hb-content">
+          <h4>Challenges</h4>
+          <p>"What are the biggest risks to this project?" / "What has been tried and failed before?"</p>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div class="hb-icon">🔮</div>
+        <div class="hb-content">
+          <h4>Vision</h4>
+          <p>"If this project is a huge success, what does that look like?" / "What would make you confident this design is right?"</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-title">⚠️ Common Mistake</div>
+      <p>Stakeholders often jump straight to solutions: "We need a dashboard." Your job as a UX designer is to dig deeper — ask <em>why</em> they want a dashboard. What problem does it solve? What decision does it support? Always get to the underlying need behind the stated request.</p>
+    </div>
+  </section>
+
+  <!-- ░░░ 07 COMPETITOR ANALYSIS ░░░ -->
+  <section class="section" id="competitor">
+    <div class="section-header">
+      <div class="section-tag">07 — Research</div>
+      <h2 class="section-title">Competitor <span class="accent">Analysis</span></h2>
+      <p class="section-intro">Understanding what already exists in the market helps you identify opportunities, avoid known pitfalls, and position your product with a genuine point of difference.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>Types of Competitors</h3>
+        <ul>
+          <li><strong style="color:var(--accent)">Direct Competitors:</strong> Products solving the same problem for the same audience (e.g., Spotify vs Apple Music)</li>
+          <li style="margin-top:8px"><strong style="color:var(--accent2)">Indirect Competitors:</strong> Products solving the same problem differently (e.g., Spotify vs YouTube for music)</li>
+          <li style="margin-top:8px"><strong style="color:var(--accent4)">Analogous Competitors:</strong> Products in different industries with similar UX patterns worth learning from (e.g., Airbnb's booking flow applied to table reservations)</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>What to Analyse</h3>
+        <ul>
+          <li>Onboarding experience — how do they welcome new users?</li>
+          <li>Core user flows — how do users complete key tasks?</li>
+          <li>Navigation patterns and information architecture</li>
+          <li>Visual design — colour, typography, brand feel</li>
+          <li>Features offered — what's in, what's missing?</li>
+          <li>App store / review ratings — what do users love or hate?</li>
+          <li>Pricing and business model</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">Feature Comparison Matrix</h3>
+    <div style="overflow-x:auto">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Your Product</th>
+          <th>Competitor A</th>
+          <th>Competitor B</th>
+          <th>Competitor C</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Onboarding Tutorial</td><td>✅ Planned</td><td>✅ Yes</td><td>❌ No</td><td>⚡ Partial</td></tr>
+        <tr><td>Dark Mode</td><td>✅ Planned</td><td>✅ Yes</td><td>✅ Yes</td><td>❌ No</td></tr>
+        <tr><td>Offline Access</td><td>❌ No</td><td>✅ Yes</td><td>❌ No</td><td>⚡ Partial</td></tr>
+        <tr><td>Social Sharing</td><td>✅ Planned</td><td>❌ No</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+        <tr><td>Personalisation</td><td>✅ Planned</td><td>⚡ Partial</td><td>✅ Yes</td><td>❌ No</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <!-- QUIZ 6 -->
+    <div class="quiz-block" data-answer="C">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">A food delivery app studies how Airbnb handles their booking confirmation flow to improve their own order confirmation. This is an example of analysing which type of competitor?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>Direct competitor</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>Indirect competitor</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>Analogous competitor</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>Substitute competitor</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! Analogous competitors operate in different industries but share similar UX patterns or processes. Learning from Airbnb's booking flow to improve a food delivery confirmation is a classic analogous analysis — same UX problem, different domain.</div>
+      <div class="quiz-feedback wrong-fb">❌ This is an analogous competitor. Analogous analysis involves studying products in different industries that face similar UX challenges. Airbnb isn't in food delivery but their confirmation flow solves a similar "assurance after booking" problem.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 08 USER RESEARCH ░░░ -->
+  <section class="section" id="user-research">
+    <div class="section-header">
+      <div class="section-tag">08 — Research</div>
+      <h2 class="section-title">User <span class="accent">Research</span></h2>
+      <p class="section-intro">User research is the systematic study of target users — their needs, behaviours, experiences, and motivations — to inform the design of better products.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>🔬 Qualitative Research</h3>
+        <p><em>Understanding the "why"</em></p>
+        <ul>
+          <li><strong>User Interviews:</strong> 1:1 conversations exploring motivations and mental models</li>
+          <li><strong>Contextual Inquiry:</strong> Observing users in their natural environment</li>
+          <li><strong>Focus Groups:</strong> Group discussions on attitudes and perceptions</li>
+          <li><strong>Diary Studies:</strong> Users log experiences over time</li>
+          <li><strong>Usability Testing:</strong> Watching users complete specific tasks</li>
+        </ul>
+        <div class="callout blue" style="margin-top:14px">
+          <div class="callout-title">Best For</div>
+          <p>Discovering unknown problems, understanding motivations, generating hypotheses</p>
+        </div>
+      </div>
+      <div class="content-box">
+        <h3>📊 Quantitative Research</h3>
+        <p><em>Understanding the "how many"</em></p>
+        <ul>
+          <li><strong>Surveys & Questionnaires:</strong> Collect measurable data at scale</li>
+          <li><strong>Analytics:</strong> Heatmaps, funnels, session recordings</li>
+          <li><strong>A/B Testing:</strong> Compare two versions to see which performs better</li>
+          <li><strong>Card Sorting:</strong> Measure how users categorise information</li>
+          <li><strong>Tree Testing:</strong> Measure navigation findability</li>
+        </ul>
+        <div class="callout" style="margin-top:14px">
+          <div class="callout-title">Best For</div>
+          <p>Validating hypotheses, measuring impact, understanding scale of a problem</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">Key Research Insights — How to Extract Them</h3>
+    <div class="grid-3">
+      <div class="content-box">
+        <h3>🗂️ Affinity Mapping</h3>
+        <p>Group raw research notes (quotes, observations) into clusters of related themes. Patterns that emerge across multiple participants become your key insights.</p>
+      </div>
+      <div class="content-box">
+        <h3>🏷️ Coding & Tagging</h3>
+        <p>Tag interview transcripts with labels (pain points, motivations, behaviours). Count frequency of tags to quantify qualitative findings.</p>
+      </div>
+      <div class="content-box">
+        <h3>📐 Insight Statement</h3>
+        <p>Format: <em>"[User type] needs [need] because [insight about why]."</em> A good insight is specific, actionable, and surprising — not obvious.</p>
+      </div>
+    </div>
+
+    <!-- QUIZ 7 -->
+    <div class="quiz-block" data-answer="B">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">A team conducts 8 user interviews and then groups their notes into clusters of related themes on a whiteboard. What technique are they using?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>A/B Testing</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>Affinity Mapping</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>Card Sorting</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>Competitive Analysis</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! Affinity Mapping (also called affinity diagramming) is the process of organising research notes, quotes, and observations into clusters of related themes to surface patterns and insights from qualitative research.</div>
+      <div class="quiz-feedback wrong-fb">❌ The correct answer is Affinity Mapping. It's a synthesis technique where research notes are written on sticky notes and grouped into thematic clusters to reveal patterns across participant responses.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 09 USER PERSONA ░░░ -->
+  <section class="section" id="user-persona">
+    <div class="section-header">
+      <div class="section-tag">09 — Research Synthesis</div>
+      <h2 class="section-title">User <span class="accent">Persona</span></h2>
+      <p class="section-intro">A persona is a fictional, research-based archetype representing a key segment of your users. It gives the team a shared, humanised reference point to make design decisions against.</p>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-title">Why Personas Matter</div>
+      <p>Without personas, teams design for themselves. Personas shift the conversation from "I think users want X" to "Priya — our primary persona — struggles with Y, so we should design Z." They create empathy, focus, and alignment across the entire product team.</p>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">Example Persona</h3>
+    <div class="grid-2">
+      <div class="persona-card">
+        <div class="persona-banner">
+          <div class="persona-avatar">👩‍💻</div>
+          <div>
+            <div class="persona-name">Priya Sharma</div>
+            <div class="persona-role">Freelance Graphic Designer · Age 27 · Mumbai</div>
+          </div>
+        </div>
+        <div class="persona-body">
+          <div class="persona-section-title">About</div>
+          <p>Priya juggles 4–5 clients simultaneously from her home studio. She's tech-savvy but time-poor, relying heavily on her phone to manage projects on the go between client calls.</p>
+          <div class="persona-section-title">Goals</div>
+          <ul>
+            <li>Deliver projects on time without constant follow-up</li>
+            <li>Get paid faster and track invoices easily</li>
+            <li>Build her client portfolio and reputation</li>
+          </ul>
+          <div class="persona-section-title">Pain Points</div>
+          <ul>
+            <li>"I spend more time chasing payments than designing"</li>
+            <li>"Every client wants revisions after I've delivered"</li>
+            <li>"I can't keep track of which version was approved"</li>
+          </ul>
+          <div class="persona-section-title">Tools She Uses</div>
+          <div class="tag-cloud">
+            <span class="tag">Figma</span>
+            <span class="tag">WhatsApp</span>
+            <span class="tag">Google Drive</span>
+            <span class="tag">Instagram</span>
+            <span class="tag">Notion</span>
+          </div>
+        </div>
+      </div>
+      <div class="content-box">
+        <h3>Components of a Good Persona</h3>
+        <ul>
+          <li><strong>Name & Photo:</strong> Makes the persona feel human and real</li>
+          <li><strong>Demographics:</strong> Age, location, occupation, education</li>
+          <li><strong>Background & Context:</strong> Day-in-the-life scenario</li>
+          <li><strong>Goals:</strong> What they're trying to achieve (primary & secondary)</li>
+          <li><strong>Pain Points / Frustrations:</strong> What's blocking them</li>
+          <li><strong>Motivations:</strong> What drives their decisions</li>
+          <li><strong>Tech Savviness:</strong> How comfortable are they with technology?</li>
+          <li><strong>Quotes:</strong> Direct quotes from real research participants</li>
+          <li><strong>Tools & Apps:</strong> What's already in their ecosystem</li>
+        </ul>
+        <div class="callout red" style="margin-top:14px">
+          <div class="callout-title">⚠️ Proto-Persona vs Research Persona</div>
+          <p>A proto-persona is assumption-based, created quickly with the team's existing knowledge. A research-based persona is grounded in actual user interviews and data. Always aim for research-based personas.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ 8 -->
+    <div class="quiz-block" data-answer="D">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">What is the key difference between a proto-persona and a research-based persona?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>A proto-persona always has more details than a research persona</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>Research personas are used only at the end of the design process</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>Proto-personas are created only after user testing</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>A proto-persona is based on team assumptions; a research persona is grounded in real user data</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Exactly right! Proto-personas are created quickly using the team's existing assumptions — useful for early alignment. Research personas are built from actual user interviews, surveys, and observations, making them far more reliable for design decisions.</div>
+      <div class="quiz-feedback wrong-fb">❌ The key difference is their foundation. A proto-persona is built from team assumptions (fast but risky), while a research persona is grounded in actual data from user interviews and observations (slower but much more reliable).</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 10 EMPATHY MAP ░░░ -->
+  <section class="section" id="empathy-map">
+    <div class="section-header">
+      <div class="section-tag">10 — Research Tool</div>
+      <h2 class="section-title">Empathy <span class="accent">Map</span></h2>
+      <p class="section-intro">An empathy map is a collaborative visualisation tool that captures what you know about a user's inner world — thoughts, feelings, words, and actions — to build deeper understanding and design with genuine empathy.</p>
+    </div>
+
+    <div class="empathy-map" style="margin-bottom:24px">
+      <div class="em-cell em-thinks">
+        <h4>🧠 THINKS & FEELS</h4>
+        <p>What matters to them? What worries them? What are their hopes and fears?</p>
+        <ul>
+          <li>"Am I wasting money on this subscription?"</li>
+          <li>Anxious about missing important updates</li>
+          <li>Hopes this tool makes her look professional</li>
+        </ul>
+      </div>
+      <div class="em-cell em-says">
+        <h4>🗣️ SAYS</h4>
+        <p>What do they say out loud? In interviews? To others? (Verbatim quotes from research)</p>
+        <ul>
+          <li>"I don't have time to figure out complicated software"</li>
+          <li>"I just need it to work on my phone"</li>
+          <li>"My old tool didn't have this problem"</li>
+        </ul>
+      </div>
+      <div class="em-cell em-does">
+        <h4>👟 DOES</h4>
+        <p>What actions do they take? What are their behaviours and habits?</p>
+        <ul>
+          <li>Checks app first thing in the morning</li>
+          <li>Screenshots important info instead of bookmarking</li>
+          <li>Uses multiple apps for one task because none do it all</li>
+        </ul>
+      </div>
+      <div class="em-cell em-feels">
+        <h4>😤 PAINS & 🌟 GAINS</h4>
+        <p><strong>Pains:</strong> Frustrations, obstacles, risks they face</p>
+        <ul>
+          <li>Confusion when app updates change layout</li>
+          <li>Frustrated by slow loading times</li>
+        </ul>
+        <p style="margin-top:8px"><strong>Gains:</strong> Wants, needs, measures of success</p>
+        <ul>
+          <li>Wants to feel in control and organised</li>
+          <li>Values time saved above all</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout purple">
+      <div class="callout-title">Empathy Map vs Persona</div>
+      <p>Empathy maps are often created <em>before</em> personas. They're a quick synthesis tool for a single research session. Personas combine insights from many users into one representative archetype. Use empathy maps to process raw research, then build personas from patterns across multiple maps.</p>
+    </div>
+  </section>
+
+  <!-- ░░░ 11 DASHBOARD UI DESIGN ░░░ -->
+  <section class="section" id="dashboard">
+    <div class="section-header">
+      <div class="section-tag">11 — UI Design</div>
+      <h2 class="section-title">Dashboard <span class="accent">UI Design</span></h2>
+      <p class="section-intro">A dashboard is a visual display of the most important information a user needs to achieve one or more goals — consolidated on a single screen and updated in real time.</p>
+    </div>
+
+    <div class="dash-mock">
+      <div class="dash-header">
+        <div class="dash-title">Sales Overview</div>
+        <span class="badge badge-teal">Live</span>
+      </div>
+      <div class="dash-kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-label">Revenue</div>
+          <div class="kpi-value">₹4.2L</div>
+          <div class="kpi-change">↑ 12% this month</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">New Users</div>
+          <div class="kpi-value">1,847</div>
+          <div class="kpi-change">↑ 8% this week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Conversion</div>
+          <div class="kpi-value">3.4%</div>
+          <div class="kpi-change" style="color:var(--accent3)">↓ 0.2% vs last week</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg. Session</div>
+          <div class="kpi-value">4:32</div>
+          <div class="kpi-change">↑ 22s improvement</div>
+        </div>
+      </div>
+      <p style="font-size:0.72rem;color:var(--text-faint);text-align:center">↑ Example KPI dashboard layout — notice hierarchy: numbers large, labels small, change indicators colour-coded</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div class="content-box">
+        <h3>Dashboard Design Principles</h3>
+        <ul>
+          <li><strong>Hierarchy:</strong> Most critical KPIs at top-left (F-pattern reading)</li>
+          <li><strong>Glanceability:</strong> Key info readable in under 5 seconds</li>
+          <li><strong>Colour with Purpose:</strong> Use colour to indicate status — not decoration</li>
+          <li><strong>Contextual Data:</strong> Always show comparison (vs last week, vs target)</li>
+          <li><strong>Progressive Disclosure:</strong> Summary first, detail on demand</li>
+          <li><strong>Consistent Chart Language:</strong> Same chart type for same type of data</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>Common Dashboard Pitfalls</h3>
+        <ul>
+          <li>🚫 <strong>Too many metrics:</strong> More than 5–7 KPIs cause cognitive overload</li>
+          <li>🚫 <strong>Decorative charts:</strong> 3D pie charts, excessive animations</li>
+          <li>🚫 <strong>No context:</strong> "Sales: 1,247" — is that good or bad?</li>
+          <li>🚫 <strong>Inconsistent time periods:</strong> Mixing daily vs monthly data</li>
+          <li>🚫 <strong>Too much colour:</strong> Every colour competes for attention</li>
+          <li>🚫 <strong>No clear CTA:</strong> What should the user <em>do</em> with this data?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ 12 iOS DESIGN SYSTEM ░░░ -->
+  <section class="section" id="ios-design">
+    <div class="section-header">
+      <div class="section-tag">12 — Platform Design</div>
+      <h2 class="section-title">iOS Design <span class="accent">System</span></h2>
+      <p class="section-intro">Apple's Human Interface Guidelines (HIG) define how apps should look, feel, and behave on iOS. Following these guidelines ensures your app feels native, predictable, and trusted.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>Core iOS Design Principles</h3>
+        <ul>
+          <li><strong>Clarity:</strong> Text is legible, icons are precise, content is paramount</li>
+          <li><strong>Deference:</strong> UI helps people understand and interact with content without competing with it</li>
+          <li><strong>Depth:</strong> Distinct visual layers and realistic motion convey hierarchy</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>Key iOS Specifications</h3>
+        <ul>
+          <li><strong>Grid:</strong> 8pt base grid system for all spacing</li>
+          <li><strong>Margins:</strong> 16pt safe area margin on left and right</li>
+          <li><strong>Typography:</strong> Dynamic Type — supports user font size preferences</li>
+          <li><strong>Colours:</strong> System colours adapt to light/dark mode automatically</li>
+          <li><strong>Icons:</strong> SF Symbols — Apple's icon library (4000+ icons)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">Key iOS UI Components</h3>
+    <div class="grid-4">
+      <div class="ios-component">
+        <div class="component-name">Navigation Bar</div>
+        <div class="ios-mock" style="flex-direction:column;gap:4px">
+          <div style="font-size:0.85rem;font-weight:700;color:var(--text)">Page Title</div>
+          <div style="font-size:0.65rem;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:6px;width:100%;text-align:center;">Back · Title · Action</div>
+        </div>
+        <p style="font-size:0.72rem;color:var(--text-faint);margin-top:8px">Top-level navigation between screens</p>
+      </div>
+      <div class="ios-component">
+        <div class="component-name">Tab Bar</div>
+        <div class="ios-mock" style="gap:16px">
+          <div style="text-align:center;font-size:0.65rem;color:var(--accent)">🏠<br>Home</div>
+          <div style="text-align:center;font-size:0.65rem;color:var(--text-faint)">🔍<br>Search</div>
+          <div style="text-align:center;font-size:0.65rem;color:var(--text-faint)">👤<br>Profile</div>
+        </div>
+        <p style="font-size:0.72rem;color:var(--text-faint);margin-top:8px">Bottom bar with 3–5 primary destinations</p>
+      </div>
+      <div class="ios-component">
+        <div class="component-name">Action Sheet</div>
+        <div class="ios-mock" style="flex-direction:column;gap:3px">
+          <div style="font-size:0.72rem;background:var(--surface3);border-radius:6px;padding:5px 10px;color:var(--text-muted)">Share</div>
+          <div style="font-size:0.72rem;background:var(--surface3);border-radius:6px;padding:5px 10px;color:var(--text-muted)">Copy Link</div>
+          <div style="font-size:0.72rem;background:rgba(245,87,108,0.2);border-radius:6px;padding:5px 10px;color:var(--accent3)">Delete</div>
+        </div>
+        <p style="font-size:0.72rem;color:var(--text-faint);margin-top:8px">Bottom sheet for contextual actions</p>
+      </div>
+      <div class="ios-component">
+        <div class="component-name">Alert</div>
+        <div class="ios-mock" style="flex-direction:column;gap:6px">
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text)">Delete Item?</div>
+          <div style="font-size:0.65rem;color:var(--text-faint)">This cannot be undone</div>
+          <div style="display:flex;gap:6px">
+            <div style="font-size:0.65rem;color:var(--accent);border:1px solid var(--border);border-radius:4px;padding:3px 8px">Cancel</div>
+            <div style="font-size:0.65rem;color:var(--accent3);border:1px solid var(--border);border-radius:4px;padding:3px 8px">Delete</div>
+          </div>
+        </div>
+        <p style="font-size:0.72rem;color:var(--text-faint);margin-top:8px">Modal for critical decisions</p>
+      </div>
+    </div>
+
+    <!-- QUIZ 9 -->
+    <div class="quiz-block" data-answer="A">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">In iOS design, what is the standard base spacing unit that Apple recommends using as the foundation of your layout grid?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>8pt</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>4px</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>12pt</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>16dp</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! The 8pt grid system is the standard for iOS design. All spacing, padding, and component sizes should be multiples of 8 (or occasionally 4 for fine-tuning). This creates visual harmony and consistency across the interface.</div>
+      <div class="quiz-feedback wrong-fb">❌ The answer is 8pt. iOS uses an 8pt base grid system where all spacing and component dimensions are multiples of 8. This creates consistent visual rhythm throughout the interface.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 13 AUTO LAYOUT ░░░ -->
+  <section class="section" id="auto-layout">
+    <div class="section-header">
+      <div class="section-tag">13 — Figma</div>
+      <h2 class="section-title">Auto Layout <span class="accent">(Figma)</span></h2>
+      <p class="section-intro">Auto Layout is Figma's most powerful feature for creating responsive, adaptive components that grow, shrink, and reflow automatically — just like real coded interfaces.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>What is Auto Layout?</h3>
+        <p>Auto Layout allows frames to automatically resize based on their content. Instead of manually adjusting sizes, you define <em>rules</em> — direction, spacing, padding, alignment — and Figma handles the rest.</p>
+        <p style="margin-top:10px">Think of it like CSS Flexbox — in fact, Figma's Auto Layout maps almost directly to CSS Flexbox properties.</p>
+      </div>
+      <div class="content-box">
+        <h3>Key Auto Layout Properties</h3>
+        <ul>
+          <li><strong>Direction:</strong> Horizontal or Vertical (like flex-direction)</li>
+          <li><strong>Spacing:</strong> Gap between items (like gap in CSS)</li>
+          <li><strong>Padding:</strong> Internal spacing (like padding in CSS)</li>
+          <li><strong>Alignment:</strong> How items align on the cross-axis</li>
+          <li><strong>Fill / Hug / Fixed:</strong> How the container and its children size themselves</li>
+          <li><strong>Wrap:</strong> Items wrap to next row when they run out of space</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-title">🔧 Fill Container vs Hug Contents vs Fixed</div>
+      <p><strong>Fill Container</strong> — The element stretches to fill its parent frame (like width: 100%)<br>
+      <strong>Hug Contents</strong> — The frame shrinks to exactly fit its children (like width: fit-content)<br>
+      <strong>Fixed</strong> — The element stays at a specific size regardless of content (like a fixed width)</p>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">Why Auto Layout Matters</h3>
+    <div class="grid-3">
+      <div class="highlight-box" style="flex-direction:column">
+        <div class="hb-icon">⚡</div>
+        <div class="hb-content">
+          <h4>Responsive Components</h4>
+          <p>Buttons that adapt to any label length. Cards that reflow with different content. Real-world accuracy.</p>
+        </div>
+      </div>
+      <div class="highlight-box" style="flex-direction:column">
+        <div class="hb-icon">🔄</div>
+        <div class="hb-content">
+          <h4>Faster Iterations</h4>
+          <p>Add an item to a list and the container automatically expands. No manual resizing needed.</p>
+        </div>
+      </div>
+      <div class="highlight-box" style="flex-direction:column">
+        <div class="hb-icon">🤝</div>
+        <div class="hb-content">
+          <h4>Dev Handoff</h4>
+          <p>Auto Layout components map directly to CSS Flexbox — developers see and understand the design intent immediately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ 14 CUSTOMER JOURNEY MAPPING ░░░ -->
+  <section class="section" id="journey-map">
+    <div class="section-header">
+      <div class="section-tag">14 — Experience Mapping</div>
+      <h2 class="section-title">Customer Journey <span class="accent">Mapping</span></h2>
+      <p class="section-intro">A customer journey map visualises the complete experience a user has with a product or service — from first awareness through to long-term loyalty — including touchpoints, emotions, and pain points at every stage.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">What is FigJam?</div>
+      <p>FigJam is Figma's online collaborative whiteboard. It's ideal for creating journey maps, empathy maps, affinity diagrams, and any workshop activity that requires real-time collaboration. Use sticky notes, connectors, and shapes to build your map with your team.</p>
+    </div>
+
+    <div class="journey">
+    <table class="journey-table">
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Awareness</th>
+          <th>Consideration</th>
+          <th>Decision</th>
+          <th>Onboarding</th>
+          <th>Loyalty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label">User Action</td>
+          <td>Sees a friend post about the app</td>
+          <td>Visits website, reads reviews</td>
+          <td>Downloads app, creates account</td>
+          <td>Completes setup tutorial</td>
+          <td>Refers 2 friends</td>
+        </tr>
+        <tr>
+          <td class="row-label">Touchpoints</td>
+          <td>Instagram, Word of mouth</td>
+          <td>Website, App Store listing</td>
+          <td>App Store, Sign-up form</td>
+          <td>Welcome email, In-app tutorial</td>
+          <td>Referral program, Push notifications</td>
+        </tr>
+        <tr>
+          <td class="row-label">Emotions</td>
+          <td><span class="emotion-dot" style="background:#ffd93d"></span>Curious</td>
+          <td><span class="emotion-dot" style="background:var(--accent)"></span>Interested but skeptical</td>
+          <td><span class="emotion-dot" style="background:var(--accent2)"></span>Excited but cautious</td>
+          <td><span class="emotion-dot" style="background:#fc8181"></span>Overwhelmed</td>
+          <td><span class="emotion-dot" style="background:var(--correct)"></span>Delighted</td>
+        </tr>
+        <tr>
+          <td class="row-label">Pain Points</td>
+          <td>Not sure if trustworthy</td>
+          <td>Pricing not clear upfront</td>
+          <td>Long sign-up form</td>
+          <td>Too many steps to set up</td>
+          <td>Referral process is confusing</td>
+        </tr>
+        <tr>
+          <td class="row-label">Opportunities</td>
+          <td>Social proof & testimonials</td>
+          <td>Clear pricing page</td>
+          <td>Reduce sign-up to 3 fields</td>
+          <td>Simplify tutorial to 3 steps</td>
+          <td>One-tap share referral link</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="grid-2" style="margin-top:20px">
+      <div class="content-box">
+        <h3>What to Include in a Journey Map</h3>
+        <ul>
+          <li><strong>Persona:</strong> Whose journey is this?</li>
+          <li><strong>Scenario & Goal:</strong> What are they trying to accomplish?</li>
+          <li><strong>Stages:</strong> The phases of the journey (e.g., Awareness → Loyalty)</li>
+          <li><strong>Actions:</strong> What the user does at each stage</li>
+          <li><strong>Touchpoints:</strong> Where they interact (app, email, social)</li>
+          <li><strong>Emotions:</strong> How they feel (use a mood curve)</li>
+          <li><strong>Pain Points:</strong> What's frustrating them</li>
+          <li><strong>Opportunities:</strong> What can we improve?</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>Types of Journey Maps</h3>
+        <ul>
+          <li><strong>Current State:</strong> Maps the existing, as-is experience</li>
+          <li><strong>Future State:</strong> Maps the ideal, desired experience after design changes</li>
+          <li><strong>Day in the Life:</strong> Broader view of the user's entire day (not just product interactions)</li>
+          <li><strong>Service Blueprint:</strong> Extended map including backstage processes and systems that support the user journey</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- QUIZ 10 -->
+    <div class="quiz-block" data-answer="B">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">On a customer journey map, the "Opportunities" row is used to record what?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>What competitors are doing at each stage</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>Design and business improvements that could enhance the experience at each stage</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>The user's backstory and background</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>The developer tasks required to build the feature</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! The Opportunities row captures actionable design improvements — what the team can do differently to reduce pain, increase delight, or better serve the user at each stage of their journey.</div>
+      <div class="quiz-feedback wrong-fb">❌ The Opportunities row captures design and business improvements — ways the team can address pain points and enhance the experience at each stage. It's one of the most actionable parts of a journey map.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 15 USABILITY TESTING ░░░ -->
+  <section class="section" id="usability-testing">
+    <div class="section-header">
+      <div class="section-tag">15 — Evaluation</div>
+      <h2 class="section-title">Usability <span class="accent">Testing</span></h2>
+      <p class="section-intro">Usability testing is the practice of observing real users as they attempt to complete specific tasks with your product, to identify usability problems and opportunities for improvement.</p>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-title">The Golden Rule</div>
+      <p>You are testing the product, not the user. Always remind participants: "There are no right or wrong answers — if something is confusing, that's information that helps us improve the design." Never make a participant feel judged.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>🧑‍💻 Moderated Testing</h3>
+        <p>A facilitator guides the participant through tasks in real time, asking follow-up questions and probing for insights.</p>
+        <ul style="margin-top:10px">
+          <li><strong>In-person or remote</strong> (Zoom, Lookback)</li>
+          <li>Rich qualitative insights from live interaction</li>
+          <li>Expensive and time-consuming</li>
+          <li>Best for: complex flows, early prototypes, nuanced exploration</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>🤖 Unmoderated Testing</h3>
+        <p>Participants complete tasks independently using a testing platform — no facilitator present. Results are recorded and reviewed after.</p>
+        <ul style="margin-top:10px">
+          <li><strong>Tools:</strong> Maze, UserTesting, Lyssna</li>
+          <li>Fast, scalable, and cost-effective</li>
+          <li>Less contextual depth</li>
+          <li>Best for: validation, quantitative metrics, testing specific flows</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">How Many Participants?</h3>
+    <div class="content-box">
+      <p>Jakob Nielsen's research famously showed that <strong>5 users</strong> can uncover approximately <strong>85% of usability problems</strong> in qualitative usability testing. Beyond 5, you start seeing the same problems repeated. For quantitative studies requiring statistical significance, you need 20–30+ participants.</p>
+      <div class="callout" style="margin-top:14px">
+        <div class="callout-title">💡 Think-Aloud Protocol</div>
+        <p>Ask participants to verbalise their thoughts as they work: "Tell me what you're thinking as you try to complete this." This surfaces the mental models, confusion, and assumptions users bring to your interface.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">Key Usability Metrics</h3>
+    <div class="grid-3">
+      <div class="content-box" style="text-align:center">
+        <h3>✅ Task Success Rate</h3>
+        <p>% of participants who completed the task. Target: above 80% for core flows.</p>
+      </div>
+      <div class="content-box" style="text-align:center">
+        <h3>⏱️ Time on Task</h3>
+        <p>How long it takes to complete a task. Lower is usually better for common actions.</p>
+      </div>
+      <div class="content-box" style="text-align:center">
+        <h3>❌ Error Rate</h3>
+        <p>Number of incorrect actions taken per task. High error rates signal design confusion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ 16 PROBLEM STATEMENT ░░░ -->
+  <section class="section" id="problem-statement">
+    <div class="section-header">
+      <div class="section-tag">16 — Define</div>
+      <h2 class="section-title">Problem <span class="accent">Statement</span></h2>
+      <p class="section-intro">A problem statement is a concise description of the design challenge you're solving. Getting this right is arguably the most important step in the entire design process — a well-defined problem points directly to the right solution.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>Point of View (POV) Statement</h3>
+        <p>Format: <strong>[User] needs [need] because [insight]</strong></p>
+        <div class="callout blue" style="margin-top:14px">
+          <div class="callout-title">Example POV Statement</div>
+          <p>"A busy freelance designer needs a way to quickly send invoices from her phone because she loses significant income waiting until she's at her desk to bill clients after projects complete."</p>
+        </div>
+      </div>
+      <div class="content-box">
+        <h3>How Might We (HMW) Questions</h3>
+        <p>Transform your POV into actionable design questions using the "How Might We…" format. HMW questions spark ideation without prescribing solutions.</p>
+        <div class="callout" style="margin-top:14px">
+          <div class="callout-title">Examples from the POV above</div>
+          <p>"How might we make invoicing feel as fast as sending a text message?"<br><br>"How might we allow designers to bill clients immediately on project completion?"</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-title">⚠️ Avoid These Problem Statement Mistakes</div>
+      <p><strong>Too narrow:</strong> "We need to add a button" — prescribes the solution, closes off exploration.<br>
+      <strong>Too broad:</strong> "How might we improve the world?" — impossible to act on.<br>
+      <strong>Blaming users:</strong> "Users don't understand our interface" — the interface is the problem, not the user.</p>
+    </div>
+
+    <!-- QUIZ 11 -->
+    <div class="quiz-block" data-answer="C">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">Which of the following is the best example of a "How Might We" question?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>"We should add a tutorial video to the onboarding screen"</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>"Users need to learn how to use our app better"</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>"How might we make the first 60 seconds of using our app feel instantly rewarding?"</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>"Why do users fail to complete the onboarding?"</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! A HMW question should be open enough to spark creative solutions without prescribing one. "How might we make the first 60 seconds instantly rewarding?" opens many possible solutions (tutorials, immediate value, personalisation, etc.) without mandating any specific approach.</div>
+      <div class="quiz-feedback wrong-fb">❌ Option C is the best HMW. Option A is a solution, not a question. Option B blames the user. Option D is a research question, not a design challenge. Good HMW questions are open-ended and action-oriented — they invite creative solutions.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 17 INFORMATION ARCHITECTURE ░░░ -->
+  <section class="section" id="ia">
+    <div class="section-header">
+      <div class="section-tag">17 — Structure</div>
+      <h2 class="section-title">Information <span class="accent">Architecture</span></h2>
+      <p class="section-intro">Information Architecture (IA) is the practice of organising, structuring, and labelling content in an effective and sustainable way. It determines how users find information and navigate through a product.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>Core IA Components</h3>
+        <ul>
+          <li><strong>Organisation Systems:</strong> How information is categorised — hierarchical, sequential, or matrix</li>
+          <li><strong>Labelling Systems:</strong> How categories and navigation items are named — must use user language, not internal jargon</li>
+          <li><strong>Navigation Systems:</strong> How users move through the product — global nav, local nav, breadcrumbs</li>
+          <li><strong>Search Systems:</strong> How users can search for content — especially critical when browsing fails</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>Why IA Matters</h3>
+        <p>Poor information architecture is one of the leading causes of user frustration. When users can't find what they need, they don't think "this is badly organised" — they think "I must be doing something wrong." Good IA is invisible to users; bad IA is painfully obvious.</p>
+        <div class="callout blue" style="margin-top:14px">
+          <div class="callout-title">Peter Morville's Facets</div>
+          <p>Good IA must be: Findable · Accessible · Clear · Communicative · Useful · Credible · Controllable</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:20px">
+      <div class="content-box" style="text-align:center">
+        <h3>📂 Hierarchical</h3>
+        <p>Parent → Child relationships. Most common IA model. E.g., Homepage → Category → Product.</p>
+      </div>
+      <div class="content-box" style="text-align:center">
+        <h3>🔗 Sequential</h3>
+        <p>Content is presented in a linear order. Best for: checkout flows, onboarding, wizards.</p>
+      </div>
+      <div class="content-box" style="text-align:center">
+        <h3>🔲 Matrix</h3>
+        <p>Users can navigate via multiple paths. E.g., filter by colour, size, or category simultaneously.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ 18 CARD SORTING ░░░ -->
+  <section class="section" id="card-sorting">
+    <div class="section-header">
+      <div class="section-tag">18 — IA Research</div>
+      <h2 class="section-title">Card <span class="accent">Sorting</span></h2>
+      <p class="section-intro">Card sorting is a user research technique where participants organise topics into groups that make sense to them, revealing their mental models for how content should be organised.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>Open Card Sort</h3>
+        <p>Participants sort cards into groups and then name those groups themselves. Use this to <strong>discover</strong> how users naturally categorise content when there's no existing structure to validate.</p>
+        <div class="callout blue" style="margin-top:14px">
+          <div class="callout-title">Best For</div>
+          <p>Designing new navigation from scratch, understanding user mental models, generating category labels in user language</p>
+        </div>
+      </div>
+      <div class="content-box">
+        <h3>Closed Card Sort</h3>
+        <p>Participants sort cards into pre-defined categories. Use this to <strong>evaluate</strong> whether an existing navigation structure works — or to test proposed category labels.</p>
+        <div class="callout" style="margin-top:14px">
+          <div class="callout-title">Best For</div>
+          <p>Validating existing IA, testing new category labels, checking if content fits where you think it should</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:28px 0 16px;font-size:1.1rem;">Example Card Sort — Shopping App</h3>
+    <div class="card-sort-demo">
+      <div class="sort-pile">
+        <div class="sort-pile-title">👗 Clothing</div>
+        <div class="sort-card-item">T-Shirts</div>
+        <div class="sort-card-item">Jeans</div>
+        <div class="sort-card-item">Jackets</div>
+        <div class="sort-card-item">Dresses</div>
+      </div>
+      <div class="sort-pile">
+        <div class="sort-pile-title">👟 Footwear</div>
+        <div class="sort-card-item">Sneakers</div>
+        <div class="sort-card-item">Sandals</div>
+        <div class="sort-card-item">Boots</div>
+      </div>
+      <div class="sort-pile">
+        <div class="sort-pile-title">🎒 Accessories</div>
+        <div class="sort-card-item">Bags</div>
+        <div class="sort-card-item">Watches</div>
+        <div class="sort-card-item">Sunglasses</div>
+      </div>
+    </div>
+
+    <div class="callout red" style="margin-top:24px">
+      <div class="callout-title">Digital Tools for Card Sorting</div>
+      <p>Optimal Workshop (OptimalSort), UXtweak, Maze, Miro, and even FigJam can be used for digital card sorting. Online card sorting tools allow you to gather data from many participants simultaneously and provide automated analysis showing agreement between participants.</p>
+    </div>
+
+    <!-- QUIZ 12 -->
+    <div class="quiz-block" data-answer="A">
+      <div class="quiz-label">📝 Quick Check</div>
+      <div class="quiz-q">A design team is building a government services website from scratch and wants to understand how citizens would naturally group government services. Which card sort type should they use?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>Open Card Sort</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>Closed Card Sort</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>Usability Testing</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>Tree Testing</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! An Open Card Sort lets participants create and name their own categories, revealing the mental models citizens already have for how government services should be grouped. This is perfect for discovering structure from scratch rather than validating an existing one.</div>
+      <div class="quiz-feedback wrong-fb">❌ An Open Card Sort is the right choice here. Since there's no existing structure to test, the team should let citizens organise content naturally and name the groups themselves. This reveals user mental models for an entirely new IA.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+  </section>
+
+  <!-- ░░░ 19 SITE MAP ░░░ -->
+  <section class="section" id="sitemap">
+    <div class="section-header">
+      <div class="section-tag">19 — IA Deliverable</div>
+      <h2 class="section-title">Site <span class="accent">Map</span></h2>
+      <p class="section-intro">A site map is a visual diagram showing the hierarchical structure of a website or app's pages and their relationships. It's the blueprint for navigation before wireframes are created.</p>
+    </div>
+
+    <div class="content-box" style="margin-bottom:24px">
+      <h3>Example App Site Map</h3>
+      <div class="sitemap">
+        <div class="sitemap-tree">
+          <div class="sitemap-node">🏠 Home</div>
+          <div class="sitemap-conn">│</div>
+          <div class="sitemap-row">
+            <div class="sitemap-node">🛍️ Shop</div>
+            <div class="sitemap-node">🔍 Search</div>
+            <div class="sitemap-node">👤 Profile</div>
+            <div class="sitemap-node">🛒 Cart</div>
+          </div>
+          <div class="sitemap-conn">│ ···</div>
+          <div class="sitemap-sub-row">
+            <div class="sitemap-node">Categories</div>
+            <div class="sitemap-node">Product Detail</div>
+            <div class="sitemap-node">Wishlist</div>
+            <div class="sitemap-node">Order History</div>
+            <div class="sitemap-node">Checkout</div>
+            <div class="sitemap-node">Confirmation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="content-box">
+        <h3>What a Site Map Shows</h3>
+        <ul>
+          <li>All pages/screens in the product</li>
+          <li>Hierarchy and parent-child relationships</li>
+          <li>Navigation paths between sections</li>
+          <li>Depth of the site structure (how many clicks to any page)</li>
+          <li>Orphaned pages (pages with no clear home)</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>Site Map vs User Flow</h3>
+        <p>A <strong>site map</strong> shows the <em>structure</em> of the product — all screens and their hierarchy. A <strong>user flow</strong> shows the <em>path</em> a specific user takes to complete a specific task through that structure.</p>
+        <p style="margin-top:10px">The site map is the whole city. A user flow is the route someone takes to get from A to B.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ 20 USER FLOW CHART ░░░ -->
+  <section class="section" id="user-flow">
+    <div class="section-header">
+      <div class="section-tag">20 — UX Planning</div>
+      <h2 class="section-title">User <span class="accent">Flow Chart</span></h2>
+      <p class="section-intro">A user flow chart maps out the specific steps a user takes to complete a task — including decision points, success states, and error states. It ensures no scenario is overlooked before wireframing begins.</p>
+    </div>
+
+    <div class="content-box" style="margin-bottom:24px">
+      <h3>Standard Flow Chart Shapes</h3>
+      <div class="grid-4">
+        <div style="text-align:center;padding:16px">
+          <div style="width:70px;height:35px;border-radius:100px;background:rgba(67,233,123,0.1);border:2px solid var(--correct);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:var(--correct)">Start/End</div>
+          <p style="font-size:0.75rem;color:var(--text-faint)">Oval / Stadium — Beginning and end of the flow</p>
+        </div>
+        <div style="text-align:center;padding:16px">
+          <div style="width:70px;height:35px;background:var(--surface2);border:2px solid var(--border);border-radius:6px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:var(--text-muted)">Step</div>
+          <p style="font-size:0.75rem;color:var(--text-faint)">Rectangle — A screen, page, or user action</p>
+        </div>
+        <div style="text-align:center;padding:16px">
+          <div style="width:50px;height:50px;background:var(--surface2);border:2px solid var(--accent);transform:rotate(45deg);margin:0 auto 10px;display:flex;align-items:center;justify-content:center"><span style="transform:rotate(-45deg);font-size:0.6rem;color:var(--accent)">Yes/No?</span></div>
+          <p style="font-size:0.75rem;color:var(--text-faint)">Diamond — A decision point (Yes or No)</p>
+        </div>
+        <div style="text-align:center;padding:16px">
+          <div style="width:70px;height:35px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--text-faint)">→</div>
+          <p style="font-size:0.75rem;color:var(--text-faint)">Arrow — Direction of flow / connection</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display);color:#fff;margin:0 0 16px;font-size:1.1rem;">Example Flow: User Login</h3>
+    <div style="overflow-x:auto;padding:10px 0">
+    <div class="flow-diagram" style="min-width:680px;flex-wrap:nowrap">
+      <div class="flow-node start-end">Start</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">Opens App</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">Login Screen</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node">Enters Credentials</div>
+      <div class="flow-arrow">→</div>
+      <div style="position:relative">
+        <div class="flow-node decision"><span>Valid?</span></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:60px;margin-top:16px;min-width:680px;padding-left:560px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <span style="font-size:0.72rem;color:var(--correct)">YES ↓</span>
+        <div class="flow-node">Home Screen</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node start-end">End</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <span style="font-size:0.72rem;color:var(--accent3)">NO ↓</span>
+        <div class="flow-node" style="border-color:var(--accent3)">Error Message</div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node">Retry / Reset PW</div>
+      </div>
+    </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px">
+      <div class="content-box">
+        <h3>Types of User Flows</h3>
+        <ul>
+          <li><strong>Task Flow:</strong> Covers one specific task for one type of user — linear, no branches</li>
+          <li><strong>User Flow:</strong> Covers a complete journey including all decision paths and scenarios</li>
+          <li><strong>Wire Flow:</strong> Combines wireframes and flow arrows — the most detailed and screen-specific</li>
+        </ul>
+      </div>
+      <div class="content-box">
+        <h3>Benefits of Flow Charts</h3>
+        <ul>
+          <li>Surfaces edge cases before wireframing (e.g., "What if the user is already logged in?")</li>
+          <li>Aligns developers on all required screens</li>
+          <li>Identifies unnecessary steps that add friction</li>
+          <li>Helps stakeholders understand the complete experience</li>
+          <li>Forms the skeleton from which wireframes are built</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FINAL QUIZ -->
+    <div class="quiz-block" data-answer="C">
+      <div class="quiz-label">📝 Final Check</div>
+      <div class="quiz-q">In a user flow chart, what shape represents a decision point (e.g., "Is the user logged in?")?</div>
+      <div class="quiz-options">
+        <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>Rectangle</div>
+        <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>Oval / Stadium</div>
+        <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>Diamond</div>
+        <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>Parallelogram</div>
+      </div>
+      <div class="quiz-feedback correct-fb">✅ Correct! In standard flowchart notation, a diamond (◇) represents a decision point with two or more possible outcomes (Yes/No, True/False). Rectangles represent steps/screens, ovals represent start/end points.</div>
+      <div class="quiz-feedback wrong-fb">❌ The diamond shape represents decision points in flow charts. Rectangles represent steps or screens. Ovals represent start and end points. Diamonds signal branching logic — "Yes/No" or "If/Else" moments in the flow.</div>
+      <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="divider"></div>
+    <div style="text-align:center;padding:20px 0 0;color:var(--text-faint);font-size:0.78rem">
+      UI/UX Design Course · Complete Notes · All 20 Topics Covered
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ─── QUIZ LOGIC ──────────────────────────────────────────────────────────────
+function answerQ(el, chosen) {
+  const block = el.closest('.quiz-block');
+  if (block.dataset.answered) return;
+  block.dataset.answered = 'true';
+
+  const correct = block.dataset.answer;
+  const options = block.querySelectorAll('.quiz-option');
+  options.forEach(o => o.classList.add('disabled'));
+
+  const correctFb = block.querySelector('.quiz-feedback.correct-fb');
+  const wrongFb = block.querySelector('.quiz-feedback.wrong-fb');
+  const resetBtn = block.querySelector('.quiz-reset');
+
+  // Mark correct answer always
+  options.forEach(o => {
+    const letter = o.querySelector('.opt-letter').textContent;
+    if (letter === correct) o.classList.add('correct');
+  });
+
+  if (chosen === correct) {
+    el.classList.add('correct');
+    correctFb.classList.add('show');
+  } else {
+    el.classList.add('wrong');
+    wrongFb.classList.add('show');
+  }
+
+  resetBtn.style.display = 'inline-block';
+}
+
+function resetQ(btn) {
+  const block = btn.closest('.quiz-block');
+  delete block.dataset.answered;
+  const options = block.querySelectorAll('.quiz-option');
+  options.forEach(o => {
+    o.classList.remove('correct', 'wrong', 'disabled');
+  });
+  block.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+  btn.style.display = 'none';
+}
+
+// ─── SIDEBAR TOGGLE ──────────────────────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ─── ACTIVE NAV LINK (Intersection Observer) ─────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// ─── SCROLL PROGRESS + BACK TO TOP ──────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = Math.round((scrolled / total) * 100);
+  document.getElementById('progress-bar').style.setProperty('--progress', pct + '%');
+  document.getElementById('back-top').classList.toggle('show', scrolled > 400);
+});
+</script>
+
+<script data-zica-note='{"slug": "uiux-complete", "family": "uiux", "author_name": "Chaitanya Jadkar", "author_role": "Academic Head", "centre": "ZICA Pune Kothrud"}' src="../assets/zica-note.js?v=1"></script>
+</body>
+</html>

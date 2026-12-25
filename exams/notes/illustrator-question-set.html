@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Illustrator — Interactive Question Set · ZICA Pune</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:      #0a0806;
+  --surface: #120e09;
+  --card:    #18120b;
+  --card2:   #1e1610;
+  --border:  #2e2318;
+  --border2: #3d3020;
+
+  --orange:  #f97316;
+  --gold:    #f59e0b;
+  --green:   #34d399;
+  --cyan:    #22d3ee;
+  --pink:    #f472b6;
+  --purple:  #a78bfa;
+  --red:     #f87171;
+  --blue:    #4f8ef7;
+  --teal:    #2dd4bf;
+
+  --text:    #f0ebe4;
+  --muted:   #7a6e62;
+  --dim:     #504438;
+  --radius:  12px;
+  --flip-dur: 0.55s;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 5%,  rgba(249,115,22,.08) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 30% at 85% 80%,  rgba(245,158,11,.06) 0%,transparent 60%);
+}
+
+/* ─── HEADER ─── */
+header{
+  position:relative;z-index:10;
+  background:linear-gradient(160deg,#100a05 0%,#14100a 60%,#0c0804 100%);
+  border-bottom:1px solid var(--border);
+  padding:clamp(2rem,5vw,4rem) clamp(1rem,5vw,5rem) clamp(1.5rem,3vw,2.5rem);
+  overflow:hidden;
+}
+header::after{
+  content:'';position:absolute;top:-40%;right:-5%;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(249,115,22,.1) 0%,transparent 65%);pointer-events:none;
+}
+.hdr{max-width:1160px;margin:0 auto;position:relative;z-index:2}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.28);
+  color:var(--orange);font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  padding:5px 14px;border-radius:50px;margin-bottom:1.2rem;
+}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+h1{font-size:clamp(1.9rem,4.5vw,3.4rem);font-weight:900;line-height:1.12;letter-spacing:-.03em;margin-bottom:.7rem}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--orange),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hdr-sub{color:var(--muted);font-size:clamp(.82rem,1.8vw,.97rem);font-weight:400;max-width:580px;line-height:1.75;margin-bottom:1.8rem}
+.hdr-pills{display:flex;flex-wrap:wrap;gap:8px}
+.hpill{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:5px 13px;font-size:.75rem;font-weight:500;color:var(--muted)}
+.hpill-dot{width:7px;height:7px;border-radius:50%}
+
+/* ─── NAV ─── */
+.nav-wrap{position:sticky;top:0;z-index:100;background:rgba(10,8,6,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1160px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 clamp(.8rem,3vw,2rem)}
+.nav-inner::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:'Poppins',sans-serif;font-size:.73rem;font-weight:500;padding:.9rem 1rem;cursor:pointer;transition:all .2s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--orange);border-bottom-color:var(--orange);font-weight:600}
+
+/* ─── FILTER BAR ─── */
+.filter-wrap{max-width:1160px;margin:0 auto;padding:1.6rem clamp(1rem,4vw,2rem) 0}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1rem}
+.filter-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px;flex-shrink:0}
+.fchip{background:transparent;border:1px solid var(--border);border-radius:6px;padding:4px 11px;font-family:'Poppins',sans-serif;font-size:.7rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
+.fchip:hover{border-color:var(--orange);color:var(--orange)}
+.fchip.on[data-type="all"]      {background:rgba(255,255,255,.08);border-color:var(--border2);color:var(--text)}
+.fchip.on[data-type="theory"]   {background:rgba(79,142,247,.15);border-color:var(--blue);color:var(--blue)}
+.fchip.on[data-type="practical"]{background:rgba(52,211,153,.15);border-color:var(--green);color:var(--green)}
+.fchip.on[data-type="industry"] {background:rgba(245,158,11,.15);border-color:var(--gold);color:var(--gold)}
+.fchip.on[data-type="creative"] {background:rgba(167,139,250,.15);border-color:var(--purple);color:var(--purple)}
+
+/* ─── MAIN ─── */
+main{max-width:1160px;margin:0 auto;padding:2rem clamp(1rem,4vw,2rem) 4rem;position:relative;z-index:5}
+
+/* ─── MODULE ─── */
+.module{margin-bottom:4rem;scroll-margin-top:80px}
+.mod-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.6rem;padding:1.2rem 1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);position:relative;overflow:hidden}
+.mod-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.mod-meta{flex:1}
+.mod-num{font-size:.63rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.mod-title{font-size:clamp(1rem,2.5vw,1.25rem);font-weight:700;letter-spacing:-.01em}
+.mod-desc{color:var(--muted);font-size:.78rem;font-weight:400;margin-top:2px}
+.mod-count{flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-size:.7rem;font-weight:600;color:var(--muted);align-self:center}
+
+/* ─── CATEGORY DIVIDER ─── */
+.cat-header{display:flex;align-items:center;gap:10px;margin:1.8rem 0 1rem}
+.cat-line{flex:1;height:1px;background:var(--border)}
+.cat-pill{flex-shrink:0;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:50px}
+.cat-theory   {background:rgba(79,142,247,.12);color:var(--blue);border:1px solid rgba(79,142,247,.25)}
+.cat-practical{background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.25)}
+.cat-industry {background:rgba(245,158,11,.12);color:var(--gold);border:1px solid rgba(245,158,11,.25)}
+.cat-creative {background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.25)}
+
+/* ─── FLIP CARD GRID ─── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+
+/* ─── FLIP CARD ─── */
+.fc{cursor:pointer;perspective:1100px;min-height:230px}
+.fc-inner{position:relative;width:100%;height:100%;min-height:230px;transform-style:preserve-3d;transition:transform var(--flip-dur) cubic-bezier(.4,0,.2,1)}
+.fc.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius);border:1px solid var(--border);padding:1.2rem 1.3rem;display:flex;flex-direction:column}
+.fc-back{transform:rotateY(180deg);overflow-y:auto}
+.fc-front{background:var(--card);justify-content:space-between;transition:border-color .2s,box-shadow .2s}
+.fc:hover .fc-front{border-color:var(--border2);box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.fc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.7rem}
+.fc-qnum{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex-shrink:0}
+.fc-type{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:5px;flex-shrink:0}
+.type-theory   {background:rgba(79,142,247,.15);color:var(--blue)}
+.type-practical{background:rgba(52,211,153,.15);color:var(--green)}
+.type-industry {background:rgba(245,158,11,.15);color:var(--gold)}
+.type-creative {background:rgba(167,139,250,.15);color:var(--purple)}
+.fc-q{font-size:clamp(.8rem,1.6vw,.88rem);font-weight:500;line-height:1.65;color:var(--text);flex:1}
+.fc-hint{font-size:.7rem;color:var(--muted);font-style:italic;margin-top:.5rem}
+.fc-flip-hint{display:flex;align-items:center;gap:5px;font-size:.65rem;font-weight:600;color:var(--dim);margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--border);letter-spacing:.04em}
+.fc-flip-hint svg{width:14px;height:14px;flex-shrink:0;animation:spin-hint 3s ease-in-out infinite}
+@keyframes spin-hint{0%,80%,100%{transform:rotate(0deg)}40%{transform:rotate(180deg)}}
+
+/* ─── BACK FACE ─── */
+.fc-back{background:var(--card2);flex-direction:column;gap:.6rem}
+.back-close{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.06);border:none;color:var(--muted);cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:2}
+.back-close:hover{background:rgba(255,255,255,.12);color:var(--text)}
+.back-tag{font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.2rem}
+.back-body{font-size:.75rem;font-weight:400;line-height:1.7;color:var(--text);flex:1}
+.back-body ul{list-style:none;display:flex;flex-direction:column;gap:4px;margin-top:.3rem}
+.back-body li{padding-left:1.1rem;position:relative}
+.back-body li::before{content:'•';position:absolute;left:0;color:var(--muted)}
+.back-body strong{font-weight:600;color:var(--text)}
+.spec-box{background:rgba(0,0,0,.3);border:1px solid var(--border2);border-radius:8px;padding:.7rem .9rem;margin-top:.5rem;display:flex;flex-direction:column;gap:.35rem}
+.spec-title{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.1rem}
+.spec-row{display:flex;flex-wrap:wrap;gap:6px}
+.spec-item{background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);border-radius:5px;padding:2px 8px;font-size:.65rem;font-weight:600;color:var(--green)}
+.genre-box{background:rgba(245,158,11,.05);border:1px solid rgba(245,158,11,.18);border-radius:8px;padding:.6rem .9rem;margin-top:.4rem}
+.genre-title{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.genre-text{font-size:.72rem;color:var(--muted);font-style:italic;line-height:1.5}
+.steps{display:flex;flex-direction:column;gap:.35rem;margin-top:.3rem}
+.step{display:flex;gap:.6rem;align-items:flex-start}
+.step-n{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;background:rgba(52,211,153,.12);color:var(--green);font-size:.6rem;font-weight:700;flex-shrink:0;margin-top:1px}
+.step-t{font-size:.73rem;line-height:1.55;color:var(--text)}
+
+/* ─── MODULE COLOUR THEMES ─── */
+.th-orange .mod-icon,.th-orange .fc-qnum{background:rgba(249,115,22,.15);color:var(--orange)}
+.th-orange .mod-num,.th-orange .back-tag{color:var(--orange)}
+.th-gold .mod-icon,.th-gold .fc-qnum{background:rgba(245,158,11,.15);color:var(--gold)}
+.th-gold .mod-num,.th-gold .back-tag{color:var(--gold)}
+.th-green .mod-icon,.th-green .fc-qnum{background:rgba(52,211,153,.15);color:var(--green)}
+.th-green .mod-num,.th-green .back-tag{color:var(--green)}
+.th-cyan .mod-icon,.th-cyan .fc-qnum{background:rgba(34,211,238,.15);color:var(--cyan)}
+.th-cyan .mod-num,.th-cyan .back-tag{color:var(--cyan)}
+.th-pink .mod-icon,.th-pink .fc-qnum{background:rgba(244,114,182,.15);color:var(--pink)}
+.th-pink .mod-num,.th-pink .back-tag{color:var(--pink)}
+.th-purple .mod-icon,.th-purple .fc-qnum{background:rgba(167,139,250,.15);color:var(--purple)}
+.th-purple .mod-num,.th-purple .back-tag{color:var(--purple)}
+.th-red .mod-icon,.th-red .fc-qnum{background:rgba(248,113,113,.15);color:var(--red)}
+.th-red .mod-num,.th-red .back-tag{color:var(--red)}
+.th-blue .mod-icon,.th-blue .fc-qnum{background:rgba(79,142,247,.15);color:var(--blue)}
+.th-blue .mod-num,.th-blue .back-tag{color:var(--blue)}
+.th-teal .mod-icon,.th-teal .fc-qnum{background:rgba(45,212,191,.15);color:var(--teal)}
+.th-teal .mod-num,.th-teal .back-tag{color:var(--teal)}
+
+.fc.hidden{display:none}
+.prog-wrap{background:var(--card);border:1px solid var(--border);border-radius:50px;height:4px;margin-bottom:2.5rem;overflow:hidden}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:50px;width:100%}
+
+footer{position:relative;z-index:5;border-top:1px solid var(--border);padding:1.8rem clamp(1rem,4vw,2rem)}
+.footer-inner{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+footer p{font-size:.72rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px}
+.leg{display:flex;align-items:center;gap:5px;font-size:.68rem;color:var(--muted)}
+.leg-dot{width:8px;height:8px;border-radius:2px}
+
+@media(max-width:520px){.card-grid{grid-template-columns:1fr}.fc,.fc-inner{min-height:210px}.fc-front,.fc-back{padding:1rem}}
+@media(min-width:1000px){.card-grid{grid-template-columns:repeat(3,1fr)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.module{animation:fadeUp .5s ease both}
+</style>
+
+<!-- ZICA house style: loaded after the note's own styles so it retones it -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/zica-note.css?v=1">
+</head>
+<body>
+
+<header>
+<div class="hdr">
+  <div class="badge"><span class="badge-dot"></span>Interactive Assessment · Motion Graphics Pipeline</div>
+  <h1>Adobe Illustrator<br><em>Question Set</em></h1>
+  <p class="hdr-sub">Flip each card to reveal the answer, step-by-step instructions, or creative brief. Structured for motion graphics students — from vector fundamentals to full After Effects handoff.</p>
+  <div class="hdr-pills">
+    <div class="hpill"><span class="hpill-dot" style="background:var(--orange)"></span>9 Modules</div>
+    <div class="hpill"><span class="hpill-dot" style="background:var(--green)"></span>72 Questions</div>
+    <div class="hpill"><span class="hpill-dot" style="background:var(--purple)"></span>Flip to Reveal</div>
+    <div class="hpill"><span class="hpill-dot" style="background:var(--gold)"></span>Theory + Practical + Industry + Creative</div>
+  </div>
+</div>
+</header>
+
+<div class="nav-wrap">
+  <div class="nav-inner" id="navInner">
+    <button class="tab on"  onclick="goTo('m1',this)">01 · Intro & Vector</button>
+    <button class="tab"     onclick="goTo('m2',this)">02 · Artboards & Layers</button>
+    <button class="tab"     onclick="goTo('m3',this)">03 · Tools for Animation</button>
+    <button class="tab"     onclick="goTo('m4',this)">04 · Motion Assets</button>
+    <button class="tab"     onclick="goTo('m5',this)">05 · Typography & Kinetic</button>
+    <button class="tab"     onclick="goTo('m6',this)">06 · Symbols & Repeats</button>
+    <button class="tab"     onclick="goTo('m7',this)">07 · Character Rigging</button>
+    <button class="tab"     onclick="goTo('m8',this)">08 · Advanced Techniques</button>
+    <button class="tab"     onclick="goTo('m9',this)">09 · Illustrator → AE</button>
+  </div>
+</div>
+
+<div class="filter-wrap">
+  <div class="filter-bar">
+    <span class="filter-label">Filter by type:</span>
+    <button class="fchip on" data-type="all"       onclick="filterCards('all',this)">All Questions</button>
+    <button class="fchip"    data-type="theory"    onclick="filterCards('theory',this)">🔵 Theory</button>
+    <button class="fchip"    data-type="practical" onclick="filterCards('practical',this)">🟢 Practical</button>
+    <button class="fchip"    data-type="industry"  onclick="filterCards('industry',this)">🟡 Industry</button>
+    <button class="fchip"    data-type="creative"  onclick="filterCards('creative',this)">🟣 Creative</button>
+  </div>
+</div>
+
+<main>
+<div class="prog-wrap"><div class="prog-bar"></div></div>
+
+<!-- ═══════════════════════════════════════════
+     MODULE 1 — INTRO TO DIGITAL ILLUSTRATION
+════════════════════════════════════════════ -->
+<div class="module th-orange" id="m1">
+  <div class="mod-header">
+    <div class="mod-icon">✦</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 01</div>
+      <div class="mod-title">Introduction to Digital Illustration for Motion Graphics</div>
+      <div class="mod-desc">Vector fundamentals, Illustrator vs Photoshop, the motion graphics pipeline</div>
+    </div>
+    <div class="mod-count">8 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-orange" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">01</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is Adobe Illustrator? How does it differ from Photoshop, and why is it the preferred tool for creating motion graphics assets?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            Adobe Illustrator is a <strong>vector-based</strong> drawing and illustration application. Unlike Photoshop (pixel/raster), Illustrator works with mathematically defined paths — meaning artwork scales to any size with zero quality loss.<br><br>
+            <strong>Key differences for motion graphics:</strong><br>
+            <ul>
+              <li><strong>Infinite scale</strong> — A logo or icon drawn in Illustrator looks crisp at 1 cm or 10 metres.</li>
+              <li><strong>Clean paths</strong> — Straight edges, no jaggies, ideal for animation where outlines must stay sharp.</li>
+              <li><strong>AE-native</strong> — After Effects imports layered AI files directly as compositions, preserving every separate object as an animatable layer.</li>
+              <li><strong>Lightweight files</strong> — Vector paths are mathematically compact vs large pixel raster files.</li>
+            </ul>
+            In a motion pipeline: <strong>Illustrator → After Effects → Premiere Pro/Media Encoder</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">02</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain the anatomy of a vector path: anchor points, handles (Bézier curves), open vs closed paths, fill, and stroke. Why does clean path structure matter for animation?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Anchor Points</strong> — The nodes that define where a path starts, ends, or changes direction. Every shape is built from anchor points.<br><br>
+            <strong>Handles (Bézier)</strong> — The control arms extending from curved anchor points. The length and angle of handles control the curvature of the path between two points.<br><br>
+            <strong>Open Path</strong> — Has a start and end point (e.g., a line, an arc). <strong>Closed Path</strong> — Start and end connect (e.g., a circle, a shape).<br><br>
+            <strong>Fill</strong> — The colour or gradient inside a closed path. <strong>Stroke</strong> — The colour, weight, and style of the path's outline.<br><br>
+            <strong>Why it matters for animation:</strong> Paths with too many unnecessary anchor points are harder to morph smoothly. After Effects' shape morphing (path animation) works best between paths with the same number of anchor points. Clean minimal paths = smoother morphs.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">03</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Describe the motion graphics production pipeline. Where does Illustrator fit between concepting and final delivery?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Full pipeline:</strong><br>
+            1. <strong>Brief + Concept</strong> — Client brief, mood boards, storyboard sketches.<br>
+            2. <strong>Style Frames</strong> — Illustrator / Photoshop key visual stills that define the visual language.<br>
+            3. <strong>Asset Production (Illustrator)</strong> — Characters, icons, UI, backgrounds, text lockups drawn as layered AI files.<br>
+            4. <strong>Animation (After Effects)</strong> — AI files imported as compositions; every layer animated with keyframes, expressions, and effects.<br>
+            5. <strong>Sound Design</strong> — Music and SFX added in After Effects or Premiere Pro.<br>
+            6. <strong>Export</strong> — Rendered via Media Encoder to MP4, ProRes, WebM, or GIF depending on delivery platform.<br>
+            7. <strong>Client Delivery + Revision</strong> — Feedback loop before final sign-off.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">04</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is the difference between RGB and CMYK colour modes in Illustrator? Which must you use for motion graphics and why?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>RGB (Red, Green, Blue)</strong> — Additive light-based colour model. Used for all screen output — websites, video, broadcast, social media, motion graphics. Has a wider, more vibrant gamut than CMYK.<br><br>
+            <strong>CMYK (Cyan, Magenta, Yellow, Key/Black)</strong> — Subtractive ink model used for physical printing — brochures, posters, merchandise.<br><br>
+            <strong>For motion graphics: always RGB.</strong> After Effects only works in RGB. If assets are built in CMYK, colours will shift when imported (CMYK → RGB conversion loses vibrancy). Set Document Color Mode to RGB from the very first document setup: <em>File → Document Color Mode → RGB Color</em>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-orange" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">05</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Set up a new Illustrator document correctly configured for Full-HD motion graphics output.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Open Illustrator. Go to <strong>File → New</strong> (Ctrl/Cmd + N).</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Select the <strong>Film &amp; Video</strong> category. Choose <strong>HDTV 1080</strong> preset (1920 × 1080 px).</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Set Units: <strong>Pixels</strong>. Colour Mode: <strong>RGB</strong>. Raster Effects: <strong>72 PPI</strong>.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Name the file descriptively: <em>project_name_assets_v01.ai</em>. Click <strong>Create</strong>.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Go to <strong>File → Document Color Mode → RGB Color</strong> to confirm (critical for AE compatibility).</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Save immediately: <strong>File → Save As → Adobe Illustrator (.ai)</strong>, compatibility <strong>Illustrator CC</strong>.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1920 × 1080 px</span>
+              <span class="spec-item">72 PPI</span>
+              <span class="spec-item">RGB</span>
+              <span class="spec-item">.ai (CC compatible)</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">A broadcast-ready motion graphics package for a YouTube channel — intro animation, lower-third bars, and end screen elements, all built as a single layered AI file.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-orange" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">06</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A client provides a JPEG logo and asks you to animate it in After Effects. The logo is raster. What do you do in Illustrator first, and why?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Problem:</strong> A JPEG logo will pixelate at large sizes and cannot be separated into animatable parts in After Effects.<br><br>
+            <strong>Solution — Redraw in Illustrator:</strong><br>
+            1. Place the JPEG into Illustrator as a template layer (lock it, set opacity to 40%).<br>
+            2. Trace the logo manually using Pen Tool, Shape Tools, and Type Tool — fully recreating it as clean vector paths. Each element should be a separate object on its own named layer.<br>
+            3. Alternatively: <strong>Image Trace</strong> (Object → Image Trace → Make + Expand) — use "Logo" preset, then clean up with Direct Selection Tool.<br><br>
+            <strong>Why it matters:</strong> Vector logos scale to any resolution, can be separated into components (badge, text, icon), and each component becomes an independently animatable layer in AE. Always deliver back to the client as an AI + EPS + SVG set.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">07</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">List five file formats Illustrator can export, and the best use case for each in a motion graphics or print pipeline.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <ul>
+              <li><strong>.AI</strong> — Native Illustrator. Preserves all layers, artboards, live effects. Working format and AE import format.</li>
+              <li><strong>.SVG</strong> — Scalable Vector Graphics. Web standard; animatable via CSS/JS. Use for web icons, UI elements, web banners.</li>
+              <li><strong>.EPS</strong> — Encapsulated PostScript. Legacy print standard. Use when sending artwork to older print workflows or printers.</li>
+              <li><strong>.PDF</strong> — Portable, embeds fonts and vectors. Use for client proofs and print-ready press files (PDF/X-1a).</li>
+              <li><strong>.PNG</strong> — Rasterised export with transparency. Use for web assets, Photoshop compositing, or social media assets when vector isn't supported.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">08</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Design a vector logo concept for a fictional motion graphics studio. The logo must be suitable for animation — separate components, clean paths, and scalable.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Concept requirements:</strong> Brand mark (icon/symbol) + logotype (studio name) as two separate, individually layered objects.<br><br>
+            <strong>Design rules for animation readiness:</strong> Max 3 colours; no gradients on the primary mark (gradients are hard to morph); clean closed paths on every shape; each letter of the logotype ungrouped or on its own sublayer; icon broken into component shapes (e.g., a play button = separate triangle + circle).<br><br>
+            <strong>Judging:</strong> Conceptual clarity, vector cleanliness (no stray points), animation intent visible, scalability test at 10 × 10 mm and 1920 × 1080 px.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">1920 × 1080 px artboard</span><span class="spec-item">RGB · .ai</span><span class="spec-item">PNG export (white + transparent bg)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /m1 -->
+
+<!-- ═══════════════════════════════════════
+     MODULE 2 — ARTBOARD & LAYER SETUP
+════════════════════════════════════════ -->
+<div class="module th-gold" id="m2">
+  <div class="mod-header">
+    <div class="mod-icon">📐</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 02</div>
+      <div class="mod-title">Artboard & Layer Setup for Animation</div>
+      <div class="mod-desc">Multi-artboard documents, layer naming conventions, and organising files for AE import</div>
+    </div>
+    <div class="mod-count">8 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-gold" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">09</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What are Artboards in Illustrator? How do multiple artboards help when producing assets for a multi-format social media campaign?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Artboards</strong> are independent canvas areas within a single Illustrator document. Each artboard can have a different size, name, and content.<br><br>
+            <strong>Multi-format social media use:</strong> One AI file can contain:<br>
+            <ul>
+              <li>Artboard 1: <strong>1080 × 1080 px</strong> — Instagram Square</li>
+              <li>Artboard 2: <strong>1080 × 1920 px</strong> — Instagram Stories / TikTok</li>
+              <li>Artboard 3: <strong>1280 × 720 px</strong> — YouTube Thumbnail</li>
+              <li>Artboard 4: <strong>1200 × 628 px</strong> — Facebook / LinkedIn banner</li>
+              <li>Artboard 5: <strong>1920 × 1080 px</strong> — Full HD video frame</li>
+            </ul>
+            Design once, adapt per artboard. Export all simultaneously: <strong>File → Export → Export for Screens</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-gold" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">10</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">How does Illustrator's Layers panel structure affect how a file imports into After Effects? Explain the role of sub-layers and groups.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            When you import an AI file into AE as a <strong>Composition (Retain Layer Sizes)</strong>, each <strong>top-level layer</strong> in Illustrator's Layers panel becomes a separate AE layer — independently animatable.<br><br>
+            <strong>Sub-layers</strong> within a top-level layer are merged together into one AE layer. If you want them separate, they must each be a top-level layer in Illustrator.<br><br>
+            <strong>Groups</strong> inside a layer also merge — they are treated as a single element in AE.<br><br>
+            <strong>Rule for animation:</strong> Every element you intend to animate independently must be a <strong>separate top-level layer</strong> in Illustrator with a clear name (e.g., "arm_left", "eye_blink", "bg_gradient"). Never use "Layer 1", "Group 3" etc.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-gold" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">11</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What are Registration Points and Anchor Points in the context of Illustrator-to-AE workflows? Why does their placement affect animation behaviour?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            In After Effects, every layer has an <strong>Anchor Point</strong> — the pivot around which it rotates, scales, and positions.<br><br>
+            When an AI file is imported with <strong>Retain Layer Sizes</strong>, each layer's anchor point is placed at the <strong>centre of that layer's bounding box</strong>. This means a character's arm will rotate from its own centre — not from the shoulder joint.<br><br>
+            <strong>Solutions:</strong><br>
+            1. In AE: manually reposition the anchor point using the <strong>Pan Behind Tool (Y)</strong> before animating — e.g., move the arm's anchor to the shoulder.<br>
+            2. In Illustrator (pre-import): position each object's artwork relative to the artboard so that the geometric centre corresponds to where you want the pivot to be.<br><br>
+            Professional animators plan anchor points in Illustrator before handing off to the AE team.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-gold" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">12</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Set up a 5-artboard Illustrator document for a full motion graphics package (intro, lower third, background, icon set, outro). Name all layers correctly for AE.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">New document: <strong>1920×1080 px, RGB, 72 PPI</strong>. In the New Document dialog, set Number of Artboards: 5, arranged in a row.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Name each artboard in the Artboards panel (Window → Artboards): <em>01_Intro · 02_LowerThird · 03_Background · 04_Icons · 05_Outro</em>.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Open the <strong>Layers panel</strong>. For each artboard's content, create top-level layers with descriptive names: <em>bg_gradient · text_headline · text_sub · logo · bar_line</em>.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Draw placeholder shapes on each artboard (coloured rectangles representing each element) — test the structure before adding real artwork.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Lock all layers you won't edit. Use <strong>View → Guides → Show Guides</strong> to add a title-safe area margin (10% from each edge).</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Save as .ai CC. Take a screenshot of the Layers panel and Artboards panel for submission.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1920 × 1080 px × 5 artboards</span>
+              <span class="spec-item">RGB · 72 PPI</span>
+              <span class="spec-item">.ai (CC)</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">A corporate YouTube channel motion package — company intro sting, news lower-third, office background, animated icon set, and subscribe outro card.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-gold" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">13</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Export all artboards from a multi-artboard Illustrator file simultaneously as individual PNG files at 72 PPI using Export for Screens.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Go to <strong>File → Export → Export for Screens</strong> (Alt+Ctrl+E / Option+Cmd+E).</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">In the Artboards tab, select <strong>All</strong> or check specific artboards you want to export.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Under Formats: click the + to add a format. Set <strong>Format: PNG, Scale: 1x</strong>. Add a suffix if needed (e.g., @1x).</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Click the <strong>folder icon</strong> to set the export location (create a new /exports folder).</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Click <strong>Export Artboard</strong>. All artboards export as separately named PNG files automatically.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">PNG (per artboard)</span><span class="spec-item">1× scale (native px)</span><span class="spec-item">RGB · 72 PPI</span></div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Delivering a social media asset pack to a client — each format (square, story, banner) exported individually and named clearly for the marketing team.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-gold" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">14</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A news broadcast studio has a strict naming convention: all layers must follow "scene_element_state" format (e.g., "lower3rd_text_idle"). Why, and how would you implement this in a 40-layer Illustrator file?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Why conventions matter:</strong> In a studio, multiple artists and AE animators work on the same files. Consistent naming means an animator can find "lower3rd_bar_idle" immediately without asking the designer. AE expressions often reference layer names by string — a typo breaks the expression.<br><br>
+            <strong>Implementation in 40-layer file:</strong><br>
+            1. Plan all layers in a spreadsheet first: columns for Scene, Element, State.<br>
+            2. Open Illustrator Layers panel. Double-click each layer to rename.<br>
+            3. Use Find/Replace (Edit → Find/Replace) or a script to bulk rename if needed.<br>
+            4. Group layers into top-level folders by scene: [INTRO], [LOWER3RD], [OUTRO].<br>
+            5. After naming, do a final check: no layer called "Layer", "Group", or "Path".<br>
+            6. Share the naming convention document with the AE team before import.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-gold" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">15</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Design a complete 5-artboard motion graphics package layout for a travel vlog YouTube channel. Each artboard represents a separate animation scene.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Artboard content plan:</strong><br>
+            AB1 — Intro (channel name + animated globe/map icon)<br>
+            AB2 — Lower Third (city name + flag icon + subtitle text)<br>
+            AB3 — Background (illustrated travel scene — mountains, sea, sky)<br>
+            AB4 — Icon set (5 travel icons: plane, suitcase, camera, passport, map pin)<br>
+            AB5 — Outro (subscribe CTA, social handles, animated compass)<br><br>
+            <strong>Style requirement:</strong> Flat design, 3-colour palette (primary, secondary, accent), no gradients on main icons, consistent 4px stroke weight across all elements.<br><br>
+            <strong>Judging:</strong> Visual consistency, layer organisation, animation readiness, originality.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">5 × 1920×1080 px artboards</span><span class="spec-item">RGB · .ai</span><span class="spec-item">PNG exports per artboard</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /m2 -->
+
+<!-- ═══════════════════════════════════════
+     MODULE 3 — TOOLS FOR ANIMATION
+════════════════════════════════════════ -->
+<div class="module th-green" id="m3">
+  <div class="mod-header">
+    <div class="mod-icon">🖊️</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 03</div>
+      <div class="mod-title">Illustrator Tools with Animation in Mind</div>
+      <div class="mod-desc">Pen Tool mastery, Pathfinder, Shape Builder, Direct Selection — building assets that animate cleanly</div>
+    </div>
+    <div class="mod-count">9 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-green" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">16</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Compare the Pen Tool, Curvature Tool, and Pencil Tool. Which produces paths most suitable for animation morphing, and why?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Pen Tool (P)</strong> — Click-and-drag to place anchor points with precise control over Bézier handles. Steeper learning curve but produces the cleanest, most minimal paths. <em>Best for animation.</em><br><br>
+            <strong>Curvature Tool (Shift+~)</strong> — Click to add points; Illustrator automatically creates smooth curves between them. Easier for beginners; produces good smooth paths but slightly less control than Pen Tool.<br><br>
+            <strong>Pencil Tool (N)</strong> — Freehand drawing; Illustrator automatically fits a path. Tends to produce many unnecessary anchor points. <em>Worst for animation morphing</em> — excess points create uneven morphs.<br><br>
+            <strong>Winner: Pen Tool.</strong> For animation path morphing in AE, you want the <em>minimum number of anchor points</em> to define the shape. Fewer points = smoother, more predictable morphs.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">17</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain Pathfinder operations: Unite, Minus Front, Intersect, and Exclude. Give an animation asset design example for each.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Unite</strong> — Merges all selected shapes into one combined shape. Use: Building a single-piece cloud shape from overlapping circles for a weather animation.<br><br>
+            <strong>Minus Front</strong> — Subtracts the front shape from the back shape. Use: Cutting the eye hole from a face shape to create a character's eye socket.<br><br>
+            <strong>Intersect</strong> — Keeps only the overlapping area. Use: Creating a crescent moon by overlapping two circles and keeping only the shared sliver.<br><br>
+            <strong>Exclude</strong> — Removes overlapping areas, keeping only the non-overlapping parts. Use: Creating a donut/ring shape — circle inside circle becomes a clean ring path.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">18</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is the Shape Builder Tool? How does it differ from Pathfinder, and why is it faster for building complex icons?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            The <strong>Shape Builder Tool (Shift+M)</strong> lets you interactively merge or subtract regions by painting across them with your cursor — instead of selecting all shapes and applying a Pathfinder operation.<br><br>
+            <strong>Key differences from Pathfinder:</strong><br>
+            <ul>
+              <li><strong>Visual + interactive</strong> — You paint directly on the shapes; Pathfinder is a dialog-based operation.</li>
+              <li><strong>Region-by-region control</strong> — You can merge some regions and delete others in one tool pass.</li>
+              <li><strong>Faster for complex icons</strong> — Draw overlapping circles and rectangles, then swipe through desired regions to unite them; hold Alt/Option to delete unwanted regions.</li>
+            </ul>
+            Use the <strong>Shape Builder</strong> for creative icon construction; use <strong>Pathfinder</strong> when you need a mathematically precise, repeatable operation.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-green" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">19</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Using only the Pen Tool and Ellipse Tool, draw a flat-design rocket icon with a minimum number of anchor points, ready for AE animation.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Enable Smart Guides (Ctrl/Cmd+U) and turn on grid (View → Show Grid). Set to snap to grid for symmetry.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t"><strong>Rocket body</strong>: Use Pen Tool. Draw an elongated teardrop shape — 4 anchor points: top (tip), two side bulge points, bottom. Keep handles symmetrical using Alt+drag.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t"><strong>Window</strong>: Ellipse Tool, small circle in the upper third of the body. This is a separate layer ("rocket_window").</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t"><strong>Fins</strong>: Pen Tool, two triangular-ish fin shapes at the base — 3 anchor points each. Separate layers ("rocket_fin_left", "rocket_fin_right").</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t"><strong>Flame</strong>: Pen Tool, organic teardrop flame shape below the body — separate layer ("rocket_flame").</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Check anchor point count with Direct Selection Tool. Aim for: body ≤ 8 points, fins ≤ 4 points each, flame ≤ 6 points. Remove any unnecessary points.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">500 × 500 px artboard</span>
+              <span class="spec-item">RGB · .ai</span>
+              <span class="spec-item">SVG + PNG export</span>
+              <span class="spec-item">Each part = separate layer</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Tech startup explainer video — animated rocket launching as a metaphor for business growth. Each part (body, fins, flame) animates independently in After Effects.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">20</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Use Pathfinder (Minus Front + Divide) to build a clock face with 12 hour-tick marks cut from a ring shape.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Draw two concentric circles (outer: 300px, inner: 260px). Select both → Pathfinder <strong>Minus Front</strong> → creates the ring/bezel.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Draw one tick-mark rectangle (4 × 14 px), centred at the top of the ring. Fill: white.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t"><strong>Effect → Distort &amp; Transform → Transform</strong>: Copies: 11, Angle: 30°, transform around top-centre point. This creates 12 evenly spaced ticks as a live effect.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Object → <strong>Expand Appearance</strong> to make ticks real paths. Select all ticks + ring → Pathfinder → <strong>Minus Front</strong> to cut ticks into the ring.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Separate clock hands (hour, minute, second) as individual layers. Each hand's pivot anchor should be at one end (for rotation animation).</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">400 × 400 px artboard</span><span class="spec-item">RGB · .ai + SVG</span><span class="spec-item">Separate layers per hand</span></div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Motion graphics time-lapse countdown timer — clock face imported into AE, second hand layer rotated 6° per second using an expression loop.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-green" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">21</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">What does "animation-ready" mean when a senior motion designer reviews your Illustrator file? List six common problems they find in junior artists' files.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            Six common problems seniors find:<br>
+            <ul>
+              <li><strong>Unnamed layers</strong> — "Layer 1", "Path", "Group 47" — makes AE import a nightmare.</li>
+              <li><strong>Excessive anchor points</strong> — Too many points from Pencil Tool; morphs look wobbly.</li>
+              <li><strong>Elements merged into one layer</strong> — Can't animate parts separately if they're all on one layer.</li>
+              <li><strong>Wrong colour mode</strong> — CMYK file imported into AE causes colour shifts.</li>
+              <li><strong>Strokes not expanded</strong> — Stroke widths aren't preserved after import unless expanded first (Object → Expand Appearance).</li>
+              <li><strong>Live effects not expanded</strong> — Drop Shadows, Gaussian Blurs as live effects can behave unexpectedly in AE. Expand all live effects before delivery.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">22</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">What is the "Expand Appearance" command, and why must it be applied to stroke-based designs before importing into After Effects?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Expand Appearance</strong> (Object → Expand Appearance) converts all live effects, stroke widths, and appearance attributes into actual editable vector paths.<br><br>
+            <strong>Why it matters for AE:</strong><br>
+            A design with a 10px stroke around a circle looks correct in Illustrator. When imported into AE, the <em>stroke is rendered by Illustrator's engine</em> — but if you enable Continuous Rasterization in AE, it recalculates from the raw paths and the stroke might render differently or at inconsistent weights when scaled.<br><br>
+            After Expand Appearance, the stroke becomes an actual filled shape (no longer a "stroke property"). This guarantees <strong>pixel-perfect consistency</strong> regardless of AE's rasterization settings.<br><br>
+            <em>Always test in AE before delivery, especially at 2× and 0.5× scale.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">23</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Build a fully vector flat-design cityscape (at least 8 building types, a road, and a sky layer) that will be animated as a parallax scrolling scene in After Effects.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Parallax layer structure (far to near):</strong><br>
+            Layer 1 (Sky BG) → Layer 2 (Far clouds) → Layer 3 (Far buildings, small) → Layer 4 (Mid buildings, medium) → Layer 5 (Near buildings, large) → Layer 6 (Road + pavement) → Layer 7 (Foreground elements: trees, lampposts)<br><br>
+            <strong>Make it wider than canvas</strong>: artboard 3840 × 1080 px (double width) so layers can scroll horizontally. In AE, faster layers scroll more (near), slower layers scroll less (far) — creating depth.<br><br>
+            <strong>Judging:</strong> Layer separation, sense of depth through scale + colour (far = pale, near = saturated), architectural variety, clean paths, consistent 3px stroke weight.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">3840 × 1080 px (scrollable width)</span><span class="spec-item">RGB · .ai</span><span class="spec-item">7+ separate layers</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /m3 -->
+
+<!-- ═══════════════════════════════════════
+     MODULE 4 — MOTION-READY ASSETS
+════════════════════════════════════════ -->
+<div class="module th-cyan" id="m4">
+  <div class="mod-header">
+    <div class="mod-icon">⚡</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 04</div>
+      <div class="mod-title">Creating Motion-Ready Assets (UI, Icons, Elements)</div>
+      <div class="mod-desc">Icon design principles, SVG, UI elements for animation, consistent design systems</div>
+    </div>
+    <div class="mod-count">8 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-cyan" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">24</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What makes an icon "motion-ready"? List and explain five design principles specific to icons intended for animation.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <ul>
+              <li><strong>Minimal anchor points</strong> — Every unnecessary point creates noise during morphs. Simplest path = smoothest animation.</li>
+              <li><strong>Separated components</strong> — Each independently animated element must be its own closed path on its own layer (not part of a merged compound).</li>
+              <li><strong>Consistent stroke weights</strong> — Use a single stroke weight (e.g., 2px) across all icons for visual unity and predictable AE rendering.</li>
+              <li><strong>Strokes expanded</strong> — Convert all strokes to fills (Object → Expand) before AE import to avoid scaling inconsistencies.</li>
+              <li><strong>Symmetry planning</strong> — Build half the icon, mirror it — this produces a cleaner, more animatable shape than freehand.</li>
+              <li><strong>Named layers</strong> — Every path named for what it represents, not what shape type it is.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-cyan" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">25</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is SVG? Explain how Illustrator exports SVG for web and how SVG differs from other export formats for motion graphics.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>SVG (Scalable Vector Graphics)</strong> — An XML-based vector format that renders in browsers natively. SVG code is human-readable and can be styled and animated directly with CSS and JavaScript.<br><br>
+            <strong>Illustrator SVG export:</strong> File → Export → Export As → SVG. Key settings: CSS Properties (Presentation Attributes for best AE compatibility), Decimal Places: 2, Include Unused Graphic Styles: off.<br><br>
+            <strong>SVG vs other formats for motion graphics:</strong><br>
+            <ul>
+              <li><strong>SVG</strong> — Best for web-based animation (CSS, GSAP, Lottie/BodyMovin). Infinitely scalable on screen.</li>
+              <li><strong>.AI</strong> — Best for After Effects import (preserves layers, editability).</li>
+              <li><strong>PNG</strong> — Raster fallback; no animation, no scalability.</li>
+              <li><strong>Lottie JSON</strong> — AE animation exported via BodyMovin plugin as SVG-based JSON; used in apps and web.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-cyan" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">26</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Design a cohesive set of 6 animated-ready flat icons for a weather app (sun, cloud, rain, storm, wind, snow). Maintain consistent stroke, colour, and anchor count.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">New doc with 6 artboards: <strong>100 × 100 px each</strong>, arranged in a row. RGB, 72 PPI.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Establish a <strong>design system</strong>: stroke weight 3px, corner radius 4px on rectangles, primary colour #FFB300 (sun), secondary #4DB6E4 (sky/rain), storm accent #7E57C2.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Draw each icon one per artboard using Ellipse, Rectangle, and Pen Tool. Every animated part on its own sub-layer (e.g., sun: "sun_body" + "sun_rays" as 8 separate line paths).</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Apply strokes. Then select all paths per icon → <strong>Object → Expand Appearance</strong>. Strokes become filled shapes.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Check visual alignment: all icons optically centred, same visual weight, identical stroke thickness.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Export: File → Export for Screens → all 6 artboards → PNG (1× and 2×) + SVG.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">6 × 100×100 px artboards</span>
+              <span class="spec-item">PNG @1× &amp; @2×</span>
+              <span class="spec-item">SVG per icon</span>
+              <span class="spec-item">RGB · .ai source</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Mobile weather app icon set — each icon animates in After Effects (sun rays rotate, raindrops fall, lightning bolt flashes) for a polished app UI.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-cyan" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">27</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Design a UI dashboard screen (infographic layout: 3 stat boxes, a donut chart, a bar chart, and a line graph) in Illustrator for motion graphics animation.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Artboard: <strong>1920 × 1080 px</strong>. Create a dark background rectangle (#0F1422) as the locked base layer.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t"><strong>Stat boxes (×3)</strong>: Rounded rectangles with a title label (Type Tool) and a large number. Each box = its own layer folder.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t"><strong>Donut chart</strong>: Concentric circles (Minus Front Pathfinder) divided into segments using the Divide Pathfinder. Each segment = separate filled path on its own sub-layer.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t"><strong>Bar chart</strong>: 5 rectangles of different heights, same width. Each bar = separate layer (they'll animate upward from height 0 in AE). Add X/Y axis lines.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t"><strong>Line graph</strong>: Pen Tool draws the line path. Add circle dots at each data point as separate layers (they'll pop in individually in AE).</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Apply consistent typography (same typeface, 3 sizes: headline/stat number/label). Save and export PNG for review.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1920 × 1080 px</span>
+              <span class="spec-item">RGB · .ai + PNG</span>
+              <span class="spec-item">Each chart element = separate layer</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Corporate annual report motion graphics — animated data dashboard for a boardroom presentation video, with each chart element animating in on cue.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-cyan" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">28</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">You are building a 30-icon set for an app. How do you use Illustrator's Global Swatches and Graphic Styles to maintain consistency and allow one-click colour theme changes?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Global Swatches:</strong><br>
+            Double-click any swatch in the Swatches panel → tick <strong>Global</strong>. This links the swatch across every object using it. Change the Global Swatch colour once → all 30 icons update instantly. Essential for brand colour changes on client request.<br><br>
+            <strong>Graphic Styles:</strong><br>
+            After styling one icon perfectly (stroke weight, fill, opacity), open <strong>Window → Graphic Styles</strong> → click the New Style button. Now apply that style to every other icon in one click. If you update the style, all icons reflect the change.<br><br>
+            <strong>Workflow:</strong> Define 3–5 Global Swatches (primary, secondary, accent, dark, light) + 2 Graphic Styles (filled icon / outline icon). Build all 30 icons using only those. Client wants dark mode? Change the Global Swatch values — done in 10 seconds.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-cyan" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">29</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Design a complete illustrated infographic scene: a "how it works" explainer graphic for a product or service, using icons, arrows, text, and a consistent colour system.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Content:</strong> 4–6 numbered steps explaining how your chosen product/service works. Each step has: a number, an icon, a short headline, one sentence of body text.<br><br>
+            <strong>Design system:</strong> Choose 2 typefaces (bold display for numbers + step titles; regular for body). Define 3 colours (primary for icons, secondary for backgrounds, accent for arrows/highlights). Use Global Swatches for all colours.<br><br>
+            <strong>Animation readiness:</strong> Each step = a separate named layer group so it can fade/slide in sequentially in AE.<br><br>
+            <strong>Judging:</strong> Clarity of information flow, visual consistency, animation intent, typographic hierarchy.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">1920 × 1080 px</span><span class="spec-item">RGB · .ai + PNG</span><span class="spec-item">1 step = 1 named layer group</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /m4 -->
+
+<!-- ═══════════════════════════════════════
+     MODULE 5 — TYPOGRAPHY & KINETIC TEXT
+════════════════════════════════════════ -->
+<div class="module th-pink" id="m5">
+  <div class="mod-header">
+    <div class="mod-icon">Aa</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 05</div>
+      <div class="mod-title">Typography & Kinetic Text Design</div>
+      <div class="mod-desc">Live type vs outlined, kinetic text concepts, path text, glyphs, and type preparation for AE</div>
+    </div>
+    <div class="mod-count">8 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-pink" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">30</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is the difference between Live Type and Outlined Type in Illustrator? When should you outline type, and what are the risks?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Live Type</strong> — An editable text layer. Font data is live; you can change the wording, size, kerning, or font at any time. Requires the font to be installed on any computer opening the file.<br><br>
+            <strong>Outlined Type</strong> — Type converted to vector paths (Type → Create Outlines / Shift+Ctrl+O). The text becomes a set of editable shapes; it is no longer editable as text and requires no font installation.<br><br>
+            <strong>When to outline:</strong><br>
+            • Client delivery (ensures the font renders correctly on their machine)<br>
+            • When applying Pathfinder operations to letterforms<br>
+            • When letters need to be animated individually as separate paths<br><br>
+            <strong>Risks:</strong> Text becomes uneditable. Always keep a backup layer with live type locked above the outlined version. Never outline before final approval of wording.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-pink" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">31</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is Kinetic Typography? Describe four animation techniques that define the kinetic text style as used in broadcast and social media.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Kinetic Typography</strong> — Text that moves, changes, and animates in sync with audio (speech, music) to visually reinforce spoken words. Popularised by music videos, TED-style videos, and social media content.<br><br>
+            <strong>Four key techniques:</strong><br>
+            <ul>
+              <li><strong>Word-by-word reveal</strong> — Each word appears as it's spoken. Requires each word on its own AE text layer or Illustrator layer.</li>
+              <li><strong>Scale bounce</strong> — Key words scale up then settle, emphasising impact words with overshoot/spring easing.</li>
+              <li><strong>Flip/rotate entrance</strong> — Words rotate in from below or above on the Y-axis (3D flip effect).</li>
+              <li><strong>Path follow</strong> — Text animates along a curved or zigzag path, mimicking speech energy and rhythm.</li>
+            </ul>
+            Preparation in Illustrator: design the text layout composition; in AE, recreate or import each word as a separate layer.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-pink" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">32</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Create a kinetic text style-frame layout in Illustrator for a 10-second motivational quote video. All text elements must be on separate layers for AE word-by-word animation.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Artboard: <strong>1080 × 1920 px</strong> (vertical for Instagram Reels / YouTube Shorts). Dark or gradient background layer (locked, bottom).</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Choose a quote (e.g., "The only way to do great work / is to love what you do / – Steve Jobs"). Split into logical word groups.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Using Type Tool, type <strong>each word or phrase on a separate text layer</strong>. Use Point Type (single click, not click-drag) for each word to avoid text box clipping.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Design the visual hierarchy: key words larger/bolder, supporting words smaller. Place words to create a balanced, visually engaging layout.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Add accent shapes (lines, circles, geometric elements) as additional separate layers for independent animation in AE.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Name every layer by the word it contains: "word_only", "word_the", etc. Export PNG for layout review.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1080 × 1920 px (9:16)</span>
+              <span class="spec-item">RGB · .ai + PNG preview</span>
+              <span class="spec-item">Each word = separate layer</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Motivational Instagram Reel or YouTube Short — word-by-word text animation synced to an inspirational music track. Delivered as an MP4 via AE render.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-pink" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">33</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Design a wordmark logo treatment in Illustrator, then create an outlined version with each letterform as a separately selectable path for individual letter animation in AE.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Type your studio/brand name using a display typeface. Set tracking, size, and colour. Keep as live type on Layer 1 (lock and hide — backup).</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Duplicate Layer 1. Select text on duplicate → <strong>Type → Create Outlines</strong>. The word becomes a compound path of all letters.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">With the outlined compound selected → <strong>Object → Ungroup</strong> (repeat until fully ungrouped). Each letter is now its own path.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Move each letter path to its own layer. Name layers: "letter_A", "letter_D", etc.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Check: letters with internal counters (O, P, B) — their inner path needs to be combined using Compound Path (Ctrl/Cmd+8) to prevent fill overlapping.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Save both the live version (Layer 1) and outlined multi-layer version (Layer 2+). Export PNG for client review.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">1920 × 540 px (widescreen logo)</span><span class="spec-item">RGB · .ai</span><span class="spec-item">PNG white bg + transparent bg</span></div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Studio logo reveal animation — each letter drops, scales, or fades in individually in After Effects for a broadcast ident.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-pink" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">34</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A client's brand uses a custom licensed typeface. You cannot embed the font in the AI deliverable. What three solutions exist for handing off the file to the AE animation team?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Solution 1 — Create Outlines:</strong> Convert all text to outlines before delivery. The AE team receives editable paths, no font required. Downside: text is no longer editable if copy changes are needed.<br><br>
+            <strong>Solution 2 — Include the font file:</strong> If the licence allows team distribution, include the .OTF/.TTF alongside the AI file. The AE animator installs the font, opens the AI file with live type intact.<br><br>
+            <strong>Solution 3 — Recreate in AE as live text:</strong> Use the AI file purely as a visual layout reference. The AE animator recreates the text in After Effects using the installed font — this gives full character animation (Animator, Range Selector) capabilities not available on outlined paths.<br><br>
+            <em>Industry best practice:</em> Deliver both — the outlined AI for visual reference + a note that the live AE text should use [Font Name] at [Specified Size and Tracking].
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-creative">🟣 Creative</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-pink" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">35</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Design a typographic poster where the letterforms of a single word (your choice) each contain a different illustrated scene or pattern, creating visual storytelling through type.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Technique:</strong> Create outlines of a large word. Each letterform becomes a clipping mask container. Draw or place a different illustrated scene inside each letter using a Clipping Mask.<br><br>
+            <strong>Example word ideas:</strong> "EARTH" (each letter contains a different continent/biome), "MUSIC" (each letter contains a different instrument scene), "INDIA" (cultural motifs per letter).<br><br>
+            <strong>Technical steps:</strong> Outline text → Ungroup → For each letter, draw illustrations on a layer above → select all illustration layers + the letter path → Object → Clipping Mask → Make.<br><br>
+            <strong>Judging:</strong> Conceptual coherence, illustration quality per letter, typographic choice, visual impact as a whole composition.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">A2 Poster (420 × 594 mm)</span><span class="spec-item">300 PPI · RGB</span><span class="spec-item">PNG + PDF</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /m5 -->
+
+<!-- ═══════════════════════════════════════
+     MODULE 6 — SYMBOLS & REPEATS
+════════════════════════════════════════ -->
+<div class="module th-purple" id="m6">
+  <div class="mod-header">
+    <div class="mod-icon">🔁</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 06</div>
+      <div class="mod-title">Working with Symbols, Repeats & Modular Elements</div>
+      <div class="mod-desc">Symbols panel, Pattern Brushes, Radial/Grid Repeats, modular design thinking for animation</div>
+    </div>
+    <div class="mod-count">8 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-purple" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">36</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What are Symbols in Illustrator? How do they differ from grouped objects, and why are they valuable for modular motion graphics asset production?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            A <strong>Symbol</strong> is a reusable object stored in Illustrator's Symbols panel (Window → Symbols). When you drag a symbol onto the artboard, you create a <strong>Symbol Instance</strong> — linked to the original. Edit the symbol once, all instances update automatically.<br><br>
+            <strong>Difference from groups:</strong> Groups are independent copies — editing one doesn't affect others. Symbols are <em>linked instances</em> — global changes propagate to every instance across every artboard.<br><br>
+            <strong>Why valuable for motion graphics:</strong><br>
+            <ul>
+              <li>Create a character's eye once as a Symbol → place 2 instances (left + right eye) → edit the eye shape once → both update.</li>
+              <li>In an animation loop with repeating elements (falling leaves, particles), replace all instances with a new design in seconds.</li>
+              <li>Symbols export cleanly to SVG — each instance references the same SVG definition, reducing file size significantly.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-purple" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">37</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain the Repeat feature in Illustrator (Radial, Grid, Mirror Repeat). How does each repeat type serve different motion graphics design scenarios?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            Accessed via <strong>Object → Repeat</strong> (Illustrator 2021+). Draw one element, apply a repeat.<br><br>
+            <strong>Radial Repeat</strong> — Duplicates instances in a circular arrangement. Design scenarios: sunburst patterns, clock tick marks, flower petal arrangements, particle burst effects for motion graphics.<br><br>
+            <strong>Grid Repeat</strong> — Duplicates in rows and columns. Design scenarios: repeating background patterns, tile textures, icon grid layouts, infographic data grids.<br><br>
+            <strong>Mirror Repeat</strong> — Mirrors the drawing across horizontal/vertical/diagonal axes live. Design scenarios: symmetrical character faces, mandala-style ornaments, kaleidoscope animation patterns.<br><br>
+            All repeat types remain <em>live and editable</em> — modify the source shape and all instances update. Expand via Object → Expand Appearance when ready to separate for AE.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-purple" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">38</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Use Radial Repeat to create a decorative mandala-style background element with 24-fold symmetry. Expand and separate into quadrants for AE animation.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Draw one petal/leaf shape using Pen Tool — a simple pointed oval. Position near the centre of the artboard.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Go to <strong>Object → Repeat → Radial</strong>. A radial repeat is applied. Set <strong>Instances: 24</strong> in the Properties panel.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Double-click to enter the repeat group and modify the source shape — change colour, add inner detail. All 24 instances update.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t"><strong>Object → Expand Appearance</strong>. Then <strong>Object → Ungroup</strong> (twice). All 24 paths are now independent.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Select 6 adjacent petals → group → move to Layer 1 ("quadrant_A"). Repeat for three more groups of 6 → Layers 2–4 ("quadrant_B", "quadrant_C", "quadrant_D").</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">In AE, each quadrant can rotate independently to create a spinning mandala reveal effect.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">1920 × 1080 px</span><span class="spec-item">RGB · .ai</span><span class="spec-item">4 quadrant layers</span><span class="spec-item">PNG export</span></div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Bollywood music video motion graphics — animated mandala background that rotates and blooms open in sync with the song's key moment.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-purple" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">39</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Create a seamless repeating pattern tile using Illustrator's Pattern Options feature. Apply it as a background fill for a motion graphics card.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Draw 3–5 small motif shapes (e.g., triangles, dots, lines). Select all → <strong>Object → Pattern → Make</strong>.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">In Pattern Options panel: set <strong>Tile Type: Brick by Row</strong>, Width: 80 px, Height: 80 px. Adjust spacing until seamless.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Preview shows how the pattern tiles. Reposition motifs within the tile until the repeat looks intentional. Click <strong>Done</strong>. Pattern is saved in Swatches panel.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Draw a large background rectangle on the artboard. Select it → click your new pattern swatch in Swatches. The rectangle fills with the tiling pattern.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Export the artboard as PNG. In AE, this pattern texture can be used on a moving background plane with an Offset effect for an animated scrolling texture.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">1920 × 1080 px canvas</span><span class="spec-item">RGB · .ai + PNG</span><span class="spec-item">Pattern tile: 80×80 px min</span></div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Fashion brand motion content — branded geometric pattern used as an animated textile/background texture that slowly scrolls behind product showcase video.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-purple" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">40</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A broadcast design studio requests a modular motion graphics system: one base icon that transforms into 10 different icons by changing only specific paths. How do you build this efficiently?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Modular icon system design:</strong><br>
+            1. Identify the shared structure (e.g., a 48×48 px circle container, consistent stroke weight, same padding) — this becomes the "shell" Symbol.<br>
+            2. Each icon's unique internal detail is drawn on its own sub-layer inside the Symbol.<br>
+            3. Use <strong>Illustrator Symbols</strong>: create the shell as a symbol. For each of the 10 icons, <em>break link from symbol</em> on the internal detail layer only — keeping the container shared.<br><br>
+            <strong>More advanced — using AE path morphing:</strong> Design all 10 icon internal paths with <em>identical anchor point counts</em>. In AE, paste each path as a keyframe on the same shape layer path property — they morph between states with path keyframes. Illustrator designs them; AE animates between them.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-purple" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">41</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Using Grid Repeat and the Pattern feature, design an animated background texture system for a 3-part video series with a distinct pattern per episode.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Deliverable:</strong> 3 artboards (one per episode), each featuring a different animated-ready pattern background that shares the same colour family but uses different geometric motifs.<br><br>
+            <strong>Consistency requirement:</strong> All three use the same 3-colour palette (Global Swatches). Episode 1: triangles. Episode 2: circles. Episode 3: hexagons. Vary scale and density to create visual progression across the series.<br><br>
+            <strong>Animation note:</strong> In AE, the pattern rectangle uses an Offset effect to scroll the texture. Ensure patterns are seamlessly tileable — test by duplicating the tile to check for visible repeat seams.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">3 × 1920×1080 px artboards</span><span class="spec-item">RGB · .ai + 3 PNG exports</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /m6 -->
+
+<!-- ═══════════════════════════════════════
+     MODULE 7 — CHARACTER RIGGING
+════════════════════════════════════════ -->
+<div class="module th-red" id="m7">
+  <div class="mod-header">
+    <div class="mod-icon">🤸</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 07</div>
+      <div class="mod-title">Preparing Character Illustrations for Rigging</div>
+      <div class="mod-desc">Character design for animation, body part separation, pivot planning, AE/Duik/Character Animator handoff</div>
+    </div>
+    <div class="mod-count">8 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-red" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">42</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is character rigging in the context of motion graphics? Explain the difference between rigging in After Effects with Duik vs Adobe Character Animator.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Character Rigging</strong> — Creating a skeleton/bone structure linked to a character's body parts so the animator can pose and move the character naturally without repositioning each piece manually.<br><br>
+            <strong>After Effects + Duik Bassel (plugin):</strong><br>
+            Manual rigging — you place bones/controllers on character limbs in AE. Duik creates inverse kinematics (IK) links so moving the hand automatically bends the arm. Full control but slower setup. Best for: complex motion graphics characters, broadcast animation, precise timing control.<br><br>
+            <strong>Adobe Character Animator:</strong><br>
+            Behaviour-based, live performance capture — the character's face and body respond in real-time to a webcam and microphone. Faster for talking heads, live streams, video podcasts. Requires specific layer naming conventions in the source Illustrator file (e.g., layers named "Head", "Mouth", "Left Eye").
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-red" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">43</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">List and explain the minimum layer separation required for a humanoid character illustration intended for AE rigging with Duik Bassel.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            Minimum layers for a riggable humanoid character:<br>
+            <ul>
+              <li><strong>head</strong> — entire head as one layer (or sub-divided into face, hair)</li>
+              <li><strong>upper_arm_L / upper_arm_R</strong></li>
+              <li><strong>lower_arm_L / lower_arm_R</strong></li>
+              <li><strong>hand_L / hand_R</strong></li>
+              <li><strong>torso</strong></li>
+              <li><strong>pelvis/hips</strong></li>
+              <li><strong>upper_leg_L / upper_leg_R</strong></li>
+              <li><strong>lower_leg_L / lower_leg_R</strong></li>
+              <li><strong>foot_L / foot_R</strong></li>
+            </ul>
+            Optional: <strong>eye_L, eye_R, mouth, eyebrow_L, eyebrow_R</strong> for facial animation.<br><br>
+            Each layer overlaps adjacent segments by ~30% at joints (shoulder, elbow, knee) to avoid gaps during rotation.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-red" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">44</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Design and fully separate a flat-design robot or human character into all body part layers, correctly named and ready for After Effects Duik rigging.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Start with a rough sketch or reference. Design in a <strong>T-pose</strong> (arms out horizontally) — easiest starting position for rigging.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Draw each body part separately using Pen + Shape tools. Draw overlapping ~30% at every joint (shoulder, elbow, wrist, hip, knee, ankle).</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Place each body part on its own named top-level layer using the exact Duik convention: "upper_arm_L", "lower_arm_L", "hand_L" (mirrored for right side).</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Stack layers in Layers panel from front to back in logical Z-order: hair → head → torso → pelvis → upper_arm → lower_arm → hand.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t"><strong>Mark pivot points</strong>: Add a tiny guide circle (no fill/stroke) at each joint pivot location on each limb layer — this helps the AE animator know where to place the anchor point.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Export a labelled diagram (screenshot of Layers panel + artboard side-by-side) for submission alongside the .ai file.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1920 × 1080 px artboard</span>
+              <span class="spec-item">RGB · .ai (CC)</span>
+              <span class="spec-item">Min 14 separate named layers</span>
+              <span class="spec-item">Layer diagram PNG</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Animated explainer video — a flat-design mascot character that walks, waves, and gestures during a 60-second product explainer animation in After Effects with Duik Bassel rigging.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-red" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">45</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A TV commercial studio needs a rigged character delivered in 2 days. Describe how you plan the character design to minimise AE rigging time.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Design decisions that save rigging time:</strong><br>
+            1. <strong>Side profile or 3/4 view</strong> — Avoid full front-face design if the character won't turn. Profile animation only requires one set of limbs.<br>
+            2. <strong>Simple joint shapes</strong> — Round shoulders, knees, elbows; no complex overlapping fabric or detail at joints that'll break on rotation.<br>
+            3. <strong>Consistent pivot logic</strong> — Every limb's natural pivot point at the geometric edge (shoulder end of arm, not centre).<br>
+            4. <strong>Minimal facial features</strong> — If dialogue isn't needed, a single eye blink and head nod is sufficient. Fewer face layers = less rigging work.<br>
+            5. <strong>Test import before full design</strong> — Do a quick rough version import into AE and test rotation of one limb before investing hours in detailed artwork.<br>
+            6. <strong>Deliver a rig diagram</strong> — A PDF showing all layer names and suggested anchor point positions. The AE team works faster with a map.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-red" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">46</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">What specific layer naming rules does Adobe Character Animator require for a character Illustrator file? How do these differ from the Duik AE workflow naming?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Character Animator required names (exact):</strong><br>
+            <ul>
+              <li>Face, Head, Left Eye, Right Eye, Mouth, Left Eyebrow, Right Eyebrow, Nose</li>
+              <li>Mouth group must contain sub-layers: Closed, Open, EE, Oh, Ooh, etc. (phoneme shapes)</li>
+              <li>Body, Left Arm, Right Arm, Left Hand, Right Hand, Left Leg, Right Leg</li>
+            </ul>
+            Character Animator recognises these names automatically and maps webcam/audio input to the corresponding layer behaviour.<br><br>
+            <strong>Duik AE workflow</strong> — Any naming convention works; Duik reads the layer names you provide. More flexible but requires manual bone placement.<br><br>
+            <strong>Key difference:</strong> Character Animator is name-dependent and behaviour-driven; Duik is manually rigged with full animator control over every movement.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-creative">🟣 Creative</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-red" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">47</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Design an original brand mascot character (animal, robot, or human) with a distinct personality. Separate into all rig-ready layers and submit a character turn-around (front, 3/4, side) showing the design in three views.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Deliverables:</strong><br>
+            AB1 — Front view: fully coloured, all layers separated<br>
+            AB2 — 3/4 angle view: same character, simpler layer split<br>
+            AB3 — Side profile: simplified lateral view<br>
+            AB4 — Character sheet: expression set (happy, sad, surprised, angry, talking) as separate artboard<br><br>
+            <strong>Personality note:</strong> Include a 100-word character brief explaining who they are, what they represent for the brand, and what emotions they should convey during animation.<br><br>
+            <strong>Judging:</strong> Design originality, consistency across views, rig readiness of the main front-view version, personality expression range.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">4 × 1920×1080 px artboards</span><span class="spec-item">RGB · .ai + PNG exports</span><span class="spec-item">14+ named layers (front view)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /m7 -->
+
+<!-- ═══════════════════════════════════════
+     MODULE 8 — ADVANCED TECHNIQUES
+════════════════════════════════════════ -->
+<div class="module th-blue" id="m8">
+  <div class="mod-header">
+    <div class="mod-icon">🔬</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 08</div>
+      <div class="mod-title">Image Trace, Masking & Advanced Techniques</div>
+      <div class="mod-desc">Live Trace, clipping masks, compound paths, envelopes, variable-width strokes</div>
+    </div>
+    <div class="mod-count">8 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-blue" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">48</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is Image Trace (formerly Live Trace)? Compare its presets (Silhouettes, Logo, Sketched Art, Photo High Fidelity) and explain ideal use cases for each.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Image Trace</strong> converts a raster image into editable vector paths using Illustrator's auto-tracing algorithm (Object → Image Trace → Make).<br><br>
+            <ul>
+              <li><strong>Silhouettes</strong> — B&W, no fill colours, pure shape outlines. Use for: logo derivations, icon bases, stamp/badge art.</li>
+              <li><strong>Logo</strong> — Limited colours, clean-edge optimised. Use for: vectorising printed/scanned logos or hand-drawn designs.</li>
+              <li><strong>Sketched Art</strong> — Preserves the hand-drawn line quality. Use for: converting hand-drawn character sketches into vectors for digital colouring.</li>
+              <li><strong>Photo High Fidelity</strong> — High path count, many colours. Converts a photo to a complex vector illustration. Use for: artistic effects, poster art, not recommended for animation (too many paths).</li>
+            </ul>
+            After tracing: always click <strong>Expand</strong> to convert the trace result into editable paths.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-blue" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">49</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is an Envelope Distort? Name and compare the three Envelope types (Make with Warp, Mesh, Top Object). Describe an animation use case for each.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Envelope Distort</strong> (Object → Envelope Distort) deforms artwork within a container shape or mesh.<br><br>
+            <strong>Make with Warp</strong> — Preset distortions (Arc, Flag, Wave, Bulge). Use: animating a flag waving, text arching on a curve, logo appearing on a sphere.<br><br>
+            <strong>Make with Mesh</strong> — Creates a grid of control points to distort artwork freely. Use: subtle character body squash-and-stretch morph keyframes for AE path animation.<br><br>
+            <strong>Make with Top Object</strong> — Places artwork inside any custom shape you draw. Use: fitting illustrations inside irregular containers for reveal animations — e.g., artwork that appears to fill a speech bubble shape.<br><br>
+            <em>Note:</em> Always expand envelopes (Object → Envelope Distort → Expand) before AE import.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-blue" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">50</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Trace a hand-drawn sketch using Image Trace, clean up the result using Direct Selection Tool, then organise into named layers for motion graphics use.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Scan or photograph a pencil sketch at <strong>600 PPI</strong>, high contrast. Bring into Illustrator: File → Place.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Select the placed image → <strong>Object → Image Trace → Make</strong>. Choose <strong>Sketched Art</strong> or <strong>Black and White Logo</strong> preset.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Open Image Trace panel: adjust Threshold (50–150) for clean lines. Reduce <strong>Paths</strong> and <strong>Corners</strong> sliders slightly to reduce excess anchor points.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Click <strong>Expand</strong>. The trace becomes editable paths. Ungroup completely (Ctrl/Cmd+Shift+G multiple times).</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Using <strong>Direct Selection Tool (A)</strong>, select and delete stray small paths and artefacts. Simplify paths: Object → Path → Simplify (target 80% anchor point reduction).</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Separate main elements onto named layers. Apply flat fill colours. Save .ai + export SVG and PNG.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">Original sketch resolution</span>
+              <span class="spec-item">RGB · .ai + SVG + PNG</span>
+              <span class="spec-item">Max 200 anchor points per main shape</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Hand-drawn animation style — artist's sketch converted to clean vectors, used in a frame-by-frame animated short that mixes hand-drawn and digital aesthetics.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-blue" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">51</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Create a complex clipping mask composition: a detailed landscape illustration (mountains, trees, sky) visible only through the letterforms of a large word.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Draw your landscape illustration on Layer 1 (sky, mountains, trees, ground). Flatten or group all landscape elements.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Type your word in large, bold type (e.g., "WILD", "PEACE") above the landscape on Layer 2.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t"><strong>Type → Create Outlines</strong>. The word becomes compound paths. Make sure internal counters (O, P) are combined as compound paths.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Select both the outlined text and the landscape group. The outlined text must be the <strong>topmost</strong> object.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t"><strong>Object → Clipping Mask → Make</strong> (Ctrl/Cmd+7). The landscape is now visible only through the letterforms.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Add a background colour/texture behind the clipping mask for context. Export as PNG and PDF.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">A3 (420 × 297 mm)</span><span class="spec-item">300 PPI · RGB</span><span class="spec-item">PNG + PDF</span></div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Travel poster art — the word "HIMALAYA" or "KASHMIR" containing a painted mountain landscape scene within the letterforms. Sold as a print or used in a travel brand campaign.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-blue" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">52</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A client's brand was designed in Corel Draw and provided as a low-resolution PDF. How do you accurately vectorise and rebuild it in Illustrator for motion graphics use?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Step 1 — Open or place the PDF:</strong> File → Open (if PDF has embedded vectors, Illustrator may preserve paths — check if any shapes are already editable). If not, place as a template layer.<br><br>
+            <strong>Step 2 — Attempt Image Trace:</strong> If the PDF is raster-based, rasterise at 600 PPI, place in Illustrator, run Image Trace with "Logo" preset. Expand and clean up.<br><br>
+            <strong>Step 3 — Manual redraw (recommended for quality):</strong> Lock the PDF on a template layer (50% opacity). On a new layer above, manually redraw every element with Pen Tool, Ellipse, and Rectangle tools — producing clean, minimal-path vectors.<br><br>
+            <strong>Step 4 — Match colours:</strong> Use the eyedropper on the original or ask the client for their brand colour hex/CMYK codes. Set up Global Swatches.<br><br>
+            <strong>Deliver:</strong> .AI, .EPS, .SVG, .PDF, .PNG (transparent) — a full brand asset pack.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-blue" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">53</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Trace and digitise a traditional Indian or folk art motif (rangoli, warli, or madhubani pattern) using Image Trace and manual refinement. Adapt it for use in a motion graphics title sequence.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Phase 1 — Source:</strong> Find or draw a traditional art motif reference. Scan/photograph at high resolution.<br><br>
+            <strong>Phase 2 — Vectorise:</strong> Image Trace → Sketched Art or Black &amp; White Logo. Expand. Clean up manually — remove artefacts, simplify paths, close any open shapes.<br><br>
+            <strong>Phase 3 — Adapt for motion:</strong> Separate the motif into concentric or modular rings/sections (each on its own layer). In AE, each ring can rotate at different speeds, or elements can draw on using Trim Paths.<br><br>
+            <strong>Final deliverable:</strong> Static PNG poster + layered AI file showing the motion-ready layer structure.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">2000 × 2000 px</span><span class="spec-item">RGB · .ai + PNG</span><span class="spec-item">4+ separate animation layers</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /m8 -->
+
+<!-- ═══════════════════════════════════════
+     MODULE 9 — ILLUSTRATOR → AFTER EFFECTS
+════════════════════════════════════════ -->
+<div class="module th-teal" id="m9">
+  <div class="mod-header">
+    <div class="mod-icon">🔀</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 09</div>
+      <div class="mod-title">Illustrator → After Effects Workflow</div>
+      <div class="mod-desc">Import methods, Continuous Rasterization, Create Shapes from Vector Layer, animation handoff, Lottie export</div>
+    </div>
+    <div class="mod-count">9 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-teal" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">54</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What are the two methods of importing an Illustrator file into After Effects (Footage vs Composition)? Explain the difference and when to use each.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Import as Footage</strong> — The entire AI file (all layers flattened) is imported as a single static image asset. Use when: you only need a background element or a single finished graphic that will not be animated separately.<br><br>
+            <strong>Import as Composition (Retain Layer Sizes)</strong> — AE creates a full composition with each Illustrator layer as a separate AE layer. All layers maintain their individual positions and sizes. Use when: you plan to animate individual elements — characters, icons, text, UI components.<br><br>
+            <strong>Recommended import dialog path:</strong> File → Import → File → select .ai file → Import Kind: Composition - Retain Layer Sizes → OK.<br><br>
+            <em>Always use Composition - Retain Layer Sizes for animation work. Using "Composition" (without retain) places all layer anchor points at the composition centre, not the layer's own centre.</em>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-teal" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">55</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is Continuous Rasterization in After Effects, and when should you enable it for Illustrator layers? What are the risks of leaving it off?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Continuous Rasterization (CR)</strong> — The star/sunburst icon in the Switches column for a layer in the AE Timeline. When enabled, AE re-renders the vector data from Illustrator at the current display size — keeping the artwork crisp at any scale.<br><br>
+            <strong>Enable CR when:</strong><br>
+            • Scaling a layer above 100% (zooming in on a small icon to fill the screen).<br>
+            • The layer needs to remain sharp at all sizes throughout the animation.<br><br>
+            <strong>Risks of leaving CR off:</strong><br>
+            • AE renders the layer at its native size (72 PPI), then scales the rasterised image — causing pixelation when the layer is scaled up. A 200px icon scaled to 1920px will look blurry.<br><br>
+            <strong>Trade-off:</strong> CR increases render time. Some AE effects (e.g., 3D layer transformations) are applied differently with CR on — test before enabling on complex rigs.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-teal" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">56</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is the "Create Shapes from Vector Layer" command in After Effects? How does it unlock animation capabilities beyond what's possible with a native AI layer?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Create Shapes from Vector Layer</strong> (Layer → Create → Create Shapes from Vector Layer) converts an Illustrator layer into a native <strong>AE Shape Layer</strong> — giving you full access to all of AE's shape layer properties and effects.<br><br>
+            <strong>What becomes available after conversion:</strong><br>
+            <ul>
+              <li><strong>Trim Paths</strong> — Animate the draw-on/draw-off of lines and strokes. Essential for logo reveal, line animation, map path drawing.</li>
+              <li><strong>Stroke width animation</strong> — Animate individual stroke weights over time.</li>
+              <li><strong>Repeater</strong> — Duplicate shapes in geometric patterns and animate the copies.</li>
+              <li><strong>Path property keyframes</strong> — Morph the shape between two vector states.</li>
+              <li><strong>Merge Paths</strong> — Apply Pathfinder-like operations animatably in AE.</li>
+            </ul>
+            <em>Workflow:</em> Import AI → import as composition → for any layer needing advanced effects, run Create Shapes from Vector Layer → animate the shape layer.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-teal" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">57</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is Lottie / BodyMovin? Explain how Illustrator + After Effects + Lottie enables motion graphics to be delivered as lightweight web and app animations.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Lottie</strong> — An open-source animation format (JSON) that renders AE animations natively in web browsers (via lottie-web library) and in iOS/Android apps (via Lottie SDKs). Zero video file needed.<br><br>
+            <strong>BodyMovin</strong> — The AE plugin (or Lottie Files extension) that exports AE compositions as Lottie JSON files.<br><br>
+            <strong>Full pipeline:</strong><br>
+            1. Design all assets in <strong>Illustrator</strong> (clean vector, named layers)<br>
+            2. Import into <strong>After Effects</strong> → animate using AE Shape Layers (must use Create Shapes from Vector Layer)<br>
+            3. Export via <strong>BodyMovin plugin</strong> → .json file (~10–50 KB vs ~5–20 MB video)<br>
+            4. Drop JSON into web/app → plays at any size, any device, any resolution<br><br>
+            <em>Used by:</em> Airbnb, Google, Disney+, apps worldwide for loading animations, icon animations, onboarding screens.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-teal" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">58</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Import a layered Illustrator logo file into After Effects as a Composition, apply Trim Paths to create a logo draw-on animation, and render as MP4.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">In AE: <strong>File → Import → File</strong> → select your .ai file → Kind: <strong>Composition – Retain Layer Sizes</strong>. Open the imported composition.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">For each Illustrator layer you want to animate as a draw-on: <strong>Layer → Create → Create Shapes from Vector Layer</strong>. A new shape layer appears; hide the original AI layer.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Expand the shape layer: Contents → Group → Add → <strong>Trim Paths</strong>. Set End: 0% at frame 0, End: 100% at frame 24 (1 second). Keyframes create the draw-on effect.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Apply Easy Ease (F9) to both End keyframes for smooth start/stop. Stagger each layer's Trim Paths by a few frames for sequential draw-on.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Add a background solid or gradient. Set comp duration to 3 seconds.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t"><strong>Composition → Add to Adobe Media Encoder Queue → H.264, 1920×1080, YouTube 1080p preset → Encode</strong>.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1920 × 1080 px</span>
+              <span class="spec-item">H.264 MP4</span>
+              <span class="spec-item">25 fps · 3–5 seconds</span>
+              <span class="spec-item">RGB sRGB</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Brand logo reveal for YouTube intro — the logo "draws itself on" in 1 second, then scales up and settles. Used as a channel ident before every video.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-teal" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">59</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Prepare a complete Illustrator file according to a production studio handoff checklist, verifying each item before delivery.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Checklist</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">✓</div><div class="step-t"><strong>Document Color Mode:</strong> File → Document Color Mode → confirm RGB Color.</div></div>
+            <div class="step"><div class="step-n">✓</div><div class="step-t"><strong>Layer naming:</strong> Open Layers panel — verify zero unnamed layers. Every layer has a descriptive name.</div></div>
+            <div class="step"><div class="step-n">✓</div><div class="step-t"><strong>Expand all strokes and live effects:</strong> Select All → Object → Expand Appearance. Check no live effects remain in Appearance panel.</div></div>
+            <div class="step"><div class="step-n">✓</div><div class="step-t"><strong>Remove hidden/unused layers:</strong> Delete any reference, template, or scratch layers. Keep only deliverable layers.</div></div>
+            <div class="step"><div class="step-n">✓</div><div class="step-t"><strong>Unlink embedded images:</strong> Window → Links — verify any placed images are embedded or provide the linked files alongside the .ai.</div></div>
+            <div class="step"><div class="step-n">✓</div><div class="step-t"><strong>Test import in AE:</strong> Import as Composition, check all layers appear correctly. Enable CR on one layer and verify rendering is clean. Then deliver.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Delivery Package</div>
+            <div class="spec-row">
+              <span class="spec-item">.ai (CC, layers intact)</span>
+              <span class="spec-item">PNG reference (per artboard)</span>
+              <span class="spec-item">Layer list PDF</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Freelance delivery to a broadcast design studio — Illustrator assets for a TV show opening title sequence, checked to meet the studio's technical specification document.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-teal" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">60</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A fintech startup wants their loading screen animation exported as a Lottie file for their iOS and Android app. Describe the full pipeline from Illustrator to app-ready JSON.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>1. Illustrator — Design:</strong> Create the loading animation frame as a clean, separated layered AI file. Keep all paths simple (no gradients on main elements, no bitmap images — Lottie doesn't support them).<br><br>
+            <strong>2. After Effects — Import + Animate:</strong> Import as Composition → Create Shapes from Vector Layer on each layer → Animate using shape layer path properties, transforms, opacity, trim paths. Keep to: Position, Scale, Rotation, Opacity, Path. Avoid Photoshop-specific effects — Lottie doesn't support them.<br><br>
+            <strong>3. BodyMovin — Export:</strong> Install BodyMovin AE plugin. Window → Extensions → BodyMovin. Set output folder. Click Render. Output: .json file (typically 5–80 KB).<br><br>
+            <strong>4. Test:</strong> Preview on lottiefiles.com. Send to the dev team along with a fallback PNG for unsupported devices.<br><br>
+            <strong>5. App integration:</strong> Dev team adds lottie-android / lottie-ios library and loads the .json file.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-teal" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">61</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">After delivering an Illustrator animation package, the client updates the brand colour. How do you efficiently propagate the change across 30 AI assets and re-deliver?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>If you used Global Swatches from the start (best practice):</strong><br>
+            Open the master AI file → double-click the Global Swatch → change the colour value → OK. Every object using that swatch in the file updates instantly. Re-export all artboards. Done in minutes.<br><br>
+            <strong>If swatches were not set as Global:</strong><br>
+            1. Edit → Find/Replace (with colour option) — available in newer Illustrator versions to find and replace specific colours across a file.<br>
+            2. Or: Select All → Edit → Edit Colors → Recolor Artwork → drag old colour to new colour. This recolours all instances across the entire file.<br><br>
+            <strong>For multiple files (30 assets):</strong> Illustrator's Edit → Find/Replace works file by file. For bulk changes across 30 files, run an Illustrator Script (JavaScript) or use an Action via File → Automate → Batch.<br><br>
+            <em>Lesson:</em> Always use Global Swatches. This 2-minute decision at the start saves hours at revision stage.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-creative">🟣 Creative</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-teal" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">62</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Design and hand off a complete 10-second animated explainer sequence — from Illustrator asset production through to a final AE-rendered MP4 — for a fictional product of your choice.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Phase 1 — Storyboard (Illustrator):</strong> 5 thumbnail frames showing the sequence of scenes.<br><br>
+            <strong>Phase 2 — Asset production (Illustrator):</strong> All icons, UI elements, characters, backgrounds designed as separate named-layer AI files. Expand all strokes. RGB throughout.<br><br>
+            <strong>Phase 3 — Animation (After Effects):</strong> Import AI as Composition → Animate using at least: position keyframes, scale bounces, opacity fades, and Trim Paths on one element. Use Easy Ease + Graph Editor for professional easing.<br><br>
+            <strong>Phase 4 — Render:</strong> MP4 H.264 at 1920×1080, 25fps, 10 seconds.<br><br>
+            <strong>Portfolio submission:</strong> AI source file + AE project file + final MP4 + storyboard PDF.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1920 × 1080 px</span>
+              <span class="spec-item">MP4 H.264 · 25fps</span>
+              <span class="spec-item">10 seconds</span>
+              <span class="spec-item">.ai + .aep + storyboard PDF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-teal" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">63</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Design a complete portfolio presentation of your best Illustrator work. Include: logo, icon set, character, pattern, kinetic text style frame, and one animated GIF — all linked by a unified visual identity.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>6-page portfolio booklet (A4 landscape PDF) + digital assets:</strong><br>
+            Page 1 — Cover + your name/contact + personal logo<br>
+            Page 2 — Logo project: process (sketch → vector) + final deliverables<br>
+            Page 3 — Icon set: 6+ icons with design rationale<br>
+            Page 4 — Character illustration: layered rig-ready with layer diagram<br>
+            Page 5 — Pattern design + kinetic text style frame<br>
+            Page 6 — Motion piece (animated GIF or Lottie embed screenshot) + AE pipeline diagram<br><br>
+            <strong>Visual identity requirement:</strong> All 6 pages must share the same colour palette, typeface, and layout grid — demonstrating professional design consistency.<br><br>
+            This constitutes your <strong>end-of-course capstone submission</strong>.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">A4 Landscape PDF (6 pages)</span><span class="spec-item">RGB · 150 PPI</span><span class="spec-item">GIF/Lottie + source .ai files</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /m9 -->
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p>Adobe Illustrator · Interactive Assessment Question Set · Motion Graphics Pipeline · 63 Questions · 9 Modules</p>
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:var(--blue)"></div>Theory</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--green)"></div>Practical</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--gold)"></div>Industry</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--purple)"></div>Creative</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function flip(card){card.classList.toggle('flipped')}
+function unflip(e,btn){e.stopPropagation();btn.closest('.fc').classList.remove('flipped')}
+
+function goTo(id,btn){
+  const el=document.getElementById(id);if(!el)return;
+  const y=el.getBoundingClientRect().top+window.scrollY-72;
+  window.scrollTo({top:y,behavior:'smooth'});
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+const modules=['m1','m2','m3','m4','m5','m6','m7','m8','m9'];
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const idx=modules.indexOf(e.target.id);
+      document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===idx));
+      const tabs=document.getElementById('navInner');
+      const activeTab=tabs.querySelectorAll('.tab')[idx];
+      if(activeTab)activeTab.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+    }
+  });
+},{rootMargin:'-25% 0px -65% 0px'});
+modules.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el)});
+
+function filterCards(type,chip){
+  document.querySelectorAll('.fchip').forEach(c=>c.classList.remove('on'));
+  chip.classList.add('on');
+  document.querySelectorAll('.fc').forEach(card=>{
+    if(type==='all'||card.dataset.type===type){card.classList.remove('hidden')}
+    else{card.classList.add('hidden');card.classList.remove('flipped')}
+  });
+}
+
+function equaliseHeights(){
+  document.querySelectorAll('.card-grid').forEach(grid=>{
+    const cards=Array.from(grid.querySelectorAll('.fc'));
+    cards.forEach(c=>{c.style.height='auto';c.querySelector('.fc-inner').style.minHeight='unset'});
+    if(window.innerWidth<520)return;
+    let maxH=0;
+    cards.forEach(c=>{const h=c.querySelector('.fc-front').offsetHeight;if(h>maxH)maxH=h});
+    if(maxH<200)maxH=200;
+    cards.forEach(c=>{c.style.height=maxH+'px';c.querySelector('.fc-inner').style.minHeight=maxH+'px'});
+  });
+}
+window.addEventListener('load',equaliseHeights);
+window.addEventListener('resize',equaliseHeights);
+</script>
+
+<script data-zica-note='{"slug": "illustrator-question-set", "family": "design", "author_name": "Chaitanya Jadkar", "author_role": "Academic Head", "centre": "ZICA Pune Kothrud"}' src="../assets/zica-note.js?v=1"></script>
+</body>
+</html>

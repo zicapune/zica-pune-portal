@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX Process — Portfolio Field Guide · ZICA Pune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f4;
+  --bg2: #f3f0ea;
+  --surface: #ffffff;
+  --surface2: #f7f4ef;
+  --border: #e4ddd2;
+  --border2: #d0c8bc;
+  --ink: #1a1510;
+  --ink2: #3d3228;
+  --ink3: #6b5e52;
+  --ink4: #9d8e82;
+  --coral: #e8552a;
+  --coral-light: rgba(232,85,42,0.08);
+  --coral-mid: rgba(232,85,42,0.15);
+  --teal: #0d7a6e;
+  --teal-light: rgba(13,122,110,0.08);
+  --gold: #c8962a;
+  --gold-light: rgba(200,150,42,0.10);
+  --purple: #6b3fa0;
+  --purple-light: rgba(107,63,160,0.08);
+  --blue: #1a5fa8;
+  --blue-light: rgba(26,95,168,0.08);
+  --correct: #1a8a52;
+  --correct-light: rgba(26,138,82,0.1);
+  --wrong: #c0392b;
+  --wrong-light: rgba(192,57,43,0.1);
+  --sidebar-w: 290px;
+  --radius: 10px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --shadow: 0 2px 12px rgba(26,21,16,0.08);
+  --shadow-lg: 0 8px 32px rgba(26,21,16,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow-y: auto; z-index: 100;
+  transition: transform 0.3s ease;
+  display: flex; flex-direction: column;
+  box-shadow: 2px 0 16px rgba(26,21,16,0.06);
+}
+
+.sidebar-brand {
+  padding: 28px 24px 22px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+  background: var(--surface); z-index: 1;
+}
+
+.brand-mark {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--coral); color: #fff;
+  border-radius: 6px; padding: 5px 10px;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.5px; margin-bottom: 10px;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem; font-weight: 700; color: var(--ink);
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 0.7rem; color: var(--ink4);
+  text-transform: uppercase; letter-spacing: 1.5px; margin-top: 3px;
+}
+
+.sidebar-nav { padding: 16px 0 40px; flex: 1; }
+
+.nav-phase {
+  font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2.5px;
+  color: var(--ink4); padding: 16px 22px 6px; font-weight: 600;
+}
+
+.nav-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 22px; color: var(--ink3);
+  text-decoration: none; font-size: 0.82rem; font-weight: 400;
+  transition: all 0.2s; border-left: 2px solid transparent;
+  cursor: pointer; line-height: 1.3;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--coral); background: var(--coral-light);
+  border-left-color: var(--coral);
+}
+
+.nav-step {
+  font-family: var(--font-mono); font-size: 0.65rem;
+  color: var(--ink4); min-width: 22px;
+}
+
+.nav-link.active .nav-step { color: var(--coral); }
+
+/* ── HAMBURGER ── */
+#hamburger {
+  display: none; position: fixed;
+  top: 14px; left: 14px; z-index: 200;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px;
+  cursor: pointer; flex-direction: column; gap: 4px;
+  box-shadow: var(--shadow);
+}
+#hamburger span { display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px; transition: 0.3s; }
+#overlay { display: none; position: fixed; inset: 0; background: rgba(26,21,16,0.4); z-index: 90; }
+
+/* ── MAIN ── */
+#main { margin-left: var(--sidebar-w); min-height: 100vh; padding-bottom: 100px; }
+
+/* ── PROGRESS ── */
+#progress-bar {
+  position: fixed; top: 0; left: var(--sidebar-w); right: 0;
+  height: 3px; background: var(--border); z-index: 50;
+}
+#progress-bar::after {
+  content: ''; display: block; height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--coral));
+  width: var(--progress, 0%); transition: width 0.1s;
+}
+
+/* ── BACK TO TOP ── */
+#back-top {
+  position: fixed; bottom: 24px; right: 24px;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--surface); border: 1.5px solid var(--border);
+  color: var(--ink3); font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: all 0.3s;
+  z-index: 50; box-shadow: var(--shadow);
+}
+#back-top.show { opacity: 1; pointer-events: all; }
+#back-top:hover { background: var(--coral); color: #fff; border-color: var(--coral); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--ink);
+  padding: 80px 64px 72px;
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,85,42,0.15) 0%, transparent 70%);
+  top: -150px; right: -100px;
+}
+.hero::after {
+  content: ''; position: absolute;
+  width: 300px; height: 300px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(13,122,110,0.1) 0%, transparent 70%);
+  bottom: -80px; left: 300px;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 22px;
+}
+.hero-pill {
+  display: inline-block; background: var(--coral);
+  color: #fff; border-radius: 100px;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; padding: 5px 14px;
+}
+.hero-edition {
+  font-family: var(--font-mono); font-size: 0.7rem;
+  color: rgba(255,255,255,0.4); letter-spacing: 1px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-weight: 700; line-height: 1.05; color: #fff;
+  max-width: 700px; position: relative; z-index: 1;
+}
+.hero h1 em { color: var(--coral); font-style: italic; }
+.hero-desc {
+  margin-top: 18px; color: rgba(255,255,255,0.6);
+  font-size: 1rem; max-width: 580px;
+  line-height: 1.75; position: relative; z-index: 1;
+}
+.hero-project-card {
+  margin-top: 36px; position: relative; z-index: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); padding: 20px 24px;
+  display: inline-flex; align-items: center; gap: 20px;
+  max-width: 520px;
+}
+.project-logo {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--coral) 0%, #c8400a 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(232,85,42,0.4);
+}
+.project-info .project-name {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 1.2rem; color: #fff;
+}
+.project-info .project-tagline { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.project-info .project-type {
+  display: inline-flex; gap: 6px; margin-top: 8px;
+}
+.project-tag {
+  font-size: 0.65rem; color: rgba(255,255,255,0.5);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 100px; padding: 2px 8px;
+}
+
+/* ── PHASE BANNER ── */
+.phase-banner {
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  padding: 16px 64px; display: flex; align-items: center; gap: 16px;
+}
+.phase-label {
+  font-family: var(--font-mono); font-size: 0.68rem;
+  color: var(--ink4); text-transform: uppercase; letter-spacing: 2px;
+}
+.phase-name {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 1.1rem; color: var(--ink);
+}
+.phase-divider { width: 1px; height: 24px; background: var(--border); }
+.phase-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 64px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.eyebrow-num {
+  font-family: var(--font-mono); font-size: 0.68rem;
+  color: var(--coral); font-weight: 500; letter-spacing: 1px;
+  background: var(--coral-light); border: 1px solid var(--coral-mid);
+  padding: 3px 8px; border-radius: 4px;
+}
+.eyebrow-phase { font-size: 0.72rem; color: var(--ink4); text-transform: uppercase; letter-spacing: 1.5px; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  font-weight: 700; color: var(--ink); line-height: 1.1;
+  margin-bottom: 8px;
+}
+.section-title .accent { color: var(--coral); }
+.section-title em { font-style: italic; }
+
+.section-intro {
+  color: var(--ink3); font-size: 0.97rem;
+  max-width: 700px; line-height: 1.8; margin-bottom: 40px;
+}
+
+/* ── DEFINITION BOX ── */
+.def-box {
+  background: var(--ink); color: #fff;
+  border-radius: var(--radius); padding: 28px 32px;
+  margin-bottom: 32px; position: relative; overflow: hidden;
+}
+.def-box::after {
+  content: ''; position: absolute;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,85,42,0.2) 0%, transparent 70%);
+  bottom: -80px; right: -40px; pointer-events: none;
+}
+.def-label {
+  font-family: var(--font-mono); font-size: 0.65rem;
+  color: var(--coral); text-transform: uppercase; letter-spacing: 2px;
+  margin-bottom: 10px; font-weight: 500;
+}
+.def-box p { font-size: 0.97rem; color: rgba(255,255,255,0.85); line-height: 1.75; position: relative; z-index: 1; }
+.def-box strong { color: var(--coral); }
+
+/* ── PROCESS STEP ── */
+.process-steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 32px; }
+
+.process-step {
+  display: grid; grid-template-columns: 60px 1fr;
+  gap: 0; border: 1px solid var(--border);
+  background: var(--surface); border-radius: 0;
+  border-bottom: none; overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.process-step:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+.process-step:last-child { border-radius: 0 0 var(--radius) var(--radius); border-bottom: 1px solid var(--border); }
+.process-step:only-child { border-radius: var(--radius); border-bottom: 1px solid var(--border); }
+.process-step:hover { box-shadow: var(--shadow); z-index: 1; position: relative; }
+
+.step-gutter {
+  background: var(--bg2); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-start;
+  padding: 24px 0 24px;
+}
+.step-num-badge {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--coral); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+}
+.step-line {
+  width: 1px; flex: 1; background: var(--border);
+  margin: 8px 0; min-height: 20px;
+}
+.process-step:last-child .step-line { display: none; }
+
+.step-body { padding: 22px 26px; }
+.step-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.step-title { font-size: 1rem; font-weight: 600; color: var(--ink); }
+.step-tool {
+  font-family: var(--font-mono); font-size: 0.65rem;
+  color: var(--teal); background: var(--teal-light);
+  border: 1px solid rgba(13,122,110,0.2);
+  border-radius: 4px; padding: 2px 8px; white-space: nowrap;
+}
+.step-desc { font-size: 0.88rem; color: var(--ink3); line-height: 1.7; }
+.step-desc ul { padding-left: 18px; margin-top: 8px; }
+.step-desc li { margin-bottom: 4px; }
+
+/* ── WHY BOX ── */
+.why-box {
+  background: var(--gold-light); border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 14px 18px; margin-top: 12px;
+}
+.why-label {
+  font-size: 0.65rem; font-weight: 700; color: var(--gold);
+  text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px;
+}
+.why-box p { font-size: 0.82rem; color: var(--ink3); line-height: 1.65; }
+
+/* ── EXAMPLE BOX ── */
+.example-block {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  margin-bottom: 24px; box-shadow: var(--shadow);
+}
+.example-header {
+  background: var(--bg2); border-bottom: 1px solid var(--border);
+  padding: 12px 20px; display: flex; align-items: center; gap: 10px;
+}
+.example-tag {
+  font-family: var(--font-mono); font-size: 0.65rem;
+  color: var(--coral); background: var(--coral-light);
+  border: 1px solid var(--coral-mid);
+  padding: 2px 8px; border-radius: 4px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.example-project { font-size: 0.78rem; color: var(--ink4); }
+.example-body { padding: 20px 24px; }
+.example-body p, .example-body li { font-size: 0.88rem; color: var(--ink3); line-height: 1.7; }
+.example-body ul, .example-body ol { padding-left: 20px; margin: 8px 0; }
+.example-body li { margin-bottom: 5px; }
+.example-body strong { color: var(--ink); }
+.example-body h4 { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin: 14px 0 6px; }
+.example-body h4:first-child { margin-top: 0; }
+
+/* ── CALLOUT ── */
+.callout {
+  border-left: 3px solid var(--coral);
+  background: var(--coral-light);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 15px 20px; margin: 20px 0;
+}
+.callout.teal { border-color: var(--teal); background: var(--teal-light); }
+.callout.gold { border-color: var(--gold); background: var(--gold-light); }
+.callout.purple { border-color: var(--purple); background: var(--purple-light); }
+.callout.blue { border-color: var(--blue); background: var(--blue-light); }
+.callout.correct { border-color: var(--correct); background: var(--correct-light); }
+
+.callout-title {
+  font-size: 0.72rem; font-weight: 700; color: var(--coral);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+}
+.callout.teal .callout-title { color: var(--teal); }
+.callout.gold .callout-title { color: var(--gold); }
+.callout.purple .callout-title { color: var(--purple); }
+.callout.blue .callout-title { color: var(--blue); }
+.callout.correct .callout-title { color: var(--correct); }
+
+.callout p, .callout li { font-size: 0.87rem; color: var(--ink3); line-height: 1.7; }
+.callout ul { padding-left: 18px; margin-top: 6px; }
+
+/* ── PORTFOLIO TIP ── */
+.portfolio-tip {
+  background: linear-gradient(135deg, #1a1510, #2d2218);
+  border-radius: var(--radius); padding: 20px 24px;
+  margin: 24px 0; display: flex; gap: 16px;
+}
+.portfolio-tip-icon { font-size: 1.4rem; flex-shrink: 0; padding-top: 2px; }
+.portfolio-tip-body .pt-label {
+  font-family: var(--font-mono); font-size: 0.65rem;
+  color: var(--gold); text-transform: uppercase; letter-spacing: 2px;
+  margin-bottom: 6px; font-weight: 500;
+}
+.portfolio-tip-body p { font-size: 0.86rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+.portfolio-tip-body strong { color: var(--gold); }
+
+/* ── GRID ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+/* ── CARD ── */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 22px 20px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.card:hover { box-shadow: var(--shadow); border-color: var(--border2); }
+.card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.card h4 { font-size: 0.88rem; font-weight: 600; color: var(--coral); margin-bottom: 6px; }
+.card p, .card li { font-size: 0.85rem; color: var(--ink3); line-height: 1.7; }
+.card ul { padding-left: 16px; margin-top: 6px; }
+.card li { margin-bottom: 3px; }
+
+/* ── TABLE ── */
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; overflow: hidden; border-radius: var(--radius); }
+.data-table th {
+  background: var(--ink); color: #fff; padding: 12px 16px;
+  text-align: left; font-size: 0.74rem; font-weight: 500;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.data-table td { border: 1px solid var(--border); padding: 10px 16px; color: var(--ink3); vertical-align: top; }
+.data-table tr:nth-child(even) td { background: var(--bg2); }
+.data-table th:not(:last-child), .data-table td:not(:last-child) { border-right: 1px solid var(--border); }
+
+/* ── QUIZ ── */
+.quiz-block {
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 26px;
+  margin: 28px 0; box-shadow: var(--shadow);
+}
+.quiz-eyebrow {
+  font-family: var(--font-mono); font-size: 0.65rem;
+  color: var(--teal); text-transform: uppercase; letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.quiz-q { font-size: 0.97rem; font-weight: 500; color: var(--ink); margin-bottom: 16px; line-height: 1.5; }
+.quiz-options { display: flex; flex-direction: column; gap: 9px; }
+.quiz-option {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 11px 16px;
+  cursor: pointer; font-size: 0.87rem; color: var(--ink3);
+  transition: all 0.2s; display: flex; align-items: center;
+  gap: 12px; user-select: none;
+}
+.quiz-option:hover:not(.disabled) { border-color: var(--coral); color: var(--ink); background: var(--coral-light); }
+.quiz-option.correct { border-color: var(--correct); background: var(--correct-light); color: var(--correct); }
+.quiz-option.wrong { border-color: var(--wrong); background: var(--wrong-light); color: var(--wrong); }
+.quiz-option.disabled { cursor: default; }
+.opt-letter {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--bg2); border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 700; font-family: var(--font-mono);
+  flex-shrink: 0; transition: all 0.2s;
+}
+.quiz-option.correct .opt-letter { background: var(--correct); border-color: var(--correct); color: #fff; }
+.quiz-option.wrong .opt-letter { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+.quiz-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 8px; font-size: 0.84rem; line-height: 1.6; display: none; }
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct-fb { background: var(--correct-light); border: 1px solid rgba(26,138,82,0.25); color: var(--correct); }
+.quiz-feedback.wrong-fb { background: var(--wrong-light); border: 1px solid rgba(192,57,43,0.2); color: var(--wrong); }
+.quiz-reset {
+  margin-top: 12px; background: none; border: 1px solid var(--border);
+  border-radius: 6px; padding: 7px 14px; color: var(--ink4);
+  font-size: 0.78rem; cursor: pointer; transition: all 0.2s;
+  font-family: var(--font-body); display: none;
+}
+.quiz-reset:hover { border-color: var(--coral); color: var(--coral); }
+
+/* ── RESEARCH METHODS VISUAL ── */
+.method-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  position: relative; overflow: hidden;
+}
+.method-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+}
+.method-card.qual::before { background: var(--coral); }
+.method-card.quant::before { background: var(--teal); }
+.method-card.mixed::before { background: var(--gold); }
+.method-type { font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+.method-card.qual .method-type { color: var(--coral); }
+.method-card.quant .method-type { color: var(--teal); }
+.method-card.mixed .method-type { color: var(--gold); }
+.method-name { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--ink); margin-bottom: 6px; }
+.method-desc { font-size: 0.81rem; color: var(--ink3); line-height: 1.65; }
+.method-when { margin-top: 10px; font-size: 0.77rem; color: var(--ink4); }
+.method-when strong { color: var(--ink3); }
+
+/* ── INTERVIEW SCRIPT ── */
+.script-block {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; margin-bottom: 20px;
+}
+.script-header {
+  background: var(--ink2); color: #fff;
+  padding: 10px 18px; display: flex; align-items: center; gap: 10px;
+}
+.script-header span { font-family: var(--font-mono); font-size: 0.7rem; }
+.script-body { padding: 0; }
+.script-row {
+  display: grid; grid-template-columns: 110px 1fr;
+  border-bottom: 1px solid var(--border);
+}
+.script-row:last-child { border-bottom: none; }
+.script-label {
+  background: var(--bg2); padding: 12px 14px;
+  font-size: 0.72rem; font-weight: 600; color: var(--ink4);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  border-right: 1px solid var(--border);
+  display: flex; align-items: flex-start;
+}
+.script-content { padding: 12px 18px; font-size: 0.85rem; color: var(--ink3); line-height: 1.65; }
+.script-content em { color: var(--ink4); font-style: italic; font-size: 0.8rem; }
+
+/* ── AFFINITY MAP VISUAL ── */
+.affinity-board {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px; padding: 20px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.affinity-cluster {}
+.cluster-label {
+  font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 10px; padding: 4px 10px;
+  border-radius: 4px; display: inline-block;
+}
+.sticky-note {
+  padding: 10px 12px; border-radius: 4px; margin-bottom: 6px;
+  font-size: 0.77rem; line-height: 1.5; position: relative;
+  box-shadow: 1px 2px 6px rgba(0,0,0,0.1);
+  transform: rotate(var(--rot, 0deg));
+}
+
+/* ── PERSONA CARD ── */
+.persona-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+}
+.persona-top {
+  background: linear-gradient(135deg, var(--ink), var(--ink2));
+  padding: 28px; display: flex; gap: 20px; align-items: flex-start;
+}
+.persona-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), #b83e18);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(232,85,42,0.35);
+}
+.persona-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: #fff; }
+.persona-role { font-size: 0.82rem; color: rgba(255,255,255,0.55); margin-top: 3px; }
+.persona-quote {
+  margin-top: 12px; font-style: italic;
+  font-size: 0.85rem; color: rgba(255,255,255,0.6);
+  border-left: 2px solid var(--coral); padding-left: 12px; line-height: 1.6;
+}
+.persona-stats {
+  display: flex; gap: 20px; margin-top: 14px; flex-wrap: wrap;
+}
+.persona-stat { font-size: 0.73rem; }
+.persona-stat .stat-label { color: rgba(255,255,255,0.4); display: block; }
+.persona-stat .stat-val { color: #fff; font-weight: 500; }
+.persona-body { padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.persona-section-title {
+  font-size: 0.67rem; text-transform: uppercase; letter-spacing: 1.5px;
+  color: var(--coral); font-weight: 700; margin-bottom: 8px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border);
+}
+.persona-body p, .persona-body li { font-size: 0.83rem; color: var(--ink3); line-height: 1.65; }
+.persona-body ul { padding-left: 16px; margin-top: 4px; }
+.persona-body li { margin-bottom: 3px; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.bar-label { font-size: 0.75rem; color: var(--ink4); width: 90px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 5px; background: var(--bg2); border-radius: 3px; }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--coral); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag { background: var(--bg2); border: 1px solid var(--border); border-radius: 100px; padding: 3px 10px; font-size: 0.73rem; color: var(--ink3); }
+
+/* ── EMPATHY MAP ── */
+.empathy-map-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto; gap: 3px;
+  border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; background: var(--border); margin-bottom: 24px;
+}
+.em-quad {
+  background: var(--surface); padding: 24px;
+  min-height: 180px;
+}
+.em-quad-title {
+  font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+  margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.em-q1 .em-quad-title { color: var(--blue); }
+.em-q2 .em-quad-title { color: var(--coral); }
+.em-q3 .em-quad-title { color: var(--teal); }
+.em-q4 .em-quad-title { color: var(--purple); }
+.em-quad ul { padding-left: 0; list-style: none; }
+.em-quad li {
+  font-size: 0.81rem; color: var(--ink3); line-height: 1.55;
+  padding: 5px 0; border-bottom: 1px dashed var(--border);
+  display: flex; gap: 8px;
+}
+.em-quad li:last-child { border-bottom: none; }
+.em-quad li::before { content: '"'; color: var(--ink4); font-family: var(--font-display); font-size: 1.2rem; line-height: 1; flex-shrink: 0; }
+.em-q3 li::before, .em-q4 li::before { content: '→'; font-family: var(--font-body); font-size: 0.8rem; padding-top: 2px; }
+.em-pains-gains { grid-column: 1 / -1; background: var(--bg2); padding: 20px 24px; }
+.pg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.pain-title { color: var(--wrong); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.gain-title { color: var(--correct); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+.pg-list li { font-size: 0.82rem; color: var(--ink3); padding-left: 14px; position: relative; margin-bottom: 4px; list-style: none; }
+.pg-list.pain li::before { content: '✗'; position: absolute; left: 0; color: var(--wrong); font-size: 0.75rem; }
+.pg-list.gain li::before { content: '✓'; position: absolute; left: 0; color: var(--correct); font-size: 0.75rem; }
+
+/* ── JOURNEY MAP ── */
+.journey-scroll { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.journey-table { border-collapse: collapse; min-width: 750px; width: 100%; font-size: 0.82rem; }
+.journey-table th { background: var(--ink); color: #fff; padding: 13px 16px; text-align: center; font-size: 0.73rem; font-weight: 600; letter-spacing: 0.5px; }
+.journey-table .jt-row-label { background: var(--bg2); font-weight: 600; font-size: 0.74rem; color: var(--ink2); padding: 11px 14px; white-space: nowrap; border-right: 1px solid var(--border); min-width: 110px; vertical-align: top; }
+.journey-table td { border: 1px solid var(--border); padding: 11px 14px; color: var(--ink3); vertical-align: top; }
+.em-icon { display: inline-block; }
+.emotion-bar { height: 40px; display: flex; align-items: center; padding: 0 8px; }
+.emotion-line { width: 100%; height: 3px; border-radius: 2px; position: relative; }
+.emotion-dot-marker { width: 10px; height: 10px; border-radius: 50%; position: absolute; top: -3.5px; left: 50%; transform: translateX(-50%); }
+
+/* ── PROBLEM STATEMENT ── */
+.pov-builder {
+  background: var(--ink); border-radius: var(--radius);
+  padding: 28px; margin-bottom: 20px;
+}
+.pov-row {
+  display: flex; align-items: center; gap: 0;
+  flex-wrap: wrap; gap: 8px;
+}
+.pov-word { font-family: var(--font-display); font-size: 1.1rem; color: rgba(255,255,255,0.4); padding: 0 4px; }
+.pov-blank {
+  display: inline-block;
+  background: rgba(255,255,255,0.05); border: 1.5px dashed rgba(255,255,255,0.2);
+  border-radius: 6px; padding: 6px 14px;
+  font-family: var(--font-display); font-style: italic; font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+}
+.pov-blank.user-fill { border-color: rgba(232,85,42,0.5); background: rgba(232,85,42,0.1); color: var(--coral); }
+.pov-blank.need-fill { border-color: rgba(13,122,110,0.5); background: rgba(13,122,110,0.1); color: var(--teal); }
+.pov-blank.insight-fill { border-color: rgba(200,150,42,0.5); background: rgba(200,150,42,0.1); color: var(--gold); }
+
+/* ── IA DIAGRAM ── */
+.ia-structure {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px; overflow-x: auto;
+}
+.ia-level { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 8px; }
+.ia-node {
+  border-radius: 6px; padding: 8px 14px;
+  font-size: 0.8rem; font-weight: 600; text-align: center;
+  white-space: nowrap; border: 1.5px solid;
+}
+.ia-node.root { background: var(--ink); color: #fff; border-color: var(--ink); font-size: 0.88rem; }
+.ia-node.l1 { background: var(--coral-light); border-color: var(--coral); color: var(--coral); }
+.ia-node.l2 { background: var(--bg2); border-color: var(--border); color: var(--ink3); font-weight: 400; font-size: 0.75rem; }
+.ia-connector { text-align: center; color: var(--border2); font-size: 0.8rem; margin-bottom: 4px; }
+
+/* ── CARD SORT VISUAL ── */
+.sort-workspace {
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+.sort-pile {
+  flex: 1; min-width: 160px;
+  background: var(--bg2); border: 1.5px dashed var(--border);
+  border-radius: var(--radius); padding: 14px;
+}
+.sort-pile-title {
+  font-size: 0.72rem; font-weight: 700; color: var(--teal);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.sort-item {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 5px; padding: 7px 11px; margin-bottom: 6px;
+  font-size: 0.78rem; color: var(--ink3); box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  display: flex; align-items: center; gap: 6px;
+}
+.sort-item::before { content: '⠿'; color: var(--border2); }
+
+/* ── SITEMAP ── */
+.sitemap-visual { overflow-x: auto; padding: 10px; }
+.sitemap-inner { min-width: 600px; }
+.sm-root { display: flex; justify-content: center; margin-bottom: 0; }
+.sm-node {
+  display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 6px; padding: 8px 16px; font-size: 0.82rem; font-weight: 600;
+  white-space: nowrap; border: 1.5px solid; text-align: center;
+}
+.sm-node.root { background: var(--ink); color: #fff; border-color: var(--ink); }
+.sm-node.l1 { background: var(--coral-light); border-color: var(--coral); color: var(--coral); }
+.sm-node.l2 { background: var(--bg2); border-color: var(--border); color: var(--ink3); font-weight: 400; font-size: 0.73rem; }
+.sm-connector { display: flex; justify-content: center; }
+.sm-connector-line { width: 1.5px; height: 20px; background: var(--border); }
+.sm-l1-row { display: flex; justify-content: space-around; gap: 10px; position: relative; padding: 0 10px; }
+.sm-l1-row::before {
+  content: ''; position: absolute;
+  top: 0; left: 10%; right: 10%; height: 1.5px;
+  background: var(--border);
+}
+.sm-l1-col { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.sm-l2-group { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 0; padding-top: 4px; }
+
+/* ── USER FLOW ── */
+.flow-container { overflow-x: auto; padding: 16px 0; }
+.flow-diagram { display: flex; align-items: center; gap: 8px; min-width: 600px; }
+.flow-node {
+  background: var(--surface); border: 2px solid var(--border);
+  border-radius: 8px; padding: 10px 14px; font-size: 0.78rem;
+  color: var(--ink); text-align: center; min-width: 90px;
+  flex-shrink: 0;
+}
+.flow-node.start { border-radius: 100px; background: var(--correct-light); border-color: var(--correct); color: var(--correct); font-weight: 600; }
+.flow-node.end { border-radius: 100px; background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.flow-node.screen { background: var(--blue-light); border-color: var(--blue); color: var(--blue); }
+.flow-node.action { background: var(--teal-light); border-color: var(--teal); color: var(--teal); }
+.flow-node.decision {
+  width: 76px; height: 76px;
+  transform: rotate(45deg); border-radius: 6px;
+  background: var(--gold-light); border-color: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; padding: 0;
+}
+.flow-node.decision span { transform: rotate(-45deg); font-size: 0.68rem; color: var(--gold); font-weight: 600; display: block; text-align: center; }
+.flow-arrow { color: var(--border2); font-size: 1.1rem; flex-shrink: 0; }
+.flow-yes, .flow-no { font-size: 0.65rem; color: var(--ink4); }
+
+/* ── USABILITY METRICS ── */
+.metric-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.metric-card::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--coral);
+}
+.metric-card.teal::after { background: var(--teal); }
+.metric-card.gold::after { background: var(--gold); }
+.metric-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--ink); line-height: 1; }
+.metric-label { font-size: 0.77rem; color: var(--ink4); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+.metric-desc { font-size: 0.8rem; color: var(--ink3); margin-top: 8px; line-height: 1.6; }
+
+/* ── BADGE ── */
+.badge { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 2px 8px; border-radius: 100px; letter-spacing: 0.5px; }
+.badge-coral { background: var(--coral-light); color: var(--coral); border: 1px solid var(--coral-mid); }
+.badge-teal { background: var(--teal-light); color: var(--teal); border: 1px solid rgba(13,122,110,0.2); }
+.badge-gold { background: var(--gold-light); color: var(--gold); border: 1px solid rgba(200,150,42,0.2); }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 32px 0; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  #sidebar { transform: translateX(-100%); }
+  #sidebar.open { transform: translateX(0); }
+  #main { margin-left: 0; }
+  #hamburger { display: flex; }
+  #overlay.show { display: block; }
+  #progress-bar { left: 0; }
+  .section { padding: 48px 24px; }
+  .hero { padding: 60px 24px 50px; }
+  .phase-banner { padding: 14px 24px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .persona-body { grid-template-columns: 1fr; }
+  .empathy-map-grid { grid-template-columns: 1fr; }
+  .pg-grid { grid-template-columns: 1fr; }
+  .pov-row { gap: 6px; }
+}
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2rem; }
+  .section-title { font-size: 1.7rem; }
+  .hero-project-card { flex-direction: column; gap: 12px; }
+  .process-step { grid-template-columns: 48px 1fr; }
+  .script-row { grid-template-columns: 1fr; }
+  .script-label { border-right: none; border-bottom: 1px solid var(--border); }
+}
+
+section { scroll-margin-top: 16px; }
+</style>
+
+<!-- ZICA house style: loaded after the note's own styles so it retones it -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/zica-note.css?v=1">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-mark">◆ UX PROCESS</div>
+    <div class="brand-title">The UX Designer's<br>Field Guide</div>
+    <div class="brand-sub">Portfolio-Ready Process Notes</div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-phase">— Project Context</div>
+    <a class="nav-link" href="#project-brief" onclick="closeSidebar()"><span class="nav-step">00</span> Flo App — Project Brief</a>
+
+    <div class="nav-phase">— Phase 1: Discover</div>
+    <a class="nav-link" href="#user-research" onclick="closeSidebar()"><span class="nav-step">01</span> User Research</a>
+    <a class="nav-link" href="#user-persona" onclick="closeSidebar()"><span class="nav-step">02</span> User Persona</a>
+    <a class="nav-link" href="#empathy-map" onclick="closeSidebar()"><span class="nav-step">03</span> Empathy Map</a>
+
+    <div class="nav-phase">— Phase 2: Define</div>
+    <a class="nav-link" href="#journey-map" onclick="closeSidebar()"><span class="nav-step">04</span> Customer Journey Mapping</a>
+    <a class="nav-link" href="#problem-statement" onclick="closeSidebar()"><span class="nav-step">05</span> Problem Statement</a>
+
+    <div class="nav-phase">— Phase 3: Structure</div>
+    <a class="nav-link" href="#ia" onclick="closeSidebar()"><span class="nav-step">06</span> Information Architecture</a>
+    <a class="nav-link" href="#card-sorting" onclick="closeSidebar()"><span class="nav-step">07</span> Card Sorting</a>
+    <a class="nav-link" href="#sitemap" onclick="closeSidebar()"><span class="nav-step">08</span> Site Map</a>
+    <a class="nav-link" href="#user-flow" onclick="closeSidebar()"><span class="nav-step">09</span> User Flow Chart</a>
+
+    <div class="nav-phase">— Phase 4: Validate</div>
+    <a class="nav-link" href="#usability-testing" onclick="closeSidebar()"><span class="nav-step">10</span> Usability Testing</a>
+  </div>
+</nav>
+
+<!-- HAMBURGER -->
+<button id="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- PROGRESS -->
+<div id="progress-bar"></div>
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<main id="main">
+
+<!-- ░░ HERO ░░ -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <span class="hero-pill">UX Process Guide</span>
+    <span class="hero-edition">Portfolio Edition · 2025</span>
+  </div>
+  <h1>The UX Designer's<br><em>Field Guide</em></h1>
+  <p class="hero-desc">Ten essential UX methods, practiced on a single real project — from raw user research all the way to a validated, portfolio-ready deliverable set. Every step explained with the <em>why</em>, the <em>how</em>, and the real example.</p>
+  <div class="hero-project-card">
+    <div class="project-logo">💰</div>
+    <div class="project-info">
+      <div class="project-name">Flo — Personal Finance App</div>
+      <div class="project-tagline">Helping young adults take control of their money</div>
+      <div class="project-type">
+        <span class="project-tag">Mobile App</span>
+        <span class="project-tag">iOS + Android</span>
+        <span class="project-tag">Fintech</span>
+        <span class="project-tag">B2C</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ░░ PROJECT BRIEF ░░ -->
+<section class="section" id="project-brief">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">00</span>
+    <span class="eyebrow-phase">Project Context</span>
+  </div>
+  <h2 class="section-title">Meet the <em>Project</em></h2>
+  <p class="section-intro">Before any UX work begins, you need a project to hang everything on. Every deliverable — persona, journey map, site map, flow — should connect back to one real problem you're solving. This is Flo.</p>
+
+  <div class="def-box">
+    <div class="def-label">Project Brief</div>
+    <p><strong>Flo</strong> is a personal finance mobile app designed for young adults aged 22–35 who feel overwhelmed by money management. The goal is to help users <strong>track spending, set savings goals, and build healthy financial habits</strong> — without needing to be a finance expert. Flo should feel friendly, not intimidating. The business goal: reach 100K active users within 12 months of launch.</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <h4>The Problem Space</h4>
+      <p>Millions of young adults struggle to track where their money goes each month. Existing apps are either too complex (accounting software) or too simplistic (basic calculators). There's a gap for something genuinely delightful and habit-forming.</p>
+    </div>
+    <div class="card">
+      <h4>Our Users</h4>
+      <p>Working professionals aged 22–35 in urban areas. They earn decent salaries but still feel like money "disappears." They're mobile-first, prefer visual information, and already use apps for everything else in their lives.</p>
+    </div>
+    <div class="card">
+      <h4>Business Goals</h4>
+      <p>Freemium model with a ₹299/month Pro plan. Success metrics: 60-day retention rate above 35%, 5-minute average daily session, Net Promoter Score above 40, and conversion rate from free to paid above 8%.</p>
+    </div>
+  </div>
+
+  <div class="callout gold">
+    <div class="callout-title">📁 How This Guide Works</div>
+    <p>Every section follows the same pattern: <strong>Definition → Why We Do It → Step-by-Step Process → Live Example using Flo → Portfolio Tips</strong>. By the end, your portfolio will have 10 real, connected UX deliverables — not 10 isolated exercises.</p>
+  </div>
+</section>
+
+<!-- ░░░░░░░░░░ PHASE 1: DISCOVER ░░░░░░░░░░ -->
+<div class="phase-banner">
+  <div class="phase-dot" style="background:var(--coral)"></div>
+  <div class="phase-label">Phase 01</div>
+  <div class="phase-divider"></div>
+  <div class="phase-name">Discover — Understand Before You Design</div>
+</div>
+
+<!-- ░░ 01 USER RESEARCH ░░ -->
+<section class="section" id="user-research">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">01</span>
+    <span class="eyebrow-phase">Discover Phase</span>
+  </div>
+  <h2 class="section-title"><em>User</em> Research</h2>
+  <p class="section-intro">User research is the disciplined practice of learning directly from people — their behaviours, mental models, frustrations, and desires — before committing a single pixel to the screen. It is the foundation of everything that follows.</p>
+
+  <div class="def-box">
+    <div class="def-label">What Is User Research?</div>
+    <p>User research is the systematic investigation of your target users to <strong>understand who they are, what they need, and why they behave the way they do</strong>. It converts assumptions into evidence, and opinions into facts. Without it, you're designing for yourself — not your users.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Research Methods</h3>
+  <div class="grid-auto" style="margin-bottom:32px">
+    <div class="method-card qual">
+      <div class="method-type">Qualitative</div>
+      <div class="method-name">User Interviews</div>
+      <div class="method-desc">1-on-1 conversations that uncover motivations, mental models, and stories behind behaviour. The richest source of insight.</div>
+      <div class="method-when"><strong>When:</strong> Early discovery, understanding "why"</div>
+    </div>
+    <div class="method-card qual">
+      <div class="method-type">Qualitative</div>
+      <div class="method-name">Contextual Inquiry</div>
+      <div class="method-desc">Observe users in their natural environment while they use a product or perform a task. Surfaces behaviours they wouldn't self-report.</div>
+      <div class="method-when"><strong>When:</strong> When existing habits matter</div>
+    </div>
+    <div class="method-card quant">
+      <div class="method-type">Quantitative</div>
+      <div class="method-name">Surveys</div>
+      <div class="method-desc">Structured questionnaires that collect measurable data from many people simultaneously. Validates patterns at scale.</div>
+      <div class="method-when"><strong>When:</strong> Validating hypotheses, sizing a problem</div>
+    </div>
+    <div class="method-card quant">
+      <div class="method-type">Quantitative</div>
+      <div class="method-name">Analytics Review</div>
+      <div class="method-desc">Heatmaps, funnels, session recordings, and drop-off data. Shows <em>what</em> users do, but not <em>why</em>.</div>
+      <div class="method-when"><strong>When:</strong> Existing product, identifying friction</div>
+    </div>
+    <div class="method-card mixed">
+      <div class="method-type">Mixed</div>
+      <div class="method-name">Diary Studies</div>
+      <div class="method-desc">Participants self-report experiences over days or weeks. Captures longitudinal behaviour and emotional arcs over time.</div>
+      <div class="method-when"><strong>When:</strong> Long-term habits, financial journeys</div>
+    </div>
+    <div class="method-card mixed">
+      <div class="method-type">Mixed</div>
+      <div class="method-name">Competitor App Testing</div>
+      <div class="method-desc">Have participants use competitor apps while thinking aloud. Reveals what existing solutions do well and where they fall short.</div>
+      <div class="method-when"><strong>When:</strong> Before designing your own solution</div>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Step-by-Step Process</h3>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Define Your Research Goals</span><span class="step-tool">Notion / Google Docs</span></div>
+        <div class="step-desc">
+          <p>Write 3–5 specific questions you need answered before you can start designing. These become the filter for every research decision. Without clear goals, research becomes aimless.</p>
+          <div class="why-box">
+            <div class="why-label">💡 Why This Step</div>
+            <p>Research goals stop you from collecting data that <em>feels</em> interesting but doesn't inform design decisions. Every question you ask should tie back to a goal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Choose Your Research Methods</span></div>
+        <div class="step-desc">
+          <p>Select methods based on what you need to learn. For new products: start with qualitative (interviews) to generate hypotheses, then use quantitative (surveys) to validate them. Use at least 2 complementary methods.</p>
+          <div class="why-box">
+            <div class="why-label">💡 Why This Step</div>
+            <p>Different methods answer different questions. Interviews tell you <em>why</em>; analytics tell you <em>what</em>. Using only one method gives you a partial — often dangerously incomplete — picture.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Recruit Participants</span><span class="step-tool">Screener Survey</span></div>
+        <div class="step-desc">
+          <p>Write a screener survey to identify and filter participants who match your target user profile. For qualitative research: recruit <strong>5–8 participants</strong>. For surveys: aim for <strong>50–200+ responses</strong>. Always offer a small incentive — gift cards, vouchers, or credits.</p>
+          <div class="why-box">
+            <div class="why-label">💡 Why This Step</div>
+            <p>Talking to the wrong people is worse than talking to no one — you'll design for a user that doesn't exist. The screener ensures your research data is actually relevant to your target user.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Write Your Interview Discussion Guide</span><span class="step-tool">Google Docs</span></div>
+        <div class="step-desc">
+          <p>Write open-ended questions structured in 3 blocks: Warm-up → Core Topic → Wrap-up. Avoid leading questions ("Do you find it hard to…?") — use neutral probes ("Tell me about a time when…"). Aim for 45–60 minutes per session.</p>
+          <div class="why-box">
+            <div class="why-label">💡 Why This Step</div>
+            <p>A structured guide ensures every interview covers the same territory (for comparability) while leaving room for unexpected insights to emerge. It prevents interviewer bias and keeps you from going off-topic.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Conduct the Research Sessions</span><span class="step-tool">Zoom / In-person / Otter.ai</span></div>
+        <div class="step-desc">
+          <p>Record sessions (with consent). Have a note-taker if possible. Use the <strong>think-aloud protocol</strong> — ask users to verbalise their thoughts. Follow interesting threads with probes: "Tell me more about that." "What were you feeling when that happened?" Never jump in to help or explain.</p>
+          <div class="why-box">
+            <div class="why-label">💡 Why This Step</div>
+            <p>You learn more by listening than by talking. The goal is to understand the user's perspective — not to validate your existing assumptions. Silence is a tool; let it create space for users to elaborate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">6</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Analyse & Synthesise — Affinity Mapping</span><span class="step-tool">FigJam / Miro</span></div>
+        <div class="step-desc">
+          <p>Transfer observations, direct quotes, and notable behaviours onto individual sticky notes. Then cluster related notes into themes. Use open-ended cluster names (avoid interpreting too early). Look for patterns that appear across multiple participants — these are your signals.</p>
+          <div class="why-box">
+            <div class="why-label">💡 Why This Step</div>
+            <p>Raw data is not insight. Affinity mapping converts scattered observations into structured patterns. Themes that emerge across multiple participants are far more reliable than individual anecdotes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">7</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Write Research Insight Statements</span><span class="step-tool">Notion / Research Report</span></div>
+        <div class="step-desc">
+          <p>For each major theme, write a precise insight statement: <em>"[User type] [observed behaviour/belief] because [underlying motivation/barrier]."</em> A good insight is specific, non-obvious, and directly actionable for design. Write 5–8 key insights maximum.</p>
+          <div class="why-box">
+            <div class="why-label">💡 Why This Step</div>
+            <p>Insight statements make research actionable. They become the evidence base for every design decision you make — your defence when someone asks "why did you design it this way?"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Example: Interview Script -->
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — Interview Discussion Guide</span>
+    </div>
+    <div class="example-body">
+      <h4>Research Goals for Flo</h4>
+      <ol>
+        <li>How do young adults currently manage their money day-to-day?</li>
+        <li>What are the biggest emotional barriers to financial tracking?</li>
+        <li>What motivates someone to start — and keep using — a finance app?</li>
+        <li>Where do existing finance apps fail people in our target age group?</li>
+        <li>What does financial success feel like for a 25–32 year old?</li>
+      </ol>
+
+      <h4 style="margin-top:20px">Participant Screener Criteria</h4>
+      <ul>
+        <li>Age 22–35, living in an urban area</li>
+        <li>Has a regular income (employed or freelance)</li>
+        <li>Does NOT work in finance/accounting (would bias findings)</li>
+        <li>Has used at least one digital payment method in the last 30 days</li>
+        <li>Rates their financial management as 3/5 or below (they have a problem)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="script-block">
+    <div class="script-header"><span>📋 INTERVIEW SCRIPT — Flo App · 45 minutes</span></div>
+    <div class="script-body">
+      <div class="script-row">
+        <div class="script-label">Warm-up<br><em>5 min</em></div>
+        <div class="script-content">
+          "Tell me a bit about yourself — what do you do for work?"<br>
+          "How long have you been living independently?"<br>
+          "What does a typical weekday look like for you?" <em>(Building rapport, not yet on-topic)</em>
+        </div>
+      </div>
+      <div class="script-row">
+        <div class="script-label">Current Habits<br><em>15 min</em></div>
+        <div class="script-content">
+          "Walk me through how you manage your money right now. How does it actually work?"<br>
+          "When does money last cross your mind during a typical day? Week?"<br>
+          "Tell me about the last time you checked your bank balance. What triggered it?" <em>(Probe: "How did that feel?")</em><br>
+          "Have you ever had a moment where you were surprised by your account balance? What happened?"
+        </div>
+      </div>
+      <div class="script-row">
+        <div class="script-label">Pain Points<br><em>10 min</em></div>
+        <div class="script-content">
+          "What's the most frustrating part of managing money for you right now?"<br>
+          "Tell me about a time when your finances felt out of control. What was that like?"<br>
+          "If you could change ONE thing about how you manage money, what would it be and why?"
+        </div>
+      </div>
+      <div class="script-row">
+        <div class="script-label">Apps & Tools<br><em>10 min</em></div>
+        <div class="script-content">
+          "Have you ever tried using a finance or budgeting app? Tell me about that experience."<br>
+          "What made you start using it? What, if anything, made you stop?"<br>
+          "What would a perfect money management tool look like for you — describe it however you want." <em>(Don't suggest features — listen!)</em>
+        </div>
+      </div>
+      <div class="script-row">
+        <div class="script-label">Wrap-up<br><em>5 min</em></div>
+        <div class="script-content">
+          "Is there anything about your relationship with money that you think is important that we haven't talked about?"<br>
+          "What's one thing you wish more people understood about managing money at our age?"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Affinity Map -->
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — Affinity Map (After 7 Interviews)</span>
+    </div>
+    <div class="example-body">
+      <p>After conducting interviews with 7 participants, all observations were transferred to sticky notes in FigJam and clustered into 5 major themes:</p>
+    </div>
+    <div class="affinity-board">
+      <div class="affinity-cluster">
+        <div class="cluster-label" style="background:rgba(232,85,42,0.1);color:var(--coral)">😰 Anxiety & Avoidance</div>
+        <div class="sticky-note" style="background:#fef3cd;--rot:-1deg">"I know I should check but I'm scared of what I'll see"</div>
+        <div class="sticky-note" style="background:#fef3cd;--rot:1deg">"I put off opening the app"</div>
+        <div class="sticky-note" style="background:#fef3cd;--rot:-0.5deg">"Payday is the only time I feel okay about money"</div>
+      </div>
+      <div class="affinity-cluster">
+        <div class="cluster-label" style="background:rgba(13,122,110,0.08);color:var(--teal)">🔒 Loss of Control</div>
+        <div class="sticky-note" style="background:#d1f7f3;--rot:0.5deg">"I don't know where it goes — it just disappears"</div>
+        <div class="sticky-note" style="background:#d1f7f3;--rot:-1deg">"By the 20th, I'm always broke"</div>
+        <div class="sticky-note" style="background:#d1f7f3;--rot:1.5deg">"Small purchases don't feel real"</div>
+      </div>
+      <div class="affinity-cluster">
+        <div class="cluster-label" style="background:rgba(200,150,42,0.1);color:var(--gold)">🎯 Goal Mismatch</div>
+        <div class="sticky-note" style="background:#fef9e7;--rot:-1deg">"I have a savings goal but no system"</div>
+        <div class="sticky-note" style="background:#fef9e7;--rot:1deg">"I save only if there's money left"</div>
+        <div class="sticky-note" style="background:#fef9e7;--rot:-0.5deg">"I never reach my savings target"</div>
+      </div>
+      <div class="affinity-cluster">
+        <div class="cluster-label" style="background:rgba(107,63,160,0.08);color:var(--purple)">📱 App Abandonment</div>
+        <div class="sticky-note" style="background:#ede7f6;--rot:0.5deg">"I deleted it — too much data entry"</div>
+        <div class="sticky-note" style="background:#ede7f6;--rot:-1deg">"Too complicated for what I need"</div>
+        <div class="sticky-note" style="background:#ede7f6;--rot:1deg">"Stopped after missing 2 days"</div>
+      </div>
+      <div class="affinity-cluster">
+        <div class="cluster-label" style="background:rgba(26,138,82,0.08);color:var(--correct)">✨ What They Want</div>
+        <div class="sticky-note" style="background:#e8f5e9;--rot:-0.5deg">"Just tell me if I'm on track"</div>
+        <div class="sticky-note" style="background:#e8f5e9;--rot:1deg">"Make it feel less like a spreadsheet"</div>
+        <div class="sticky-note" style="background:#e8f5e9;--rot:-1deg">"Celebrate when I do well"</div>
+      </div>
+    </div>
+    <div class="example-body" style="padding-top:16px">
+      <h4>Key Research Insights (from Affinity Map)</h4>
+      <ol>
+        <li><strong>Insight 1:</strong> Young adults avoid checking their finances because the emotional cost of seeing bad news outweighs the benefit — the interface must feel supportive, not judgmental.</li>
+        <li><strong>Insight 2:</strong> Users have financial goals but lack a reliable, low-effort system to act on them — automatic tracking is essential; manual entry causes abandonment.</li>
+        <li><strong>Insight 3:</strong> Existing finance apps feel like accounting tools. Users want something that acknowledges the emotional dimension of money, not just the numerical one.</li>
+        <li><strong>Insight 4:</strong> The moment of "surprise" at month-end is a key pain trigger — real-time spend awareness would reduce anxiety throughout the month.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="portfolio-tip">
+    <div class="portfolio-tip-icon">📁</div>
+    <div class="portfolio-tip-body">
+      <div class="pt-label">Portfolio Tip — User Research</div>
+      <p>In your portfolio, document: <strong>(1)</strong> Your research plan (goals, methods, participant criteria), <strong>(2)</strong> A screener survey screenshot, <strong>(3)</strong> 3–5 key interview questions, <strong>(4)</strong> A photo or screenshot of your affinity map in FigJam, <strong>(5)</strong> 4–6 key insight statements. You don't need to share full transcripts — the synthesised outputs demonstrate your rigour.</p>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz-block" data-answer="C">
+    <div class="quiz-eyebrow">📝 Check Your Understanding</div>
+    <div class="quiz-q">You're designing a finance app and want to understand <em>why</em> users stop using budgeting apps after a week. Which research method gives you the richest answer to this question?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>A survey with 200 respondents asking "Why did you stop using your last budgeting app?"</div>
+      <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>A/B test comparing two different onboarding flows</div>
+      <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>In-depth user interviews with 6–8 people who have abandoned budgeting apps</div>
+      <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>Analytics review of session duration data</div>
+    </div>
+    <div class="quiz-feedback correct-fb">✅ Correct! User interviews are the richest source for understanding <em>why</em> — they surface motivations, emotions, and stories that surveys and analytics can't capture. "Why" is always a qualitative question at its heart. A survey gives you percentages; an interview gives you the story behind the number.</div>
+    <div class="quiz-feedback wrong-fb">❌ For understanding "why" behaviour happens, user interviews are the most powerful tool. Surveys give you scale but not depth. Analytics show what happened but not why. A/B tests compare solutions — they don't explain the problem. Only a conversation lets you probe the real story.</div>
+    <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+  </div>
+</section>
+
+<!-- ░░ 02 USER PERSONA ░░ -->
+<section class="section" id="user-persona">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">02</span>
+    <span class="eyebrow-phase">Discover Phase</span>
+  </div>
+  <h2 class="section-title">User <em>Persona</em></h2>
+  <p class="section-intro">A persona is a research-based, fictional character who represents a key segment of your real users. It gives your entire team a shared, humanised reference point — so design decisions are made for a person, not an abstraction.</p>
+
+  <div class="def-box">
+    <div class="def-label">What Is a User Persona?</div>
+    <p>A user persona synthesises patterns from multiple research participants into a single, believable character. It captures <strong>who they are, what they want, what frustrates them, and how they think</strong>. When your team debates design decisions, the persona becomes the tiebreaker: "What would Priya do here?"</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Step-by-Step Process</h3>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Review Your Research Data</span><span class="step-tool">Affinity Map + Notes</span></div>
+        <div class="step-desc">
+          <p>Go back to your affinity map and interview notes. Look at the clusters you created. Ask: "Do I see fundamentally different types of people in this data, or mostly the same type with minor variations?"</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Personas emerge from <em>patterns</em>, not individuals. If you see someone who tracks every receipt AND someone who never looks at their bank account, these might be two different personas — not one.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Identify User Segments</span></div>
+        <div class="step-desc">
+          <p>Group participants by significant behavioural differences — not demographics. A 24-year-old freelancer and a 33-year-old salaried employee might behave identically around money. Focus on: <em>attitude toward finance, level of engagement, primary frustration, and goal type.</em></p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Demographic segmentation (age, gender) rarely predicts behaviour. Behavioural segmentation (how they approach the problem) gives you actionable design targets. Design for behaviour, not demographics.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Select Your Primary Persona</span></div>
+        <div class="step-desc">
+          <p>For Flo, focus on 1–2 personas. Your <strong>primary persona</strong> is the user you're designing for first — the one whose needs, if met, will likely satisfy the largest group. Secondary personas represent edge cases. Never design for more than 3 personas at once — it dilutes focus fatally.</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Too many personas means designing for no one specifically. A focused primary persona creates alignment. Alan Cooper (who invented personas) argues: designing for one real user well beats designing for five imaginary users poorly.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Build the Persona Document</span><span class="step-tool">Figma / Notion</span></div>
+        <div class="step-desc">
+          <p>Include: name, photo (use a stock photo, not AI art), demographics, job context, a direct quote, goals (2–3), pain points (3–4), motivations, tech comfort level, apps they use, and at least one "a day in the life" scenario. Every element must come from research — no invented details.</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>The photo and name make the persona feel real. Teams make better decisions when they're thinking about a person, not a user type. A persona document with a photo gets referenced 3× more than one without.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Validate and Share with Your Team</span></div>
+        <div class="step-desc">
+          <p>Share the persona with stakeholders and developers. Run a quick gut-check: "Does this feel like a real person you could meet?" Print it and put it on the wall. Reference the persona by name in design reviews ("Would Priya understand this error message?").</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>A persona that lives only in your design file has zero impact. Its power comes from shared team understanding. When everyone on the team knows Priya, design reviews change from opinion battles to evidence-based conversations.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persona Example -->
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — Primary Persona</span>
+    </div>
+    <div class="persona-card" style="border:none;border-radius:0">
+      <div class="persona-top">
+        <div class="persona-avatar">👩‍💻</div>
+        <div style="flex:1">
+          <div class="persona-name">Priya Mehta</div>
+          <div class="persona-role">Marketing Executive · Age 27 · Pune, Maharashtra</div>
+          <div class="persona-quote">"I earn well — I just don't know where it all goes. By the 22nd, I'm always in panic mode."</div>
+          <div class="persona-stats">
+            <div class="persona-stat"><span class="stat-label">Income</span><span class="stat-val">₹65,000/mo</span></div>
+            <div class="persona-stat"><span class="stat-label">Savings Rate</span><span class="stat-val">~5% (wants 20%)</span></div>
+            <div class="persona-stat"><span class="stat-label">Apps Tried</span><span class="stat-val">3 finance apps (all abandoned)</span></div>
+            <div class="persona-stat"><span class="stat-label">Phone</span><span class="stat-val">iPhone 14, power user</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="persona-body">
+        <div>
+          <div class="persona-section-title">Goals</div>
+          <ul>
+            <li>Save ₹2 lakh for a Europe trip by December</li>
+            <li>Stop the monthly "where did it all go?" panic</li>
+            <li>Build a financial cushion that feels real, not theoretical</li>
+          </ul>
+          <div class="persona-section-title" style="margin-top:16px">Pain Points</div>
+          <ul>
+            <li>"Every app wants me to manually enter transactions — I give up after 3 days"</li>
+            <li>"The interface looks like a spreadsheet. It stresses me out even more"</li>
+            <li>"I set a budget but no one tells me how I'm tracking in real time"</li>
+            <li>"I feel judged when I overspend. I'd rather not look."</li>
+          </ul>
+        </div>
+        <div>
+          <div class="persona-section-title">Tech & Behaviours</div>
+          <div class="bar-row"><span class="bar-label">Tech Savvy</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div></div>
+          <div class="bar-row"><span class="bar-label">Finance Know-how</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div></div>
+          <div class="bar-row"><span class="bar-label">Visual Thinker</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div></div>
+          <div class="bar-row"><span class="bar-label">App Consistency</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div></div>
+          <div class="persona-section-title" style="margin-top:14px">Apps She Uses Daily</div>
+          <div class="tag-row">
+            <span class="tag">Instagram</span><span class="tag">Zomato</span><span class="tag">Notion</span>
+            <span class="tag">PhonePe</span><span class="tag">Spotify</span><span class="tag">Slack</span>
+          </div>
+          <div class="persona-section-title" style="margin-top:14px">Motivations</div>
+          <ul>
+            <li>Feeling in control and competent</li>
+            <li>Reward and positive reinforcement</li>
+            <li>Visual, at-a-glance progress tracking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-tip">
+    <div class="portfolio-tip-icon">📁</div>
+    <div class="portfolio-tip-body">
+      <div class="pt-label">Portfolio Tip — User Persona</div>
+      <p>In your portfolio, show: <strong>(1)</strong> A beautifully designed persona document in Figma, <strong>(2)</strong> A brief paragraph explaining which research patterns led to this persona — <strong>this shows your thinking, not just your output</strong>. If you have 2 personas, show a brief comparison table. Never claim a persona is "research-based" without documenting the research that created it.</p>
+    </div>
+  </div>
+
+  <div class="quiz-block" data-answer="B">
+    <div class="quiz-eyebrow">📝 Check Your Understanding</div>
+    <div class="quiz-q">Your team is debating whether to add a "Dark Mode" to Flo. The developer says "all apps have it." The PM says "it's a waste of time." How should a designer use the persona to resolve this?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>Look at competitor apps to see if they have dark mode</div>
+      <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>Reference Priya's persona — does the research indicate she checks finances late at night? Did any participants mention eye strain or low-light usage?</div>
+      <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>Take a team vote on which they prefer personally</div>
+      <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>Add dark mode because it's a best practice</div>
+    </div>
+    <div class="quiz-feedback correct-fb">✅ Exactly! This is how personas work in practice. Instead of opinions, you return to evidence. If research revealed that Priya checks her finances before bed (a common financial anxiety behaviour), dark mode is justified. If it never came up, it's lower priority — you have bigger problems to solve first.</div>
+    <div class="quiz-feedback wrong-fb">❌ The persona is the answer. Design debates should be resolved with research evidence, not competitor benchmarking or team votes. Reference what you learned about your real users. If late-night usage came up in interviews, dark mode is justified. If it didn't, it's a lower priority.</div>
+    <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+  </div>
+</section>
+
+<!-- ░░ 03 EMPATHY MAP ░░ -->
+<section class="section" id="empathy-map">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">03</span>
+    <span class="eyebrow-phase">Discover Phase</span>
+  </div>
+  <h2 class="section-title">Empathy <em>Map</em></h2>
+  <p class="section-intro">An empathy map is a fast, visual synthesis tool that captures what you know about a user's inner world — their thoughts, feelings, words, and actions. It bridges raw research and the fully-formed persona by revealing contradictions and emotional nuance.</p>
+
+  <div class="def-box">
+    <div class="def-label">What Is an Empathy Map?</div>
+    <p>Developed by Dave Gray of XPLANE, an empathy map organises research observations into four quadrants around a user: <strong>Says, Thinks, Does, and Feels</strong>. Below, Pains and Gains capture what frustrates them and what they're reaching for. It is most powerful when created as a team activity — different people notice different things in the same research data.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Step-by-Step Process</h3>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Set Up the Four Quadrants</span><span class="step-tool">FigJam / Physical Whiteboard</span></div>
+        <div class="step-desc">
+          <p>Draw a large cross dividing a whiteboard into four equal sections. Label them: <strong>Says</strong> (top-left), <strong>Thinks</strong> (top-right), <strong>Does</strong> (bottom-left), <strong>Feels</strong> (bottom-right). Add Pains and Gains sections at the bottom. Place a photo of your persona at the centre.</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>The physical/visual layout forces you to think about the user's full experience holistically. Each quadrant reveals a different dimension of the same person — together they show a complete human, not just a list of requirements.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Fill "Says" — Verbatim Quotes Only</span></div>
+        <div class="step-desc">
+          <p>Write exactly what the user said in their own words — use direct quotes from your interview transcripts. Do NOT paraphrase or interpret here. "Says" is the only quadrant with zero interpretation. This is why recording interviews is essential.</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Verbatim quotes prevent you from projecting your own interpretation. They also become incredibly powerful in presentations — a direct quote from a real user is worth a hundred design opinions.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Fill "Thinks" — Internal Dialogue</span></div>
+        <div class="step-desc">
+          <p>What is the user thinking but not necessarily saying out loud? These are implicit beliefs, worries, and assumptions — inferred from body language, hesitations, what they avoided saying, and patterns in their behaviour. Example: a user who says "I probably should track more" is implicitly thinking "I feel guilty about not doing it."</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>The gap between Says and Thinks is where the most important design insights live. If a user says "I'm fine" but thinks "I'm really struggling," designing for their stated position misses their actual need entirely.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Fill "Does" — Observable Behaviours</span></div>
+        <div class="step-desc">
+          <p>What do they actually do? Actions, habits, and workarounds — both in relation to your topic and in their broader life. Things you could observe if you watched them for a day. Example: "Opens banking app → sees balance → immediately closes it → doesn't look again for 5 days."</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Behaviour is the most reliable data — people can't always articulate why they do things, but they can't hide what they do. The gap between Does and Says reveals cognitive dissonance — which often points to your biggest design opportunity.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Fill "Feels" — Emotional States</span></div>
+        <div class="step-desc">
+          <p>What emotions does the user experience? Use feeling words: anxious, proud, embarrassed, hopeful, overwhelmed. These come from tone of voice, facial expression, and direct emotional language in the research. Don't use "feels like" — that's an analogy. Use pure emotional vocabulary.</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Emotion is the most powerful driver of behaviour. If users feel shame around money, no amount of clever UI will help if the design reinforces that shame. Understanding the emotional landscape shapes your entire design tone and UX writing strategy.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">6</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Extract Pains and Gains</span></div>
+        <div class="step-desc">
+          <p><strong>Pains</strong> = fears, frustrations, and obstacles standing between the user and their goal. <strong>Gains</strong> = the wants, needs, and measures of success the user is reaching for. These feed directly into your Problem Statement in the next phase.</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Pains and Gains translate empathy into design direction. Pains become the problems you must solve. Gains become the outcomes your design must deliver. This is the bridge between research and design brief.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">7</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Look for Contradictions</span></div>
+        <div class="step-desc">
+          <p>Compare the quadrants: Is what the user Says different from what they Do? Is what they Think different from what they Feel? Contradictions are your most valuable design insights — they show where the current experience is broken, and where your solution has the greatest opportunity to help.</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Example: Priya Says "I should save more" but Does "spends money on Zomato daily." This contradiction reveals that the barrier isn't knowledge or intention — it's the absence of a system that makes saving automatic and effortless.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — Empathy Map for Priya Mehta</span>
+    </div>
+    <div style="padding:20px">
+      <div class="empathy-map-grid">
+        <div class="em-quad em-q1">
+          <div class="em-quad-title">💬 SAYS</div>
+          <ul>
+            <li>"I know I should check but I'm scared of what I'll see"</li>
+            <li>"I tried 3 apps — they're all too much work"</li>
+            <li>"I earn well but savings never happen somehow"</li>
+            <li>"I just want something that tells me — am I okay?"</li>
+          </ul>
+        </div>
+        <div class="em-quad em-q2">
+          <div class="em-quad-title">🧠 THINKS</div>
+          <ul>
+            <li>"I'm probably worse at this than everyone else my age"</li>
+            <li>"If I don't look at it, it's not as real"</li>
+            <li>"I'll start properly next month"</li>
+            <li>"Maybe I'm just not a savings person"</li>
+          </ul>
+        </div>
+        <div class="em-quad em-q3">
+          <div class="em-quad-title">👟 DOES</div>
+          <ul>
+            <li>Checks balance once — immediately closes the app</li>
+            <li>Orders food delivery 4–5x per week without tracking cost</li>
+            <li>Screenshots receipts but never reviews them</li>
+            <li>Transfers savings only when money is left at month-end</li>
+          </ul>
+        </div>
+        <div class="em-quad em-q4">
+          <div class="em-quad-title">😤 FEELS</div>
+          <ul>
+            <li>Anxious — the money topic carries constant low-level dread</li>
+            <li>Embarrassed — feels she should know better at 27</li>
+            <li>Hopeful — genuinely wants to change, believes she can</li>
+            <li>Relieved — on payday, briefly; then the cycle restarts</li>
+          </ul>
+        </div>
+        <div class="em-pains-gains">
+          <div class="pg-grid">
+            <div>
+              <div class="pain-title">✗ PAINS</div>
+              <ul class="pg-list pain">
+                <li>Apps require too much manual effort to maintain</li>
+                <li>No real-time awareness of where she stands mid-month</li>
+                <li>Feels judged and shamed when she overspends</li>
+                <li>Savings goal exists in her head but has no structure</li>
+              </ul>
+            </div>
+            <div>
+              <div class="gain-title">✓ GAINS</div>
+              <ul class="pg-list gain">
+                <li>Wants to feel in control and financially competent</li>
+                <li>Needs a system that works even when she's not thinking about it</li>
+                <li>Wants positive reinforcement when she does well</li>
+                <li>Dreams of saving ₹2L by December without sacrificing joy</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="callout blue" style="margin-top:16px;margin-bottom:0">
+        <div class="callout-title">🔍 Key Contradiction Found</div>
+        <p><strong>Says</strong> "I want to save more" vs <strong>Does</strong> "only transfers savings if money remains at month-end." This tells us Flo must make saving <em>automatic and first</em>, not an afterthought. This contradiction directly shapes our core product feature: automated savings allocation at the start of the month.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-tip">
+    <div class="portfolio-tip-icon">📁</div>
+    <div class="portfolio-tip-body">
+      <div class="pt-label">Portfolio Tip — Empathy Map</div>
+      <p>Show your empathy map as a clear, well-designed FigJam or Figma frame. Most importantly: <strong>annotate the contradiction you found</strong> and explain in one sentence how it influenced your design direction. This level of insight documentation separates a strong portfolio from a generic one. It shows you didn't just do the exercise — you used it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░ PHASE 2: DEFINE ░░░░░ -->
+<div class="phase-banner">
+  <div class="phase-dot" style="background:var(--teal)"></div>
+  <div class="phase-label">Phase 02</div>
+  <div class="phase-divider"></div>
+  <div class="phase-name">Define — Synthesise What You've Learned into a Clear Direction</div>
+</div>
+
+<!-- ░░ 04 CUSTOMER JOURNEY MAP ░░ -->
+<section class="section" id="journey-map">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">04</span>
+    <span class="eyebrow-phase">Define Phase</span>
+  </div>
+  <h2 class="section-title">Customer Journey <em>Mapping</em></h2>
+  <p class="section-intro">A customer journey map visualises the complete arc of a user's experience — from first becoming aware of a problem, through to becoming a loyal user. It makes the invisible visible: the emotional peaks, the painful valleys, and the missed opportunities in between.</p>
+
+  <div class="def-box">
+    <div class="def-label">What Is a Customer Journey Map?</div>
+    <p>A journey map is a <strong>story told in stages</strong>. It tracks what a user does, thinks, feels, and encounters at each moment of their relationship with your product — including all the touchpoints, pain points, and emotional shifts along the way. Crucially, it reveals where the experience breaks down, and where design can intervene.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Step-by-Step Process</h3>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Define Scope: Persona + Scenario + Goal</span></div>
+        <div class="step-desc"><p>Specify <em>whose</em> journey, <em>what situation</em> they're in, and <em>what they're trying to accomplish</em>. Example: "Priya, who wants to start saving ₹15,000/month, discovers and starts using Flo for the first time." A journey map without a specific scenario becomes vague and unusable.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Scope prevents the map from becoming everything for everyone. A tight scenario produces specific, actionable insights. Broad scope produces meaningless generalisations.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Define the Journey Stages</span></div>
+        <div class="step-desc"><p>Break the overall experience into 4–6 distinct phases. For a product journey these are typically: <strong>Trigger → Discover → Evaluate → Onboard → Use → Advocate</strong>. Adjust stage names to fit your specific scenario — use language that reflects how the user thinks about the journey, not internal business terminology.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Stages give the map its skeleton. They prevent you from jumping straight to the app UI and force you to consider the full before-and-after context of using the product — where problems often actually originate.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Map User Actions at Each Stage</span></div>
+        <div class="step-desc"><p>For each stage, list what the user is physically doing: searching, reading, downloading, typing, swiping, comparing. Be specific and behavioural, not vague. "Looks for app" → "Searches 'budget app' on App Store, scrolls past first 3 results, reads the 4th app's description."</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Specificity reveals complexity. When you write out every micro-action, you discover friction points that are invisible at a high level — like the fact that App Store search results mean your app's name and description critically affect acquisition.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Map Touchpoints</span></div>
+        <div class="step-desc"><p>A touchpoint is any channel or interface where the user interacts with your product or brand: App Store listing, social media ad, the app itself, a push notification, an email, word of mouth. List every touchpoint at each stage — include ones you don't directly control.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Most UX designers only think about the app screen. But the experience starts long before the user opens your app — and continues after they close it. Mapping all touchpoints reveals the full system you need to design.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Draw the Emotional Curve</span></div>
+        <div class="step-desc"><p>Plot the user's emotional state at each stage on a vertical axis (negative to positive). Connect the dots. The resulting curve shows the emotional rhythm of the experience — peaks of delight, valleys of frustration. This visualisation is often the most powerful slide in any stakeholder presentation.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Where the emotion drops sharply, that is your design priority. Where it rises, that's what you must protect and amplify. The curve transforms abstract feelings into a visual argument for design investment.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">6</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Identify Pain Points and Opportunities</span></div>
+        <div class="step-desc"><p>For each stage, list: <strong>Pain Points</strong> (what goes wrong / what frustrates) and <strong>Opportunities</strong> (specific design interventions that could fix the pain or amplify the positive). The Opportunities row is where the journey map pays off — it becomes your design brief.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Without the Opportunities row, a journey map is just a beautiful artifact. The Opportunities row transforms it into an actionable design roadmap that your entire team can use to prioritise work.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — Customer Journey Map · Priya's First 30 Days</span>
+    </div>
+    <div style="padding:16px">
+      <div class="journey-scroll">
+        <table class="journey-table">
+          <thead>
+            <tr>
+              <th style="min-width:100px">Row</th>
+              <th>🔔 Trigger<br><small style="font-weight:400;opacity:0.7">Day -3</small></th>
+              <th>🔍 Discover<br><small style="font-weight:400;opacity:0.7">Day -1</small></th>
+              <th>⬇️ Onboard<br><small style="font-weight:400;opacity:0.7">Day 1</small></th>
+              <th>📊 First Use<br><small style="font-weight:400;opacity:0.7">Day 1–7</small></th>
+              <th>🔄 Habit<br><small style="font-weight:400;opacity:0.7">Day 8–30</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="jt-row-label">User Actions</td>
+              <td>Panics after seeing ₹0 balance 3 days before salary. Screenshots empty account. Vents to friend.</td>
+              <td>Searches "budget app India" on Google. Reads 2 blog posts. Opens App Store. Reads Flo's reviews.</td>
+              <td>Downloads app. Creates account. Connects bank (hesitates 30 seconds at permissions screen). Completes setup.</td>
+              <td>Checks daily spend overview each morning. Sets up "Europe Trip" savings goal. Edits a mis-categorised transaction.</td>
+              <td>Opens app every few days (not daily). Checks month-end report. Reaches 40% of savings goal.</td>
+            </tr>
+            <tr>
+              <td class="jt-row-label">Touchpoints</td>
+              <td>Banking app · Friend recommendation</td>
+              <td>Google Search · App Store listing · Review sites</td>
+              <td>Download screen · Onboarding flow · Bank permission dialog</td>
+              <td>Home dashboard · Push notifications · Transaction list</td>
+              <td>Weekly email digest · In-app milestone celebration · Notification</td>
+            </tr>
+            <tr>
+              <td class="jt-row-label">Emotion</td>
+              <td>😱 Shocked → Embarrassed → Determined</td>
+              <td>😐 Skeptical ("tried this before") but curious</td>
+              <td>😬 Nervous at bank connection → 😌 Relieved when it works quickly</td>
+              <td>😊 Pleasantly surprised by auto-categorisation · 😤 Frustrated by one wrong category</td>
+              <td>🙂 Quietly optimistic · 😐 Starts to plateau in engagement</td>
+            </tr>
+            <tr>
+              <td class="jt-row-label">Pain Points</td>
+              <td>No system to catch problem before it hits zero</td>
+              <td>Too many apps with confusing names. Hard to differentiate Flo from others.</td>
+              <td>Bank connection felt risky — "Is this safe?" No trust signal visible.</td>
+              <td>One transaction mis-categorised as "shopping" when it was a medical expense</td>
+              <td>No strong pull to open app daily once initial curiosity fades</td>
+            </tr>
+            <tr>
+              <td class="jt-row-label" style="color:var(--teal)">Opportunities</td>
+              <td>Real-time spend alerts before hitting low balance prevent the trigger moment entirely</td>
+              <td>App Store screenshots must show the dashboard immediately — lead with visual appeal, not features</td>
+              <td>Add bank security trust badge + "256-bit encryption · Same as your bank" copy at permission screen</td>
+              <td>Allow 1-tap category correction + learning: "Should all Future payments from this merchant be Medical?"</td>
+              <td>Weekly Streak + Savings milestone celebration card to sustain long-term engagement</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-tip">
+    <div class="portfolio-tip-icon">📁</div>
+    <div class="portfolio-tip-body">
+      <div class="pt-label">Portfolio Tip — Journey Map</div>
+      <p>A beautifully designed journey map in Figma or FigJam is one of the most visually impressive portfolio pieces. Make sure to: <strong>include a clear emotional curve visualisation</strong> (a line graph of emotion across stages), highlight 2–3 key opportunity areas with annotations, and explicitly state which opportunities you then prioritised for the MVP. This shows strategic thinking, not just research documentation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 05 PROBLEM STATEMENT ░░ -->
+<section class="section" id="problem-statement">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">05</span>
+    <span class="eyebrow-phase">Define Phase</span>
+  </div>
+  <h2 class="section-title">Problem <em>Statement</em></h2>
+  <p class="section-intro">The problem statement is the most consequential sentence you will write in the entire design process. It locks in who you're designing for, what they need, and why — transforming weeks of research into a single, actionable design directive.</p>
+
+  <div class="def-box">
+    <div class="def-label">Why It's the Most Important Sentence in UX</div>
+    <p>A precise problem statement eliminates the most expensive mistake in design: <strong>building the right solution to the wrong problem</strong>. Every design decision you make downstream — features, flows, information architecture — is only as good as the problem definition upstream. Garbage in, garbage out.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Step-by-Step Process</h3>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Review All Research Outputs</span></div>
+        <div class="step-desc"><p>Gather your affinity map, persona, empathy map, and journey map. What is the single most consistent, important problem that surfaces across all of them? The problem statement should feel inevitable — obvious once you see it, invisible without the research.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>The problem statement must emerge from evidence, not assumptions. If you can't point to specific research that justifies every word, rewrite it. A problem statement written without research is just a hypothesis dressed up as a conclusion.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Write the POV (Point of View) Statement</span></div>
+        <div class="step-desc">
+          <p>Use the three-part template: <strong>[User] needs a way to [verb + goal] because [insight about their barrier/motivation].</strong> The "because" clause is the most critical — it transforms a need statement into a design insight. "Because" explains <em>why</em> the current situation is failing them.</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>The three-part structure prevents two common failures: (1) Defining what to build instead of what problem to solve. (2) Writing a need without understanding the underlying reason — which means you'll solve the symptom, not the disease.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Stress-Test the Statement</span></div>
+        <div class="step-desc">
+          <p>Ask these 4 questions: (1) Is it specific enough to design against? (2) Does it open multiple possible solutions — or does it describe only one? (3) Is the "because" a real insight from research? (4) Is it human-centred — written from the user's perspective, not the business's? Rewrite until all 4 are yes.</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>A problem statement that implies only one solution ("users need a button that shows their balance") is already a solution, not a problem. Good problem statements are specific about the need but open about how it might be met.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Convert to "How Might We" Questions</span></div>
+        <div class="step-desc">
+          <p>Reframe your POV statement as 3–5 "How Might We…" (HMW) questions. HMW questions are open-ended design challenges that invite creative solutions without prescribing any. They become the input to your ideation sessions. The best HMW questions are specific enough to be actionable, broad enough to spark varied ideas.</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>HMW questions make the problem generative. They shift the team's mindset from analysis to creation. They are the handshake between research and design — the moment where understanding becomes action.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Write the Design Brief</span></div>
+        <div class="step-desc">
+          <p>Consolidate your POV statement, top HMW questions, and primary persona into a 1-page design brief. This becomes the north star document for the entire project — shared with developers, stakeholders, and anyone joining the team later. Pin it on your wall (literally or digitally).</p>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>A design brief is your insurance policy against scope creep, feature bloat, and "but what if we just added…" conversations. When someone proposes a feature, the first question is always: "Does this serve our defined problem and persona?"</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — Problem Statement Development</span>
+    </div>
+    <div class="example-body">
+      <h4>Step 1: Bad Problem Statement (What NOT to Do)</h4>
+      <div class="callout" style="margin:8px 0">
+        <p>🚫 <strong>"Users need a finance app with budgeting features, expense tracking, and savings goals."</strong><br><em>This is a feature list, not a problem statement. It describes a solution, not a human need. It could apply to anyone on earth. It has no insight.</em></p>
+      </div>
+
+      <h4>Step 2: The POV Statement (Correct Format)</h4>
+      <div class="pov-builder" style="margin:12px 0 0">
+        <div class="def-label" style="margin-bottom:12px">POINT OF VIEW STATEMENT</div>
+        <div class="pov-row">
+          <span class="pov-blank user-fill">Priya — a 27-year-old professional who earns well but loses track of spending</span>
+          <span class="pov-word">needs a way to</span>
+          <span class="pov-blank need-fill">understand where her money is going and whether her savings goal is on track, in real time and without manual effort</span>
+          <span class="pov-word">because</span>
+          <span class="pov-blank insight-fill">the emotional cost of confronting her finances (anxiety, shame) makes her avoid engaging with any tool that requires effort, and passive bank apps give her no sense of progress or control</span>
+        </div>
+      </div>
+
+      <h4 style="margin-top:20px">Step 3: Stress-Test Results</h4>
+      <div class="grid-2" style="margin:8px 0">
+        <div style="background:var(--correct-light);border:1px solid rgba(26,138,82,0.2);border-radius:8px;padding:14px">
+          <p style="font-size:0.8rem;color:var(--correct)"><strong>✓ Specific enough to design against?</strong> Yes — it tells us the solution must be real-time, automatic, and emotionally considerate.</p>
+        </div>
+        <div style="background:var(--correct-light);border:1px solid rgba(26,138,82,0.2);border-radius:8px;padding:14px">
+          <p style="font-size:0.8rem;color:var(--correct)"><strong>✓ Opens multiple solutions?</strong> Yes — could be solved by automation, smart notifications, visual dashboards, AI categorisation, celebratory UX, etc.</p>
+        </div>
+        <div style="background:var(--correct-light);border:1px solid rgba(26,138,82,0.2);border-radius:8px;padding:14px">
+          <p style="font-size:0.8rem;color:var(--correct)"><strong>✓ "Because" is research-backed?</strong> Yes — anxiety, shame, and abandonment due to effort all came directly from interview data and empathy map.</p>
+        </div>
+        <div style="background:var(--correct-light);border:1px solid rgba(26,138,82,0.2);border-radius:8px;padding:14px">
+          <p style="font-size:0.8rem;color:var(--correct)"><strong>✓ User-centred?</strong> Yes — written entirely from Priya's perspective with her emotional experience at the core.</p>
+        </div>
+      </div>
+
+      <h4 style="margin-top:16px">Step 4: How Might We Questions</h4>
+      <ul>
+        <li><strong>HMW 1:</strong> How might we give Priya a real-time sense of financial health without her ever having to open the app to check?</li>
+        <li><strong>HMW 2:</strong> How might we make saving feel automatic and rewarding rather than a discipline that requires willpower?</li>
+        <li><strong>HMW 3:</strong> How might we reframe spending data so it feels supportive and progress-oriented rather than accusatory?</li>
+        <li><strong>HMW 4:</strong> How might we remove all manual data entry from the experience entirely?</li>
+        <li><strong>HMW 5:</strong> How might we celebrate financial wins in a way that sustains daily engagement?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="portfolio-tip">
+    <div class="portfolio-tip-icon">📁</div>
+    <div class="portfolio-tip-body">
+      <div class="pt-label">Portfolio Tip — Problem Statement</div>
+      <p>Show the full progression: <strong>bad draft → refined POV → HMW questions</strong>. Showing your iteration demonstrates critical thinking. Include a single annotated callout: "This insight came from Interview 4 where [participant] said X." Connecting your problem statement to specific research evidence is what makes your portfolio stand apart from students who just wrote a problem statement cold.</p>
+    </div>
+  </div>
+
+  <div class="quiz-block" data-answer="D">
+    <div class="quiz-eyebrow">📝 Check Your Understanding</div>
+    <div class="quiz-q">A team writes this problem statement: "Flo users need a notification system." What is the critical flaw?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>It doesn't mention which users</div>
+      <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>It's too long and complex</div>
+      <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>It doesn't include competitor analysis</div>
+      <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>It describes a solution (notifications) instead of a human need, and it has no "because" — no insight explaining why</div>
+    </div>
+    <div class="quiz-feedback correct-fb">✅ Exactly! "A notification system" is a solution, not a problem. A correct problem statement never names the solution — it describes what the user needs and why their current situation is failing them. The "because" clause is what separates a real insight from a feature request.</div>
+    <div class="quiz-feedback wrong-fb">❌ The core flaw is that it describes a solution (notifications), not a human need. Good problem statements never mention the solution — they describe the user's need and the insight behind why that need exists. If your problem statement implies only one solution, it's too narrow.</div>
+    <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+  </div>
+</section>
+
+<!-- ░░░░░ PHASE 3: STRUCTURE ░░░░░ -->
+<div class="phase-banner">
+  <div class="phase-dot" style="background:var(--blue)"></div>
+  <div class="phase-label">Phase 03</div>
+  <div class="phase-divider"></div>
+  <div class="phase-name">Structure — Organise the Solution Before Designing It</div>
+</div>
+
+<!-- ░░ 06 INFORMATION ARCHITECTURE ░░ -->
+<section class="section" id="ia">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">06</span>
+    <span class="eyebrow-phase">Structure Phase</span>
+  </div>
+  <h2 class="section-title">Information <em>Architecture</em></h2>
+  <p class="section-intro">Information Architecture (IA) is the practice of organising, labelling, and structuring content so that users can find what they need effortlessly. It is the invisible skeleton of every great product — unnoticed when it works, infuriating when it doesn't.</p>
+
+  <div class="def-box">
+    <div class="def-label">What Is Information Architecture?</div>
+    <p>IA answers the question: <strong>"Where does everything live, and how do users get there?"</strong> It covers how content is organised (hierarchy), how it's labelled (naming), how users navigate (menus, search, breadcrumbs), and how information relates to other information. Poor IA is the #1 reason users say "I can't find what I'm looking for."</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Step-by-Step Process</h3>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Inventory All Content & Features</span></div>
+        <div class="step-desc"><p>List every screen, feature, content type, and function your app will have. This is a content audit — don't design yet, just list. Use a spreadsheet. Include: screen name, content type, primary user action, and how often users need it (daily / weekly / rarely).</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>You can't organise what you haven't counted. A content inventory forces you to confront the full scope of the product before you've committed to any navigation structure — preventing the "where do we put this?" panic later.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Understand User Mental Models</span></div>
+        <div class="step-desc"><p>From your research: How do users already think about this domain? What vocabulary do they use? How do they naturally categorise things? For Flo: do users think in terms of "categories" or "dates" or "amounts"? Do they say "transactions" or "payments" or "spending"? Use user language — not product language.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>IA that matches user mental models feels intuitive. IA that imposes internal business logic on users creates confusion. Your mental model and the user's mental model are almost never the same. Research bridges that gap.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Choose Your Navigation Pattern</span></div>
+        <div class="step-desc">
+          <p>Select the appropriate navigation model for your platform and content volume:</p>
+          <ul>
+            <li><strong>Tab Bar (Bottom Nav):</strong> 3–5 top-level destinations. Best for mobile apps with equal-weight sections users need frequently. (Flo's choice)</li>
+            <li><strong>Hamburger / Sidebar:</strong> For many navigation items accessed less frequently. Hides navigation — use carefully.</li>
+            <li><strong>Hub & Spoke:</strong> A central home that leads out to tasks, users return to hub after each. Good for task-focused apps.</li>
+            <li><strong>Step Flow:</strong> Linear sequence. Good for onboarding, checkout, multi-step forms.</li>
+          </ul>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Navigation pattern determines how much cognitive overhead users carry. Tab bars keep the map visible; hamburger menus hide it. For habitual daily-use apps like Flo, a visible tab bar reduces the effort of returning to any section.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Draft the IA Structure</span><span class="step-tool">Figma / FigJam / Whimsical</span></div>
+        <div class="step-desc"><p>Create a hierarchical diagram: Level 0 = App entry. Level 1 = Top-level navigation destinations (your tab bar items). Level 2 = Sub-pages within each section. Level 3 = Individual screens or modals. Use boxes and connecting lines. Keep it clean — one box per screen.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Making the structure visual forces you to confront depth problems: if any path requires more than 3 taps, question whether the content is in the right place. Good IA = flat and shallow. Deep hierarchies = user abandonment.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Label Everything in User Language</span></div>
+        <div class="step-desc"><p>Name every section and screen the way your users talk. Avoid jargon. Test labels by asking: "Would a first-time user understand what's in this section from the name alone?" In finance: "Insights" is vague → "Spending Breakdown" is clear. "Accounts" is generic → "My Money" is warm and specific to Flo's brand.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Labels are the primary navigation signal. If a user can't predict what's behind a label, they'll click randomly or give up. Good labels eliminate the need for onboarding tutorials entirely.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">6</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Validate with Card Sorting</span><span class="step-tool">Optimal Workshop / FigJam</span></div>
+        <div class="step-desc"><p>Before finalising, run a card sorting study (covered in detail in the next section) to validate whether your IA matches user mental models. IA without validation is just an educated guess — and education alone is not enough when you're designing for real people.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>You are not your user. No matter how carefully you've done your research, your IA has embedded assumptions. Card sorting is the empirical test that reveals whether your structure makes sense to real people — before you build anything.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — Information Architecture Structure</span>
+    </div>
+    <div style="padding:20px">
+      <p style="font-size:0.85rem;color:var(--ink3);margin-bottom:16px"><strong>Navigation Pattern chosen:</strong> Bottom Tab Bar — 4 destinations. Flo is a habitual daily-use app. Users need to reach any main section within 1 tap. Tab bar keeps navigation always visible and removes memory load.</p>
+      <div class="ia-structure">
+        <div class="ia-level"><div class="ia-node root">💰 Flo App</div></div>
+        <div class="ia-connector">│</div>
+        <div class="ia-level">
+          <div class="ia-node l1">🏠 Home</div>
+          <div class="ia-node l1">💳 Spending</div>
+          <div class="ia-node l1">🎯 Goals</div>
+          <div class="ia-node l1">👤 Profile</div>
+        </div>
+        <div class="ia-connector">│ · · · · · · · · · ·</div>
+        <div class="ia-level" style="flex-wrap:wrap">
+          <div class="ia-node l2">Balance Overview</div>
+          <div class="ia-node l2">This Month's Spend</div>
+          <div class="ia-node l2">Savings Progress Bar</div>
+          <div class="ia-node l2">Recent Transactions</div>
+          <div class="ia-node l2">Spend by Category</div>
+          <div class="ia-node l2">Category Deep-dive</div>
+          <div class="ia-node l2">Transaction History</div>
+          <div class="ia-node l2">Add Transaction</div>
+          <div class="ia-node l2">Active Goals</div>
+          <div class="ia-node l2">Add New Goal</div>
+          <div class="ia-node l2">Goal Detail + Progress</div>
+          <div class="ia-node l2">Connected Accounts</div>
+          <div class="ia-node l2">Notification Settings</div>
+          <div class="ia-node l2">Subscription</div>
+          <div class="ia-node l2">Help & Support</div>
+        </div>
+      </div>
+      <div class="callout teal" style="margin-top:16px;margin-bottom:0">
+        <div class="callout-title">🏷️ Labelling Decisions Explained</div>
+        <p><strong>"Spending" not "Transactions"</strong> — "Spending" is the word users used in research. "Transactions" is a banking term they associate with formal bank apps.<br>
+        <strong>"Goals" not "Savings"</strong> — Research showed that "savings" felt like deprivation. "Goals" framing — Europe Trip, Emergency Fund — feels aspirational and motivating.<br>
+        <strong>"Home" not "Dashboard"</strong> — "Dashboard" feels analytical. "Home" is warm and sets the tone that Flo is a companion, not a spreadsheet.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-tip">
+    <div class="portfolio-tip-icon">📁</div>
+    <div class="portfolio-tip-body">
+      <div class="pt-label">Portfolio Tip — Information Architecture</div>
+      <p>Show your IA diagram in Figma with clean, professional styling. More importantly: <strong>annotate 3 key decisions</strong> — what navigation pattern you chose and why, what label alternatives you considered and why you rejected them, and what card sorting revealed that changed your initial structure. Decision rationale is what demonstrates UX thinking; the diagram itself is just the outcome.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 07 CARD SORTING ░░ -->
+<section class="section" id="card-sorting">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">07</span>
+    <span class="eyebrow-phase">Structure Phase</span>
+  </div>
+  <h2 class="section-title">Card <em>Sorting</em></h2>
+  <p class="section-intro">Card sorting is the empirical validation of your information architecture. Before building any navigation, you ask real users to organise your content — and let their mental models show you where your structure is right, and where it's wrong.</p>
+
+  <div class="def-box">
+    <div class="def-label">What Is Card Sorting?</div>
+    <p>Card sorting is a UX research technique where participants are given a set of topics (written on cards) and asked to group them in a way that makes sense to them. Their groupings reveal their mental model of how the information should be organised — giving you evidence-based structure rather than designer assumptions.</p>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="card">
+      <h3>Open Card Sort</h3>
+      <h4>When to use</h4>
+      <p>You're designing from scratch and want to discover how users naturally categorise your content. Participants create their own group names.</p>
+      <div class="callout teal" style="margin-top:12px;padding:10px 14px">
+        <p><strong>Best for Flo:</strong> Discovering whether users group "Add a Manual Transaction" under "Spending" or under "Settings" — you don't know until you ask.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Closed Card Sort</h3>
+      <h4>When to use</h4>
+      <p>You already have a proposed navigation structure and want to test whether users know where to find specific content. Category names are pre-defined.</p>
+      <div class="callout gold" style="margin-top:12px;padding:10px 14px">
+        <p><strong>Best for Flo v2:</strong> After launch, testing whether users can find "Recurring Subscriptions" — under "Spending" or "Profile"?</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Step-by-Step Process</h3>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Select Content to Sort</span></div>
+        <div class="step-desc"><p>Choose 30–100 items to sort (for digital card sorts, aim for 40–60). Include all your Level 2 screens/content types from your IA draft. Write each item as a clear, jargon-free phrase: not "Transaction Log" but "See my past spending." Use noun phrases participants will recognise.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>The quality of your cards determines the quality of your results. Vague card names produce vague groupings. Clear, user-language card names produce groupings that map directly to real navigation decisions.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Choose Your Tool</span><span class="step-tool">Optimal Workshop / UXtweak / Maze</span></div>
+        <div class="step-desc"><p><strong>In-person:</strong> Print cards on index cards. Run a physical sort with 1 participant at a time while taking notes. <strong>Remote unmoderated:</strong> Use Optimal Workshop (OptimalSort) or Maze — participants sort digitally and results are auto-analysed. Target 15–30 participants for statistical reliability in quantitative analysis.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Digital tools allow you to collect data from many more participants without a facilitator — giving you quantitative evidence (e.g., "78% of participants grouped X with Y") that's far more convincing in stakeholder presentations than "we watched 3 people sort cards."</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Run the Sessions</span></div>
+        <div class="step-desc"><p>For in-person: observe without guiding. If a participant asks "Does X go here?" respond: "Whatever makes sense to you — there's no right answer." For remote: write clear instructions upfront, set a realistic time expectation (15–25 minutes), and add 1–2 optional open-ended questions at the end: "Was anything confusing? Was anything you expected missing?"</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Never help or guide during a card sort — any hint contaminate the participant's natural mental model with yours. Your job is to observe and record, not to facilitate understanding.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Analyse Results — Similarity Matrix</span></div>
+        <div class="step-desc"><p>Digital tools produce a <strong>similarity matrix</strong> — a grid showing what % of participants grouped any two cards together. High similarity (70%+) = strong signal: these items belong together in users' minds. Low similarity (&lt;30%) = disagreement — these items are ambiguous or misnamed. Use this to refine your IA.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>The similarity matrix turns subjective groupings into objective evidence. When 85% of participants put "Spending Breakdown" and "Category View" in the same group, you have clear, defensible evidence that they belong in the same navigation section.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Update Your IA Based on Findings</span></div>
+        <div class="step-desc"><p>Revise your IA diagram to reflect what the card sort revealed. Document what changed and why. If results confirm your initial IA — great, you have validation. If results contradict it — the data wins, not your intuition. This is exactly why you run the card sort before building.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Card sorting without updating the IA is a pointless exercise. The entire point is to use real user data to make better structural decisions. Treating card sort results as advisory rather than directive misses the method's value entirely.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — Open Card Sort Results (20 Participants)</span>
+    </div>
+    <div style="padding:20px">
+      <p style="font-size:0.85rem;color:var(--ink3);margin-bottom:16px">We ran an open card sort with 40 cards representing all Flo's planned screens across 20 participants (age 23–34) using Optimal Workshop. Here are the 4 natural clusters that emerged:</p>
+      <div class="sort-workspace">
+        <div class="sort-pile">
+          <div class="sort-pile-title">Cluster 1 — "My Money" <small style="color:var(--ink4)">(18/20 agreed)</small></div>
+          <div class="sort-item">Current balance</div>
+          <div class="sort-item">Money coming in this month</div>
+          <div class="sort-item">Connected bank accounts</div>
+          <div class="sort-item">Total spent this week</div>
+        </div>
+        <div class="sort-pile">
+          <div class="sort-pile-title">Cluster 2 — "Spending" <small style="color:var(--ink4)">(17/20 agreed)</small></div>
+          <div class="sort-item">Spending by category chart</div>
+          <div class="sort-item">Past transactions list</div>
+          <div class="sort-item">Edit a transaction category</div>
+          <div class="sort-item">Biggest purchases</div>
+        </div>
+        <div class="sort-pile">
+          <div class="sort-pile-title">Cluster 3 — "Goals" <small style="color:var(--ink4)">(16/20 agreed)</small></div>
+          <div class="sort-item">Europe trip savings target</div>
+          <div class="sort-item">Add money to goal</div>
+          <div class="sort-item">Emergency fund progress</div>
+          <div class="sort-item">Create new savings goal</div>
+        </div>
+        <div class="sort-pile">
+          <div class="sort-pile-title">Cluster 4 — "Me / Settings" <small style="color:var(--ink4)">(15/20 agreed)</small></div>
+          <div class="sort-item">Change notification times</div>
+          <div class="sort-item">Upgrade to Pro</div>
+          <div class="sort-item">Help & support</div>
+          <div class="sort-item">Edit monthly budget limit</div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:16px;margin-bottom:0">
+        <div class="callout-title">🔄 What Changed After Card Sort</div>
+        <p><strong>Changed:</strong> We initially named the home section "Dashboard" — but 0/20 participants used that word to name their cluster. They used "My Money," "Overview," or "Home." We renamed it to match.<br><br>
+        <strong>Discovered:</strong> "Edit Monthly Budget Limit" was placed in Settings by 14/20 participants — we had planned it under Spending. We moved it. A small change that would have frustrated thousands of users if we'd kept our original assumption.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-tip">
+    <div class="portfolio-tip-icon">📁</div>
+    <div class="portfolio-tip-body">
+      <div class="pt-label">Portfolio Tip — Card Sorting</div>
+      <p>Screenshot your Optimal Workshop similarity matrix — it looks impressive and is immediately legible to any senior UX professional reviewing your portfolio. More importantly: <strong>document what you expected vs. what the card sort revealed, and what you changed as a result</strong>. This before/after comparison shows intellectual honesty and research rigour. It's far more compelling than a card sort that "confirmed" everything you already thought.</p>
+    </div>
+  </div>
+
+  <div class="quiz-block" data-answer="A">
+    <div class="quiz-eyebrow">📝 Check Your Understanding</div>
+    <div class="quiz-q">You're designing a new government services portal with 80+ content items and no existing navigation structure. Which card sort type and participant count should you run?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>Open card sort with 15–30 participants — to discover how citizens naturally group government services</div>
+      <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>Closed card sort with 5 participants — to validate your existing navigation proposal quickly</div>
+      <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>Open card sort with 3 participants — a small team sample is enough for government projects</div>
+      <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>Closed card sort with 200 participants — government portals need statistically significant data</div>
+    </div>
+    <div class="quiz-feedback correct-fb">✅ Correct! Open card sort — because there's no existing structure to validate; you need to discover structure from scratch. 15–30 participants — enough for statistically meaningful similarity patterns. Below 15, patterns become unreliable. Above 30, returns diminish for open card sorts specifically.</div>
+    <div class="quiz-feedback wrong-fb">❌ An open card sort with 15–30 participants is the right choice. Open because there's no existing structure — you need to discover groupings, not validate them. 15–30 because you need enough participants for patterns to emerge clearly in the similarity matrix. Less than 15 gives unreliable patterns.</div>
+    <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+  </div>
+</section>
+
+<!-- ░░ 08 SITE MAP ░░ -->
+<section class="section" id="sitemap">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">08</span>
+    <span class="eyebrow-phase">Structure Phase</span>
+  </div>
+  <h2 class="section-title">Site <em>Map</em></h2>
+  <p class="section-intro">A site map is the visual documentation of your information architecture — a bird's-eye diagram of every screen in your product, showing how they relate hierarchically. It is the blueprint that developers build from and stakeholders approve before any wireframe is drawn.</p>
+
+  <div class="def-box">
+    <div class="def-label">What Is a Site Map?</div>
+    <p>A site map shows <strong>every screen and page in your product, arranged in a hierarchy</strong> with connecting lines showing parent-child relationships. It does not show how screens look (that's a wireframe) or how users move between them (that's a user flow). It answers: "What screens exist, and how are they organised?"</p>
+  </div>
+
+  <div class="callout blue" style="margin-bottom:28px">
+    <div class="callout-title">Site Map vs User Flow — Know the Difference</div>
+    <p><strong>Site Map:</strong> Shows the complete structure — every screen and its hierarchy. Like a city's street map: shows all streets.<br>
+    <strong>User Flow:</strong> Shows the path a specific user takes to complete a specific task. Like Google Maps navigation: one route from A to B.<br><br>
+    The site map is the whole city. A user flow is one journey through it.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Step-by-Step Process</h3>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">List Every Screen in Your Product</span></div>
+        <div class="step-desc"><p>Start from your IA structure and content inventory. Every unique screen — including empty states, error screens, onboarding screens, permission dialogs, and success screens — gets its own box. Missing screens at this stage = missing screens in development.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Developers build what they see documented. If a screen isn't in the site map, it's invisible to the team and likely won't get built, designed, or copywritten. This is where edge cases are caught — not in development.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Establish the Hierarchy</span></div>
+        <div class="step-desc"><p>Organise screens by level: L0 = App entry (splash, onboarding, login). L1 = Primary destinations (tab bar items). L2 = Sub-screens within each section. L3 = Modals, overlays, deep-dive screens. L4 = Should not exist — if your product has an L4, restructure: it's too deep.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Hierarchy determines depth — and depth determines how many taps any task requires. Three taps maximum is the rule of thumb for any frequent action. Site mapping makes tap-depth visible and fixable before any UI work begins.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Draw the Visual Diagram</span><span class="step-tool">Figma / FigJam / Whimsical</span></div>
+        <div class="step-desc"><p>Use a consistent visual language: rectangles for screens, rounded rectangles for modals, diamonds for decision/branch points, connecting lines for relationships. Colour-code by section (Home = one colour, Spending = another). Use numbering: 1.0, 1.1, 1.2 — this gives every screen a unique ID used in specifications.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Screen IDs (1.0, 1.1) are essential for developer communication. "Fix the issue on Screen 2.3" is infinitely clearer than "Fix the issue on the screen you see when you tap Goals and then the one that shows after tapping a goal." Good numbering saves hours of back-and-forth in development.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Review for Orphans and Dead Ends</span></div>
+        <div class="step-desc"><p>An <strong>orphaned screen</strong> has no clear path to reach it. A <strong>dead-end screen</strong> has no clear path forward once you're there. Both are critical errors. Walk through the site map and ask: "How does a user get to this screen?" and "What can they do from this screen?" for every single node.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Orphaned screens create navigation dead-ends in production that are both costly to fix and deeply frustrating to users. Finding them in a site map takes minutes. Finding them in a live product costs days of developer time plus user trust.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Present to Stakeholders and Get Sign-Off</span></div>
+        <div class="step-desc"><p>The site map is the last structural decision before wireframing begins. Present it to stakeholders, developers, and PM. Any scope additions must happen here — adding a screen after wireframes start costs 10x more time than adding it to the site map now. Get explicit sign-off.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Site map sign-off is a professional boundary-setting tool. It documents mutual agreement on scope before investment in wireframes. If a stakeholder adds features later, you can show what was agreed and have an informed conversation about timeline and cost.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — Site Map (MVP Version)</span>
+    </div>
+    <div style="padding:20px">
+      <div class="sitemap-visual">
+        <div class="sitemap-inner">
+          <!-- L0: Entry -->
+          <div class="sm-root" style="margin-bottom:4px"><div class="sm-node root">💰 Flo App Entry</div></div>
+          <div style="text-align:center;color:var(--border2);font-size:0.8rem;line-height:1.8">│</div>
+          <!-- L0 split -->
+          <div style="display:flex;justify-content:center;gap:24px;margin-bottom:4px">
+            <div class="sm-node l2" style="font-size:0.72rem">0.1 Splash Screen</div>
+            <div class="sm-node l2" style="font-size:0.72rem">0.2 Onboarding (3 screens)</div>
+            <div class="sm-node l2" style="font-size:0.72rem">0.3 Login / Sign Up</div>
+            <div class="sm-node l2" style="font-size:0.72rem">0.4 Connect Bank</div>
+          </div>
+          <div style="text-align:center;color:var(--border2);font-size:0.8rem;line-height:1.8">│</div>
+          <!-- L1: Tab Bar -->
+          <div class="sm-l1-row" style="margin-bottom:4px">
+            <div class="sm-l1-col">
+              <div class="sm-node l1">1.0 🏠 Home</div>
+              <div style="height:16px;width:1.5px;background:var(--border);margin:0 auto"></div>
+              <div class="sm-l2-group">
+                <div class="sm-node l2">1.1 Balance Card</div>
+                <div class="sm-node l2">1.2 Spend This Month</div>
+                <div class="sm-node l2">1.3 Goal Progress Preview</div>
+                <div class="sm-node l2">1.4 Recent Transactions (5)</div>
+              </div>
+            </div>
+            <div class="sm-l1-col">
+              <div class="sm-node l1">2.0 💳 Spending</div>
+              <div style="height:16px;width:1.5px;background:var(--border);margin:0 auto"></div>
+              <div class="sm-l2-group">
+                <div class="sm-node l2">2.1 Category Chart</div>
+                <div class="sm-node l2">2.2 Category Deep-dive</div>
+                <div class="sm-node l2">2.3 Full Transaction List</div>
+                <div class="sm-node l2">2.4 Transaction Detail + Edit</div>
+                <div class="sm-node l2">2.5 Add Manual Transaction</div>
+              </div>
+            </div>
+            <div class="sm-l1-col">
+              <div class="sm-node l1">3.0 🎯 Goals</div>
+              <div style="height:16px;width:1.5px;background:var(--border);margin:0 auto"></div>
+              <div class="sm-l2-group">
+                <div class="sm-node l2">3.1 Active Goals List</div>
+                <div class="sm-node l2">3.2 Goal Detail + Progress</div>
+                <div class="sm-node l2">3.3 Add Money to Goal</div>
+                <div class="sm-node l2">3.4 Create New Goal</div>
+                <div class="sm-node l2">3.5 Goal Completed Screen</div>
+              </div>
+            </div>
+            <div class="sm-l1-col">
+              <div class="sm-node l1">4.0 👤 Profile</div>
+              <div style="height:16px;width:1.5px;background:var(--border);margin:0 auto"></div>
+              <div class="sm-l2-group">
+                <div class="sm-node l2">4.1 Account Overview</div>
+                <div class="sm-node l2">4.2 Notification Settings</div>
+                <div class="sm-node l2">4.3 Budget Limit Settings</div>
+                <div class="sm-node l2">4.4 Upgrade to Pro</div>
+                <div class="sm-node l2">4.5 Help & Support</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="callout teal" style="margin-top:20px;margin-bottom:0">
+        <div class="callout-title">✅ Site Map Review Results</div>
+        <p><strong>Total screens: 24</strong> (including onboarding and edge states). Maximum depth from entry: 3 taps to any screen. <strong>One orphan found and fixed:</strong> "Goal Completed" screen (3.5) had no defined path back to Goals list — added explicit "Back to Goals" CTA. All screens reviewed for reachability and forward path. Site map approved by PM and lead developer before wireframing began.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-tip">
+    <div class="portfolio-tip-icon">📁</div>
+    <div class="portfolio-tip-body">
+      <div class="pt-label">Portfolio Tip — Site Map</div>
+      <p>Present your site map at two levels: <strong>(1) A clean overview diagram</strong> showing the full hierarchy, colour-coded by section, with screen IDs. <strong>(2) An annotation layer</strong> explaining 3 structural decisions — why you chose 4 tab sections vs. 3 or 5, which screens were added after card sorting, and which screens you deliberately <em>excluded</em> from the MVP and why. Exclusion decisions show product thinking — not just documentation skills.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░ 09 USER FLOW CHART ░░ -->
+<section class="section" id="user-flow">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">09</span>
+    <span class="eyebrow-phase">Structure Phase</span>
+  </div>
+  <h2 class="section-title">User <em>Flow Chart</em></h2>
+  <p class="section-intro">A user flow chart maps the exact sequence of steps a user takes to complete a specific task — including every decision point, every alternative path, and every error state. It's the last thing you complete before wireframing, and the most important planning tool for complex interactions.</p>
+
+  <div class="def-box">
+    <div class="def-label">What Is a User Flow Chart?</div>
+    <p>A user flow is a <strong>task-specific journey</strong> through your product's screens. Where a site map shows every room in the building, a user flow shows the exact route someone walks from the front door to one specific destination — including every door they might try, every wrong turn, and what happens if a door is locked. It is designed to catch every "what if" before wireframing.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Standard Flowchart Shapes</h3>
+  <div class="grid-4" style="margin-bottom:28px">
+    <div class="card" style="text-align:center">
+      <div style="margin:0 auto 10px;width:80px;height:36px;border-radius:100px;background:var(--correct-light);border:2px solid var(--correct);display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--correct);font-weight:600">Start / End</div>
+      <p><strong>Oval / Stadium</strong> — Entry and exit points of a flow. Every flow has exactly one Start and one or more Ends.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="margin:0 auto 10px;width:80px;height:36px;border-radius:6px;background:var(--blue-light);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--blue);font-weight:600">Screen</div>
+      <p><strong>Rectangle</strong> — A screen, page, or system state the user sees. Each rectangle = one unique screen.</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="margin:0 auto 12px;width:46px;height:46px;border-radius:6px;background:var(--gold-light);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;transform:rotate(45deg)"><span style="transform:rotate(-45deg);font-size:0.62rem;color:var(--gold);font-weight:600">Yes?</span></div>
+      <p><strong>Diamond</strong> — A decision point with 2+ possible outcomes (Yes/No, Success/Error, Logged in/Not).</p>
+    </div>
+    <div class="card" style="text-align:center">
+      <div style="margin:0 auto 10px;width:80px;height:36px;background:var(--surface2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--ink4)">→</div>
+      <p><strong>Arrow</strong> — Directional connection showing the path of the flow. Never bidirectional unless it's a true loop.</p>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Step-by-Step Process</h3>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Choose the Task to Map</span></div>
+        <div class="step-desc"><p>Select one specific task to flow: "User sets up a new savings goal" or "User logs in for the first time." One flow = one task. Map your most critical flows first — typically: onboarding, core task (the main reason users downloaded the app), and the most complex edge case.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>One flow per task prevents the diagram from becoming an unreadable spaghetti chart. Multiple overlapping flows obscure the logic of each individual journey. Clarity > completeness in a single diagram.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Define the Entry Point and Goal State</span></div>
+        <div class="step-desc"><p>Every flow has a clear start condition (the trigger that begins the task) and a clear success state (when the task is complete). Write these first: "START: User taps 'Goals' tab for the first time" → "END: Goal created and confirmation screen shown." This prevents scope creep in the flow.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Knowing the end state before mapping the middle prevents you from adding unnecessary steps. The shortest path from entry point to success state is always the best user experience. Start with the goal, then work backwards.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Map the Happy Path First</span></div>
+        <div class="step-desc"><p>The <strong>happy path</strong> is the ideal scenario with no errors, no decisions going wrong, and the user completing the task perfectly. Map this from start to finish first — it becomes the spine of your flow. Keep it as linear as possible — every unnecessary branch is a potential point of confusion.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Starting with the happy path gives you the baseline to add complexity onto. Teams that try to map all paths simultaneously end up with chaotic diagrams. Clean happy path first, edge cases second.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Add Decision Points and Alternative Paths</span></div>
+        <div class="step-desc"><p>At every step, ask: "What could go wrong?" "What if the user is not logged in?" "What if the bank connection fails?" "What if they already have 5 goals?" Each "what if" becomes a diamond decision node. Each path from a diamond must lead somewhere — never to a dead end.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Edge cases are not edge cases to the users who experience them — they're the entire experience. A user who hits an unhandled error state will not call it an edge case; they'll call it a broken app. Every path must be designed.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Review and Simplify</span></div>
+        <div class="step-desc"><p>Count the steps in your happy path. If it's more than 5–7 steps for a common task, look for steps to eliminate, combine, or move to later in the experience. Ask: "Does each step earn its place?" If removing a step doesn't break the task, remove it.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Every step added to a flow costs you users. Amazon's 1-Click patent was worth billions precisely because eliminating one step from checkout increased conversions dramatically. Respect users' time — question every step.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">6</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Hand Off to Wireframing</span></div>
+        <div class="step-desc"><p>Each rectangle in your user flow becomes one wireframe screen. The user flow is your wireframing checklist — every screen that needs to be designed is already documented. Share the user flow with developers as part of the design specification — it answers the question "what does the app do in every scenario?"</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Without a flow, wireframes are often produced for the happy path only, leaving developers to make decisions about error states on the fly. Those developer-made UI decisions are usually poor UX decisions. Pre-empt them with a complete flow.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — User Flow: "Create a New Savings Goal"</span>
+    </div>
+    <div style="padding:20px">
+      <p style="font-size:0.83rem;color:var(--ink3);margin-bottom:16px"><strong>Task:</strong> Priya wants to create a "Europe Trip" savings goal for ₹2,00,000 by December 2025.<br><strong>Entry:</strong> Priya taps the "Goals" tab. <strong>Success State:</strong> Goal created, confirmation screen shown with projected monthly saving amount.</p>
+
+      <!-- Happy Path Flow -->
+      <h4 style="font-size:0.85rem;font-weight:600;color:var(--ink);margin-bottom:10px">Happy Path (5 steps):</h4>
+      <div class="flow-container">
+        <div class="flow-diagram">
+          <div class="flow-node start">START<br><small>Taps Goals Tab</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node screen">3.1<br>Goals List<br><small>(empty state)</small></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node action">Taps<br>"+ New Goal"</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node screen">3.4<br>Create Goal<br>Form</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node screen">3.4<br>Enters Name,<br>Amount, Date</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node action">Taps<br>"Create Goal"</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node end">SUCCESS<br>Goal Created!</div>
+        </div>
+      </div>
+
+      <!-- Decision paths -->
+      <h4 style="font-size:0.85rem;font-weight:600;color:var(--ink);margin:20px 0 10px">With Decision Points and Edge Cases:</h4>
+      <div style="overflow-x:auto;padding:4px 0">
+        <div style="min-width:700px">
+          <div class="flow-diagram">
+            <div class="flow-node start">START</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node screen">Goals List</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node decision"><span>Already 5<br>goals?</span></div>
+          </div>
+          <div style="display:flex;gap:60px;padding:12px 0 12px 300px">
+            <div>
+              <div style="font-size:0.7rem;color:var(--correct);margin-bottom:6px">NO →</div>
+              <div class="flow-diagram">
+                <div class="flow-node screen">Create Goal Form</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-node decision"><span>All fields valid?</span></div>
+              </div>
+              <div style="display:flex;gap:40px;padding-top:12px;padding-left:120px">
+                <div>
+                  <div style="font-size:0.7rem;color:var(--correct);margin-bottom:6px">YES ↓</div>
+                  <div class="flow-node end" style="text-align:center">Goal Created<br>✓ Confirmation</div>
+                </div>
+                <div>
+                  <div style="font-size:0.7rem;color:var(--wrong);margin-bottom:6px">NO ↓</div>
+                  <div class="flow-node screen" style="border-color:var(--wrong);color:var(--wrong)">Show Inline<br>Error on Field</div>
+                  <div style="font-size:0.7rem;color:var(--ink4);margin-top:4px;text-align:center">↓ User corrects</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:0.7rem;color:var(--wrong);margin-bottom:6px">YES ↓</div>
+              <div class="flow-node screen" style="border-color:var(--wrong);color:var(--wrong);text-align:center;min-width:100px">Upgrade to Pro<br>Prompt (max 5 goals free)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout teal" style="margin-top:16px;margin-bottom:0">
+        <div class="callout-title">📐 Edge Cases Discovered During Flow Mapping</div>
+        <ul>
+          <li><strong>Case 1:</strong> Free users capped at 5 goals — triggers Pro upsell (became a key monetisation touchpoint)</li>
+          <li><strong>Case 2:</strong> Date set in the past → inline validation error ("Your target date must be in the future")</li>
+          <li><strong>Case 3:</strong> Amount of ₹0 entered → prevent submission with inline error</li>
+          <li><strong>Case 4:</strong> User taps Back mid-way → "Discard goal?" confirmation (H-03: User Control & Freedom)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-tip">
+    <div class="portfolio-tip-icon">📁</div>
+    <div class="portfolio-tip-body">
+      <div class="pt-label">Portfolio Tip — User Flow</div>
+      <p>Show 2 user flows: <strong>(1) A simple flow</strong> (e.g., log in) with the happy path highlighted in a distinct colour. <strong>(2) A complex flow</strong> (e.g., create goal, with all edge cases) — this shows you think beyond the obvious. Crucially: <strong>annotate how many steps your happy path is, and explicitly note any step you eliminated during review</strong>. Showing you simplified a 9-step flow to 5 steps demonstrates product thinking and respect for user effort.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░░░ PHASE 4: VALIDATE ░░░░░ -->
+<div class="phase-banner">
+  <div class="phase-dot" style="background:var(--purple)"></div>
+  <div class="phase-label">Phase 04</div>
+  <div class="phase-divider"></div>
+  <div class="phase-name">Validate — Test with Real Users Before Building the Full Product</div>
+</div>
+
+<!-- ░░ 10 USABILITY TESTING ░░ -->
+<section class="section" id="usability-testing">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">10</span>
+    <span class="eyebrow-phase">Validate Phase</span>
+  </div>
+  <h2 class="section-title">Usability <em>Testing</em></h2>
+  <p class="section-intro">Usability testing is watching real users attempt real tasks with your design — without helping them. It's the fastest, most humbling, and most effective way to discover whether what you've designed actually works for the people you designed it for.</p>
+
+  <div class="def-box">
+    <div class="def-label">What Is Usability Testing?</div>
+    <p>Usability testing is the practice of <strong>observing representative users as they attempt to complete specific tasks with your product or prototype</strong>, then using their behaviour and verbal feedback to identify problems and opportunities. It can be done at any fidelity — from paper prototypes to production apps — and at any stage of the design process.</p>
+  </div>
+
+  <div class="callout gold" style="margin-bottom:28px">
+    <div class="callout-title">The Golden Rule of Usability Testing</div>
+    <p>You are testing the <strong>design</strong>, not the user. Every stumble, every confusion, every wrong turn is the design's failure — not the user's. Begin every session with: <em>"There are no right or wrong answers. If something is confusing, that tells us something important about how we need to improve the design."</em> This sets a safe environment for authentic behaviour.</p>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Moderated vs Unmoderated</h3>
+  <div class="grid-2" style="margin-bottom:28px">
+    <div class="card">
+      <h3>🎙️ Moderated Testing</h3>
+      <h4>What it is</h4>
+      <p>A facilitator guides the participant through tasks in real time, asking follow-up questions and probing for deeper understanding.</p>
+      <h4 style="margin-top:12px">Best For</h4>
+      <ul>
+        <li>Complex interactions needing explanation</li>
+        <li>Early prototype validation (low fidelity)</li>
+        <li>Exploratory research into mental models</li>
+        <li>High-stakes decisions (major redesigns)</li>
+      </ul>
+      <h4 style="margin-top:12px">Tools</h4>
+      <p>Zoom + screen share, Lookback.io, UserZoom, in-person lab</p>
+    </div>
+    <div class="card">
+      <h3>🤖 Unmoderated Testing</h3>
+      <h4>What it is</h4>
+      <p>Participants complete tasks independently, at their own pace. Recordings are reviewed afterwards. No facilitator present.</p>
+      <h4 style="margin-top:12px">Best For</h4>
+      <ul>
+        <li>Validating specific flows at scale</li>
+        <li>Quantitative metrics (task completion rates)</li>
+        <li>Rapid iteration between design versions</li>
+        <li>Testing when facilitator time is scarce</li>
+      </ul>
+      <h4 style="margin-top:12px">Tools</h4>
+      <p>Maze, Lyssna (UsabilityHub), UserTesting.com, Optimal Workshop</p>
+    </div>
+  </div>
+
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:0 0 20px">Step-by-Step Process</h3>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">1</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Define Test Objectives</span></div>
+        <div class="step-desc"><p>Write 3–5 specific questions you need usability testing to answer. Not general questions ("Is the app usable?") but precise ones: "Can new users complete the goal creation flow in under 3 minutes?" "Do users understand what the balance card on the home screen is showing without explanation?"</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Without clear objectives, you'll watch users and collect a mass of observations with no way to prioritise them. Objectives filter everything: which tasks you test, which metrics you measure, and which observations you act on.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">2</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Write a Test Plan</span><span class="step-tool">Notion / Google Docs</span></div>
+        <div class="step-desc"><p>A test plan documents: objective, method (moderated/unmoderated), prototype fidelity, participant criteria, number of participants, tasks to test, metrics to measure, roles (who facilitates, who takes notes), and schedule. It is a professional document you share with stakeholders before the sessions begin.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>A test plan is the difference between a research exercise and a professional study. It forces you to think through every variable before you're live with a participant. It also prevents scope creep during sessions — you know exactly what you're there to test.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">3</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Write Tasks — Scenario-Based, Not Leading</span></div>
+        <div class="step-desc">
+          <p>Tasks must be written as realistic scenarios, not as instructions. Give context but never name the UI element they should click:</p>
+          <ul>
+            <li>🚫 BAD: "Click the Goals tab and then tap the blue '+' button to create a goal."</li>
+            <li>✅ GOOD: "Imagine you want to save ₹2 lakh for a trip to Europe by December. Please show me how you would set that up in Flo."</li>
+          </ul>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Leading tasks tell users what to click — they test whether users can follow instructions, not whether they can use your design. Scenario-based tasks test actual navigation decisions — the real measure of usability.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">4</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Recruit Participants</span></div>
+        <div class="step-desc"><p><strong>For qualitative testing:</strong> 5 participants reveal ~85% of usability problems (Nielsen's Law). Don't over-recruit — your time is better spent iterating than running a 20th session that surfaces the same issues. <strong>For quantitative metrics:</strong> 20–30 participants for statistical significance. Always use the same screener criteria as your original research.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Testing with the wrong people produces misleading results. If your app is for 25-year-old professionals and you test with 50-year-olds, the usability issues you find may not be relevant to your actual users. Participant selection is quality control for your findings.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">5</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Conduct the Sessions</span></div>
+        <div class="step-desc">
+          <p>During the session:</p>
+          <ul>
+            <li><strong>Facilitate, don't teach:</strong> Never explain the interface. If a user is stuck and says "What do I do?" — respond: "What would you try?" or "What are you looking for?"</li>
+            <li><strong>Think-aloud protocol:</strong> Prompt participants to verbalise: "Tell me what you're thinking right now."</li>
+            <li><strong>Take notes on behaviour, not intent:</strong> "User scrolled past the CTA button three times before tapping it" is a behaviour. "User found the button confusing" is an interpretation (and may be wrong).</li>
+            <li><strong>Ask retrospective probes:</strong> After each task — "What did you expect to happen when you tapped that?"</li>
+          </ul>
+          <div class="why-box"><div class="why-label">💡 Why This Step</div><p>The urge to help is the facilitator's biggest enemy. Every time you explain something, you're providing a workaround for a design flaw that real users will never receive. The discomfort of watching someone struggle is exactly what produces the insights that improve the product.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">6</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Analyse Results — Prioritise by Frequency and Severity</span></div>
+        <div class="step-desc"><p>Create a findings table: problem description, which task it appeared in, how many participants experienced it (frequency), and severity rating (0–4, using Nielsen's scale from the Heuristic Evaluation notes). Prioritise issues with high frequency AND high severity first. Cosmetic issues can wait for the next iteration.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>Without prioritisation, teams try to fix everything simultaneously, delay shipping, and often focus on easy-to-fix cosmetic issues while ignoring critical usability failures. Severity × Frequency = the order in which you fix things.</p></div></div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-gutter"><div class="step-num-badge">7</div><div class="step-line"></div></div>
+      <div class="step-body">
+        <div class="step-header"><span class="step-title">Present Findings and Iterate</span></div>
+        <div class="step-desc"><p>Write a findings report (not just a list of problems — solutions too). For each issue: quote the participant behaviour, name the heuristic it violates, propose a specific design fix, and show a before/after wireframe comparison. Then iterate — retest the top 3 issues in the next sprint. Usability testing is a cycle, not a one-time event.</p>
+        <div class="why-box"><div class="why-label">💡 Why This Step</div><p>A usability test that produces a report that sits in a Google Drive folder is a waste of everyone's time. The report only has value when it directly causes design changes. Pair every finding with a proposed fix, and track which fixes you implemented — this is your evidence of impact.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <h3 style="font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin:28px 0 16px">Key Usability Metrics</h3>
+  <div class="grid-3" style="margin-bottom:28px">
+    <div class="metric-card">
+      <div class="metric-num">85%</div>
+      <div class="metric-label">Task Success Rate Target</div>
+      <div class="metric-desc">% of participants who complete the task without help. Below 70% on a core flow = critical redesign needed before launch.</div>
+    </div>
+    <div class="metric-card teal">
+      <div class="metric-num">5</div>
+      <div class="metric-label">Participants (Qualitative)</div>
+      <div class="metric-desc">Nielsen's research: 5 users surface ~85% of usability issues. Each additional user yields diminishing returns.</div>
+    </div>
+    <div class="metric-card gold">
+      <div class="metric-num">SUS</div>
+      <div class="metric-label">System Usability Scale</div>
+      <div class="metric-desc">A standardised 10-question post-test survey producing a score from 0–100. Score above 68 = above average usability. Above 80 = excellent.</div>
+    </div>
+  </div>
+
+  <div class="example-block">
+    <div class="example-header">
+      <span class="example-tag">Live Example</span>
+      <span class="example-project">Flo App — Usability Test Plan & Findings</span>
+    </div>
+    <div class="example-body">
+      <h4>Test Plan Summary</h4>
+      <ul>
+        <li><strong>Method:</strong> Moderated remote (Zoom + Figma prototype share)</li>
+        <li><strong>Participants:</strong> 6 × age 24–32, urban professionals, mixed finance app experience</li>
+        <li><strong>Prototype:</strong> High-fidelity Figma clickable prototype (core flows only)</li>
+        <li><strong>Duration:</strong> 45 minutes per session</li>
+        <li><strong>Incentive:</strong> ₹500 Amazon voucher</li>
+      </ul>
+
+      <h4>Tasks Tested</h4>
+      <ol>
+        <li>"You just got paid. Show me how you'd check if you're on track with your spending this month."</li>
+        <li>"You want to save ₹2 lakh for a Europe trip by December. Set that up in the app."</li>
+        <li>"You notice your Zomato spending is higher than usual. Show me how you'd find out exactly how much you've spent on food delivery in the last 30 days."</li>
+      </ol>
+
+      <h4>Key Findings (Prioritised)</h4>
+      <div style="overflow-x:auto;margin-top:8px">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Finding</th>
+            <th>Participants Affected</th>
+            <th>Severity</th>
+            <th>Design Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>F1</strong></td>
+            <td>"This Month's Spend" card — 4 users didn't realise the donut chart was tappable to see breakdown</td>
+            <td>4/6 (67%)</td>
+            <td><span class="badge badge-coral">Critical — 4</span></td>
+            <td>Add "Tap to see breakdown →" microcopy + animate on first view</td>
+          </tr>
+          <tr>
+            <td><strong>F2</strong></td>
+            <td>During goal creation, users expected to choose an emoji/icon for the goal — felt impersonal without it</td>
+            <td>5/6 (83%)</td>
+            <td><span class="badge badge-teal">Major — 3</span></td>
+            <td>Add emoji picker as first step of goal creation — increases personalisation and emotional ownership</td>
+          </tr>
+          <tr>
+            <td><strong>F3</strong></td>
+            <td>"Spending" tab — 2 users initially looked for food delivery breakdown under "Home" rather than "Spending"</td>
+            <td>2/6 (33%)</td>
+            <td><span class="badge badge-gold">Minor — 2</span></td>
+            <td>Add "See full breakdown →" shortcut link on Home screen spending card</td>
+          </tr>
+          <tr>
+            <td><strong>F4</strong></td>
+            <td>All 6 users paused at bank connection screen — needed 10+ seconds before proceeding despite connecting</td>
+            <td>6/6 (100%)</td>
+            <td><span class="badge badge-coral">Critical — 4</span></td>
+            <td>Add "Bank-level 256-bit encryption. Used by 10M+ apps." trust badge above CTA button</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="callout correct" style="margin-top:16px">
+        <div class="callout-title">✅ Positive Findings (Keep These)</div>
+        <p><strong>Task 1 success rate: 100%</strong> — All 6 users found the home screen balance card immediately and understood their monthly spend without prompting.<br>
+        <strong>Task 2 success rate: 83%</strong> — 5/6 users created a goal successfully in under 3 minutes. Average time: 2:12.<br>
+        <strong>Tone loved:</strong> All 6 users commented positively on the copy — "It doesn't feel like a bank app," "I love how it says 'Nice going!' instead of just showing a number."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-tip">
+    <div class="portfolio-tip-icon">📁</div>
+    <div class="portfolio-tip-body">
+      <div class="pt-label">Portfolio Tip — Usability Testing</div>
+      <p>Show: <strong>(1)</strong> Your test plan (1 page — shows professionalism), <strong>(2)</strong> A findings table with severity ratings, <strong>(3)</strong> Before/after wireframe comparisons for the top 2–3 issues you fixed. The before/after is the most powerful portfolio element — it proves you didn't just find problems, you solved them. Include one direct participant quote for each critical finding — verbatim quotes from real sessions are the most persuasive evidence you can show a hiring manager.</p>
+    </div>
+  </div>
+
+  <div class="quiz-block" data-answer="B">
+    <div class="quiz-eyebrow">📝 Final Check</div>
+    <div class="quiz-q">During a usability test, a participant is stuck on the goal creation screen and says "I don't know what to do — can you tell me?" What should the facilitator say?</div>
+    <div class="quiz-options">
+      <div class="quiz-option" onclick="answerQ(this,'A')"><span class="opt-letter">A</span>"Sure! You need to tap the blue button at the bottom of the screen."</div>
+      <div class="quiz-option" onclick="answerQ(this,'B')"><span class="opt-letter">B</span>"What would you try if I wasn't here? What are you looking for right now?"</div>
+      <div class="quiz-option" onclick="answerQ(this,'C')"><span class="opt-letter">C</span>"Don't worry, most people find this part difficult too."</div>
+      <div class="quiz-option" onclick="answerQ(this,'D')"><span class="opt-letter">D</span>End the task and move on — the participant clearly can't complete it</div>
+    </div>
+    <div class="quiz-feedback correct-fb">✅ Exactly right! Redirecting with "What would you try?" keeps the participant in problem-solving mode without providing any guidance. Their next action — whether they scroll, tap randomly, or express what they were looking for — is valuable data. Never explain. Every moment of confusion is the design's problem to solve, and watching how the participant navigates it is the insight.</div>
+    <div class="quiz-feedback wrong-fb">❌ Option B is the correct facilitator response. Helping the user (A) eliminates the exact data you need — their natural behaviour when confused. Reassuring them (C) can make them feel there's a correct answer. Ending the task (D) prematurely removes valuable data about how users navigate confusion. Redirect with a question, never with an answer.</div>
+    <button class="quiz-reset" onclick="resetQ(this)">↺ Try Again</button>
+  </div>
+
+  <!-- CLOSING SECTION -->
+  <div class="divider"></div>
+  <div class="def-box" style="margin-top:32px">
+    <div class="def-label">Your Complete UX Portfolio — What You Now Have</div>
+    <p>If you've worked through each section with the Flo project, your portfolio now contains: <strong>Research Plan + Interview Script · Affinity Map · User Persona · Empathy Map · Customer Journey Map · Problem Statement (POV + HMW) · IA Diagram · Card Sort Results + Analysis · Site Map · 2 User Flows · Usability Test Plan + Findings Report.</strong></p>
+    <p style="margin-top:12px">That is a <strong>complete, professional UX case study</strong> — the kind that gets people hired. Not a collection of exercises, but a connected body of work that tells the story of how a product was <strong>understood, defined, structured, and validated</strong> — all before a single line of code was written.</p>
+  </div>
+
+  <div style="text-align:center;padding:32px 0 0;color:var(--ink4);font-size:0.78rem">
+    <span style="font-family:var(--font-mono)">UX Process Field Guide · Flo App Case Study · 10 Methods · Portfolio Edition 2025</span>
+  </div>
+</section>
+
+</main>
+
+<script>
+// QUIZ
+function answerQ(el, chosen) {
+  const block = el.closest('.quiz-block');
+  if (block.dataset.answered) return;
+  block.dataset.answered = 'true';
+  const correct = block.dataset.answer;
+  const options = block.querySelectorAll('.quiz-option');
+  options.forEach(o => {
+    o.classList.add('disabled');
+    if (o.querySelector('.opt-letter').textContent === correct) o.classList.add('correct');
+  });
+  if (chosen !== correct) el.classList.add('wrong');
+  block.querySelector(chosen === correct ? '.correct-fb' : '.wrong-fb').classList.add('show');
+  block.querySelector('.quiz-reset').style.display = 'inline-block';
+}
+function resetQ(btn) {
+  const block = btn.closest('.quiz-block');
+  delete block.dataset.answered;
+  block.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('correct','wrong','disabled'));
+  block.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+  btn.style.display = 'none';
+}
+
+// SIDEBAR
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ACTIVE NAV
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+sections.forEach(s => obs.observe(s));
+
+// PROGRESS + BACK TO TOP
+window.addEventListener('scroll', () => {
+  const pct = Math.round((window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
+  document.getElementById('progress-bar').style.setProperty('--progress', pct + '%');
+  document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+});
+</script>
+
+<script data-zica-note='{"slug": "ux-process-field-guide", "family": "uiux", "author_name": "Chaitanya Jadkar", "author_role": "Academic Head", "centre": "ZICA Pune Kothrud"}' src="../assets/zica-note.js?v=1"></script>
+</body>
+</html>

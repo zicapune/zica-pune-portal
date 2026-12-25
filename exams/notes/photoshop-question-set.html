@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Photoshop — Interactive Question Set · ZICA Pune</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet"/>
+<style>
+/* ─────────────────────────────────────────────
+   ROOT & RESET
+───────────────────────────────────────────── */
+:root {
+  --bg:      #080810;
+  --surface: #0f0f1c;
+  --card:    #14142a;
+  --card2:   #1a1a32;
+  --border:  #25253d;
+  --border2: #32325a;
+
+  --blue:    #4f8ef7;
+  --purple:  #a78bfa;
+  --green:   #34d399;
+  --gold:    #fbbf24;
+  --pink:    #f472b6;
+  --cyan:    #22d3ee;
+  --orange:  #fb923c;
+  --red:     #f87171;
+
+  --text:    #e8e8f5;
+  --muted:   #7878a0;
+  --dim:     #50508a;
+  --radius:  12px;
+  --flip-dur: 0.55s;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ─────── AMBIENT BG ─────── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 20% 10%, rgba(79,142,247,.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 80% 80%, rgba(167,139,250,.06) 0%, transparent 60%);
+}
+
+/* ─────── HEADER ─────── */
+header{
+  position:relative;z-index:10;
+  background:linear-gradient(160deg,#0c0c1e 0%,#0f0f22 60%,#0a0a16 100%);
+  border-bottom:1px solid var(--border);
+  padding:clamp(2rem,5vw,4rem) clamp(1rem,5vw,5rem) clamp(1.5rem,3vw,2.5rem);
+  overflow:hidden;
+}
+header::after{
+  content:'';position:absolute;top:-40%;right:-5%;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(79,142,247,.1) 0%,transparent 65%);pointer-events:none;
+}
+.hdr{max-width:1160px;margin:0 auto;position:relative;z-index:2}
+
+.badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.28);
+  color:var(--blue);font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  padding:5px 14px;border-radius:50px;margin-bottom:1.2rem;
+}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+h1{font-size:clamp(1.9rem,4.5vw,3.4rem);font-weight:900;line-height:1.12;letter-spacing:-.03em;margin-bottom:.7rem}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hdr-sub{color:var(--muted);font-size:clamp(.82rem,1.8vw,.97rem);font-weight:400;max-width:580px;line-height:1.75;margin-bottom:1.8rem}
+
+.hdr-pills{display:flex;flex-wrap:wrap;gap:8px}
+.hpill{
+  display:flex;align-items:center;gap:6px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:5px 13px;font-size:.75rem;font-weight:500;color:var(--muted);
+}
+.hpill-dot{width:7px;height:7px;border-radius:50%}
+
+/* ─────── STICKY NAV ─────── */
+.nav-wrap{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,8,16,.92);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{max-width:1160px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 clamp(.8rem,3vw,2rem)}
+.nav-inner::-webkit-scrollbar{display:none}
+.tab{
+  flex-shrink:0;background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--muted);font-family:'Poppins',sans-serif;font-size:.73rem;font-weight:500;
+  padding:.9rem 1rem;cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+
+/* ─────── FILTER BAR ─────── */
+.filter-wrap{max-width:1160px;margin:0 auto;padding:1.6rem clamp(1rem,4vw,2rem) 0}
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:.75rem 1rem;
+}
+.filter-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px;flex-shrink:0}
+.fchip{
+  background:transparent;border:1px solid var(--border);
+  border-radius:6px;padding:4px 11px;font-family:'Poppins',sans-serif;
+  font-size:.7rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;
+}
+.fchip:hover{border-color:var(--blue);color:var(--blue)}
+.fchip.on[data-type="all"]   {background:rgba(255,255,255,.08);border-color:var(--border2);color:var(--text)}
+.fchip.on[data-type="theory"]   {background:rgba(79,142,247,.15);border-color:var(--blue);color:var(--blue)}
+.fchip.on[data-type="practical"]{background:rgba(52,211,153,.15);border-color:var(--green);color:var(--green)}
+.fchip.on[data-type="industry"] {background:rgba(251,191,36,.15);border-color:var(--gold);color:var(--gold)}
+.fchip.on[data-type="creative"] {background:rgba(167,139,250,.15);border-color:var(--purple);color:var(--purple)}
+
+/* ─────── MAIN ─────── */
+main{max-width:1160px;margin:0 auto;padding:2rem clamp(1rem,4vw,2rem) 4rem;position:relative;z-index:5}
+
+/* ─────── MODULE SECTION ─────── */
+.module{margin-bottom:4rem;scroll-margin-top:80px}
+.mod-header{
+  display:flex;align-items:flex-start;gap:1rem;
+  margin-bottom:1.6rem;padding:1.2rem 1.4rem;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);position:relative;overflow:hidden;
+}
+.mod-header::before{
+  content:'';position:absolute;inset:0;opacity:.04;pointer-events:none;
+  background:linear-gradient(135deg,currentColor,transparent 60%);
+}
+.mod-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.mod-meta{flex:1}
+.mod-num{font-size:.63rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.mod-title{font-size:clamp(1rem,2.5vw,1.25rem);font-weight:700;letter-spacing:-.01em}
+.mod-desc{color:var(--muted);font-size:.78rem;font-weight:400;margin-top:2px}
+.mod-count{
+  flex-shrink:0;background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:5px 12px;font-size:.7rem;font-weight:600;color:var(--muted);align-self:center;
+}
+
+/* ─────── CATEGORY DIVIDER ─────── */
+.cat-header{
+  display:flex;align-items:center;gap:10px;
+  margin:1.8rem 0 1rem;
+}
+.cat-line{flex:1;height:1px;background:var(--border)}
+.cat-pill{
+  flex-shrink:0;font-size:.66rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;padding:4px 12px;border-radius:50px;
+}
+.cat-theory   {background:rgba(79,142,247,.12);color:var(--blue);border:1px solid rgba(79,142,247,.25)}
+.cat-practical{background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.25)}
+.cat-industry {background:rgba(251,191,36,.12);color:var(--gold);border:1px solid rgba(251,191,36,.25)}
+.cat-creative {background:rgba(167,139,250,.12);color:var(--purple);border:1px solid rgba(167,139,250,.25)}
+
+/* ─────── FLIP CARD GRID ─────── */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));
+  gap:14px;
+}
+
+/* ─────── FLIP CARD ─────── */
+.fc{cursor:pointer;perspective:1100px;min-height:230px}
+.fc-inner{
+  position:relative;width:100%;height:100%;min-height:230px;
+  transform-style:preserve-3d;
+  transition:transform var(--flip-dur) cubic-bezier(.4,0,.2,1);
+}
+.fc.flipped .fc-inner{transform:rotateY(180deg)}
+
+.fc-front,.fc-back{
+  position:absolute;inset:0;backface-visibility:hidden;
+  border-radius:var(--radius);border:1px solid var(--border);
+  padding:1.2rem 1.3rem;display:flex;flex-direction:column;
+}
+.fc-back{transform:rotateY(180deg);overflow-y:auto}
+
+/* FRONT */
+.fc-front{
+  background:var(--card);
+  justify-content:space-between;
+  transition:border-color .2s,box-shadow .2s;
+}
+.fc:hover .fc-front{border-color:var(--border2);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.fc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;margin-bottom:.7rem}
+.fc-qnum{
+  width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:.68rem;font-weight:700;flex-shrink:0;
+}
+.fc-type{
+  font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 9px;border-radius:5px;flex-shrink:0;
+}
+.type-theory   {background:rgba(79,142,247,.15);color:var(--blue)}
+.type-practical{background:rgba(52,211,153,.15);color:var(--green)}
+.type-industry {background:rgba(251,191,36,.15);color:var(--gold)}
+.type-creative {background:rgba(167,139,250,.15);color:var(--purple)}
+
+.fc-q{
+  font-size:clamp(.8rem,1.6vw,.88rem);font-weight:500;line-height:1.65;
+  color:var(--text);flex:1;
+}
+.fc-hint{font-size:.7rem;color:var(--muted);font-style:italic;margin-top:.5rem}
+.fc-flip-hint{
+  display:flex;align-items:center;gap:5px;
+  font-size:.65rem;font-weight:600;color:var(--dim);
+  margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--border);
+  letter-spacing:.04em;
+}
+.fc-flip-hint svg{width:14px;height:14px;flex-shrink:0;animation:spin-hint 3s ease-in-out infinite}
+@keyframes spin-hint{0%,80%,100%{transform:rotate(0deg)}40%{transform:rotate(180deg)}}
+
+/* BACK — base */
+.fc-back{
+  background:var(--card2);
+  flex-direction:column;gap:.6rem;
+}
+.back-close{
+  position:absolute;top:8px;right:8px;width:22px;height:22px;
+  border-radius:50%;background:rgba(255,255,255,.06);border:none;
+  color:var(--muted);cursor:pointer;font-size:.8rem;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;z-index:2;
+}
+.back-close:hover{background:rgba(255,255,255,.12);color:var(--text)}
+
+.back-tag{
+  font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  margin-bottom:.2rem;
+}
+.back-title{font-size:.78rem;font-weight:700;margin-bottom:.4rem;line-height:1.4}
+.back-body{font-size:.75rem;font-weight:400;line-height:1.7;color:var(--text);flex:1}
+.back-body ul{list-style:none;display:flex;flex-direction:column;gap:4px;margin-top:.3rem}
+.back-body li{padding-left:1.1rem;position:relative}
+.back-body li::before{content:'•';position:absolute;left:0;color:var(--muted)}
+.back-body strong{font-weight:600;color:var(--text)}
+
+/* SPEC BOX */
+.spec-box{
+  background:rgba(0,0,0,.25);border:1px solid var(--border2);
+  border-radius:8px;padding:.7rem .9rem;margin-top:.5rem;
+  display:flex;flex-direction:column;gap:.35rem;
+}
+.spec-title{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.1rem}
+.spec-row{display:flex;flex-wrap:wrap;gap:6px}
+.spec-item{
+  background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);
+  border-radius:5px;padding:2px 8px;font-size:.65rem;font-weight:600;color:var(--green);
+}
+
+/* GENRE BOX */
+.genre-box{
+  background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.18);
+  border-radius:8px;padding:.6rem .9rem;margin-top:.4rem;
+}
+.genre-title{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+.genre-text{font-size:.72rem;color:var(--muted);font-style:italic;line-height:1.5}
+
+/* STEPS */
+.steps{display:flex;flex-direction:column;gap:.35rem;margin-top:.3rem}
+.step{display:flex;gap:.6rem;align-items:flex-start}
+.step-n{
+  width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+  background:rgba(52,211,153,.12);color:var(--green);font-size:.6rem;font-weight:700;flex-shrink:0;margin-top:1px;
+}
+.step-t{font-size:.73rem;line-height:1.55;color:var(--text)}
+
+/* ─────── COLOUR THEMES ─────── */
+/* blue */
+.th-blue .mod-icon,.th-blue .fc-qnum{background:rgba(79,142,247,.15);color:var(--blue)}
+.th-blue .mod-num{color:var(--blue)}
+.th-blue .back-tag{color:var(--blue)}
+/* purple */
+.th-purple .mod-icon,.th-purple .fc-qnum{background:rgba(167,139,250,.15);color:var(--purple)}
+.th-purple .mod-num{color:var(--purple)}
+.th-purple .back-tag{color:var(--purple)}
+/* green */
+.th-green .mod-icon,.th-green .fc-qnum{background:rgba(52,211,153,.15);color:var(--green)}
+.th-green .mod-num{color:var(--green)}
+.th-green .back-tag{color:var(--green)}
+/* gold */
+.th-gold .mod-icon,.th-gold .fc-qnum{background:rgba(251,191,36,.15);color:var(--gold)}
+.th-gold .mod-num{color:var(--gold)}
+.th-gold .back-tag{color:var(--gold)}
+/* red */
+.th-red .mod-icon,.th-red .fc-qnum{background:rgba(248,113,113,.15);color:var(--red)}
+.th-red .mod-num{color:var(--red)}
+.th-red .back-tag{color:var(--red)}
+/* pink */
+.th-pink .mod-icon,.th-pink .fc-qnum{background:rgba(244,114,182,.15);color:var(--pink)}
+.th-pink .mod-num{color:var(--pink)}
+.th-pink .back-tag{color:var(--pink)}
+/* cyan */
+.th-cyan .mod-icon,.th-cyan .fc-qnum{background:rgba(34,211,238,.15);color:var(--cyan)}
+.th-cyan .mod-num{color:var(--cyan)}
+.th-cyan .back-tag{color:var(--cyan)}
+/* orange */
+.th-orange .mod-icon,.th-orange .fc-qnum{background:rgba(251,146,60,.15);color:var(--orange)}
+.th-orange .mod-num{color:var(--orange)}
+.th-orange .back-tag{color:var(--orange)}
+
+/* ─────── HIDDEN (filter) ─────── */
+.fc.hidden{display:none}
+
+/* ─────── PROGRESS ─────── */
+.prog-wrap{background:var(--card);border:1px solid var(--border);border-radius:50px;height:4px;margin-bottom:2.5rem;overflow:hidden}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--blue),var(--purple));border-radius:50px;width:100%}
+
+/* ─────── FOOTER ─────── */
+footer{
+  position:relative;z-index:5;
+  border-top:1px solid var(--border);padding:1.8rem clamp(1rem,4vw,2rem);
+}
+.footer-inner{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem}
+footer p{font-size:.72rem;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px}
+.leg{display:flex;align-items:center;gap:5px;font-size:.68rem;color:var(--muted)}
+.leg-dot{width:8px;height:8px;border-radius:2px}
+
+/* ─────── RESPONSIVE ─────── */
+@media(max-width:520px){
+  .card-grid{grid-template-columns:1fr}
+  .fc,.fc-inner{min-height:210px}
+  .fc-front,.fc-back{padding:1rem 1rem}
+}
+@media(min-width:1000px){
+  .card-grid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ─────── FADE-IN ─────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.module{animation:fadeUp .5s ease both}
+</style>
+
+<!-- ZICA house style: loaded after the note's own styles so it retones it -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/zica-note.css?v=1">
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header>
+<div class="hdr">
+  <div class="badge"><span class="badge-dot"></span>Interactive Assessment • Industry Standard</div>
+  <h1>Adobe Photoshop<br><em>Question Set</em></h1>
+  <p class="hdr-sub">Flip each card to reveal the answer, step-by-step instructions, or creative brief. Organised by student learning progression — foundations first, advanced techniques last.</p>
+  <div class="hdr-pills">
+    <div class="hpill"><span class="hpill-dot" style="background:var(--blue)"></span>8 Modules</div>
+    <div class="hpill"><span class="hpill-dot" style="background:var(--green)"></span>80 Questions</div>
+    <div class="hpill"><span class="hpill-dot" style="background:var(--purple)"></span>Flip to Reveal</div>
+    <div class="hpill"><span class="hpill-dot" style="background:var(--gold)"></span>Theory + Practical + Industry + Creative</div>
+  </div>
+</div>
+</header>
+
+<!-- ══════════════════════ NAV TABS ══════════════════════ -->
+<div class="nav-wrap">
+  <div class="nav-inner" id="navInner">
+    <button class="tab on" onclick="goTo('m1',this)">01 · Foundations</button>
+    <button class="tab" onclick="goTo('m2',this)">02 · Selections</button>
+    <button class="tab" onclick="goTo('m3',this)">03 · Layers & Color</button>
+    <button class="tab" onclick="goTo('m4',this)">04 · Retouching</button>
+    <button class="tab" onclick="goTo('m5',this)">05 · Filters & Masking</button>
+    <button class="tab" onclick="goTo('m6',this)">06 · Typography</button>
+    <button class="tab" onclick="goTo('m7',this)">07 · 3D & Animation</button>
+    <button class="tab" onclick="goTo('m8',this)">08 · Painting & Matte</button>
+  </div>
+</div>
+
+<!-- ══════════════════════ FILTER BAR ══════════════════════ -->
+<div class="filter-wrap">
+  <div class="filter-bar">
+    <span class="filter-label">Filter by type:</span>
+    <button class="fchip on" data-type="all"       onclick="filterCards('all',this)">All Questions</button>
+    <button class="fchip"    data-type="theory"    onclick="filterCards('theory',this)">🔵 Theory</button>
+    <button class="fchip"    data-type="practical" onclick="filterCards('practical',this)">🟢 Practical</button>
+    <button class="fchip"    data-type="industry"  onclick="filterCards('industry',this)">🟡 Industry</button>
+    <button class="fchip"    data-type="creative"  onclick="filterCards('creative',this)">🟣 Creative</button>
+  </div>
+</div>
+
+<!-- ══════════════════════ MAIN ══════════════════════ -->
+<main>
+<div class="prog-wrap"><div class="prog-bar"></div></div>
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  MODULE 1 — FOUNDATIONS & WORKSPACE          ║
+     ╚══════════════════════════════════════════════╝ -->
+<div class="module th-blue" id="m1">
+  <div class="mod-header">
+    <div class="mod-icon">🏗️</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 01</div>
+      <div class="mod-title">Foundations & Workspace Setup</div>
+      <div class="mod-desc">Interface, file setup, colour modes, raster vs vector — before touching a single pixel</div>
+    </div>
+    <div class="mod-count">10 Q</div>
+  </div>
+
+  <!-- THEORY -->
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-blue" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top">
+            <div class="fc-qnum">01</div>
+            <div class="fc-type type-theory">Theory</div>
+          </div>
+          <div class="fc-q">What is Adobe Photoshop? Describe its primary role in the creative industry and how it fits into a Motion Graphics pipeline.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            Adobe Photoshop is a raster-based image editing application. In the creative industry it handles:<br><br>
+            <ul>
+              <li><strong>Photo retouching</strong> — skin smoothing, object removal, colour grading</li>
+              <li><strong>Digital painting</strong> — concept art, illustration, matte painting</li>
+              <li><strong>Compositing</strong> — combining photos, text, and graphics into a single image</li>
+              <li><strong>Asset creation</strong> — textures, UI elements, sprite sheets for animation</li>
+            </ul><br>
+            In a <strong>Motion Graphics pipeline</strong>, Photoshop creates layered PSD files (backgrounds, characters, props) that are imported into After Effects for animation. Its native support for Smart Objects and layer comps makes asset handoff seamless.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-blue" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">02</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain the difference between Raster and Vector graphics. Why does this distinction matter when working in Photoshop?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Raster (Bitmap)</strong> — Made of pixels (tiny coloured squares). Resolution-dependent: enlarging causes pixelation. Ideal for photos and painting. Photoshop is primarily raster-based.<br><br>
+            <strong>Vector</strong> — Made of mathematical paths. Infinitely scalable without quality loss. Logos, icons, type outlines. Used in Illustrator; Photoshop supports vector paths and shapes.<br><br>
+            <strong>Why it matters:</strong> If you design a logo in Photoshop as a raster layer at 500 px and the client needs it at billboard scale, it will pixelate. Always use Shape layers or Smart Objects for scalable elements. Export at the correct resolution from the outset.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-blue" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">03</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is PPI vs DPI? Explain the correct resolution settings for screen display vs print output.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>PPI (Pixels Per Inch)</strong> — Digital screen measurement. Describes image pixel density.<br>
+            <strong>DPI (Dots Per Inch)</strong> — Physical printer measurement. Describes ink dot density.<br><br>
+            <strong>Screen work:</strong> 72–96 PPI · RGB colour mode<br>
+            <strong>Social media / web:</strong> 72 PPI · RGB<br>
+            <strong>Professional print:</strong> 300 PPI · CMYK colour mode<br>
+            <strong>Large format / banners:</strong> 100–150 PPI at final size · CMYK<br><br>
+            <em>Rule of thumb:</em> Always set resolution BEFORE designing. Increasing PPI on a finished small file just stretches pixels — it doesn't add real detail.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-blue" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">04</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Name five common file formats Photoshop outputs. What is the best use case for each?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <ul>
+              <li><strong>PSD</strong> — Native format; preserves all layers, masks, styles. Use for ongoing work.</li>
+              <li><strong>JPEG</strong> — Lossy compression; smaller file size. Use for photos, web images, social media.</li>
+              <li><strong>PNG</strong> — Lossless; supports transparency. Use for logos, UI elements, icons.</li>
+              <li><strong>TIFF</strong> — Lossless, high-quality. Use for print-ready final deliverables.</li>
+              <li><strong>GIF</strong> — Supports animation, limited 256 colours. Use for simple web animations or memes.</li>
+              <li><strong>PDF</strong> — Embeds fonts and vector data. Use for client proofs and print submissions.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-blue" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">05</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Describe the key panels in Photoshop's workspace (Layers, Properties, History, Character) and the purpose of each.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <ul>
+              <li><strong>Layers</strong> — Stack and organise all elements; control visibility, blending, opacity.</li>
+              <li><strong>Properties</strong> — Contextual settings for the selected layer (adjustments, masks, 3D).</li>
+              <li><strong>History</strong> — Records every action; allows multi-step undo (up to 1000 states).</li>
+              <li><strong>Character/Paragraph</strong> — Typographic controls: font, size, kerning, leading, tracking.</li>
+              <li><strong>Color/Swatches</strong> — Foreground/background colour selection and saved palettes.</li>
+              <li><strong>Channels</strong> — Individual R, G, B, Alpha channels for advanced masking.</li>
+              <li><strong>Paths</strong> — Manages vector paths for shapes and pen-tool work.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-blue" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">06</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What are Colour Modes in Photoshop? Explain RGB, CMYK, and Grayscale — when should each be used?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>RGB (Red, Green, Blue)</strong> — Additive light model. Used for screens, websites, social media, video, motion graphics. Broader colour gamut than CMYK.<br><br>
+            <strong>CMYK (Cyan, Magenta, Yellow, Key/Black)</strong> — Subtractive ink model. Used for offset printing — flyers, brochures, business cards. Always convert to CMYK before sending to a print shop.<br><br>
+            <strong>Grayscale</strong> — Single channel, 256 shades of grey. Used for B&W photography, newspaper print, monochrome assets.<br><br>
+            <em>Note:</em> Some Photoshop features (certain filters) are only available in RGB mode.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <!-- PRACTICAL -->
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-blue" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">07</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Create a new Photoshop document correctly configured for a full-HD YouTube Thumbnail.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Go to <strong>File → New</strong> (or press <strong>Ctrl/Cmd + N</strong>).</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Set <strong>Width: 1280 px</strong>, <strong>Height: 720 px</strong>.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Set <strong>Resolution: 72 PPI</strong>, <strong>Colour Mode: RGB 8-bit</strong>.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Background Contents: <strong>White</strong> (or Transparent if you plan to composite).</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Click <strong>Create</strong>. Name your file clearly (e.g., <em>thumbnail_v1.psd</em>).</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Save immediately: <strong>File → Save As → PSD</strong>.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1280 × 720 px</span>
+              <span class="spec-item">72 PPI</span>
+              <span class="spec-item">RGB</span>
+              <span class="spec-item">JPG / PNG</span>
+              <span class="spec-item">Max 2 MB</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">A cooking channel thumbnail — bold title text, close-up food photo, high-contrast background. Think: "BEST BIRYANI | 30 Minutes."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-blue" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">08</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Set up and save a custom Photoshop workspace for a photo retouching workflow. Which panels would you include?</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Open <strong>Window</strong> menu and enable: Layers, History, Properties, Channels, Adjustments, Info.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Drag panels to dock them on the right side. Group related panels (e.g., Layers + Channels).</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Arrange your toolbars (ensure Options Bar is visible at top).</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Go to <strong>Window → Workspace → New Workspace</strong>.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Name it (e.g., "Photo Retouch"), tick Keyboard Shortcuts and Menus.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Click Save. Access anytime via <strong>Window → Workspace → [Your Name]</strong>.</div></div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Fashion magazine retouching workspace — prioritise Adjustments, Layers, and Info panels for efficient non-destructive retouching.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- INDUSTRY -->
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-blue" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">09</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A client requests a logo redesign. They want digital + print versions. How do you set up two separate Photoshop documents for each, and which format do you deliver?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Digital version:</strong> 1000×1000 px, 72 PPI, RGB · Deliver PNG (transparent background) + JPG.<br><br>
+            <strong>Print version:</strong> 10×10 cm at 300 PPI, CMYK · Deliver TIFF or PDF/X-1a (print-ready).<br><br>
+            <strong>Best practice tip:</strong> Advise clients that Photoshop is not ideal for logos — vector tools (Illustrator) are preferred. However, if Photoshop is required, use <em>Shape Layers</em> so paths remain scalable, and deliver both the flat PNG and the editable PSD.<br><br>
+            Always include a <strong>style guide note</strong>: CMYK breakdown of brand colours, font names, clear-space rules.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-blue" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">10</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A motion graphics studio asks for Photoshop source files to be imported into After Effects. What file and layer naming conventions should you follow?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <ul>
+              <li>Use <strong>descriptive layer names</strong> — no "Layer 1", "Layer 2". Use "BG_gradient", "Character_arm_left", "Title_text".</li>
+              <li>Group related layers into <strong>named folders</strong>: Character / Background / FX / Text.</li>
+              <li>Merge only layers that will never animate separately.</li>
+              <li>Use <strong>Smart Objects</strong> for any element that needs scaling in AE.</li>
+              <li>Keep canvas size <strong>exact to comp size</strong> (e.g., 1920×1080 px for Full HD).</li>
+              <li>Deliver as <strong>PSD with layers preserved</strong>. AE imports each layer as a separate asset.</li>
+              <li>Include a README text file listing layer structure and animation notes.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /module 1 -->
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  MODULE 2 — SELECTIONS & TOOLS               ║
+     ╚══════════════════════════════════════════════╝ -->
+<div class="module th-purple" id="m2">
+  <div class="mod-header">
+    <div class="mod-icon">🎯</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 02</div>
+      <div class="mod-title">Selections & Tools Mastery</div>
+      <div class="mod-desc">Marquee, Lasso, Polygon, Quick Select, Select & Mask — isolating anything, precisely</div>
+    </div>
+    <div class="mod-count">9 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-purple" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">11</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Compare the Lasso Tool, Polygonal Lasso, and Magnetic Lasso. When is each the best choice?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Lasso Tool</strong> — Freehand drawing. Best for rough, organic shapes or quick selections where precision is not critical. E.g., selecting a cloud in a sky.<br><br>
+            <strong>Polygonal Lasso</strong> — Click-by-click straight lines. Best for hard-edged, geometric shapes — buildings, books, boxes, furniture.<br><br>
+            <strong>Magnetic Lasso</strong> — Snaps to colour/contrast edges automatically. Best when the subject has clear contrast against the background. E.g., a dark jacket on a white background. Avoid on hair or furry subjects — use Select & Mask instead.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-purple" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">12</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is Feathering in a selection? How does the feather radius affect the composited result?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            Feathering creates a <strong>soft, gradual fade</strong> along the edge of a selection instead of a hard cut.<br><br>
+            <strong>Low feather (0–2 px)</strong> — Sharp, precise edge. Suitable for hard-edged objects (product shots, text, geometric shapes).<br><br>
+            <strong>Medium feather (5–20 px)</strong> — Soft blend. Good for skin, hair, natural organic edges in portraits.<br><br>
+            <strong>High feather (40+ px)</strong> — Very diffuse vignette-like fade. Used for light effects, glows, or transitional background blends.<br><br>
+            <em>Tip:</em> Apply feather via Select → Modify → Feather, or in the Options Bar before drawing the selection.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-purple" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">13</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is the difference between the Quick Selection Tool and the Object Selection Tool? Which is more powerful and why?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Quick Selection Tool</strong> — Brush-based. You paint over the subject; Photoshop extends the selection by detecting colour and texture boundaries. Works well on subjects with clear texture contrast.<br><br>
+            <strong>Object Selection Tool</strong> — AI-powered (Adobe Sensei). Draw a rough rectangle or lasso around a subject and Photoshop automatically detects and selects the entire object using machine learning. Requires Photoshop CC 2020+.<br><br>
+            <strong>Winner:</strong> Object Selection Tool for most modern use cases — it requires less manual effort and handles complex subjects better. Combine with <em>Select & Mask</em> for hair and translucent edges.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-purple" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">14</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Using Select & Mask, cleanly extract a model's hair from a studio background and composite onto a new background.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Open portrait image. Use <strong>Object Selection Tool</strong> to make initial selection of the subject.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Go to <strong>Select → Select & Mask</strong> (Ctrl/Cmd + Alt + R).</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Set View to <strong>On Black</strong> to see edge problems clearly.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Use <strong>Refine Edge Brush Tool</strong> (R) — paint over hair/flyaways. Photoshop will detect individual strands.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Enable <strong>Smart Radius</strong>. Adjust Smooth: 2, Feather: 0.5, Contrast: 15, Shift Edge: -5.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Output To: <strong>Layer Mask</strong>. Click OK.</div></div>
+            <div class="step"><div class="step-n">7</div><div class="step-t">Place your new background layer <strong>below</strong> the subject layer. Adjust lighting to match.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1080 × 1350 px (Portrait)</span>
+              <span class="spec-item">72–150 PPI</span>
+              <span class="spec-item">RGB</span>
+              <span class="spec-item">PNG (preserve transparency) or JPG</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Fashion e-commerce product shot — model isolated against clean white or lifestyle environment background for online store listing.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-purple" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">15</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Use the Marquee Tool to design a social media post layout with a perfectly constrained square image placeholder and circular profile image.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">New document: <strong>1080 × 1080 px, 72 PPI, RGB</strong> (Instagram square format).</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Select <strong>Rectangular Marquee Tool</strong>. Hold <strong>Shift</strong> while dragging to constrain to a perfect square.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Fill the square selection with a solid colour or place an image using <strong>Edit → Paste Special → Paste Into</strong>.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Switch to <strong>Elliptical Marquee Tool</strong>. Hold <strong>Shift</strong> to draw a perfect circle.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Create a new layer, fill circle with a colour as a profile image placeholder.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Add typography using the <strong>Type Tool (T)</strong>. Export as JPG/PNG.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1080 × 1080 px</span>
+              <span class="spec-item">72 PPI</span>
+              <span class="spec-item">RGB</span>
+              <span class="spec-item">JPG · Max 1 MB</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">A gym/fitness brand Instagram post — bold square athlete photo, circular coach profile badge, motivational headline text.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-purple" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">16</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A client provides a product photo with an irregular, textured background. Which selection method delivers the most professional result for an e-commerce product cutout?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Recommended workflow for e-commerce cutouts:</strong><br><br>
+            1. <strong>Pen Tool path</strong> — Most precise method for hard-edged products (shoes, bottles, electronics). Draws a crisp vector path around the product.<br>
+            2. Convert path to selection, add a <strong>Layer Mask</strong> — non-destructive, always editable.<br>
+            3. For products with soft edges (fabric, fur), combine Pen Tool for the solid body + Refine Edge Brush for soft areas in Select & Mask.<br><br>
+            <strong>Industry standard delivery:</strong> PNG on transparent background, 2000×2000 px minimum, 300 PPI for print or 72 PPI for web.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-purple" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">17</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">List five keyboard shortcuts that significantly speed up selection and tool workflows in Photoshop.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Key Shortcuts</div>
+          <div class="back-body">
+            <ul>
+              <li><strong>Ctrl/Cmd + D</strong> — Deselect all (most used shortcut in any session)</li>
+              <li><strong>Ctrl/Cmd + Shift + I</strong> — Invert selection (select background instead of subject)</li>
+              <li><strong>Shift + drag</strong> — Add to an existing selection with any selection tool</li>
+              <li><strong>Alt/Option + drag</strong> — Subtract from an existing selection</li>
+              <li><strong>Ctrl/Cmd + Alt + R</strong> — Open Select & Mask workspace instantly</li>
+              <li><strong>V</strong> — Move tool | <strong>M</strong> — Marquee | <strong>L</strong> — Lasso | <strong>W</strong> — Quick Select</li>
+              <li><strong>[ ] keys</strong> — Decrease/increase brush size while using selection brush</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-purple" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">18</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Using a supplied portrait, isolate the subject using two different selection methods and compare results in terms of edge accuracy and speed.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t"><strong>Method A:</strong> Duplicate Layer. Use <strong>Quick Selection Tool</strong> to select subject. Note time taken.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Add a <strong>Layer Mask</strong>. Zoom to 100% and assess hair/edge quality.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t"><strong>Method B:</strong> Duplicate original again. Use <strong>Pen Tool</strong> to precisely trace the subject outline.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Right-click path → Make Selection → Add Layer Mask. Note time taken.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Place both results side-by-side on a checkerboard background. Screenshot both at 100% zoom.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Write a short comparison noting: <em>speed, accuracy, hair detail, best use case</em>.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">Side-by-side 2400 × 1200 px</span>
+              <span class="spec-item">PNG (transparency)</span>
+              <span class="spec-item">RGB · 72 PPI</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Actor press kit headshot — studio portrait with complex hair. Comparison submitted as part of a professional retouching portfolio assessment.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-creative">🟣 Creative</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-purple" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">19</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Create a composite double-exposure image by selecting and blending two photos (e.g., a portrait + a landscape). Express a mood or story.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Concept:</strong> A person's silhouette containing a natural or urban environment — suggesting they carry the world within them.<br><br>
+            <strong>Technique guide:</strong> Select subject with Select & Mask → place landscape inside subject using Clipping Mask → blend using Screen or Lighten blending mode → add a gradient on subject layer for natural fade → optional: colour grade the whole piece with Hue/Saturation adjustment.<br><br>
+            <strong>Judging criteria:</strong> Seamless blending, intentional mood, clean selection quality, and originality of concept.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1080 × 1350 px</span>
+              <span class="spec-item">JPG</span>
+              <span class="spec-item">72 PPI · RGB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /module 2 -->
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  MODULE 3 — LAYERS, BLENDING & COLOR         ║
+     ╚══════════════════════════════════════════════╝ -->
+<div class="module th-green" id="m3">
+  <div class="mod-header">
+    <div class="mod-icon">🎨</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 03</div>
+      <div class="mod-title">Layers, Blending Modes & Colour Theory</div>
+      <div class="mod-desc">Colour wheel, gradients, layer styles, blending modes, opacity vs fill</div>
+    </div>
+    <div class="mod-count">10 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-green" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">20</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain the colour wheel. What are complementary, analogous, and triadic colour schemes? Give a branding example for each.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Complementary</strong> — Colours opposite on the wheel (Blue + Orange, Red + Green). Maximum contrast, vibrant. E.g., <em>Pepsi</em> (red + blue).<br><br>
+            <strong>Analogous</strong> — Adjacent colours (Yellow + Yellow-Orange + Orange). Harmonious, calm, natural. E.g., <em>Instagram</em> (pink → orange → yellow).<br><br>
+            <strong>Triadic</strong> — Three colours equally spaced (Red + Yellow + Blue or Purple + Green + Orange). Balanced vibrancy. E.g., <em>Google</em> logo (red, blue, yellow, green variants).<br><br>
+            In Photoshop: Use <strong>Window → Swatches</strong> and install Adobe Colour themes for palette consistency.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">21</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain six Blending Modes (Multiply, Screen, Overlay, Soft Light, Color Dodge, Luminosity) and give a compositing scenario for each.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <ul>
+              <li><strong>Multiply</strong> — Darkens; white becomes transparent. Perfect for adding shadows, drop shadows, burn effects.</li>
+              <li><strong>Screen</strong> — Lightens; black becomes transparent. Blend fire, explosions, light leaks onto a scene.</li>
+              <li><strong>Overlay</strong> — Combines Multiply + Screen. Adds contrast and colour intensity. Great for grunge textures over portraits.</li>
+              <li><strong>Soft Light</strong> — Gentle Overlay. Subtle dodge-and-burn effect. Use for skin lighting adjustments.</li>
+              <li><strong>Color Dodge</strong> — Brightens dramatically. Use for neon glow, laser beams, light streaks.</li>
+              <li><strong>Luminosity</strong> — Applies the luminance (brightness) of the blending layer without changing hue/saturation. Perfect for sharpening layers.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">22</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">How does the Opacity slider differ from the Fill slider in the Layers panel? Demonstrate with a Layer Style scenario.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Opacity</strong> — Controls the transparency of the entire layer including any Layer Styles (Drop Shadow, Stroke, Glow, etc.).<br><br>
+            <strong>Fill</strong> — Controls only the pixel/colour content of the layer. Layer Styles remain fully opaque regardless of Fill value.<br><br>
+            <strong>Example:</strong> Create a text layer with an Outer Glow Layer Style. Set Fill to <strong>0%</strong> — the text itself disappears, but the glowing halo remains. This creates a "ghost glow" effect widely used in motion graphics title cards. Opacity 0% would hide both the text and the glow.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">23</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What are Layer Styles? Describe how Drop Shadow, Inner Glow, Bevel & Emboss, and Gradient Overlay combine to create a 3D button effect.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            Layer Styles are non-destructive effects applied to any layer via <strong>FX button</strong> in the Layers panel.<br><br>
+            <strong>3D Button Recipe:</strong><br>
+            <ul>
+              <li><strong>Gradient Overlay</strong> — Light top to dark bottom: simulates a curved surface catching light.</li>
+              <li><strong>Bevel & Emboss</strong> — Adds a raised edge highlight and shadow: gives the button a 3D lip.</li>
+              <li><strong>Inner Glow</strong> — Soft warm glow inside the top edge: deepens the highlight illusion.</li>
+              <li><strong>Drop Shadow</strong> — Shadow below and to the right: lifts the button off the surface.</li>
+            </ul>
+            Combine all four for a realistic clickable UI button. All remain 100% editable and non-destructive.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-green" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">24</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Apply Screen and Multiply blending modes to blend fire/smoke effects over a portrait. Document the visual difference.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Open a dark portrait photograph as base layer.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Place a fire/smoke image (black background) above the portrait. Set blend mode to <strong>Screen</strong>. The black disappears, fire blends luminously.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Duplicate the fire layer. Change its blend mode to <strong>Multiply</strong>. Observe: now it darkens instead of lightening — useful for smoke/soot.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Screenshot side-by-side comparisons of both modes at 50% opacity and 100% opacity.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Write 2–3 sentences describing the ideal use case for each blending result.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1920 × 1080 px</span>
+              <span class="spec-item">72 PPI · RGB</span>
+              <span class="spec-item">JPG (comparison sheet)</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Movie poster key art — superhero or villain character with cinematic fire and smoke effects for a Hollywood-style promotional composite.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">25</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Create a neon glowing text effect for a social media graphic using Layer Styles only.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">New doc: <strong>1080×1080 px</strong>, fill background with very dark navy (#080820).</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Type your text in a bold sans-serif font (e.g., Impact). Set fill to a bright colour (#00ffff).</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Double-click the text layer → Layer Style. Add <strong>Outer Glow</strong>: colour #00ffff, size 25–40 px, blend mode Screen, opacity 100%.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Add a second <strong>Outer Glow</strong> via adding a new stroke/effect: colour white, size 2–4 px — creates the bright core.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Duplicate the text layer. Rasterize the duplicate. Apply <strong>Gaussian Blur: 15 px</strong>. Set blend mode to Screen for ambient glow.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Save as PSD (master) and export JPG.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1080 × 1080 px</span>
+              <span class="spec-item">72 PPI · RGB</span>
+              <span class="spec-item">JPG + PSD</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Nightclub event flyer — DJ name in electric cyan/pink neon against a dark atmospheric background. Cyberpunk or retro-wave aesthetic.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-green" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">26</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A brand wants a consistent colour grading style across 20 product images. How do you use Layer Styles, Adjustment Layers, and Smart Objects to ensure non-destructive, repeatable results?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Workflow:</strong><br>
+            1. Design your colour grade on one image using non-destructive Adjustment Layers (Curves, Hue/Sat, Color Balance, Gradient Map).<br>
+            2. Group all adjustment layers into a folder.<br>
+            3. Right-click group → <strong>Convert to Smart Object</strong>. This becomes your reusable grade container.<br>
+            4. Copy-paste the Smart Object to each of the 20 images. All share the same grade.<br>
+            5. To update the grade globally: double-click the Smart Object and edit once — all instances update.<br><br>
+            <strong>Alternatively:</strong> Record a <strong>Photoshop Action</strong> that applies all adjustments, then use <strong>File → Automate → Batch</strong> to process all 20 images in seconds.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">27</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">What are Gradient Maps used for in colour grading? How do film colourists use them in Photoshop for cinematic looks?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            A <strong>Gradient Map</strong> replaces image tones based on luminance: darkest tones → one colour, brightest tones → another colour, midtones → intermediate.<br><br>
+            <strong>Cinematic uses:</strong><br>
+            • <em>Teal & Orange grade</em> — Map shadows to teal (#1a4a5a) and highlights to warm orange (#e8a060). Set to Soft Light blend mode at 30–50%. Instantly replicates the Hollywood blockbuster look.<br>
+            • <em>Golden hour</em> — Map shadows to deep purple, highlights to warm gold for a sunset feel.<br>
+            • <em>Noir</em> — Map to dark blue → cream for high-contrast B&W with a cool tint.<br><br>
+            Always apply as a non-destructive Adjustment Layer set to Soft Light or Overlay blending mode at reduced opacity.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-creative">🟣 Creative</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-green" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">28</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Design a cinematic sky-replacement composite using at least three different blending modes. Convey a specific time of day and emotional mood.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Deliverable:</strong> A single 1920×1080 px atmospheric composite.<br><br>
+            <strong>Required elements:</strong> Base landscape photo + replacement dramatic sky + atmospheric haze/fog layer + colour grade using Gradient Map.<br><br>
+            <strong>Suggested workflow:</strong> (1) Sky Replacement via Edit → Sky Replacement (AI), (2) Fog texture layer on Screen at 40%, (3) Lens Flare on Color Dodge layer, (4) Final Curves + Gradient Map grade.<br><br>
+            <strong>Judging criteria:</strong> Light consistency between foreground and sky, seamless horizon edge, mood coherence.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1920 × 1080 px</span>
+              <span class="spec-item">JPG + PSD</span>
+              <span class="spec-item">72 PPI · RGB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-green" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">29</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Apply the Teal & Orange cinematic grade to a cityscape photograph. Justify your Curves and Gradient Map settings with reference to the intended mood.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Technique stack:</strong><br>
+            1. Curves: Pull shadows slightly toward cyan/teal (reduce Red in shadows). Lift highlights slightly warm (increase Red/Yellow in highlights).<br>
+            2. Selective Color: Adjust Reds → more yellow. Adjust Cyans → more blue. Adjust Neutrals → slight teal push.<br>
+            3. Gradient Map (Soft Light 35%): shadow colour #1a4a5a, highlight colour #e8a060.<br>
+            4. Add a subtle vignette via Elliptical Marquee → feathered Layer Mask on Curves layer.<br><br>
+            <strong>Written component:</strong> Explain why this grade suits the genre (action film, thriller, sci-fi) you chose.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">1920 × 1080 px</span><span class="spec-item">JPG</span><span class="spec-item">Before + After pair</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /module 3 -->
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  MODULE 4 — RETOUCHING & COLOR CORRECTION    ║
+     ╚══════════════════════════════════════════════╝ -->
+<div class="module th-red" id="m4">
+  <div class="mod-header">
+    <div class="mod-icon">✏️</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 04</div>
+      <div class="mod-title">Image Retouching & Color Correction</div>
+      <div class="mod-desc">Healing tools, Chroma keying, colour correction, clean plate — real-world retouching standards</div>
+    </div>
+    <div class="mod-count">9 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-red" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">30</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Compare the Healing Brush, Spot Healing Brush, and Clone Stamp. In which retouching scenario is each tool the right choice?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Spot Healing Brush</strong> — One-click; Photoshop automatically samples surrounding texture. Best for: small blemishes, spots, dust on glass, isolated wrinkles. Fastest for quick skin retouching.<br><br>
+            <strong>Healing Brush</strong> — Alt+click to manually set source point; blends texture + tone of the target. Best for: medium areas, textured skin, patterns — where the automatic sample would be inaccurate.<br><br>
+            <strong>Clone Stamp</strong> — Exact pixel copy from source point; no blending. Best for: repeating patterns, removing large objects, extending backgrounds with consistent texture (e.g., brick walls, grass).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-red" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">31</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain the difference between Curves and Brightness/Contrast for colour correction. Which offers more precision and why?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Brightness/Contrast</strong> — A simple two-slider control. Easy to use but moves all tones uniformly. Pushing brightness clips highlights. Limited creative control. Fine for beginners or quick adjustments.<br><br>
+            <strong>Curves</strong> — A graph with input/output values for the full tonal range. You control shadows, midtones, highlights, and individual colour channels (R, G, B) independently. Industry standard for colour correction.<br><br>
+            <strong>Curves wins</strong> because you can create an S-curve (darken shadows, brighten highlights simultaneously), correct colour casts per channel, and avoid clipping. Every professional retoucher uses Curves as their primary correction tool.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-red" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">32</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is Chroma Keying? Explain the steps to remove a green-screen background using the Magic Wand Tool, and what is a "Clean Plate"?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Chroma Keying</strong> — The process of removing a specific colour (usually green or blue) from footage/images and replacing it with another image. Used in films, news broadcasts, and virtual sets.<br><br>
+            <strong>Steps with Magic Wand:</strong> (1) Select Magic Wand Tool. (2) Set Tolerance: 30–40. Tick Contiguous. (3) Click on the green area. (4) Shift+click to add missed sections. (5) Select → Modify → Expand 2px to clean edges. (6) Delete or add Layer Mask.<br><br>
+            <strong>Clean Plate</strong> — A photo of the empty green-screen set without the actor. Used in VFX to fill gaps or remove rigging. Photoshop uses it as a reference layer for Content-Aware Fill on problem areas.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-red" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">33</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Perform a full colour correction workflow on a supplied underexposed portrait: shadows, highlights, white balance, skin tone enhancement.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Open in <strong>Camera Raw</strong> (Filter → Camera Raw). Fix basic exposure: Exposure +0.8 to +1.5, Shadows +30, Highlights -20, Whites +15, Blacks -10.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Correct white balance: use Temperature slider (warm or cool) to neutralise colour cast. Use White Balance eyedropper on a grey card / neutral area.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Add <strong>Curves</strong> Adjustment Layer: lift shadows slightly (RGB), boost midtones slightly. Check individual channels for colour casts — reduce Red if too warm in midtones.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Add <strong>Hue/Saturation</strong> layer: target Reds and Yellows — reduce saturation slightly (-5 to -15) for more natural skin. Adjust Lightness to brighten skin +3.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Add <strong>Selective Color</strong> layer: Reds channel — add Yellow +5, Magenta -3. This fine-tunes warmth without oversaturation.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Flatten and export. Compare before/after using <strong>Window → Arrange → 2-Up Vertical</strong>.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">Original size (min 1000 × 1000 px)</span>
+              <span class="spec-item">300 PPI · RGB or CMYK</span>
+              <span class="spec-item">TIFF (print) or JPG (web)</span>
+              <span class="spec-item">Before/After comparison</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Wedding photography retouching — a golden-hour outdoor portrait delivered to a couple as a print-quality TIFF file for album printing.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-red" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">34</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Remove a green-screen background from a supplied image and composite the subject onto a new cinematic background.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Open green-screen image. Go to <strong>Select → Color Range</strong>. Use eyedropper on the green, Fuzziness 60–80. Invert selection.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Open <strong>Select & Mask</strong> — refine the edge, especially around hair. Enable Smart Radius. Output to Layer Mask.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">If green spill remains on edges: add <strong>Hue/Saturation</strong> as Clipping Mask on subject — target Greens and Yellows, desaturate.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Place new background below subject layer. Match colour temperature of subject to background using a Curves or Photo Filter adjustment.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Add a subtle shadow beneath the subject (new layer, Multiply mode, 30–40% opacity) to ground them in the scene.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1920 × 1080 px</span>
+              <span class="spec-item">72 PPI · RGB</span>
+              <span class="spec-item">JPG (final) + PSD (source)</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Television news virtual set — anchor composited over an animated studio background, or a film VFX shot with an actor placed in a fantasy landscape.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-red" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">35</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A digital marketing agency needs 10 product images colour corrected and retouched within 4 hours. What Photoshop automation tools do you use?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Step 1 — Record a Photoshop Action:</strong> Perfect one image manually (Curves, Hue/Sat, Sharpen, Resize, Export). Open <strong>Window → Actions</strong>, click Record, run your workflow, stop recording.<br><br>
+            <strong>Step 2 — Batch Process:</strong> File → Automate → Batch. Select your recorded Action, choose source folder, set destination folder. Click OK — Photoshop runs the entire 10-image set unattended.<br><br>
+            <strong>Bonus — Camera Raw:</strong> Open all images in Camera Raw → select all → sync settings → export as JPG in one click.<br><br>
+            <strong>Professional tip:</strong> Deliver a batch script that clients can re-use for future shoots. This positions you as a systems thinker, not just a retoucher.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-red" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">36</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">At what point does portrait retouching become ethically problematic in advertising? What industry guidelines exist around this?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Acceptable:</strong> Removing temporary blemishes, dust spots, correcting colour casts, adjusting exposure, softening harsh shadows.<br><br>
+            <strong>Ethically problematic:</strong> Dramatically altering body shape (slimming waist, enlarging features), changing skin colour, removing natural physical characteristics (stretch marks, scars), or creating a depiction that misrepresents reality to the point of setting harmful body image standards.<br><br>
+            <strong>Guidelines:</strong> The UK ASA (Advertising Standards Authority) and France's "Retouched Photo" law both require disclosure when commercial images alter body shape. Many brands (Dove, Aerie) have adopted no-retouch policies. Always discuss the extent of retouching explicitly with the client before starting.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-red" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">37</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A client says product photos look "flat and dull." Describe a colour grading workflow using Curves, Vibrance, and Selective Color to deliver commercial results.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>1. Curves (contrast foundation):</strong> Create an S-curve — lower the shadow point slightly (darken), raise the highlight point (brighten). This immediately adds contrast depth.<br><br>
+            <strong>2. Vibrance (natural saturation boost):</strong> Raise Vibrance +20 to +35 (more intelligent than Saturation — protects skin tones from over-saturation). Set Saturation +5.<br><br>
+            <strong>3. Selective Color (product-specific punch):</strong> Target the dominant product colour. E.g., for a red product: Reds channel → Magenta -10, Yellow +10 for richer, less plastic-looking reds.<br><br>
+            <strong>Final step:</strong> Add slight sharpening (Filter → Sharpen → Unsharp Mask: Amount 80%, Radius 1.2, Threshold 0). Export at maximum JPG quality.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-creative">🟣 Creative</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-red" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">38</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Convert a colour portrait to an expressive black and white image using Black & White adjustment and Curves. Submit with a written note on mood and technique.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            Use Image → Adjustments → Black & White (or as an Adjustment Layer). Experiment with the colour sliders — boost Reds to brighten skin, reduce Blues to darken sky. This is far superior to simply desaturating.<br><br>
+            Follow with a <strong>Curves</strong> layer to add drama — either a film-noir high-contrast look or a soft faded matte (lift the bottom-left anchor point).<br><br>
+            <strong>Deliverable:</strong> Side-by-side colour original + B&W result + 100-word technique description. Specify the emotion you were targeting.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">2400 × 1200 px (comparison)</span><span class="spec-item">JPG</span><span class="spec-item">Grayscale or RGB</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /module 4 -->
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  MODULE 5 — FILTERS, MASKING & COMPOSITING  ║
+     ╚══════════════════════════════════════════════╝ -->
+<div class="module th-gold" id="m5">
+  <div class="mod-header">
+    <div class="mod-icon">🌀</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 05</div>
+      <div class="mod-title">Filters, Masking & Compositing</div>
+      <div class="mod-desc">Smart Filters, Liquify, all mask types — non-destructive compositing that clients can revise</div>
+    </div>
+    <div class="mod-count">9 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-gold" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">39</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is a Smart Filter? How does applying filters to a Smart Object differ from applying them to a rasterised layer?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            A <strong>Smart Object</strong> is a container that preserves the original content of a layer. Any filter applied to a Smart Object becomes a <strong>Smart Filter</strong> — it appears listed below the layer thumbnail, can be re-opened and adjusted at any time, toggled on/off, masked, or deleted without any quality loss.<br><br>
+            Applying a filter to a <strong>rasterised layer</strong> is destructive — it permanently alters the pixels. You cannot go back and change the Gaussian Blur radius after saving and closing the file.<br><br>
+            <strong>Rule:</strong> Always convert to Smart Object (right-click → Convert to Smart Object) before applying any filter in a professional workflow.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-gold" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">40</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain the four types of masks in Photoshop: Layer Mask, Vector Mask, Clipping Mask, and Channel Mask. Give a use case for each.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Layer Mask</strong> — Greyscale mask painted with brushes. Black = hide, white = reveal, grey = partial. Use for: organic cutouts, portraits, natural elements.<br><br>
+            <strong>Vector Mask</strong> — Crisp, mathematically precise path-based mask. Use for: logos, UI components, hard-edged product cutouts that need scalability.<br><br>
+            <strong>Clipping Mask</strong> — The layer above is clipped to the shape/transparency of the layer below. Use for: placing images inside text shapes, colour grading only one layer.<br><br>
+            <strong>Channel Mask (Alpha Channel)</strong> — Stored selection saved as a channel. Use for: complex, repeatable selections like detailed hair or glass, high-end compositing.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-gold" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">41</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Name and describe five Photoshop filters and their professional applications (e.g., Gaussian Blur, Liquify, Camera Raw, Unsharp Mask, Neural Filters).</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <ul>
+              <li><strong>Gaussian Blur</strong> — Smooth, adjustable blur. Background blurring, depth-of-field simulation, glow effects.</li>
+              <li><strong>Liquify</strong> — Warp, push, pull pixels like clay. Portrait reshaping, character design, logo distortion.</li>
+              <li><strong>Camera Raw Filter</strong> — Full photo processing suite (exposure, detail, HSL, curves). Primary tone/colour correction tool.</li>
+              <li><strong>Unsharp Mask</strong> — Sharpens by increasing contrast at edges. Final export sharpening for print and web deliverables.</li>
+              <li><strong>Neural Filters</strong> — AI-powered effects: Skin Smoothing, Colorize (B&W to colour), Depth Blur, Style Transfer. Emerging industry standard for AI-assisted retouching.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-gold" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">42</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Place an image inside a text shape using a Clipping Mask. Create a movie title text-image composite.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">New doc: <strong>1920 × 800 px</strong>, dark background. Type your movie title in a large, bold font (min size 250 pt).</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Place your chosen image (landscape, fire, space, etc.) as a new layer <strong>directly above</strong> the text layer.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">With the image layer selected, go to <strong>Layer → Create Clipping Mask</strong> (Alt+Ctrl/Cmd+G). The image is now contained within the text shape.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Use the <strong>Move Tool</strong> to reposition the image inside the text until the best portion is showing.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Add a Drop Shadow Layer Style to the text layer for depth. Optionally add an Outer Glow.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Flatten visible (keep PSD), export as JPG.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1920 × 800 px (Cinemascope ratio)</span>
+              <span class="spec-item">72 PPI · RGB</span>
+              <span class="spec-item">JPG + PSD source</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Epic fantasy film title treatment — "ETERNAL STORM" with clouds and lightning filling the letterforms against a black background.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-gold" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">43</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Apply the Liquify filter to reshape a face realistically for a beauty retouching brief. Document settings used.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Duplicate your portrait layer. Convert to Smart Object. Go to <strong>Filter → Liquify</strong>.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">In the <strong>Face-Aware Liquify</strong> panel (right): make subtle adjustments — Eye Size +5, Jaw Width -5, Forehead Height -3. Stay within a realistic 10% range.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Use <strong>Forward Warp Tool (W)</strong> with a large, soft brush (Pressure 20–30%) to gently smooth any harsh jaw angles or neck lines.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Click OK. Because it's a Smart Filter, you can re-enter Liquify and fine-tune at any time.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Produce a Before/After side-by-side. Note all numerical settings used.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">Min 2000 × 2000 px portrait</span>
+              <span class="spec-item">300 PPI · RGB</span>
+              <span class="spec-item">TIFF or high-quality JPG</span>
+              <span class="spec-item">Before/After PDF</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Magazine beauty spread retouching — model portrait for a cosmetics brand; subtle facial sculpting to meet editorial standards without altering identity.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-gold" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">44</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">How would you use Content-Aware Fill and Generative Fill to extend an environment photo for a matte painting background?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Content-Aware Fill:</strong> Expand canvas (Image → Canvas Size) in the direction needed. Select the empty new area with Rectangular Marquee. Go to Edit → Content-Aware Fill. Photoshop analyses the image to fill the area. Works best on skies, grass, and simple uniform backgrounds.<br><br>
+            <strong>Generative Fill (Photoshop 2024+):</strong> Make the same canvas extension selection. Click Generative Fill in the Contextual Task Bar. Type an optional prompt (e.g., "mountain range at sunset" or leave blank to match existing). Photoshop generates 3 variations — choose the best one. This is now industry standard for background extension in matte painting prep.<br><br>
+            <strong>Professional note:</strong> Always verify that generated content matches lighting direction, colour temperature, and horizon line of the original scene.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-gold" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">45</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">Describe the full layer naming and organization convention a professional would use in a complex compositing PSD with 50+ layers.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Top-level groups (colour coded):</strong><br>
+            🔴 COMP — Final adjustments and grade (top)<br>
+            🟡 FX — Glows, light leaks, particles<br>
+            🟢 CHARACTERS — Sub-group per character<br>
+            🔵 ENVIRONMENT — BG, midground, foreground<br>
+            ⚫ REF — Reference images (hidden)<br><br>
+            <strong>Layer naming:</strong> "char_hero_body", "env_bg_sky_v3", "fx_lightleak_orange"<br><br>
+            <strong>Rules:</strong> No unnamed layers. Colour-code groups. Flatten only final delivery. Keep one "LOCKED MASTER" snapshot in History. Version as v01, v02 in filename. Deliver with a PSD guide layer showing the layer structure.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-creative">🟣 Creative</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-gold" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">46</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Composite a surreal scene (e.g., a whale swimming through a city sky) using minimum five elements with correct masking, lighting match, and atmospheric depth.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Required elements:</strong> Sky/environment BG, creature/subject, at least two foreground/midground elements, atmospheric haze layer, colour grade layer.<br><br>
+            <strong>Judging criteria:</strong> Each element correctly masked and lit from the same light source, atmospheric perspective applied (distant objects cooler, lower contrast, slightly blurred), consistent shadow direction, unified colour grade across all elements, overall sense of wonder or narrative.<br><br>
+            <strong>Submit:</strong> Final JPG + layered PSD + 150-word artist statement.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">3840 × 2160 px (4K)</span><span class="spec-item">72 PPI · RGB</span><span class="spec-item">JPG + PSD</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /module 5 -->
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  MODULE 6 — TYPOGRAPHY & LAYOUT              ║
+     ╚══════════════════════════════════════════════╝ -->
+<div class="module th-pink" id="m6">
+  <div class="mod-header">
+    <div class="mod-icon">✍️</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 06</div>
+      <div class="mod-title">Typography & Layout Design</div>
+      <div class="mod-desc">Typeface categories, kerning, leading, hierarchy, paragraph styles, path text</div>
+    </div>
+    <div class="mod-count">8 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-pink" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">47</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain the typographic terms Tracking, Kerning, Leading, and Baseline Shift. How does each affect the readability of a poster?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Tracking</strong> — Uniform letter spacing across a block of text. Wider tracking: elegant, airy headers. Tighter tracking: modern, bold headlines. Excessive tracking destroys readability in body text.<br><br>
+            <strong>Kerning</strong> — Adjusting space between a specific pair of letters (e.g., "AV", "WA"). Poorly kerned text looks amateurish. Critical for logo type and large display text.<br><br>
+            <strong>Leading</strong> — Vertical space between lines. Tight leading (80–100% of point size): dense editorial text. Loose leading (130–150%): comfortable body text, luxury brand feel.<br><br>
+            <strong>Baseline Shift</strong> — Moves individual characters up or down from the baseline. Used for creative text effects, fractions, or aligning symbols with text.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-pink" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">48</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is typographic hierarchy? Describe how you establish a three-level hierarchy (headline, subheading, body) for a brand flyer.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            Typographic hierarchy guides the reader's eye through the design in the intended order of importance.<br><br>
+            <strong>Level 1 — Headline:</strong> Largest, boldest, most contrasted. 60–120 pt for print. Use a display or black-weight font. Captures attention first.<br><br>
+            <strong>Level 2 — Subheading:</strong> Medium size, slightly lighter weight. 24–36 pt. Provides context for the headline. Often a different weight of the same typeface.<br><br>
+            <strong>Level 3 — Body Text:</strong> Smallest, most readable. 8–12 pt for print, 14–18 px for screen. Regular or light weight. High leading (130–150%) for comfortable reading.<br><br>
+            <em>Principle:</em> Never use more than 2 typefaces in one design. Use weight and size variation to build hierarchy, not random font choices.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-pink" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">49</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Place text along a circular path in Photoshop to create a circular stamp/badge design.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Select <strong>Ellipse Tool (U)</strong>. Hold Shift, draw a perfect circle (no fill, 1px stroke).</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Select <strong>Type Tool (T)</strong>. Hover cursor over the circle edge until you see the Type-on-Path icon (T with a curve). Click on the circle edge.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Type your text (e.g., "AUTHENTIC • HANDCRAFTED • SINCE 2024 •"). Choose a compact, uppercase font.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Use the <strong>Path Selection Tool</strong> to drag the start/end brackets around the circle to reposition text.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">To place text on the bottom of the circle (upright): flip text to inside of path by dragging the bracket across the path line.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Add a logo icon or symbol in the centre. Hide the ellipse stroke layer. Export PNG (transparent bg).</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">1000 × 1000 px</span>
+              <span class="spec-item">PNG (transparent)</span>
+              <span class="spec-item">72 PPI · RGB</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Craft beer label badge — circular stamp with brewery name on the outer ring, founding year and tagline in the centre.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-pink" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">50</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Design a movie poster title treatment using at least two typefaces, Layer Styles, and a custom gradient fill on the text.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">Set up: <strong>2000 × 3000 px</strong> (movie poster portrait), 300 PPI, RGB, dark background.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Type main title in a dramatic display font (e.g., a condensed or stylised typeface). Large, bold — at least 300 pt.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Double-click text layer → Layer Styles → <strong>Gradient Overlay</strong>: gold-to-white or fire gradient. Angle: 90°.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Add <strong>Bevel & Emboss</strong> (Inner Bevel, Depth 150%, Size 8px) for 3D depth.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Add tagline below in a contrasting thin weight typeface (tracking +200 for elegant spacing).</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Add Drop Shadow on both text layers (Multiply, 75% opacity, Distance 10, Size 20) for separation from bg.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">2000 × 3000 px (A4 Poster ratio)</span>
+              <span class="spec-item">300 PPI · RGB</span>
+              <span class="spec-item">JPG + PSD</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Action/thriller movie poster — "RECKONING DAY" — gold metallic title on a smoky dark background, cinematic scale.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-pink" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">51</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A brand's style guide specifies a font not installed on your system. How do you source, install, and activate it via Adobe Fonts for Photoshop?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Via Adobe Fonts (fonts.adobe.com):</strong><br>
+            1. Open <strong>Creative Cloud Desktop App</strong> → Fonts section. Or visit fonts.adobe.com.<br>
+            2. Search the font family name. Click <strong>Activate</strong> (toggle). It syncs immediately to Photoshop — no restart needed.<br><br>
+            <strong>Via manual install (non-Adobe fonts):</strong><br>
+            1. Purchase/download the font (OTF or TTF file).<br>
+            2. Windows: Right-click → Install For All Users. Mac: Double-click → Install Font.<br>
+            3. Restart Photoshop. The font appears in the Character panel.<br><br>
+            <strong>Professional note:</strong> Always verify font licensing — commercial fonts require a paid licence for client deliverables. Embed fonts in delivered PDF files.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-creative">🟣 Creative</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-pink" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">52</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Design a complete A5 promotional flyer for a fitness brand using a three-level typographic hierarchy. Include imagery, a call-to-action, and a consistent colour palette.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Canvas:</strong> 148 × 210 mm (A5), 300 PPI, CMYK (print-ready).<br><br>
+            <strong>Required content:</strong> Gym/brand name (Level 1 headline) + Event/offer subheading (Level 2) + Details paragraph (Level 3) + CTA button ("JOIN NOW" / "BOOK A FREE CLASS") + athlete/action photo + brand colour palette (2 primary, 1 accent).<br><br>
+            <strong>Judging:</strong> Clear visual hierarchy, readable at small size, brand consistency, call-to-action prominent, correct bleed and safe zones (3mm bleed, 5mm safe area from edge).
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">154 × 216 mm (with bleed)</span>
+              <span class="spec-item">300 PPI · CMYK</span>
+              <span class="spec-item">PDF/X-1a or high-res JPG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /module 6 -->
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  MODULE 7 — 3D & ANIMATION                   ║
+     ╚══════════════════════════════════════════════╝ -->
+<div class="module th-cyan" id="m7">
+  <div class="mod-header">
+    <div class="mod-icon">🎞️</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 07</div>
+      <div class="mod-title">3D, Timeline & Animation</div>
+      <div class="mod-desc">3D workspace, Timeline panel, animated GIF, web banner production</div>
+    </div>
+    <div class="mod-count">6 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-cyan" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">53</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is the Photoshop Timeline panel? Explain the difference between Frame Animation mode and Video Timeline mode.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            The Timeline panel (Window → Timeline) is Photoshop's animation workspace.<br><br>
+            <strong>Frame Animation mode</strong> — Displays individual frames like a flipbook. Each frame is a snapshot of your layer visibility/positions. Best for: simple GIF animations with distinct states, looping icons, simple sprite animation. Export as GIF via File → Export → Save For Web.<br><br>
+            <strong>Video Timeline mode</strong> — Uses a linear time-based track system (like Premiere Pro lite). Supports opacity, position, and style keyframes. Best for: title card animations, motion graphic sequences, video compositing. Export as MP4 or MOV via File → Export → Render Video.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-cyan" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">54</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">How does Photoshop support 3D? Describe how to extrude 2D text into a 3D object and apply materials and lighting.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            Photoshop includes a 3D workspace (available in CC versions up to 2024). It supports basic 3D object creation, rendering, and material application using the <strong>OpenGL engine</strong>.<br><br>
+            <strong>3D Text extrusion workflow:</strong><br>
+            1. Create a Type layer. Go to <strong>3D → New 3D Extrusion from Selected Layer</strong>.<br>
+            2. Photoshop creates a 3D scene. Use the 3D panel to adjust Extrusion Depth, Inflation, and Bevel.<br>
+            3. In the <strong>Properties panel</strong> (with material selected), assign a metallic or matte texture using Diffuse, Specular, and Shininess sliders or drag in texture maps.<br>
+            4. Click on the 3D environment to access <strong>Infinite Light</strong> — position it like a real lamp to control shadows and highlights.<br>
+            5. Go to 3D → <strong>Render 3D Layer</strong> (Shift+Alt+Ctrl+R) for final high-quality render. Flatten and merge into composite.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-cyan" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">55</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Create a 5-frame animated banner advertisement using the Timeline panel and export it as a looping GIF.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">New doc: <strong>300 × 250 px</strong> (Medium Rectangle ad format), 72 PPI, RGB.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Design 5 separate layers (or layer groups) — each representing one animation frame's state: e.g., Frame 1=logo fade in, Frame 2=headline, Frame 3=product, Frame 4=offer text, Frame 5=CTA.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t"><strong>Window → Timeline → Create Frame Animation</strong>. Click "Make Frames from Layers" in the hamburger menu.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Set each frame delay: Frames 1–4 = <strong>0.5 sec</strong>, Frame 5 (CTA) = <strong>2.0 sec</strong> (hold longer for viewer to read).</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Set loop to <strong>Forever</strong>. Press Play to preview.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t"><strong>File → Export → Save For Web (Legacy)</strong>. Format: GIF. Colours: 256. Dither: Diffusion 88%. Looping: Forever. Save.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">300 × 250 px (IAB Medium Rectangle)</span>
+              <span class="spec-item">Animated GIF</span>
+              <span class="spec-item">Max 150 KB for web</span>
+              <span class="spec-item">72 PPI · sRGB</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Google Display Network banner ad — an e-commerce fashion sale ad cycling through product reveal, discount offer, and "SHOP NOW" call-to-action frame.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-cyan" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">56</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A VFX studio requires Photoshop composites in EXR format with separate passes. How do you organise and export your PSD to meet this specification?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>EXR (OpenEXR)</strong> — A high-dynamic-range image format used in film VFX for multi-channel compositing. Stores floating-point data per channel.<br><br>
+            <strong>In Photoshop, to export multi-channel EXR:</strong><br>
+            1. Organise each pass (Beauty, Diffuse, Specular, Shadow, Reflection, AO) as a separate layer group.<br>
+            2. For each pass, hide all other groups and <strong>Save As → OpenEXR (.exr)</strong>. Photoshop will save the flattened visible layers.<br>
+            3. Repeat for each pass, naming clearly: "char_beauty_v01.exr", "char_shadow_v01.exr".<br>
+            4. Deliver the full pass set + the original layered PSD for reference.<br><br>
+            <em>Industry note:</em> True multi-layer EXR export is better handled in Nuke or After Effects; Photoshop is used for prep and clean-up of individual passes.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-creative">🟣 Creative</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-cyan" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">57</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Using the Video Timeline, create a 5-second animated title card sequence (logo fade-in + tagline wipe + background reveal) for a brand intro video.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Canvas:</strong> 1920 × 1080 px, 72 PPI, RGB. Duration: 5 seconds at 25fps.<br><br>
+            <strong>Required animations:</strong> Opacity fade-in on logo layer (0s→1s: 0%→100%), position slide-in on tagline (1s→2s: X offset -100px→0), opacity fade for background gradient (0s→2s).<br><br>
+            Set keyframes using the <strong>stopwatch icon</strong> in the Video Timeline next to each layer property.<br><br>
+            <strong>Export:</strong> File → Export → Render Video → MP4 (H.264), Quality: High, Frame Rate: 25fps.<br><br>
+            <strong>Judging:</strong> Smooth timing, professional pacing, brand coherence.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">1920 × 1080 px</span><span class="spec-item">MP4 H.264</span><span class="spec-item">25fps · 5 seconds</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /module 7 -->
+
+<!-- ╔══════════════════════════════════════════════╗
+     ║  MODULE 8 — PAINTING & MATTE ART             ║
+     ╚══════════════════════════════════════════════╝ -->
+<div class="module th-orange" id="m8">
+  <div class="mod-header">
+    <div class="mod-icon">🖌️</div>
+    <div class="mod-meta">
+      <div class="mod-num">Module 08</div>
+      <div class="mod-title">Digital Painting, Concept Art & Matte Painting</div>
+      <div class="mod-desc">Still life, digital illustration, character design, atmospheric environments, VFX compositing</div>
+    </div>
+    <div class="mod-count">13 Q</div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-theory">🔵 Theory</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-orange" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">58</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What is Matte Painting? Trace its evolution from glass paintings in classic cinema to modern digital pipelines.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            Matte Painting is the creation of photorealistic backgrounds or environment extensions that actors or CG elements are composited into — making the impossible appear real on screen.<br><br>
+            <strong>Traditional era (1920s–1980s):</strong> Artists painted on glass panels in front of cameras. Unused portions of the frame were "matted out." Famous use: the Star Wars Yavin IV base.<br><br>
+            <strong>Digital transition (1990s–2000s):</strong> Photoshop replaced glass painting. High-res photographs were manipulated and painted over — "photobashing." Lord of the Rings and The Matrix used this technique extensively.<br><br>
+            <strong>Modern pipeline (2010s–present):</strong> 2.5D and 3D projection mapping, Photoshop for still comps, Nuke for projection, Houdini/Maya for 3D integration. AI generation (Stable Diffusion, Firefly) now accelerates concept matte work.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">59</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain photobashing. How do matte painters combine photographic elements to rapidly produce believable environments?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Photobashing</strong> — Collaging real photographs together and painting over/between them to create seamless, original environments or character designs. Bridges the gap between pure photography and pure painting.<br><br>
+            <strong>Process:</strong><br>
+            1. Establish a perspective grid and light source direction.<br>
+            2. Source 10–20 high-resolution reference photographs (skies, rocks, architecture, foliage).<br>
+            3. Rough-place elements in Photoshop using Transform and Layer Masks.<br>
+            4. Paint over seams and transitions to unify elements.<br>
+            5. Apply a unified colour grade across all layers.<br>
+            6. Add atmospheric depth: near elements sharp + saturated, far elements blurred + desaturated + lighter.<br><br>
+            Used widely in film concept art, game environment design, and animation background development.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">60</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">Explain atmospheric perspective. How do you replicate haze, aerial colour shift, and depth falloff in a Photoshop matte painting?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Atmospheric Perspective (Aerial Perspective)</strong> — Objects further from the viewer appear lighter, lower contrast, slightly bluer/cooler, and less detailed due to the atmosphere between us and them.<br><br>
+            <strong>How to replicate in Photoshop:</strong><br>
+            • <strong>Gaussian Blur</strong> (2–8 px) on distant layer groups — reduces sharpness.<br>
+            • <strong>Curves</strong> (Clipping Mask per layer): lift shadow point — reduces contrast on distant elements.<br>
+            • <strong>Hue/Saturation</strong>: reduce saturation on distant elements.<br>
+            • <strong>Haze layer</strong>: new layer filled with pale blue-grey (#c0d4e8), blend mode Normal or Screen at 20–50% on the far distance.<br>
+            • Foreground elements: sharp, saturated, full contrast — maximises perceived depth.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="theory" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">61</div><div class="fc-type type-theory">Theory</div></div>
+          <div class="fc-q">What distinguishes Digital Painting from Photo Manipulation? Describe a professional workflow combining both (photo-bashing for concept art).</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click to reveal answer</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Answer</div>
+          <div class="back-body">
+            <strong>Digital Painting</strong> — Creating an image primarily from scratch using brushes, colour, and artistic technique. Resembles traditional painting; skills include understanding of light, anatomy, composition.<br><br>
+            <strong>Photo Manipulation</strong> — Combining, altering, or enhancing existing photographs to create a new composite. Relies on selection, blending, masking, and colour correction skills.<br><br>
+            <strong>Combined workflow (concept art):</strong><br>
+            1. Photobash: place photographs for perspective and reference (buildings, rocks, sky).<br>
+            2. Paint over photographs to integrate, add fantasy elements, fix inconsistencies.<br>
+            3. Use Overlay/Multiply layers to add shadow and light painted with a soft brush.<br>
+            4. Result: looks partially photographic but creatively original. 2–5× faster than pure painting.<br><br>
+            Used at major game studios (CD Projekt Red, Epic Games) and film VFX houses.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-practical">🟢 Practical</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-orange" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">62</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Paint a digital still life of three everyday objects (e.g., a cup, fruit, cloth) in Photoshop using brushes. Focus on form, light, and shadow.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">New canvas: <strong>2000 × 1500 px</strong>, 150 PPI. Fill with a mid-tone neutral grey background.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t"><strong>Sketch layer</strong>: Use a hard round brush at 50% opacity. Lightly sketch 3 objects + decide on light source direction (e.g., top-left).</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t"><strong>Value pass</strong>: Using only one grey colour (+ black/white), block in shadow, midtone, and highlight zones on each object. No colour yet.</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t"><strong>Colour pass</strong>: Add a Colour Overlay layer (blend mode: Color) above the value layer. Paint local colours loosely. The value structure shows through.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t"><strong>Refine</strong>: Merge and paint details — specular highlights (small white dabs on Overlay layer), cast shadows on the surface (Multiply layer).</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Save PSD + export JPG for portfolio.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">2000 × 1500 px</span>
+              <span class="spec-item">150–300 PPI · RGB</span>
+              <span class="spec-item">JPG (portfolio) + PSD (source)</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Traditional art still life study — a ceramic mug, a red apple, and draped white cloth on a wooden table. Classical warm side-lighting.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="practical" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">63</div><div class="fc-type type-practical">Practical</div></div>
+          <div class="fc-q">Create a post-apocalyptic cityscape matte painting using at least five photographic assets. The final image must be 4K resolution.</div>
+          <div class="fc-hint">↺ Flip for step-by-step instructions + output specs</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for instructions</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Step-by-Step Instructions</div>
+          <div class="steps">
+            <div class="step"><div class="step-n">1</div><div class="step-t">New doc: <strong>3840 × 2160 px (4K UHD)</strong>, 72 PPI, RGB. Establish a perspective horizon line at approx 40% down.</div></div>
+            <div class="step"><div class="step-n">2</div><div class="step-t">Place a dramatic sky (asset 1) as bottom-most layer. Add broken urban buildings (assets 2+3) using Layer Masks to cut silhouettes.</div></div>
+            <div class="step"><div class="step-n">3</div><div class="step-t">Add rubble/foreground debris (asset 4) at the base — full detail, high contrast (nearest to camera).</div></div>
+            <div class="step"><div class="step-n">4</div><div class="step-t">Add smoke/dust layer (asset 5) in Screen mode at 30–50% opacity for mid-ground atmosphere.</div></div>
+            <div class="step"><div class="step-n">5</div><div class="step-t">Apply atmospheric perspective: blur and desaturate background buildings. Add pale haze layer (blue-grey) on Overlay at 20%.</div></div>
+            <div class="step"><div class="step-n">6</div><div class="step-t">Colour grade: Teal shadows (Curves) + warm fire-orange highlights on horizon (Gradient layer Screen mode). Final Vignette.</div></div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">3840 × 2160 px (4K UHD)</span>
+              <span class="spec-item">72 PPI · RGB</span>
+              <span class="spec-item">JPG (final) + PSD (layers)</span>
+              <span class="spec-item">Min 5 photographic assets used</span>
+            </div>
+          </div>
+          <div class="genre-box">
+            <div class="genre-title">🎯 Example Genre</div>
+            <div class="genre-text">Film VFX establishing shot — post-war dystopian city at dusk. Used as a background plate for a sci-fi thriller production. Deliver with layered PSD for director review.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-industry">🟡 Industry</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+    <div class="fc th-orange" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">64</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">A game studio needs concept art for an alien planet environment. You have 2 hours. How do you plan and execute a speed-paint that communicates atmosphere, scale, and mood?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>0:00–0:20 — Silhouette thumbnails:</strong> Paint 3–5 quick 10-minute thumbnail compositions (800×450 px). Purely black silhouettes on white. Select the strongest composition.<br><br>
+            <strong>0:20–0:50 — Value block-in:</strong> Scale up best thumbnail to full canvas (3840×2160). Block in 3 tones: dark (ground), mid (midground), light (sky/horizon). No detail yet.<br><br>
+            <strong>0:50–1:30 — Colour pass + photobash:</strong> Add colour temperature (warm alien sun, cool shadow), drop in 2–3 photographic textures (rock, plant, atmospheric haze). Blend and paint over.<br><br>
+            <strong>1:30–2:00 — Detail + narrative:</strong> Add a scale element (tiny explorer figure or structure), sharpen one focal point, add atmospheric depth on everything else. Final colour grade.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="industry" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">65</div><div class="fc-type type-industry">Industry</div></div>
+          <div class="fc-q">How do you maintain photorealistic lighting consistency when compositing elements photographed under different lighting conditions?</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for approach</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Industry Approach</div>
+          <div class="back-body">
+            <strong>Step 1 — Establish a master light:</strong> Identify the key light source of the background plate. Note: direction, colour temperature, intensity, hardness/softness.<br><br>
+            <strong>Step 2 — Match each element:</strong> For each composited element — use <strong>Curves per channel</strong> to shift its colour temperature to match (cooler under blue sky, warmer under golden sun).<br><br>
+            <strong>Step 3 — Shadow painting:</strong> Create a new Multiply layer beneath each element. Paint soft shadows in the correct direction at correct hardness.<br><br>
+            <strong>Step 4 — Rim lights:</strong> Add subtle coloured light on the edge of elements facing the light source using a dodge brush or Overlay layer — this "connects" them to the environment.<br><br>
+            <strong>Step 5 — Unified grade:</strong> Apply one final colour grade across the entire composite to tie all elements into the same colour world.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cat-header"><div class="cat-line"></div><div class="cat-pill cat-creative">🟣 Creative</div><div class="cat-line"></div></div>
+  <div class="card-grid">
+
+    <div class="fc th-orange" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">66</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Create a fantasy castle on a floating island at sunset. Deliver three 16:9 thumbnail variations, then paint the strongest concept to a full resolution finish.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Phase 1 — Thumbnails:</strong> 3 × 960×540 px grayscale value thumbnails. Vary camera angle (low-angle heroic, aerial overview, eye-level dramatic). Pick the most compelling composition.<br><br>
+            <strong>Phase 2 — Full painting:</strong> 3840×2160 px. Must include: castle silhouette, floating island with root/rock structures visible underneath, warm sunset sky (orange-gold), atmospheric depth showing distant clouds/islands in haze, foreground detail (trees, flags, waterfalls from island edge).<br><br>
+            <strong>Judging:</strong> Compositional strength, sense of scale, atmospheric depth, emotional mood, technical execution of light and atmosphere.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">3840 × 2160 px (4K)</span>
+              <span class="spec-item">72 PPI · RGB</span>
+              <span class="spec-item">3 thumbnail JPGs + final JPG + PSD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">67</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Paint an original character concept illustration (sci-fi soldier or fantasy mage). Include line art, flat colours, full shading with environmental lighting, and a background.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Layer structure to follow:</strong><br>
+            Layer 1 — Background (environment, roughly painted)<br>
+            Layer 2 — Base character silhouette (filled solid colour)<br>
+            Layer 3 — Flat colour zones (Clipping Mask on silhouette)<br>
+            Layer 4 — Shadow (Multiply, 30–50% opacity, painted with soft brush)<br>
+            Layer 5 — Rim light (Overlay or Screen, edge glow from environmental light source)<br>
+            Layer 6 — Line art / detail layer (Multiply or normal at 80%)<br>
+            Layer 7 — Final effects (glows, particles, weapons energy)<br><br>
+            <strong>Judging:</strong> Originality of design, rendering quality, light consistency, storytelling through design.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row">
+              <span class="spec-item">2480 × 3508 px (A4 Portrait)</span>
+              <span class="spec-item">300 PPI · RGB</span>
+              <span class="spec-item">JPG (portfolio print) + PSD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc th-orange" data-type="creative" onclick="flip(this)">
+      <div class="fc-inner">
+        <div class="fc-front">
+          <div class="fc-top"><div class="fc-qnum">68</div><div class="fc-type type-creative">Creative</div></div>
+          <div class="fc-q">Present your best matte painting as a portfolio pitch to an art director. Describe your process, reference sources, tool choices, and how you solved compositional challenges.</div>
+          <div class="fc-flip-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>Click for brief</div>
+        </div>
+        <div class="fc-back">
+          <button class="back-close" onclick="unflip(event,this)">✕</button>
+          <div class="back-tag">Creative Brief</div>
+          <div class="back-body">
+            <strong>Deliverable:</strong> A 10-slide PDF presentation containing:<br><br>
+            1. Final image (full bleed)<br>
+            2. Concept brief (original brief + your interpretation)<br>
+            3. Reference mood board (5–8 inspirational images)<br>
+            4. Thumbnail process (3 composition studies)<br>
+            5. Asset attribution list (source photos and how they were used)<br>
+            6. Layer structure screenshot with annotations<br>
+            7. Before/after WIP progression (4 stages)<br>
+            8. Key challenges and how you resolved them<br>
+            9. Technical specs of the final deliverable<br>
+            10. 100-word artist statement on your creative intent.<br><br>
+            This simulates a real <strong>VFX studio portfolio review</strong> or concept art submission.
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">📐 Output Specifications</div>
+            <div class="spec-row"><span class="spec-item">10-slide PDF (A4 landscape)</span><span class="spec-item">Final image: 3840×2160 JPG</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /module 8 -->
+
+</main><!-- /main -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p>Adobe Photoshop · Interactive Assessment Question Set · Industry Standard · 68 Questions · 8 Modules</p>
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:var(--blue)"></div>Theory</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--green)"></div>Practical</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--gold)"></div>Industry</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--purple)"></div>Creative</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── FLIP ── */
+function flip(card) {
+  card.classList.toggle('flipped');
+}
+function unflip(e, btn) {
+  e.stopPropagation();
+  btn.closest('.fc').classList.remove('flipped');
+}
+
+/* ── NAV TABS ── */
+function goTo(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - 72;
+  window.scrollTo({ top: y, behavior: 'smooth' });
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+/* ── SCROLL SPY ── */
+const modules = ['m1','m2','m3','m4','m5','m6','m7','m8'];
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = modules.indexOf(e.target.id);
+      document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('on', i === idx));
+      const tabs = document.getElementById('navInner');
+      const activeTab = tabs.querySelectorAll('.tab')[idx];
+      if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+
+modules.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+
+/* ── FILTER ── */
+function filterCards(type, chip) {
+  document.querySelectorAll('.fchip').forEach(c => c.classList.remove('on'));
+  chip.classList.add('on');
+  document.querySelectorAll('.fc').forEach(card => {
+    if (type === 'all' || card.dataset.type === type) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+      card.classList.remove('flipped');
+    }
+  });
+}
+
+/* ── STAGGER ANIMATION ── */
+document.querySelectorAll('.fc').forEach((c, i) => {
+  c.style.animationDelay = `${(i % 12) * 0.03}s`;
+  c.style.animation = `fadeUp 0.4s ease both ${(i % 12) * 0.03}s`;
+});
+
+/* ── EQUAL CARD HEIGHT per row ── */
+function equaliseHeights() {
+  document.querySelectorAll('.card-grid').forEach(grid => {
+    const cards = Array.from(grid.querySelectorAll('.fc'));
+    cards.forEach(c => { c.style.height = 'auto'; c.querySelector('.fc-inner').style.minHeight = 'unset'; });
+    if (window.innerWidth < 520) return;
+    let maxH = 0;
+    cards.forEach(c => { const h = c.querySelector('.fc-front').offsetHeight; if (h > maxH) maxH = h; });
+    if (maxH < 200) maxH = 200;
+    cards.forEach(c => {
+      c.style.height = maxH + 'px';
+      c.querySelector('.fc-inner').style.minHeight = maxH + 'px';
+    });
+  });
+}
+window.addEventListener('load', equaliseHeights);
+window.addEventListener('resize', equaliseHeights);
+</script>
+
+<script data-zica-note='{"slug": "photoshop-question-set", "family": "design", "author_name": "Chaitanya Jadkar", "author_role": "Academic Head", "centre": "ZICA Pune Kothrud"}' src="../assets/zica-note.js?v=1"></script>
+</body>
+</html>

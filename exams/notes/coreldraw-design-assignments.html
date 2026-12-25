@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CorelDRAW — Design Assignments · ZICA Pune</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow:   #FFE000;
+      --coral:    #FF4757;
+      --cobalt:   #2D6EFF;
+      --mint:     #00C48C;
+      --lavender: #B06AFF;
+      --orange:   #FF7D3B;
+      --ink:      #111318;
+      --ink2:     #2C2F38;
+      --muted:    #6B7280;
+      --bg:       #F2F2F0;
+      --white:    #FFFFFF;
+      --card-r:   18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─────────────────────────────────── */
+    .site-header {
+      background: var(--ink);
+      color: var(--white);
+      padding: 28px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 4px solid var(--yellow);
+    }
+
+    .header-left .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 6px;
+    }
+
+    .header-left h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(22px, 3vw, 34px);
+      line-height: 1.1;
+    }
+
+    .header-left h1 span { color: var(--yellow); }
+
+    .header-right {
+      text-align: right;
+    }
+
+    .header-right .instructor {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .header-right .institute {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* ─── HERO STRIP ──────────────────────────────── */
+    .hero-strip {
+      background: var(--yellow);
+      padding: 16px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-strip p {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      max-width: 680px;
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .pill {
+      padding: 5px 14px;
+      border-radius: 100px;
+      background: var(--ink);
+      color: var(--yellow);
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* ─── MAIN CONTAINER ─────────────────────────── */
+    .main { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
+
+    /* ─── SECTION LABEL ──────────────────────────── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      margin-top: 44px;
+    }
+
+    .section-label:first-child { margin-top: 0; }
+
+    .section-label .num {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .section-label h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .section-label .line {
+      flex: 1;
+      height: 1px;
+      background: #D4D4D0;
+    }
+
+    /* ─── BENTO GRID ─────────────────────────────── */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    /* span helpers */
+    .span-12 { grid-column: span 12; }
+    .span-8  { grid-column: span 8; }
+    .span-6  { grid-column: span 6; }
+    .span-4  { grid-column: span 4; }
+    .span-5  { grid-column: span 5; }
+    .span-7  { grid-column: span 7; }
+    .span-3  { grid-column: span 3; }
+
+    @media (max-width: 900px) {
+      .span-8, .span-7, .span-6, .span-5 { grid-column: span 12; }
+      .span-4, .span-3 { grid-column: span 6; }
+    }
+
+    @media (max-width: 560px) {
+      .span-4, .span-3, .span-6 { grid-column: span 12; }
+      .bento-grid { gap: 12px; }
+    }
+
+    /* ─── CARD BASE ──────────────────────────────── */
+    .card {
+      border-radius: var(--card-r);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.14);
+    }
+
+    /* colour variants */
+    .card-yellow  { background: var(--yellow); }
+    .card-coral   { background: var(--coral);  color: var(--white); }
+    .card-cobalt  { background: var(--cobalt); color: var(--white); }
+    .card-mint    { background: var(--mint);   color: var(--ink);   }
+    .card-lav     { background: var(--lavender); color: var(--white); }
+    .card-orange  { background: var(--orange); color: var(--white); }
+    .card-ink     { background: var(--ink);    color: var(--white); }
+    .card-white   { background: var(--white);  border: 2px solid #E2E2DE; }
+
+    /* ─── CARD INTERNALS ─────────────────────────── */
+    .card-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: .7;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(15px, 2vw, 20px);
+      line-height: 1.25;
+    }
+
+    .card-brief {
+      font-size: 13px;
+      line-height: 1.65;
+      opacity: .9;
+    }
+
+    /* meta row */
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-size: 10px;
+      font-family: 'Space Mono', monospace;
+      letter-spacing: .5px;
+    }
+
+    .chip-dark  { background: rgba(0,0,0,.18); color: inherit; }
+    .chip-light { background: rgba(255,255,255,.25); color: inherit; }
+    .chip-ink   { background: var(--ink); color: var(--yellow); }
+    .chip-yellow{ background: var(--yellow); color: var(--ink); }
+
+    /* difficulty dot */
+    .diff-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .diff-easy   .diff-dot { background: #00C48C; }
+    .diff-medium .diff-dot { background: #FFE000; }
+    .diff-hard   .diff-dot { background: #FF4757; }
+
+    /* lists inside cards */
+    .card ul, .card ol {
+      padding-left: 18px;
+      font-size: 12.5px;
+      line-height: 1.7;
+      opacity: .9;
+    }
+
+    .card li { margin-bottom: 3px; }
+
+    .card strong { font-weight: 600; }
+
+    /* ─── MOCKUP FRAME ───────────────────────────── */
+    .mockup-frame {
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(255,255,255,.12);
+      border: 1.5px solid rgba(255,255,255,.22);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mockup-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255,255,255,.3);
+      width: 60%;
+    }
+
+    .mockup-screen {
+      border-radius: 7px;
+      background: rgba(255,255,255,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: .6;
+      padding: 14px 0;
+      gap: 6px;
+    }
+
+    .mockup-icon { font-size: 20px; }
+
+    /* mockup for white cards */
+    .mockup-dark {
+      background: rgba(0,0,0,.06);
+      border-color: rgba(0,0,0,.08);
+    }
+
+    .mockup-dark .mockup-bar { background: rgba(0,0,0,.12); }
+    .mockup-dark .mockup-screen { background: rgba(0,0,0,.08); color: var(--ink2); }
+
+    /* ─── FILE NAMING BOX ────────────────────────── */
+    .naming-box {
+      background: rgba(0,0,0,.14);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.8;
+      letter-spacing: .3px;
+    }
+
+    .naming-box.light {
+      background: rgba(255,255,255,.18);
+    }
+
+    .naming-box .nm-label {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: .6;
+      margin-bottom: 4px;
+    }
+
+    /* ─── TABS (for multi-option assignments) ─────── */
+    .tabs-wrapper { display: flex; flex-direction: column; gap: 0; }
+
+    .tab-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: .5px;
+      background: rgba(255,255,255,.18);
+      color: inherit;
+      transition: background .15s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: rgba(255,255,255,.42);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ─── CHECKLIST ──────────────────────────────── */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .checklist li::before {
+      content: '□ ';
+      font-family: 'Space Mono', monospace;
+      opacity: .6;
+    }
+
+    /* ─── FORMAT TABLE ───────────────────────────── */
+    .fmt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      margin-top: 4px;
+    }
+
+    .fmt-table th, .fmt-table td {
+      padding: 6px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .fmt-table th {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: .6;
+    }
+
+    .fmt-table.dark-table th, .fmt-table.dark-table td {
+      border-color: rgba(0,0,0,.08);
+    }
+
+    /* ─── STICKY INDEX SIDEBAR (desktop only) ─────── */
+    .page-wrap {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0;
+      align-items: start;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      padding: 24px 20px;
+    }
+
+    .sidebar-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      font-size: 12px;
+      color: var(--ink2);
+      font-weight: 500;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: color .15s;
+    }
+
+    .sidebar a:hover { color: var(--cobalt); }
+
+    .sidebar .sa-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .page-wrap { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: var(--white);
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    footer span { color: var(--yellow); }
+
+    /* ─── PRINT ──────────────────────────────────── */
+    @media print {
+      .sidebar, .hero-strip { display: none; }
+      .card { break-inside: avoid; }
+      .page-wrap { display: block; }
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card { animation: fadeUp .4s ease both; }
+    .card:nth-child(1) { animation-delay: .05s; }
+    .card:nth-child(2) { animation-delay: .10s; }
+    .card:nth-child(3) { animation-delay: .15s; }
+    .card:nth-child(4) { animation-delay: .20s; }
+    .card:nth-child(5) { animation-delay: .25s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { animation: none; }
+    }
+
+    /* ─── HIGHLIGHT BAND ─────────────────────────── */
+    .highlight-band {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .highlight-band .hb-icon { font-size: 28px; flex-shrink: 0; }
+
+    .highlight-band p { font-size: 13px; line-height: 1.6; }
+
+    .highlight-band strong { color: var(--yellow); }
+
+  </style>
+
+<!-- ZICA house style: loaded after the note's own styles so it retones it -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/zica-note.css?v=1">
+</head>
+<body>
+
+<!-- ─── HEADER ─────────────────────────────────────── -->
+<header class="site-header">
+  <div class="header-left">
+    <div class="eyebrow">Digital Illustrations — 2 · B.Voc Media &amp; Entertainment</div>
+    <h1>CorelDRAW<br><span>Design Assignments</span></h1>
+  </div>
+  <div class="header-right">
+    <div class="instructor">Chaitanya Jadkar</div>
+    <div class="institute">Academic Head · ZICA Pune Kothrud<br>Zee Institute of Creative Art · SPPU Affiliated</div>
+  </div>
+</header>
+
+<!-- ─── HERO STRIP ─────────────────────────────────── -->
+<div class="hero-strip">
+  <p>🎨 Real-world client briefs. Industry-standard deliverables. Portfolio-ready outcomes. Choose your brand, own your design.</p>
+  <div class="pill-row">
+    <span class="pill">18 Assignments</span>
+    <span class="pill">6 Modules</span>
+    <span class="pill">Portfolio Build</span>
+    <span class="pill">Industry Standards</span>
+  </div>
+</div>
+
+<!-- ─── PAGE WRAPPER ───────────────────────────────── -->
+<div class="main">
+  <div class="page-wrap">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <div class="sidebar-title">Jump to</div>
+      <ul>
+        <li><a href="#m1"><span class="sa-dot" style="background:var(--cobalt)"></span>File Naming</a></li>
+        <li><a href="#m2"><span class="sa-dot" style="background:var(--yellow)"></span>Basics</a></li>
+        <li><a href="#m3"><span class="sa-dot" style="background:var(--coral)"></span>Typography</a></li>
+        <li><a href="#m4"><span class="sa-dot" style="background:var(--mint)"></span>Logo &amp; Identity</a></li>
+        <li><a href="#m5"><span class="sa-dot" style="background:var(--lavender)"></span>Print Media</a></li>
+        <li><a href="#m6"><span class="sa-dot" style="background:var(--orange)"></span>Brand Packaging</a></li>
+        <li><a href="#m7"><span class="sa-dot" style="background:var(--ink)"></span>Digital &amp; Social</a></li>
+        <li><a href="#m8"><span class="sa-dot" style="background:var(--coral)"></span>Final Project</a></li>
+      </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div>
+
+      <!-- ════════════════════════════════════════════ -->
+      <!-- MODULE 0 — FILE NAMING + GENERAL RULES      -->
+      <!-- ════════════════════════════════════════════ -->
+      <div id="m1" class="section-label">
+        <span class="num">00</span>
+        <h2>File Naming Conventions &amp; Submission Rules</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="bento-grid" style="margin-bottom:16px">
+
+        <div class="card card-ink span-8">
+          <div class="card-tag">📁 Naming Convention</div>
+          <div class="card-title">Standard File Naming Format</div>
+          <div class="naming-box light">
+            <div class="nm-label">Format</div>
+            ZICA_[YourName]_[AssignmentCode]_[Version].[ext]
+          </div>
+          <div class="naming-box light">
+            <div class="nm-label">Examples</div>
+            ZICA_Priya_A01_Logo_v1.cdr<br>
+            ZICA_Rahul_A03_Poster_v2.pdf<br>
+            ZICA_Sneha_A05_Packaging_FINAL.cdr
+          </div>
+          <div class="card-brief" style="font-size:12px">
+            ⚡ No spaces in filenames — use underscores only.<br>
+            ⚡ Version your files: v1 → v2 → FINAL. Never overwrite.<br>
+            ⚡ Keep originals as .CDR. Always export client deliverables separately.<br>
+            ⚡ Submit inside a ZIP folder: <code>ZICA_[YourName]_[AssignmentCode].zip</code>
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-yellow">🗂 CDR + PDF + PNG</span>
+            <span class="meta-chip chip-light">ZIP Before Submit</span>
+          </div>
+        </div>
+
+        <div class="card card-yellow span-4">
+          <div class="card-tag">📋 Assignment Codes</div>
+          <div class="card-title">Quick Reference</div>
+          <table class="fmt-table dark-table" style="color:var(--ink)">
+            <thead><tr><th>Code</th><th>Type</th></tr></thead>
+            <tbody>
+              <tr><td>A01</td><td>Logo</td></tr>
+              <tr><td>A02</td><td>Business Card</td></tr>
+              <tr><td>A03</td><td>Letterhead</td></tr>
+              <tr><td>A04</td><td>A4 Poster</td></tr>
+              <tr><td>A05</td><td>Standee</td></tr>
+              <tr><td>A06</td><td>Packaging</td></tr>
+              <tr><td>A07</td><td>Social Media</td></tr>
+              <tr><td>A08</td><td>Final Brand</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card-white span-6">
+          <div class="card-tag" style="color:var(--muted)">🖨 Export Formats Cheat Sheet</div>
+          <div class="card-title">Deliverable Formats by Project</div>
+          <table class="fmt-table dark-table">
+            <thead><tr><th>Deliverable</th><th>Format</th><th>Colour</th><th>Resolution</th></tr></thead>
+            <tbody>
+              <tr><td>Logo (print)</td><td>PDF / EPS / SVG</td><td>CMYK</td><td>Vector</td></tr>
+              <tr><td>Logo (digital)</td><td>PNG (transparent)</td><td>RGB</td><td>300dpi</td></tr>
+              <tr><td>Business Card</td><td>PDF + CDR</td><td>CMYK</td><td>300dpi</td></tr>
+              <tr><td>A4 Poster</td><td>PDF</td><td>CMYK</td><td>300dpi</td></tr>
+              <tr><td>Standee</td><td>PDF</td><td>CMYK</td><td>150dpi</td></tr>
+              <tr><td>Packaging</td><td>PDF + CDR</td><td>CMYK</td><td>300dpi</td></tr>
+              <tr><td>Social Media</td><td>JPG / PNG</td><td>RGB</td><td>72–96dpi</td></tr>
+              <tr><td>Mock-up Pres.</td><td>PNG / PDF</td><td>RGB</td><td>150dpi</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card card-cobalt span-6">
+          <div class="card-tag">⏰ Time Estimates &amp; Submission</div>
+          <div class="card-title">Expected Effort per Assignment Type</div>
+          <div class="card-brief">Each time estimate assumes a class session + independent practice.</div>
+          <table class="fmt-table">
+            <thead><tr><th>Assignment</th><th>Class Time</th><th>Home Work</th></tr></thead>
+            <tbody>
+              <tr><td>Logo Design</td><td>2–3 hrs</td><td>1–2 hrs</td></tr>
+              <tr><td>Business Card</td><td>1.5 hrs</td><td>30 min</td></tr>
+              <tr><td>Letterhead</td><td>1.5 hrs</td><td>30 min</td></tr>
+              <tr><td>A4 Poster</td><td>3–4 hrs</td><td>2 hrs</td></tr>
+              <tr><td>3×6 ft Standee</td><td>3 hrs</td><td>2 hrs</td></tr>
+              <tr><td>Packaging Dieline</td><td>4–5 hrs</td><td>3 hrs</td></tr>
+              <tr><td>Social Media Kit</td><td>3 hrs</td><td>1 hr</td></tr>
+              <tr><td>Final Brand Package</td><td>8–10 hrs</td><td>6 hrs</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div><!-- /bento-grid -->
+
+      <!-- MOCKUP RULE HIGHLIGHT -->
+      <div class="highlight-band">
+        <div class="hb-icon">🖼</div>
+        <p><strong>Mockup Presentation is Compulsory</strong> for every assignment. Use CorelDRAW's PowerClip or export to a mockup scene. Present your design in realistic context: a business card on a desk, a poster on a wall, packaging on a shelf, social media on a phone screen. Mockup files must be included in your submission folder. Label as <code>ZICA_[Name]_[Code]_MOCKUP.png</code></p>
+      </div>
+
+      <!-- ════════════════════════════════════════════ -->
+      <!-- MODULE 1 — BASICS                           -->
+      <!-- ════════════════════════════════════════════ -->
+      <div id="m2" class="section-label" style="margin-top:44px">
+        <span class="num">01</span>
+        <h2>Workspace, Tools &amp; Colour — Warm-Up Tasks</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="bento-grid">
+
+        <div class="card card-yellow span-6">
+          <div class="card-tag">🎯 Assignment G-01 · Basics</div>
+          <div class="card-title">Geometric Composition Poster</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> A design studio needs a decorative wall poster for their office using only basic geometric shapes — no photos, no complex illustrations. They want something modern, colourful, and balanced.
+          </div>
+          <ul>
+            <li>Use at least 6 different CorelDRAW shapes</li>
+            <li>Apply the Colour Wheel theory — choose one colour harmony (complementary / analogous / triadic)</li>
+            <li>Use Pick tool, Transform Docker, and Alignment tools</li>
+            <li>Apply at least one gradient fill</li>
+          </ul>
+          <div class="naming-box" style="margin-top:6px;font-size:10px">
+            ZICA_[Name]_G01_GeoCompo_v1.cdr<br>
+            Output: A3 Size · 300dpi · CMYK
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-ink diff-easy"><span class="diff-dot"></span> Easy</span>
+            <span class="meta-chip chip-dark">⏱ 1.5 hrs</span>
+            <span class="meta-chip chip-dark">A3 Print</span>
+          </div>
+        </div>
+
+        <div class="card card-white span-6">
+          <div class="card-tag" style="color:var(--muted)">🔷 Assignment G-02 · Shape Tool</div>
+          <div class="card-title">Mascot / Cartoon Character with Basic Shapes</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> A children's educational app needs a friendly mascot character. Design a simple cartoon character built entirely from CorelDRAW's shape tools — no freehand drawing.
+          </div>
+          <ul style="color:var(--ink2)">
+            <li>Use Ellipse, Rectangle, Polygon, and Star tools</li>
+            <li>Apply Shape tool node editing to refine curves</li>
+            <li>Use Boolean operations: Weld, Trim, Intersect</li>
+            <li>Minimum 3 flat colours + 1 gradient</li>
+            <li><strong>Mockup:</strong> Place character on a coloured app-screen frame</li>
+          </ul>
+          <div class="naming-box" style="background:rgba(0,0,0,.05)">
+            ZICA_[Name]_G02_Mascot_v1.cdr<br>
+            Output: A4 · 300dpi · RGB (PNG transparent)
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-ink diff-medium"><span class="diff-dot"></span> Medium</span>
+            <span class="meta-chip" style="background:#f0f0eb;color:var(--ink)">⏱ 2 hrs</span>
+            <span class="meta-chip" style="background:#f0f0eb;color:var(--ink)">Digital Use</span>
+          </div>
+        </div>
+
+        <div class="card card-mint span-12">
+          <div class="card-tag">🎨 Assignment G-03 · Colour Theory</div>
+          <div class="card-title">Colour Harmony Mood Board — "Pick Your Brand Palette"</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> You are designing the brand identity for a business of YOUR choice (café, clothing brand, tech startup, bakery, travel agency — you decide). Before designing anything, you must create a professional colour palette presentation using CorelDRAW. This becomes the foundation of all future assignments.
+          </div>
+          <div class="tab-nav" id="g03-tabs">
+            <button class="tab-btn active" onclick="switchTab('g03','A')">☕ Café Brand</button>
+            <button class="tab-btn" onclick="switchTab('g03','B')">👗 Fashion Brand</button>
+            <button class="tab-btn" onclick="switchTab('g03','C')">💻 Tech Startup</button>
+            <button class="tab-btn" onclick="switchTab('g03','D')">🌍 Travel Brand</button>
+            <button class="tab-btn" onclick="switchTab('g03','E')">🎵 Music Brand</button>
+          </div>
+          <div id="g03-A" class="tab-panel active card-brief" style="font-size:12px">
+            <strong>Café Brand Palette Task:</strong> Design a colour palette for an artisan café. Present Primary, Secondary, and Neutral tones. Show colour on: wall paint chip, cup mockup, menu background. Include HEX, RGB, and CMYK values for each colour swatch.
+          </div>
+          <div id="g03-B" class="tab-panel card-brief" style="font-size:12px">
+            <strong>Fashion Brand Palette Task:</strong> Create a colour palette for a premium fashion label. Consider seasonality and emotion. Present swatches with Pantone equivalents where possible. Show colours applied to a fabric swatch mockup and garment tag.
+          </div>
+          <div id="g03-C" class="tab-panel card-brief" style="font-size:12px">
+            <strong>Tech Startup Palette Task:</strong> Design a UI-friendly colour palette — primary action colour, background, surface, and error/success states. Show accessibility contrast ratios. Present on a phone-screen UI mockup.
+          </div>
+          <div id="g03-D" class="tab-panel card-brief" style="font-size:12px">
+            <strong>Travel Brand Palette Task:</strong> Build a palette inspired by a specific destination (mountains, beach, desert, city). Use photography colour-sampling as reference. Show palette on a travel brochure cover mockup.
+          </div>
+          <div id="g03-E" class="tab-panel card-brief" style="font-size:12px">
+            <strong>Music Brand Palette Task:</strong> Design a colour system for a music label or artist. Choose genre-appropriate colours (jazz = warm gold, EDM = electric neon, classical = deep navy). Show on album cover mockup.
+          </div>
+          <div class="naming-box light" style="margin-top:8px;font-size:10px">
+            ZICA_[Name]_G03_ColourPalette_v1.cdr · A3 Landscape · RGB+CMYK values documented
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-ink diff-easy"><span class="diff-dot"></span> Easy</span>
+            <span class="meta-chip chip-dark">⏱ 1.5 hrs</span>
+            <span class="meta-chip chip-dark">Portfolio Foundation</span>
+          </div>
+        </div>
+
+      </div><!-- /bento-grid -->
+
+      <!-- ════════════════════════════════════════════ -->
+      <!-- MODULE 2 — TYPOGRAPHY                       -->
+      <!-- ════════════════════════════════════════════ -->
+      <div id="m3" class="section-label">
+        <span class="num">02</span>
+        <h2>Typography &amp; Text Tools</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="bento-grid">
+
+        <div class="card card-coral span-5">
+          <div class="card-tag">✒️ Assignment T-01 · Typography</div>
+          <div class="card-title">Typographic Poster — Quote Design</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> A creative co-working space wants a series of motivational typographic posters for their walls. Design a bold, expressive poster around one quote. No photographs — only type and basic shapes.
+          </div>
+          <ul>
+            <li>Use minimum 3 different font sizes (type hierarchy)</li>
+            <li>Apply Artistic Text + Paragraph Text tools</li>
+            <li>Use Text on Path and/or Envelope Distortion</li>
+            <li>Apply text inside shapes (PowerClip)</li>
+            <li>Align text using Paragraph and Alignment tools</li>
+          </ul>
+          <div class="mockup-frame" style="margin-top:4px">
+            <div class="mockup-bar"></div>
+            <div class="mockup-screen"><span class="mockup-icon">🖼</span> Wall Poster Mockup</div>
+          </div>
+          <div class="naming-box light" style="font-size:10px;margin-top:4px">
+            ZICA_[Name]_T01_TypoPoster_v1.cdr · A3 / 297×420mm · 300dpi · CMYK
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-light diff-medium"><span class="diff-dot"></span> Medium</span>
+            <span class="meta-chip chip-light">⏱ 2 hrs</span>
+          </div>
+        </div>
+
+        <div class="card card-white span-7">
+          <div class="card-tag" style="color:var(--muted)">🔤 Assignment T-02 · Text &amp; Paragraph</div>
+          <div class="card-title">Brand Style Guide — Typography Page</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> Your chosen brand (from G-03) now needs a typography style guide page. Specify the brand's primary and secondary typefaces, size scale, line spacing, and usage rules. This is a professional document designers reference for consistency.
+          </div>
+          <ul style="color:var(--ink2)">
+            <li>Choose 2 complementary typefaces (display + body)</li>
+            <li>Create a modular type scale (H1–H4, body, caption)</li>
+            <li>Show Do's and Don'ts of typography usage</li>
+            <li>Use Paragraph Text tool with text frames</li>
+            <li>Create tabular data with CorelDRAW's Table tool</li>
+          </ul>
+          <div class="mockup-frame mockup-dark" style="margin-top:4px">
+            <div class="mockup-bar" style="background:rgba(0,0,0,.1)"></div>
+            <div class="mockup-screen" style="color:var(--ink2)"><span class="mockup-icon">📄</span> Brand Guideline Mockup</div>
+          </div>
+          <div class="naming-box" style="background:rgba(0,0,0,.05);font-size:10px;margin-top:4px">
+            ZICA_[Name]_T02_TypoGuide_v1.cdr · A4 Portrait · 300dpi · CMYK+RGB
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-ink diff-medium"><span class="diff-dot"></span> Medium</span>
+            <span class="meta-chip" style="background:#f0f0eb;color:var(--ink)">⏱ 2.5 hrs</span>
+            <span class="meta-chip" style="background:#f0f0eb;color:var(--ink)">Portfolio Page</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ════════════════════════════════════════════ -->
+      <!-- MODULE 3 — LOGO & BRAND IDENTITY            -->
+      <!-- ════════════════════════════════════════════ -->
+      <div id="m4" class="section-label">
+        <span class="num">03</span>
+        <h2>Logo Design &amp; Brand Identity</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="bento-grid">
+
+        <div class="card card-ink span-12">
+          <div class="card-tag">🏷 Assignment A-01 · CORE ASSIGNMENT · Logo Design</div>
+          <div class="card-title">Create Your Own Brand Logo — New Business Identity</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> You are a freelance graphic designer. A client has approached you to design a logo for their new business. The client wants a professional, versatile logo that works in colour, black &amp; white, and at multiple sizes — from a tiny website favicon to a large banner. Choose ONE brand from the options below.
+          </div>
+
+          <div class="tab-nav" id="a01-tabs" style="margin-top:4px">
+            <button class="tab-btn active" onclick="switchTab('a01','A')">☕ Café / Restaurant</button>
+            <button class="tab-btn" onclick="switchTab('a01','B')">💇 Salon / Spa</button>
+            <button class="tab-btn" onclick="switchTab('a01','C')">🏋 Fitness Studio</button>
+            <button class="tab-btn" onclick="switchTab('a01','D')">📚 Education Brand</button>
+            <button class="tab-btn" onclick="switchTab('a01','E')">🌿 Organic / Eco Brand</button>
+            <button class="tab-btn" onclick="switchTab('a01','F')">🎮 Gaming / Esports</button>
+          </div>
+
+          <div id="a01-A" class="tab-panel active" style="font-size:12.5px;line-height:1.7">
+            <strong>Option A — Café/Restaurant:</strong> Design a logo for a café called <em>"[Your Name]'s Roast"</em> or any name you choose. Style: Warm, artisanal, premium. Include: wordmark + icon. Deliverables: Full colour, B&amp;W, Reversed (white on dark). Research: Look at Blue Tokai, Third Wave Coffee visual identity. The logo must work on a coffee cup sleeve, a signboard, and a website header.
+          </div>
+          <div id="a01-B" class="tab-panel" style="font-size:12.5px;line-height:1.7">
+            <strong>Option B — Salon/Spa:</strong> Create a luxury salon logo. Style: Elegant, minimal, high-end. Choose between a monogram, a wordmark, or a combination mark. Must work on gold foil (metallic simulation in CDR). Deliverables: Color + Mono + Favicon. Research: Forest Essentials, Kama Ayurveda brand aesthetics.
+          </div>
+          <div id="a01-C" class="tab-panel" style="font-size:12.5px;line-height:1.7">
+            <strong>Option C — Fitness Studio:</strong> Design an energetic logo for a gym or yoga studio. Must convey motion, energy, or balance. Use vector tracing techniques to create a custom icon. Works at 16px favicon size and 6ft banner. Research: Cult.fit, Fitternity visual language.
+          </div>
+          <div id="a01-D" class="tab-panel" style="font-size:12.5px;line-height:1.7">
+            <strong>Option D — Education Brand:</strong> Design a logo for a coaching class, design school, or tutoring brand. Must feel approachable yet professional. Incorporate a symbol that suggests learning, growth, or knowledge. Works on notebooks, ID cards, and digital banners.
+          </div>
+          <div id="a01-E" class="tab-panel" style="font-size:12.5px;line-height:1.7">
+            <strong>Option E — Organic/Eco Brand:</strong> Create a logo for a natural skincare, organic food, or eco lifestyle brand. Use earthy tones, hand-drawn-style icon (created with CorelDRAW's freehand and pen tools). Must work on kraft paper packaging and green bags.
+          </div>
+          <div id="a01-F" class="tab-panel" style="font-size:12.5px;line-height:1.7">
+            <strong>Option F — Gaming/Esports:</strong> Design a fierce esports team logo or gaming brand. Bold, symmetrical, uses sharp angles. Must work on jersey prints, Discord avatars, and YouTube channel art. Include a primary logo and a badge/emblem version.
+          </div>
+
+          <div style="margin-top:8px">
+            <strong style="font-size:12px;color:var(--yellow)">All Logo Options must deliver:</strong>
+            <div class="bento-grid" style="grid-template-columns: repeat(3,1fr); gap:8px; margin-top:8px">
+              <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:10px;font-size:11.5px">
+                <div style="font-family:'Space Mono',monospace;font-size:9px;opacity:.5;margin-bottom:4px">VECTORS</div>
+                3 Variations:<br>Full Colour<br>Black &amp; White<br>Reversed (White)
+              </div>
+              <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:10px;font-size:11.5px">
+                <div style="font-family:'Space Mono',monospace;font-size:9px;opacity:.5;margin-bottom:4px">SIZES</div>
+                Favicon 32×32px<br>Stamp 50×50mm<br>Signboard 2×1ft
+              </div>
+              <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:10px;font-size:11.5px">
+                <div style="font-family:'Space Mono',monospace;font-size:9px;opacity:.5;margin-bottom:4px">MOCKUPS</div>
+                On a product<br>On signage<br>On digital screen
+              </div>
+            </div>
+          </div>
+          <div class="naming-box light" style="margin-top:8px;font-size:10px">
+            ZICA_[Name]_A01_Logo_v1.cdr · All variations in separate layers · Export: PDF + EPS + PNG (transparent)
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-yellow diff-hard"><span class="diff-dot"></span> Hard</span>
+            <span class="meta-chip chip-light">⏱ 3–4 hrs</span>
+            <span class="meta-chip chip-light">⭐ Core Portfolio Piece</span>
+          </div>
+        </div>
+
+      </div><!-- /bento-grid -->
+
+      <!-- ════════════════════════════════════════════ -->
+      <!-- MODULE 4 — PRINT MEDIA                      -->
+      <!-- ════════════════════════════════════════════ -->
+      <div id="m5" class="section-label">
+        <span class="num">04</span>
+        <h2>Print Media — Business Card, Letterhead &amp; Poster</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="bento-grid">
+
+        <div class="card card-white span-4">
+          <div class="card-tag" style="color:var(--muted)">🪪 Assignment A-02 · Business Card</div>
+          <div class="card-title">Professional Business Card Design</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> Your brand (from A-01) now needs a business card. Design a double-sided card that reflects the brand identity — same colours, fonts, and feel.
+          </div>
+          <ul style="color:var(--ink2)">
+            <li>Size: 90×55mm (standard) with 3mm bleed on all sides</li>
+            <li>Front: Logo, name, designation</li>
+            <li>Back: Contact info, QR code (you can draw one in CDR)</li>
+            <li>Use CMYK colour mode</li>
+            <li>Consider spot UV / emboss simulation</li>
+          </ul>
+          <div class="mockup-frame mockup-dark">
+            <div class="mockup-screen" style="color:var(--ink2)"><span class="mockup-icon">🪪</span> Card on Desk Mockup</div>
+          </div>
+          <div class="naming-box" style="background:rgba(0,0,0,.05);font-size:10px">
+            A-02 · 90×55mm + 3mm bleed · 300dpi · CMYK · PDF print-ready
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-ink diff-easy"><span class="diff-dot"></span> Easy</span>
+            <span class="meta-chip" style="background:#f0f0eb;color:var(--ink)">⏱ 1.5 hrs</span>
+          </div>
+        </div>
+
+        <div class="card card-white span-4">
+          <div class="card-tag" style="color:var(--muted)">📄 Assignment A-03 · Letterhead</div>
+          <div class="card-title">Corporate Letterhead Design</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> Design a professional A4 letterhead for your brand. It should work in both print and digital PDF format. Include a header with branding and a footer with contact details.
+          </div>
+          <ul style="color:var(--ink2)">
+            <li>A4 Size: 210×297mm · 300dpi · CMYK</li>
+            <li>Use brand colours &amp; logo from A-01</li>
+            <li>Add a styled header band, logo zone, and footer</li>
+            <li>Include placeholder body text (use Lorem Ipsum)</li>
+            <li>Maintain generous margins: min 20mm all sides</li>
+          </ul>
+          <div class="mockup-frame mockup-dark">
+            <div class="mockup-screen" style="color:var(--ink2)"><span class="mockup-icon">📄</span> Paper on Table Mockup</div>
+          </div>
+          <div class="naming-box" style="background:rgba(0,0,0,.05);font-size:10px">
+            A-03 · A4 210×297mm · 300dpi · CMYK
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-ink diff-easy"><span class="diff-dot"></span> Easy</span>
+            <span class="meta-chip" style="background:#f0f0eb;color:var(--ink)">⏱ 1.5 hrs</span>
+          </div>
+        </div>
+
+        <div class="card card-lavender span-4" style="color:white">
+          <div class="card-tag">🖼 Assignment A-04 · A4 Poster</div>
+          <div class="card-title">Product Ad Poster — A4 Size</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> Your brand is launching a new product or service. Create a full-colour promotional A4 poster to be printed for in-store display and shared digitally on WhatsApp/social media.
+          </div>
+          <ul>
+            <li>Use Artistic Media tool for decorative elements</li>
+            <li>Create a strong visual hierarchy: headline → image → CTA</li>
+            <li>Apply Special Effects: Drop Shadow, Lens, Blend</li>
+            <li>Include brand logo, tagline, and call-to-action</li>
+            <li>Use vector illustration as the hero element</li>
+          </ul>
+          <div class="mockup-frame" style="margin-top:4px">
+            <div class="mockup-screen"><span class="mockup-icon">🖼</span> Wall / WhatsApp Mockup</div>
+          </div>
+          <div class="naming-box light" style="font-size:10px">
+            A-04 · A4 210×297mm · 300dpi · CMYK (print) + RGB (digital)
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-light diff-medium"><span class="diff-dot"></span> Medium</span>
+            <span class="meta-chip chip-light">⏱ 3 hrs</span>
+          </div>
+        </div>
+
+        <!-- STANDEE — WIDE CARD -->
+        <div class="card card-orange span-12">
+          <div class="card-tag">📐 Assignment A-05 · Large Format Print</div>
+          <div class="card-title">3×6 Feet Product Ad Standee Design</div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <div>
+              <div class="card-brief">
+                <strong>Client Brief:</strong> Your brand is participating in an exhibition or event. Design a roll-up standee to display at a stall. This is a large-format print job — the design must look great at a distance AND up close.
+              </div>
+              <ul style="margin-top:8px">
+                <li>Canvas: 3×6 ft (36×72 inches / 914×1828mm)</li>
+                <li>Work at <strong>1:5 scale</strong> in CDR for performance</li>
+                <li>Resolution: 150dpi at final size (set this in document properties)</li>
+                <li>Top 1/3: Logo + headline — readable from 5 metres</li>
+                <li>Middle: Product image / illustration + benefits</li>
+                <li>Bottom: Contact info, social handles, QR code</li>
+                <li>Add 5mm bleed + crop marks</li>
+              </ul>
+            </div>
+            <div>
+              <div class="card-brief"><strong>Design Checklist:</strong></div>
+              <ul class="checklist" style="color:white;margin-top:6px">
+                <li>Brand logo placed correctly at top</li>
+                <li>Minimum font size 60pt (readable at distance)</li>
+                <li>Vector artwork only (no raster images &lt;300dpi)</li>
+                <li>3mm safety margin on all edges inside bleed</li>
+                <li>Colour mode: CMYK</li>
+                <li>PDF/X-1a export for print vendor</li>
+                <li>Mockup: Standee in an exhibition hall setting</li>
+              </ul>
+              <div class="mockup-frame" style="margin-top:10px">
+                <div class="mockup-screen"><span class="mockup-icon">🏪</span> Exhibition Hall Mockup · Compulsory</div>
+              </div>
+            </div>
+          </div>
+          <div class="naming-box light" style="font-size:10px;margin-top:8px">
+            ZICA_[Name]_A05_Standee_v1.cdr + ZICA_[Name]_A05_Standee_MOCKUP.png · Scale 1:5 in CDR · Final PDF at actual size
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-ink diff-hard"><span class="diff-dot"></span> Hard</span>
+            <span class="meta-chip chip-dark">⏱ 3–4 hrs</span>
+            <span class="meta-chip chip-dark">Large Format</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ════════════════════════════════════════════ -->
+      <!-- MODULE 5 — PACKAGING                        -->
+      <!-- ════════════════════════════════════════════ -->
+      <div id="m6" class="section-label">
+        <span class="num">05</span>
+        <h2>Product Packaging Design</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="bento-grid">
+
+        <div class="card card-mint span-7">
+          <div class="card-tag">📦 Assignment A-06 · Packaging Dieline</div>
+          <div class="card-title">Product Packaging Design — Dieline + 3D Mockup</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> Your brand needs product packaging. Design a complete packaging solution with a flat dieline (net/template) AND a photorealistic 3D mockup using CorelDRAW's PowerClip and effects.
+          </div>
+
+          <div class="tab-nav" id="pkg-tabs">
+            <button class="tab-btn active" onclick="switchTab('pkg','A')">☕ Product Box</button>
+            <button class="tab-btn" onclick="switchTab('pkg','B')">🧴 Bottle Label</button>
+            <button class="tab-btn" onclick="switchTab('pkg','C')">🛍 Paper Bag</button>
+            <button class="tab-btn" onclick="switchTab('pkg','D')">🍫 Wrapper</button>
+          </div>
+
+          <div id="pkg-A" class="tab-panel active" style="font-size:12px;line-height:1.7">
+            <strong>Option A — Product Box:</strong> Design a packaging box for any product (tea, cosmetics, electronics accessory, spice). Size: 100×100×100mm cube (or custom dimensions for your product). Include: Front, Back, Left Side, Right Side, Top, Bottom panels all within the dieline. Apply brand colours, logo, product info, ingredients/specs, and barcode area.
+          </div>
+          <div id="pkg-B" class="tab-panel" style="font-size:12px;line-height:1.7">
+            <strong>Option B — Bottle Label:</strong> Design a front + back label for a bottle (sauce, shampoo, cold brew). Front label: 80×130mm. Back label: 60×130mm. Include product name, brand logo, description, volume, and regulatory info area. Mockup: label applied on a bottle photograph (use PowerClip).
+          </div>
+          <div id="pkg-C" class="tab-panel" style="font-size:12px;line-height:1.7">
+            <strong>Option C — Paper Carry Bag:</strong> Design a paper shopping bag. Size: 280×380mm + 100mm gusset. Show front and side panels. Include handle positioning, rope handle or cut-out handle detail. Mockup: bag in a retail setting.
+          </div>
+          <div id="pkg-D" class="tab-panel" style="font-size:12px;line-height:1.7">
+            <strong>Option D — Product Wrapper:</strong> Design a wrapper for a food product (chocolate bar, snack, candy). Include nutritional information table, brand logo, flavour callout, and barcode area. Size: to fit your chosen product dimensions. Mockup: wrap applied on product 3D view.
+          </div>
+
+          <ul style="margin-top:4px">
+            <li>Create dieline on a separate layer (locked, non-printing)</li>
+            <li>Apply Blend, Shadow, and Transparency effects</li>
+            <li>Include Vector Illustrations (Artistic Media / Trace)</li>
+            <li>Simulate spot colours and metallic finishes</li>
+          </ul>
+          <div class="naming-box" style="background:rgba(0,0,0,.12);font-size:10px">
+            A-06 · Dieline: actual product size · 300dpi · CMYK · Layers: Artwork / Dieline / Mockup
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-ink diff-hard"><span class="diff-dot"></span> Hard</span>
+            <span class="meta-chip chip-dark">⏱ 4–5 hrs</span>
+            <span class="meta-chip chip-dark">⭐ Portfolio Star Piece</span>
+          </div>
+        </div>
+
+        <div class="card card-cobalt span-5">
+          <div class="card-tag">🔢 Packaging Requirements</div>
+          <div class="card-title">Mandatory Packaging Specs</div>
+          <div class="card-brief">Every packaging design must include these elements to be industry-compliant.</div>
+          <ul>
+            <li>✅ Barcode area (EAN-13 placeholder)</li>
+            <li>✅ Net weight / volume</li>
+            <li>✅ Manufacturer address zone</li>
+            <li>✅ MRP / pricing area</li>
+            <li>✅ FSSAI / regulatory logo zone (food products)</li>
+            <li>✅ Expiry / batch number field</li>
+            <li>✅ QR code area</li>
+            <li>✅ Recycling symbol</li>
+          </ul>
+          <div class="card-brief" style="margin-top:8px"><strong>Mockup Requirement:</strong> Must show 3D rendered / photorealistic mockup with the dieline folded into the product form. Submit separate PNG mockup file.</div>
+          <div class="mockup-frame" style="margin-top:8px">
+            <div class="mockup-screen"><span class="mockup-icon">📦</span> 3D Product Shelf Mockup</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ════════════════════════════════════════════ -->
+      <!-- MODULE 6 — SOCIAL MEDIA & DIGITAL           -->
+      <!-- ════════════════════════════════════════════ -->
+      <div id="m7" class="section-label">
+        <span class="num">06</span>
+        <h2>Social Media Branding Artworks</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="bento-grid">
+
+        <div class="card card-coral span-12">
+          <div class="card-tag">📱 Assignment A-07 · Social Media Kit</div>
+          <div class="card-title">Complete Social Media Branding Kit — Your Brand</div>
+          <div class="card-brief">
+            <strong>Client Brief:</strong> Your brand needs a consistent social media presence. Design a complete social media kit in CorelDRAW. All assets must be on-brand (same colours, fonts, icons as A-01).
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px">
+
+            <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:14px">
+              <div style="font-family:'Space Mono',monospace;font-size:9px;opacity:.6;margin-bottom:6px">INSTAGRAM</div>
+              <ul style="font-size:11.5px;padding-left:14px">
+                <li>Profile Picture · 1080×1080px</li>
+                <li>Post Template · 1080×1080px</li>
+                <li>Story Template · 1080×1920px</li>
+                <li>Reel Cover · 1080×1920px</li>
+                <li>Carousel Slide · 1080×1080px</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:14px">
+              <div style="font-family:'Space Mono',monospace;font-size:9px;opacity:.6;margin-bottom:6px">FACEBOOK</div>
+              <ul style="font-size:11.5px;padding-left:14px">
+                <li>Cover Photo · 851×315px</li>
+                <li>Post · 1200×630px</li>
+                <li>Event Banner · 1920×1080px</li>
+              </ul>
+            </div>
+
+            <div style="background:rgba(255,255,255,.15);border-radius:10px;padding:14px">
+              <div style="font-family:'Space Mono',monospace;font-size:9px;opacity:.6;margin-bottom:6px">YOUTUBE / OTHER</div>
+              <ul style="font-size:11.5px;padding-left:14px">
+                <li>YT Channel Art · 2560×1440px</li>
+                <li>YT Thumbnail · 1280×720px</li>
+                <li>LinkedIn Banner · 1584×396px</li>
+                <li>WhatsApp DP · 640×640px</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <div class="card-brief" style="margin-top:10px">
+            <strong>Design Rules:</strong> All assets must use the same colour palette, logo placement, and font family. Use CorelDRAW's Layers to create master templates. Export each as RGB PNG at 72–96dpi.
+          </div>
+          <div class="mockup-frame" style="margin-top:6px">
+            <div class="mockup-screen"><span class="mockup-icon">📱</span> Phone Screen Social Media Mockup · Compulsory</div>
+          </div>
+          <div class="naming-box light" style="font-size:10px;margin-top:6px">
+            A-07 · CDR file with all assets on separate layers · Export folder: A07_Exports / [Platform] / [Size].png
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-light diff-hard"><span class="diff-dot"></span> Hard</span>
+            <span class="meta-chip chip-light">⏱ 3–4 hrs</span>
+            <span class="meta-chip chip-light">RGB Mode</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ════════════════════════════════════════════ -->
+      <!-- MODULE 7 — FINAL BRAND PACKAGE              -->
+      <!-- ════════════════════════════════════════════ -->
+      <div id="m8" class="section-label">
+        <span class="num">07</span>
+        <h2>Final Project — Complete Brand Identity Package</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="bento-grid">
+
+        <div class="card card-yellow span-8">
+          <div class="card-tag">⭐ Assignment A-08 · FINAL PROJECT</div>
+          <div class="card-title">Brand Identity Package — Full Portfolio Submission</div>
+          <div class="card-brief">
+            <strong>Brief:</strong> Compile all your previous assignments (A-01 to A-07) into a cohesive Brand Identity Package. Present your brand as if pitching it to a real client. This is your final portfolio piece for the semester.
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div>
+              <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink2);opacity:.6;margin-bottom:6px">DELIVERABLES</div>
+              <ul style="color:var(--ink2)">
+                <li>Brand Logo (all versions)</li>
+                <li>Colour palette document</li>
+                <li>Typography guide</li>
+                <li>Business Card (print-ready)</li>
+                <li>Letterhead (print-ready)</li>
+                <li>A4 Promotional Poster</li>
+                <li>3×6 ft Standee design</li>
+                <li>Packaging design (dieline + mockup)</li>
+                <li>Social Media Kit (all platforms)</li>
+                <li>Brand Presentation (A3 slides)</li>
+              </ul>
+            </div>
+            <div>
+              <div style="font-family:'Space Mono',monospace;font-size:9px;color:var(--ink2);opacity:.6;margin-bottom:6px">PRESENTATION FORMAT</div>
+              <ul style="color:var(--ink2)">
+                <li>A3 Brand Book · 8–12 pages · PDF</li>
+                <li>Each page presents one brand element</li>
+                <li>All mockups included</li>
+                <li>Cover page: Brand name, your name, ZICA</li>
+                <li>Index / Table of Contents</li>
+                <li>Brand story paragraph (written by you)</li>
+                <li>Final CDR master file with all elements</li>
+              </ul>
+              <div class="mockup-frame mockup-dark" style="margin-top:8px">
+                <div class="mockup-screen" style="color:var(--ink2)"><span class="mockup-icon">📒</span> Brand Book Presentation</div>
+              </div>
+            </div>
+          </div>
+          <div class="naming-box" style="background:rgba(0,0,0,.10);font-size:10px;margin-top:8px">
+            A-08 · ZIP folder: ZICA_[Name]_FINAL_BRAND_[BrandName]/ · Contains: all CDR + PDF + PNG + brand book PDF
+          </div>
+          <div class="meta-row">
+            <span class="meta-chip chip-ink diff-hard"><span class="diff-dot"></span> Hard</span>
+            <span class="meta-chip chip-dark">⏱ 8–10 hrs total</span>
+            <span class="meta-chip chip-dark">⭐ FINAL SEMESTER SUBMISSION</span>
+          </div>
+        </div>
+
+        <div class="card card-ink span-4">
+          <div class="card-tag">📊 Evaluation Criteria</div>
+          <div class="card-title">How Your Work Will Be Graded</div>
+          <table class="fmt-table" style="margin-top:4px">
+            <thead><tr><th>Criteria</th><th>Marks</th></tr></thead>
+            <tbody>
+              <tr><td>Concept &amp; Creativity</td><td>20</td></tr>
+              <tr><td>Technical Execution</td><td>25</td></tr>
+              <tr><td>Brand Consistency</td><td>20</td></tr>
+              <tr><td>Mockup Quality</td><td>15</td></tr>
+              <tr><td>File Organisation</td><td>10</td></tr>
+              <tr><td>Submission Completeness</td><td>10</td></tr>
+              <tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="card-brief" style="margin-top:10px;font-size:12px">
+            💡 <strong>Portfolio Tip:</strong> Keep a before/after comparison of your concept sketches vs final CDR work. Real-world clients love seeing the process, not just the outcome.
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ════════════════════════════════════════════ -->
+      <!-- GENERIC QUESTIONS SECTION                   -->
+      <!-- ════════════════════════════════════════════ -->
+      <div class="section-label" style="margin-top:44px">
+        <span class="num">★</span>
+        <h2>Generic Questions for Every Assignment</h2>
+        <div class="line"></div>
+      </div>
+
+      <div class="bento-grid">
+
+        <div class="card card-lavender span-6">
+          <div class="card-tag">🧠 Concept Questions</div>
+          <div class="card-title">Think Before You Design</div>
+          <ol style="font-size:12.5px;line-height:1.8;padding-left:18px">
+            <li>Who is your target audience? How does your design speak to them?</li>
+            <li>What emotion or value does your brand communicate?</li>
+            <li>Why did you choose these specific colours for this brand?</li>
+            <li>How does your logo work when scaled to a 32×32px favicon?</li>
+            <li>What is the visual hierarchy in your poster? Where does the eye go first?</li>
+            <li>How is your design different from competitors in the same industry?</li>
+            <li>What is the one thing you would change if you had one more hour?</li>
+          </ol>
+        </div>
+
+        <div class="card card-white span-6">
+          <div class="card-tag" style="color:var(--muted)">⚙️ Technical Questions</div>
+          <div class="card-title">Demonstrate Your Software Skills</div>
+          <ol style="font-size:12.5px;line-height:1.8;padding-left:18px;color:var(--ink2)">
+            <li>What is the difference between Vector and Raster graphics? Which did you use and why?</li>
+            <li>Explain the difference between RGB and CMYK. How did you set up your document?</li>
+            <li>What tool did you use to place an image inside a shape in CorelDRAW?</li>
+            <li>How did you export a transparent PNG logo from CorelDRAW?</li>
+            <li>What is a bleed? Did you add it to your print files? Why is it needed?</li>
+            <li>How would you convert your logo to outlines before sending it to a printer?</li>
+            <li>Name 3 special effects you used and explain the result of each.</li>
+          </ol>
+        </div>
+
+        <div class="card card-yellow span-12">
+          <div class="card-tag">🚀 Portfolio Reflection Questions</div>
+          <div class="card-title">Own Your Work — Write a Design Statement</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:8px">
+            <div style="background:rgba(0,0,0,.08);border-radius:10px;padding:14px">
+              <div style="font-size:11px;font-weight:700;margin-bottom:8px">For Your Brand Book Cover</div>
+              <p style="font-size:12px;line-height:1.7;color:var(--ink2)">Write a 3–5 sentence brand story: What is your brand? Who is it for? What makes it different? Use this as the opening page of your brand book.</p>
+            </div>
+            <div style="background:rgba(0,0,0,.08);border-radius:10px;padding:14px">
+              <div style="font-size:11px;font-weight:700;margin-bottom:8px">Design Process Notes</div>
+              <p style="font-size:12px;line-height:1.7;color:var(--ink2)">For each major assignment (logo, poster, packaging), write 2 sentences: what problem the design solves and what decision was hardest to make.</p>
+            </div>
+            <div style="background:rgba(0,0,0,.08);border-radius:10px;padding:14px">
+              <div style="font-size:11px;font-weight:700;margin-bottom:8px">Peer Critique</div>
+              <p style="font-size:12px;line-height:1.7;color:var(--ink2)">Exchange final brand books with a classmate. Give one specific compliment and one specific suggestion for improvement. Attach this as your "Peer Review" page.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- /main content -->
+  </div><!-- /page-wrap -->
+</div><!-- /main -->
+
+<!-- ─── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <p>
+    Designed by <span>Chaitanya Jadkar</span> · Academic Head, ZICA Pune Kothrud<br>
+    Zee Institute of Creative Art · Dr. D.Y. Patil Arts, Commerce &amp; Science College<br>
+    Savitribai Phule Pune University · B.Voc Media &amp; Entertainment — Digital Illustrations 2<br>
+    <span style="opacity:.5;font-size:10px">CorelDRAW® is a registered trademark of Corel Corporation · All assignment content for educational use only</span>
+  </p>
+</footer>
+
+<!-- ─── TABS SCRIPT ─────────────────────────────────── -->
+<script>
+  function switchTab(group, panel) {
+    // hide all panels for this group
+    document.querySelectorAll(`[id^="${group}-"]`).forEach(el => el.classList.remove('active'));
+    // deactivate all buttons in tabs with this group prefix
+    document.querySelectorAll(`#${group}-tabs .tab-btn`).forEach(btn => btn.classList.remove('active'));
+    // activate selected
+    document.getElementById(`${group}-${panel}`).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+
+
+<script data-zica-note='{"slug": "coreldraw-design-assignments", "family": "design", "author_name": "Chaitanya Jadkar", "author_role": "Academic Head", "centre": "ZICA Pune Kothrud"}' src="../assets/zica-note.js?v=1"></script>
+</body>
+</html>

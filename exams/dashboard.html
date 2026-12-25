@@ -99,6 +99,29 @@ input,textarea{font:inherit;color:var(--ink)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 @media (max-width:820px){.cols{grid-template-columns:1fr}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:18px 20px}
+
+/* Your exams — the one place a student can check where they stand */
+.exp{margin-top:12px}
+.exr{display:flex;align-items:center;gap:13px;padding:12px 0;border-top:1px solid var(--line)}
+.exr:first-of-type{border-top:0;padding-top:4px}
+.exr.quiet{opacity:.72}
+.exi{width:34px;height:34px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:var(--card2);border:1px solid var(--line2);color:var(--ink2)}
+.exr.soon .exi{background:linear-gradient(140deg,var(--zica),var(--zica2));border-color:transparent;color:#fff}
+.exb{min-width:0;flex:1}
+.exb b{display:block;font-size:14.5px;font-weight:600;line-height:1.25}
+.exb span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.exs{flex:none;height:23px;padding:0 10px;border-radius:7px;display:inline-flex;align-items:center;
+  font-size:11.5px;font-weight:700;letter-spacing:.03em}
+.exs.ok{background:rgba(43,189,98,.14);border:1px solid rgba(43,189,98,.32);color:#6fe09b}
+.exs.wait{background:rgba(229,160,51,.14);border:1px solid rgba(229,160,51,.32);color:#f0c070}
+.exs.no{background:rgba(240,85,111,.13);border:1px solid rgba(240,85,111,.3);color:#ff8ea0}
+.exnote{margin-top:12px;padding:11px 13px;border-radius:10px;font-size:13px;color:var(--ink2);
+  background:var(--card2);border:1px solid var(--line)}
+.exnote.ok{background:rgba(43,189,98,.08);border-color:rgba(43,189,98,.22)}
+.exnote a{color:var(--zica2);font-weight:600}
+.exsep{margin:16px 0 2px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+@media (max-width:560px){.exs{display:none}.exb b{font-size:14px}}
 .panel .ph{display:flex;align-items:baseline;gap:9px;margin-bottom:12px}
 .panel h2{font-size:16px}
 .panel .ph .r{margin-left:auto;font-size:12px;color:var(--mute)}
@@ -236,6 +259,7 @@ footer{padding:34px 0 48px;color:var(--dim);font-size:12.5px;text-align:center;l
 <div id="app"><div class="gate"><div class="inner"><span class="spin"></span></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/zica-switch.js?v=1"></script>
 <script>
 const CFG = {
   url:'https://nyqqfzdxzelweyztqoad.supabase.co',
@@ -245,6 +269,7 @@ const DEMO = new URLSearchParams(location.search).has('demo')
           || !/(^|\.)github\.io$/.test(location.hostname);
 const LOGO='assets/brand/zica-horizontal-dark.png';
 const LINKS={exams:'./',ack:'./ack.html',faculty:'./faculty-syllabus.html',
+             notes:'./notes.html',
              production:'https://zicapune.github.io/zica-production-portal/'};
 
 const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
@@ -267,12 +292,21 @@ const I={
  teach:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>`,
  seal:`<svg width="16" height="16" viewBox="0 0 24 24" ${sw}><circle cx="12" cy="9" r="6"/><path d="M8.2 14.3 7 22l5-2.5L17 22l-1.2-7.7"/></svg>`,
  card:`<svg width="16" height="16" viewBox="0 0 24 24" ${sw}><rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8.5" cy="11.5" r="2"/><path d="M14 10h4M14 14h4M5 16c.8-1.4 2-2 3.5-2s2.7.6 3.5 2"/></svg>`,
+ notes:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H17l3 3v14.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5z"/><path d="M8 9h7M8 13h8M8 17h5"/></svg>`,
+ clock:`<svg width="16" height="16" viewBox="0 0 24 24" ${sw}><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>`,
 };
 
 /* Preview only. Invented names and numbers — this file is served publicly.
    is_admin is on so the view-as bar and the to-ring strip are visible here. */
 const DEMO_ME={signed_in:true,role:'student',status:'active',
                name:'Asha Example',email:'preview@example.com',is_admin:true};
+const DEMO_EX={role:'student',
+  booked:[{subject:'Adobe Photoshop',
+           starts_at:new Date(Date.now()+2*864e5).toISOString()}],
+  waiting:[{subject:'Adobe Illustrator',
+            asked_for:new Date(Date.now()+12*864e5).toISOString()}],
+  done:[{subject:'CorelDRAW',on:new Date(Date.now()-26*864e5).toISOString(),
+         percent:78,passed:true,held:false}]};
 const DEMO_ALERTS=[
   {student_id:'d1',name:'Asha Example',tab:'3 PM Maya Oct 2026',subject:'Autodesk Maya',
    faculty:'A. Example',why:'5 of last 6 lectures'},
@@ -295,7 +329,7 @@ const DEMO_D={ok:true,me:{name:'Asha Example',code:'000001',org:'ZICA',status:'I
  live:[{subject_id:'maya',tab:'3 PM Maya Oct 2026',faculty:'A. Example',starts:'2026-10-16',ends:'2026-11-04',planned_end:null,attendance:42,sessions:5,open_ack:11},
        {subject_id:'audition',tab:'12 PM Audition Oct 2026',faculty:'A. Example',starts:'2026-10-16',ends:'2026-11-18',planned_end:'2027-02-12',attendance:55,sessions:9,open_ack:2}]};
 
-let ME=null,D=null,EDIT=false,VOPTS=null,VIEWING=null,ALERTS=[],MG=null;
+let ME=null,D=null,EDIT=false,VOPTS=null,VIEWING=null,ALERTS=[],MG=null,EX=null;
 
 /* Preview only. Invented staff names and invented figures — this file is served
    publicly, and real attendance percentages against named faculty would be
@@ -318,7 +352,7 @@ const DEMO_VOPTS={faculty:[{email:'f1@example.com',name:'A. Example',batches:4},
                   roles:['management','sales'],current:null};
 
 async function boot(){
-  if(DEMO){ME=DEMO_ME;D=DEMO_D;VOPTS=DEMO_VOPTS;ALERTS=DEMO_ALERTS;MG=DEMO_MG;return render();}
+  if(DEMO){ME=DEMO_ME;D=DEMO_D;VOPTS=DEMO_VOPTS;ALERTS=DEMO_ALERTS;MG=DEMO_MG;EX=DEMO_EX;return render();}
   if(!sb) return gate('Could not load the sign-in library. Check your connection and refresh.');
   const {data:{session}}=await sb.auth.getSession();
   if(!session) return gate();
@@ -340,13 +374,18 @@ async function boot(){
   jobs.push(teaches     ? sb.rpc('acad_my_alerts')       : Promise.resolve({data:[]}));
   jobs.push(ME.role==='student' ? sb.rpc('acad_my_dashboard') : Promise.resolve({data:null}));
   jobs.push(oversees    ? sb.rpc('acad_management_overview') : Promise.resolve({data:null}));
-  const [vo,al,dd,mg]=await Promise.all(jobs);
+  jobs.push(sb.rpc('acad_my_exams'));
+  const [vo,al,dd,mg,ex]=await Promise.all(jobs);
+  EX=(ex&&ex.data&&ex.data.role==='student')?ex.data:null;
 
   if(vo&&vo.data){VOPTS=vo.data;VIEWING=(vo.data.current&&vo.data.current.kind)?vo.data.current:null;}
   ALERTS=(al&&al.data)||[];
   MG=(mg&&mg.data)||null;
   // while viewing as a student, whoami still reports the admin, so load their dashboard
-  if(VIEWING&&VIEWING.kind==='student'){const {data:sd}=await sb.rpc('acad_my_dashboard');D=sd||null;}
+  if(VIEWING&&VIEWING.kind==='student'){
+    const {data:sd}=await sb.rpc('acad_my_dashboard');D=sd||null;
+    const {data:sx}=await sb.rpc('acad_my_exams');EX=(sx&&sx.role==='student')?sx:null;
+  }
   else if(dd&&dd.data){D=dd.data;}
   render();
 }
@@ -405,14 +444,84 @@ function topbar(){
     <a class="brand" href="./dashboard.html" title="My dashboard"><img src="${LOGO}" alt="ZICA" onerror="this.style.display='none'"></a>
     <a class="tag" href="./dashboard.html">My<b>Dashboard</b></a>
     <div class="sp"></div>
-    <a class="btn ghost" href="./" title="ZICA Pune exam portal">Exam portal</a>
+    <span id="sw"></span>
     ${VIEWING?`<span class="vchip" title="Seeing the portal as someone else. Nothing can be changed."><b>Viewing as</b> ${esc(VIEWING.label||VIEWING.kind)}<button id="vquit" title="Back to myself">✕</button></span>`:''}
     ${n?`<div class="who"><span>${esc(n)}</span><div class="av">${ph?`<img src="${esc(ph)}" alt="" onerror="this.remove()">`:inits(n)}</div></div>`:''}
     <button class="btn" id="out">Sign out</button></div></div>`;
 }
 function foot(){return `<footer><div class="wrap">ZICA Pune Kothrud · If anything here looks wrong, tell the Academic Head.</div></footer>`;}
-function wireTop(){const b=$('#out');if(b)b.onclick=async()=>{if(sb)await sb.auth.signOut();location.reload();};wireViewBar();wireMgmt();}
+function wireTop(){
+  const b=$('#out');if(b)b.onclick=async()=>{if(sb)await sb.auth.signOut();location.reload();};
+  wireViewBar();wireMgmt();
+  if(window.ZicaSwitch&&$('#sw'))
+    ZicaSwitch.mount({here:'dashboard',
+      role:(ME&&(ME.is_admin?'admin':ME.role))||'student',into:$('#sw')});
+}
 function msg(t,b){$('#app').innerHTML=topbar()+`<div class="wrap"><div class="prof"><div><h1>${esc(t)}</h1><p class="muted" style="margin:8px 0 0">${esc(b)}</p></div></div></div>`+foot();wireTop();}
+
+/* ---- where a student stands on exams, in words, not status codes -------
+   A student had been moved off a date without anything on his screen saying
+   so, and went on believing he was booked. Nothing here is new information —
+   it is the information the portal already had, finally put where he looks. */
+
+function whenWords(iso){
+  if(!iso) return '';
+  const t=new Date(iso); if(isNaN(t)) return String(iso);
+  const day=t.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  const time=t.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true});
+  const mid=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x;};
+  const days=Math.round((mid(t)-mid(new Date()))/86400000);
+  const near = days===0?'Today' : days===1?'Tomorrow' : days>1&&days<7?`In ${days} days` : '';
+  return {day,time,near,days};
+}
+
+function examPanel(){
+  if(!EX || EX.role!=='student') return '';
+  const booked=EX.booked||[], waiting=EX.waiting||[], done=EX.done||[];
+  if(!booked.length && !waiting.length && !done.length) return '';
+
+  const next = booked.map(b=>{
+    const w=whenWords(b.starts_at);
+    const soon = w.days<=2;
+    return `<div class="exr ${soon?'soon':''}">
+      <div class="exi">${I.exam}</div>
+      <div class="exb">
+        <b>${esc(b.subject)}</b>
+        <span>${esc(w.day)} at ${esc(w.time)}${w.near?` · ${esc(w.near)}`:''}</span>
+      </div>
+      <span class="exs ok">Confirmed</span>
+    </div>`;}).join('');
+
+  const want = waiting.map(b=>`<div class="exr">
+      <div class="exi">${I.clock}</div>
+      <div class="exb"><b>${esc(b.subject)}</b>
+        <span>You asked for ${esc(b.asked_for?whenWords(b.asked_for).day:'a date')} — waiting for the Academic Head to confirm</span></div>
+      <span class="exs wait">Waiting</span>
+    </div>`).join('');
+
+  const sat = done.slice(0,4).map(a=>{
+    const w=whenWords(a.on);
+    const held=a.held;
+    return `<div class="exr quiet">
+      <div class="exi">${I.ack}</div>
+      <div class="exb"><b>${esc(a.subject)}</b><span>Sat on ${esc(w.day)}</span></div>
+      <span class="exs ${held?'wait':(a.passed?'ok':'no')}">${
+        held?'Result with the Academic Head':(a.percent==null?'Done':(a.passed?'Passed':'Not cleared'))}</span>
+    </div>`;}).join('');
+
+  const nothing = !booked.length && !waiting.length;
+
+  return `<div class="panel exp">
+    <div class="ph"><h2>Your exams</h2>
+      <span class="r">${booked.length?`${booked.length} confirmed`:(waiting.length?'Awaiting a date':'Nothing booked')}</span></div>
+    ${next}${want}
+    ${nothing?`<div class="exnote">You have no exam booked at the moment.
+       When you are ready for one, book it from <a href="${LINKS.exams}">Exams &amp; assignments</a>.</div>`:''}
+    ${booked.length?`<div class="exnote ok">This is booked. You do not need to book it again.
+       Join ten minutes early with your camera and microphone on.</div>`:''}
+    ${sat?`<div class="exsep">Already sat</div>${sat}`:''}
+  </div>`;
+}
 
 /* ---- what management sees instead of opening a spreadsheet ------------- */
 
@@ -571,6 +680,8 @@ function render(){
   const links=[
     isStu?q(LINKS.ack,'vfx',I.ack,'Syllabus acknowledgement',openAck?'Confirm what was covered in class.':'Nothing waiting just now.',openAck||0,false):'',
     teaches?q(LINKS.faculty,'motion',I.teach,'Syllabus coverage','Mark what you have taught.',0,false):'',
+    q(LINKS.notes,'design',I.notes,'Notes & material',
+      isStu?'Read the notes for your subjects.':'See what students have been given.',0,false),
     q(LINKS.exams,'motion',I.exam,'Exams & assignments','Book exams, get assignment sheets.',0,false),
     q(LINKS.production,'anim',I.film,'Production projects','3D War Room and 2D Movie Fiesta.',0,false),
     q('#','uiux',I.pc,'Lab support','Report a lab PC problem. Not switched on yet.',0,true),
@@ -645,7 +756,7 @@ function render(){
   }).join(''):`<div class="ev"><div>Your curriculum has not reached the portal yet. It arrives from the Subject Ledger feed.</div></div>`;
 
   $('#app').innerHTML=topbar()+`<div class="wrap">
-    ${prof}${viewBar()}${mgmtPanel()}${ringStrip()}${stats}<div class="qs">${links}</div>${panels}
+    ${prof}${viewBar()}${mgmtPanel()}${ringStrip()}${stats}${examPanel()}<div class="qs">${links}</div>${panels}
     ${isStu?`<div class="sec"><div class="shd"><h2>My course timeline</h2>
       <span class="tiny dim">in progress first, then what is still to come</span></div>
       <div class="tl">${tl}</div></div>`:''}

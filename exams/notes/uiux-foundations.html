@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI/UX Design — Foundations · ZICA Pune</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .toc ul {
+            list-style: none;
+        }
+        
+        .toc li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .toc li:last-child {
+            border-bottom: none;
+        }
+        
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .toc a:hover {
+            color: #764ba2;
+            padding-left: 10px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            scroll-margin-top: 20px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .section h4 {
+            color: #555;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .definition {
+            background: #e8f4f8;
+            padding: 20px;
+            border-left: 5px solid #667eea;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .definition strong {
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        
+        .key-point {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .key-point::before {
+            content: "💡 ";
+            font-size: 1.2em;
+        }
+        
+        .example {
+            background: #d4edda;
+            padding: 20px;
+            border-left: 5px solid #28a745;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .example::before {
+            content: "📋 Example: ";
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        .law-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .law-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .law-card h4 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .color-palette {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .color-box {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .note {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .note::before {
+            content: "⚠️ Note: ";
+            font-weight: bold;
+            color: #dc3545;
+        }
+        
+        .tool-section {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+
+<!-- ZICA house style: loaded after the note's own styles so it retones it -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/zica-note.css?v=1">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📱 UI/UX Design</h1>
+            <p>Complete Study Notes & Reference Guide</p>
+        </div>
+        
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h2>📚 Table of Contents</h2>
+                <ul>
+                    <li><a href="#intro">1. Introduction to UI/UX Design</a></li>
+                    <li><a href="#laws">2. Laws of UX Design</a></li>
+                    <li><a href="#color">3. Color Theory</a></li>
+                    <li><a href="#typography">4. Typography</a></li>
+                    <li><a href="#xd">5. Adobe XD</a></li>
+                    <li><a href="#marvel">6. Marvel App - Wireframing & Testing</a></li>
+                    <li><a href="#figma">7. Figma - Design Systems</a></li>
+                </ul>
+            </div>
+
+            <!-- Section 1: Introduction -->
+            <div class="section" id="intro">
+                <h2>1. Introduction to UI/UX Design</h2>
+                
+                <h3>What is UI/UX Design?</h3>
+                
+                <div class="definition">
+                    <strong>UI (User Interface) Design:</strong> The visual and interactive elements of a product. It focuses on how the product looks and feels - buttons, icons, spacing, typography, color schemes, and responsive design.
+                </div>
+                
+                <div class="definition">
+                    <strong>UX (User Experience) Design:</strong> The overall experience a user has with a product. It focuses on how the product works - user research, information architecture, user flows, wireframing, and usability testing.
+                </div>
+                
+                <h3>Fundamental Principles</h3>
+                
+                <h4>UI Design Principles:</h4>
+                <ul>
+                    <li><strong>Consistency:</strong> Maintain uniform design elements throughout</li>
+                    <li><strong>Visual Hierarchy:</strong> Guide users' attention with size, color, and placement</li>
+                    <li><strong>Simplicity:</strong> Keep interfaces clean and uncluttered</li>
+                    <li><strong>Feedback:</strong> Provide visual responses to user actions</li>
+                    <li><strong>Accessibility:</strong> Design for users of all abilities</li>
+                </ul>
+                
+                <h4>UX Design Principles:</h4>
+                <ul>
+                    <li><strong>User-Centered Design:</strong> Always design with the user in mind</li>
+                    <li><strong>Usability:</strong> Make products easy to use and intuitive</li>
+                    <li><strong>Findability:</strong> Users should easily find what they need</li>
+                    <li><strong>Credibility:</strong> Build trust through professional design</li>
+                    <li><strong>Value:</strong> Deliver real value to users</li>
+                </ul>
+                
+                <h3>Difference Between UI and UX Roles</h3>
+                
+                <table>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>UI Designer</th>
+                        <th>UX Designer</th>
+                    </tr>
+                    <tr>
+                        <td>Focus</td>
+                        <td>Look and feel</td>
+                        <td>Overall experience and functionality</td>
+                    </tr>
+                    <tr>
+                        <td>Main Tasks</td>
+                        <td>Visual design, branding, style guides</td>
+                        <td>Research, wireframes, prototypes, testing</td>
+                    </tr>
+                    <tr>
+                        <td>Tools</td>
+                        <td>Figma, Adobe XD, Sketch, Photoshop</td>
+                        <td>Figma, Axure, Marvel, user testing tools</td>
+                    </tr>
+                    <tr>
+                        <td>Deliverables</td>
+                        <td>Mockups, style guides, design systems</td>
+                        <td>User flows, wireframes, prototypes, research reports</td>
+                    </tr>
+                    <tr>
+                        <td>Skills</td>
+                        <td>Graphic design, branding, color theory</td>
+                        <td>Research, psychology, information architecture</td>
+                    </tr>
+                </table>
+                
+                <h3>Key Responsibilities</h3>
+                
+                <h4>UI Designer Responsibilities:</h4>
+                <ul>
+                    <li>Create visual designs for websites and applications</li>
+                    <li>Design interactive elements (buttons, forms, menus)</li>
+                    <li>Develop design systems and style guides</li>
+                    <li>Ensure brand consistency across platforms</li>
+                    <li>Collaborate with developers for implementation</li>
+                </ul>
+                
+                <h4>UX Designer Responsibilities:</h4>
+                <ul>
+                    <li>Conduct user research and interviews</li>
+                    <li>Create user personas and journey maps</li>
+                    <li>Design information architecture</li>
+                    <li>Develop wireframes and prototypes</li>
+                    <li>Conduct usability testing and iterate designs</li>
+                    <li>Analyze user behavior and metrics</li>
+                </ul>
+                
+                <div class="key-point">
+                    Many professionals work as UI/UX designers, handling both visual design and user experience responsibilities!
+                </div>
+                
+                <h3>Analyzing Existing Designs</h3>
+                
+                <p>When analyzing websites, apps, or interfaces, ask yourself:</p>
+                
+                <ol>
+                    <li><strong>First Impressions:</strong> What's your initial reaction? Professional or amateur?</li>
+                    <li><strong>Visual Hierarchy:</strong> Where does your eye go first? Is information organized logically?</li>
+                    <li><strong>Navigation:</strong> Can you easily find what you're looking for?</li>
+                    <li><strong>Consistency:</strong> Are design elements uniform throughout?</li>
+                    <li><strong>Accessibility:</strong> Is text readable? Are colors contrasted well?</li>
+                    <li><strong>Mobile Responsiveness:</strong> Does it work well on different screen sizes?</li>
+                    <li><strong>Loading Speed:</strong> Is the site/app fast and responsive?</li>
+                    <li><strong>Call-to-Actions:</strong> Are they clear and prominent?</li>
+                </ol>
+                
+                <div class="example">
+                    Visit popular sites like Apple.com, Airbnb.com, or Spotify to see excellent UI/UX design in action. Notice their clean layouts, intuitive navigation, and thoughtful interactions.
+                </div>
+            </div>
+
+            <!-- Section 2: Laws of UX -->
+            <div class="section" id="laws">
+                <h2>2. Laws of UX Design</h2>
+                
+                <p>UX laws are principles based on psychology and research that help designers create better user experiences.</p>
+                
+                <div class="law-card">
+                    <h4>🎯 Hick's Law</h4>
+                    <p><strong>The time it takes to make a decision increases with the number and complexity of choices.</strong></p>
+                    <p><strong>Application:</strong></p>
+                    <ul>
+                        <li>Minimize choices on navigation menus</li>
+                        <li>Break complex tasks into smaller steps</li>
+                        <li>Use categorization to simplify options</li>
+                        <li>Highlight recommended or popular choices</li>
+                    </ul>
+                    <div class="example">
+                        Netflix uses Hick's Law by organizing content into categories rather than showing everything at once.
+                    </div>
+                </div>
+                
+                <div class="law-card">
+                    <h4>👤 Jakob's Law</h4>
+                    <p><strong>Users spend most of their time on other sites, so they prefer your site to work the same way as all the others they already know.</strong></p>
+                    <p><strong>Application:</strong></p>
+                    <ul>
+                        <li>Follow established design patterns (logo in top left, menu in header)</li>
+                        <li>Use familiar icons and terminology</li>
+                        <li>Don't reinvent the wheel unnecessarily</li>
+                        <li>Innovate only where it adds real value</li>
+                    </ul>
+                    <div class="example">
+                        Shopping cart icons, hamburger menus, and search icons are universally recognized because of Jakob's Law.
+                    </div>
+                </div>
+                
+                <div class="law-card">
+                    <h4>🔲 Law of Common Region</h4>
+                    <p><strong>Elements tend to be perceived as grouped together if they share a defined boundary.</strong></p>
+                    <p><strong>Application:</strong></p>
+                    <ul>
+                        <li>Use cards to group related information</li>
+                        <li>Add borders or backgrounds to create visual groups</li>
+                        <li>Separate sections with whitespace or dividers</li>
+                        <li>Group related form fields together</li>
+                    </ul>
+                    <div class="example">
+                        Product cards on e-commerce sites use borders/shadows to group product image, title, price, and button together.
+                    </div>
+                </div>
+                
+                <div class="law-card">
+                    <h4>📏 Fitts's Law</h4>
+                    <p><strong>The time to acquire a target is a function of the distance to and size of the target.</strong></p>
+                    <p><strong>Application:</strong></p>
+                    <ul>
+                        <li>Make primary buttons larger</li>
+                        <li>Place important actions near where users are likely to interact</li>
+                        <li>Increase touch target sizes for mobile (minimum 44x44 pixels)</li>
+                    </ul>
+                </div>
+                
+                <div class="law-card">
+                    <h4>🔄 Miller's Law</h4>
+                    <p><strong>The average person can only keep 7 (±2) items in their working memory.</strong></p>
+                    <p><strong>Application:</strong></p>
+                    <ul>
+                        <li>Limit navigation menu items to 7 or fewer</li>
+                        <li>Break long lists into chunks</li>
+                        <li>Use progressive disclosure for complex interfaces</li>
+                    </ul>
+                </div>
+                
+                <h3>Heuristics Evaluation</h3>
+                
+                <p><strong>Heuristics</strong> are general principles for good design. Nielsen's 10 Usability Heuristics:</p>
+                
+                <ol>
+                    <li><strong>Visibility of System Status:</strong> Keep users informed about what's happening</li>
+                    <li><strong>Match Between System and Real World:</strong> Use familiar language and concepts</li>
+                    <li><strong>User Control and Freedom:</strong> Provide easy undo/redo options</li>
+                    <li><strong>Consistency and Standards:</strong> Follow platform conventions</li>
+                    <li><strong>Error Prevention:</strong> Design to prevent errors from occurring</li>
+                    <li><strong>Recognition Rather Than Recall:</strong> Make objects and actions visible</li>
+                    <li><strong>Flexibility and Efficiency:</strong> Provide shortcuts for expert users</li>
+                    <li><strong>Aesthetic and Minimalist Design:</strong> Remove unnecessary elements</li>
+                    <li><strong>Help Users Recognize and Recover from Errors:</strong> Use clear error messages</li>
+                    <li><strong>Help and Documentation:</strong> Provide easily searchable help resources</li>
+                </ol>
+                
+                <h4>How to Apply Heuristics Evaluation:</h4>
+                <ol>
+                    <li>Select the interface to evaluate</li>
+                    <li>Go through each heuristic systematically</li>
+                    <li>Note where the design violates each principle</li>
+                    <li>Rate severity (1-4: cosmetic to critical)</li>
+                    <li>Document findings and recommend improvements</li>
+                </ol>
+                
+                <div class="key-point">
+                    Practice heuristics evaluation on popular apps and websites to develop your critical eye for UX issues!
+                </div>
+            </div>
+
+            <!-- Section 3: Color Theory -->
+            <div class="section" id="color">
+                <h2>3. Color Theory</h2>
+                
+                <h3>The Color Wheel</h3>
+                
+                <div class="color-palette">
+                    <div class="color-box" style="background: #FF0000;">Red<br>Primary</div>
+                    <div class="color-box" style="background: #0000FF;">Blue<br>Primary</div>
+                    <div class="color-box" style="background: #FFFF00; color: #333;">Yellow<br>Primary</div>
+                    <div class="color-box" style="background: #FF7F00;">Orange<br>Secondary</div>
+                    <div class="color-box" style="background: #00FF00; color: #333;">Green<br>Secondary</div>
+                    <div class="color-box" style="background: #8B00FF;">Purple<br>Secondary</div>
+                </div>
+                
+                <h4>Primary Colors:</h4>
+                <ul>
+                    <li><strong>Red, Blue, Yellow</strong> - Cannot be created by mixing other colors</li>
+                </ul>
+                
+                <h4>Secondary Colors:</h4>
+                <ul>
+                    <li><strong>Orange</strong> = Red + Yellow</li>
+                    <li><strong>Green</strong> = Blue + Yellow</li>
+                    <li><strong>Purple</strong> = Red + Blue</li>
+                </ul>
+                
+                <h4>Tertiary Colors:</h4>
+                <ul>
+                    <li>Red-Orange, Yellow-Orange, Yellow-Green, Blue-Green, Blue-Purple, Red-Purple</li>
+                    <li>Created by mixing primary and secondary colors</li>
+                </ul>
+                
+                <h3>Color Harmony Schemes</h3>
+                
+                <table>
+                    <tr>
+                        <th>Scheme</th>
+                        <th>Description</th>
+                        <th>Use Case</th>
+                    </tr>
+                    <tr>
+                        <td>Monochromatic</td>
+                        <td>One color with different shades and tints</td>
+                        <td>Clean, professional, minimalist designs</td>
+                    </tr>
+                    <tr>
+                        <td>Analogous</td>
+                        <td>Colors next to each other on wheel</td>
+                        <td>Harmonious, natural feeling designs</td>
+                    </tr>
+                    <tr>
+                        <td>Complementary</td>
+                        <td>Colors opposite on wheel</td>
+                        <td>High contrast, vibrant designs</td>
+                    </tr>
+                    <tr>
+                        <td>Triadic</td>
+                        <td>Three colors evenly spaced</td>
+                        <td>Bold, balanced designs</td>
+                    </tr>
+                    <tr>
+                        <td>Split-Complementary</td>
+                        <td>Base color + two adjacent to complement</td>
+                        <td>Balanced with visual interest</td>
+                    </tr>
+                </table>
+                
+                <h3>Color Psychology</h3>
+                
+                <p>Colors evoke emotions and associations:</p>
+                
+                <table>
+                    <tr>
+                        <th>Color</th>
+                        <th>Emotion/Association</th>
+                        <th>Best For</th>
+                    </tr>
+                    <tr>
+                        <td style="color: #FF0000; font-weight: bold;">Red</td>
+                        <td>Energy, passion, urgency, danger</td>
+                        <td>Call-to-actions, sales, food</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #0000FF; font-weight: bold;">Blue</td>
+                        <td>Trust, calm, professionalism, security</td>
+                        <td>Corporate, finance, healthcare, tech</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #00AA00; font-weight: bold;">Green</td>
+                        <td>Nature, growth, health, wealth</td>
+                        <td>Environmental, health, finance</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #FFAA00; font-weight: bold;">Yellow</td>
+                        <td>Happiness, optimism, warning</td>
+                        <td>Children's products, attention-grabbing</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #FF6600; font-weight: bold;">Orange</td>
+                        <td>Enthusiasm, creativity, friendliness</td>
+                        <td>Creative industries, calls-to-action</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #8B00FF; font-weight: bold;">Purple</td>
+                        <td>Luxury, creativity, spirituality</td>
+                        <td>Beauty, luxury brands, creative</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #000000; font-weight: bold;">Black</td>
+                        <td>Sophistication, power, elegance</td>
+                        <td>Luxury, fashion, premium products</td>
+                    </tr>
+                    <tr>
+                        <td style="color: #AAAAAA; font-weight: bold;">Gray</td>
+                        <td>Neutral, professional, timeless</td>
+                        <td>Tech, professional services</td>
+                    </tr>
+                </table>
+                
+                <h3>Choosing Colors for Design Applications</h3>
+                
+                <h4>Step 1: Understand Your Brand</h4>
+                <ul>
+                    <li>What emotions do you want to evoke?</li>
+                    <li>Who is your target audience?</li>
+                    <li>What's your brand personality?</li>
+                </ul>
+                
+                <h4>Step 2: Create a Color Palette</h4>
+                <ul>
+                    <li><strong>Primary Color:</strong> Main brand color (1)</li>
+                    <li><strong>Secondary Colors:</strong> Supporting colors (2-3)</li>
+                    <li><strong>Neutral Colors:</strong> Backgrounds, text (2-3)</li>
+                    <li><strong>Accent Colors:</strong> Call-to-actions, highlights (1-2)</li>
+                </ul>
+                
+                <h4>Step 3: Apply the 60-30-10 Rule</h4>
+                <ul>
+                    <li>60% - Dominant color (usually neutral)</li>
+                    <li>30% - Secondary color</li>
+                    <li>10% - Accent color</li>
+                </ul>
+                
+                <h4>Important Considerations:</h4>
+                <ul>
+                    <li><strong>Contrast:</strong> Ensure text is readable (minimum 4.5:1 ratio for body text)</li>
+                    <li><strong>Accessibility:</strong> Consider colorblind users (don't rely on color alone)</li>
+                    <li><strong>Cultural Context:</strong> Colors mean different things in different cultures</li>
+                    <li><strong>Platform Guidelines:</strong> Follow iOS/Android/Web conventions</li>
+                </ul>
+                
+                <div class="key-point">
+                    Use tools like Adobe Color, Coolors.co, or ColorHunt to create and test color palettes!
+                </div>
+                
+                <div class="note">
+                    Always test your colors on actual devices and in different lighting conditions!
+                </div>
+            </div>
+
+            <!-- Section 4: Typography -->
+            <div class="section" id="typography">
+                <h2>4. Typography</h2>
+                
+                <h3>What is Typography?</h3>
+                
+                <div class="definition">
+                    <strong>Typography</strong> is the art and technique of arranging type to make written language legible, readable, and visually appealing.
+                </div>
+                
+                <h3>Font Types and Categories</h3>
+                
+                <h4>1. Serif Fonts</h4>
+                <ul>
+                    <li>Have small decorative strokes (serifs) at the end of letters</li>
+                    <li>Traditional, professional, trustworthy</li>
+                    <li>Examples: Times New Roman, Georgia, Garamond</li>
+                    <li>Best for: Print, long-form text, traditional brands</li>
+                </ul>
+                
+                <h4>2. Sans-Serif Fonts</h4>
+                <ul>
+                    <li>No decorative strokes - clean and simple</li>
+                    <li>Modern, clean, minimalist</li>
+                    <li>Examples: Arial, Helvetica, Roboto, Inter</li>
+                    <li>Best for: Digital screens, UI design, modern brands</li>
+                </ul>
+                
+                <h4>3. Display Fonts</h4>
+                <ul>
+                    <li>Decorative fonts for headlines and large text</li>
+                    <li>Expressive, attention-grabbing</li>
+                    <li>Examples: Impact, Bebas Neue, custom fonts</li>
+                    <li>Best for: Headlines, logos, posters</li>
+                </ul>
+                
+                <h4>4. Script Fonts</h4>
+                <ul>
+                    <li>Mimic handwriting or calligraphy</li>
+                    <li>Elegant, personal, creative</li>
+                    <li>Examples: Brush Script, Pacifico, Dancing Script</li>
+                    <li>Best for: Invitations, feminine brands, signatures</li>
+                </ul>
+                
+                <h4>5. Monospace Fonts</h4>
+                <ul>
+                    <li>Each character takes up the same width</li>
+                    <li>Technical, coding-related</li>
+                    <li>Examples: Courier New, Consolas, Monaco</li>
+                    <li>Best for: Code, technical documentation</li>
+                </ul>
+                
+                <h3>Font Family vs Font Type</h3>
+                
+                <div class="definition">
+                    <strong>Font Family:</strong> A group of related fonts (e.g., "Roboto" family includes Roboto Thin, Regular, Bold, Black, etc.)
+                </div>
+                
+                <div class="definition">
+                    <strong>Font Weight:</strong> The thickness of the characters (Thin, Light, Regular, Medium, Semi-bold, Bold, Black)
+                </div>
+                
+                <div class="definition">
+                    <strong>Font Style:</strong> Variations like italic, oblique, condensed, extended
+                </div>
+                
+                <h3>Typography Hierarchy</h3>
+                
+                <p>Create clear information hierarchy using:</p>
+                
+                <ol>
+                    <li><strong>Size:</strong> Larger = more important
+                        <ul>
+                            <li>H1: 32-48px</li>
+                            <li>H2: 24-32px</li>
+                            <li>H3: 20-24px</li>
+                            <li>Body: 16-18px</li>
+                            <li>Small: 12-14px</li>
+                        </ul>
+                    </li>
+                    <li><strong>Weight:</strong> Bold for emphasis, regular for body</li>
+                    <li><strong>Color:</strong> Dark for primary, gray for secondary text</li>
+                    <li><strong>Spacing:</strong> More space around important elements</li>
+                </ol>
+                
+                <h3>Typography Best Practices</h3>
+                
+                <h4>Readability Rules:</h4>
+                <ul>
+                    <li><strong>Line Length:</strong> 50-75 characters per line (optimal for reading)</li>
+                    <li><strong>Line Height:</strong> 1.5-1.75 times the font size</li>
+                    <li><strong>Paragraph Spacing:</strong> 1-1.5em between paragraphs</li>
+                    <li><strong>Letter Spacing:</strong> Use default for body text, adjust for headlines</li>
+                    <li><strong>Alignment:</strong> Left-aligned for body text (most readable)</li>
+                </ul>
+                
+                <h4>Font Pairing Guidelines:</h4>
+                <ul>
+                    <li><strong>Contrast:</strong> Pair serif with sans-serif</li>
+                    <li><strong>Similarity:</strong> Keep mood/era consistent</li>
+                    <li><strong>Limit:</strong> Use maximum 2-3 fonts per project</li>
+                    <li><strong>Hierarchy:</strong> Use one font family with different weights/sizes</li>
+                </ul>
+                
+                <div class="example">
+                    Popular pairings: Playfair Display (serif) + Source Sans Pro (sans-serif), Montserrat (sans) + Merriweather (serif)
+                </div>
+                
+                <h4>Accessibility Considerations:</h4>
+                <ul>
+                    <li>Minimum 16px for body text</li>
+                    <li>Sufficient contrast ratio (4.5:1 for body text)</li>
+                    <li>Avoid all-caps for long text (harder to read)</li>
+                    <li>Don't rely on color alone to convey meaning</li>
+                    <li>Provide adequate spacing for touch targets</li>
+                </ul>
+                
+                <div class="key-point">
+                    Google Fonts and Adobe Fonts are excellent resources for finding and testing free, high-quality fonts!
+                </div>
+                
+                <h3>Typography in UI Design</h3>
+                
+                <table>
+                    <tr>
+                        <th>Element</th>
+                        <th>Recommended Size</th>
+                        <th>Weight</th>
+                        <th>Notes</th>
+                    </tr>
+                    <tr>
+                        <td>Page Title/H1</td>
+                        <td>32-48px</td>
+                        <td>Bold/Semi-bold</td>
+                        <td>One per page</td>
+                    </tr>
+                    <tr>
+                        <td>Section Heading/H2</td>
+                        <td>24-32px</td>
+                        <td>Semi-bold</td>
+                        <td>Clear hierarchy</td>
+                    </tr>
+                    <tr>
+                        <td>Sub-heading/H3</td>
+                        <td>20-24px</td>
+                        <td>Medium/Semi-bold</td>
+                        <td>Group related content</td>
+                    </tr>
+                    <tr>
+                        <td>Body Text</td>
+                        <td>16-18px</td>
+                        <td>Regular</td>
+                        <td>Most readable size</td>
+                    </tr>
+                    <tr>
+                        <td>Button Text</td>
+                        <td>14-16px</td>
+                        <td>Medium/Semi-bold</td>
+                        <td>All caps or sentence case</td>
+                    </tr>
+                    <tr>
+                        <td>Caption/Helper</td>
+                        <td>12-14px</td>
+                        <td>Regular</td>
+                        <td>Secondary information</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Section 5: Adobe XD -->
+            <div class="section" id="xd">
+                <h2>5. Adobe XD - UI Design & Prototyping</h2>
+                
+                <div class="tool-section">
+                    <h3>Why Adobe XD?</h3>
+                    <ul>
+                        <li>Fast and lightweight for UI/UX design</li>
+                        <li>Built specifically for designing and prototyping</li>
+                        <li>Seamless integration with other Adobe products</li>
+                        <li>Real-time collaboration features</li>
+                        <li>Easy interactive prototyping</li>
+                        <li>Cross-platform (Windows, Mac)</li>
+                    </ul>
+                </div>
+                
+                <h3>Creating Mobile App Prototypes</h3>
+                
+                <h4>Step 1: Setup and Artboards</h4>
+                <ul>
+                    <li>Create new document</li>
+                    <li>Choose device preset (iPhone 14, Android, etc.)</li>
+                    <li>Duplicate artboards for multiple screens (Cmd/Ctrl + D)</li>
+                    <li>Name artboards clearly (Home, Profile, Settings)</li>
+                </ul>
+                
+                <h4>Step 2: Design Background</h4>
+                <ul>
+                    <li>Create rectangle covering entire artboard</li>
+                    <li>Apply gradient or solid color</li>
+                    <li>Lock background layer to prevent accidental moves</li>
+                    <li>Consider status bar area (safe zones)</li>
+                </ul>
+                
+                <h4>Step 3: Content Grid System</h4>
+                <ul>
+                    <li><strong>Enable Grid:</strong> View → Show Layout Grid</li>
+                    <li><strong>Column Grid:</strong> Typically 12 columns for responsive design</li>
+                    <li><strong>Margins:</strong> 16-24px on mobile</li>
+                    <li><strong>Gutters:</strong> 16-20px between columns</li>
+                    <li><strong>Baseline Grid:</strong> 8px for vertical rhythm</li>
+                </ul>
+                
+                <div class="key-point">
+                    The 8-point grid system is widely used in UI design - everything is sized in multiples of 8 (8, 16, 24, 32, 40, 48...)
+                </div>
+                
+                <h4>Step 4: Building Content Areas</h4>
+                <ul>
+                    <li>Use rectangles for cards and containers</li>
+                    <li>Apply rounded corners for modern look (8-16px radius)</li>
+                    <li>Add shadows for depth (0-4px blur, low opacity)</li>
+                    <li>Use Repeat Grid for lists and galleries</li>
+                </ul>
+                
+                <h3>Components (Reusable Elements)</h3>
+                
+                <h4>Creating Components:</h4>
+                <ol>
+                    <li>Design an element (e.g., button)</li>
+                    <li>Select it and click "Make Component" (Cmd/Ctrl + K)</li>
+                    <li>Name it clearly</li>
+                    <li>Drag from Assets panel to reuse</li>
+                </ol>
+                
+                <h4>Component States:</h4>
+                <ul>
+                    <li><strong>Default State:</strong> Normal appearance</li>
+                    <li><strong>Hover State:</strong> Mouse over (web)</li>
+                    <li><strong>Active/Pressed:</strong> Being clicked/tapped</li>
+                    <li><strong>Disabled:</strong> Inactive/unavailable</li>
+                </ul>
+                
+                <div class="example">
+                    A button component might have: Default (blue), Hover (darker blue), Active (darkest blue), Disabled (gray)
+                </div>
+                
+                <h3>Auto Layout</h3>
+                
+                <p>Auto Layout makes designs responsive and easier to edit:</p>
+                
+                <ul>
+                    <li><strong>Padding:</strong> Space inside container</li>
+                    <li><strong>Spacing:</strong> Space between items</li>
+                    <li><strong>Direction:</strong> Horizontal or vertical stacking</li>
+                    <li><strong>Resizing:</strong> How elements grow/shrink</li>
+                </ul>
+                
+                <h4>When to Use Auto Layout:</h4>
+                <ul>
+                    <li>Buttons with varying text length</li>
+                    <li>Navigation bars</li>
+                    <li>Card layouts</li>
+                    <li>Forms</li>
+                    <li>Any repeating pattern</li>
+                </ul>
+                
+                <h3>Creating Interactions & Prototyping</h3>
+                
+                <h4>Step 1: Enter Prototype Mode</h4>
+                <ul>
+                    <li>Click "Prototype" tab in right panel</li>
+                    <li>Select element to make interactive</li>
+                </ul>
+                
+                <h4>Step 2: Create Links</h4>
+                <ul>
+                    <li>Click and drag blue arrow to target artboard</li>
+                    <li>Choose trigger: Tap, Drag, Time, Voice</li>
+                    <li>Choose action: Transition, Overlay, Auto-Animate</li>
+                    <li>Set animation: Dissolve, Slide, Push, etc.</li>
+                    <li>Set duration and easing</li>
+                </ul>
+                
+                <h4>Interaction Types:</h4>
+                <table>
+                    <tr>
+                        <th>Interaction</th>
+                        <th>Description</th>
+                        <th>Use Case</th>
+                    </tr>
+                    <tr>
+                        <td>Transition</td>
+                        <td>Navigate to another screen</td>
+                        <td>Button clicks, navigation</td>
+                    </tr>
+                    <tr>
+                        <td>Auto-Animate</td>
+                        <td>Animate matching layers</td>
+                        <td>Smooth micro-interactions</td>
+                    </tr>
+                    <tr>
+                        <td>Overlay</td>
+                        <td>Show modal/popup</td>
+                        <td>Dialogs, menus, modals</td>
+                    </tr>
+                    <tr>
+                        <td>Previous Artboard</td>
+                        <td>Go back</td>
+                        <td>Back buttons</td>
+                    </tr>
+                    <tr>
+                        <td>Scroll</td>
+                        <td>Vertical/horizontal scroll</td>
+                        <td>Long content areas</td>
+                    </tr>
+                </table>
+                
+                <h3>Exporting and Publishing</h3>
+                
+                <h4>Export for Development:</h4>
+                <ul>
+                    <li><strong>Mark for Export:</strong> Select element, check "Export" in right panel</li>
+                    <li><strong>Choose Format:</strong> PNG, SVG, JPG, PDF</li>
+                    <li><strong>Set Scale:</strong> 1x, 2x, 3x for different screen densities</li>
+                    <li><strong>Batch Export:</strong> File → Export → Batch Export</li>
+                </ul>
+                
+                <h4>Share Prototype:</h4>
+                <ul>
+                    <li>Click "Share" button (top right)</li>
+                    <li>Choose sharing settings (password protection, comments)</li>
+                    <li>Copy link and share with team/clients</li>
+                    <li>Viewers can click through prototype and leave comments</li>
+                </ul>
+                
+                <h4>Design Specs:</h4>
+                <ul>
+                    <li>Share as "Development" mode</li>
+                    <li>Developers can inspect measurements, colors, fonts</li>
+                    <li>Download assets directly</li>
+                    <li>Copy CSS code</li>
+                </ul>
+                
+                <div class="key-point">
+                    Always test your prototype on actual devices using the XD mobile app to catch sizing and interaction issues!
+                </div>
+            </div>
+
+            <!-- Section 6: Marvel App -->
+            <div class="section" id="marvel">
+                <h2>6. Marvel App - Wireframing & Usability Testing</h2>
+                
+                <div class="tool-section">
+                    <h3>Introduction to Marvel</h3>
+                    <p>Marvel is a rapid prototyping and user testing platform that bridges design and development.</p>
+                    <ul>
+                        <li>Quick wireframing and prototyping</li>
+                        <li>User testing with real users</li>
+                        <li>Handoff to developers</li>
+                        <li>No design skills required to start</li>
+                        <li>Web-based (works on any device)</li>
+                    </ul>
+                </div>
+                
+                <h3>Key Features of Marvel</h3>
+                
+                <h4>1. Rapid Prototyping</h4>
+                <ul>
+                    <li>Drag-and-drop interface</li>
+                    <li>Pre-built UI components</li>
+                    <li>Import from Sketch, Figma, Adobe XD</li>
+                    <li>Create clickable prototypes in minutes</li>
+                </ul>
+                
+                <h4>2. User Testing</h4>
+                <ul>
+                    <li>Recruit testers or use your own</li>
+                    <li>Record screen and audio</li>
+                    <li>Track clicks and navigation</li>
+                    <li>Collect feedback and insights</li>
+                </ul>
+                
+                <h4>3. Collaboration</h4>
+                <ul>
+                    <li>Real-time comments</li>
+                    <li>Team libraries</li>
+                    <li>Version history</li>
+                    <li>Shareable links</li>
+                </ul>
+                
+                <h3>Setting Up Marvel Account</h3>
+                
+                <ol>
+                    <li>Visit marvelapp.com</li>
+                    <li>Sign up with email or Google</li>
+                    <li>Choose a plan (Free plan available)</li>
+                    <li>Create your first project</li>
+                    <li>Choose project type: Mobile App, Web, Watch, TV</li>
+                </ol>
+                
+                <h3>Creating Design Prototypes</h3>
+                
+                <h4>Method 1: Design in Marvel</h4>
+                <ol>
+                    <li>Create new project</li>
+                    <li>Add screens (blank or from template)</li>
+                    <li>Use built-in design tools:
+                        <ul>
+                            <li>Shapes and text</li>
+                            <li>UI components (buttons, forms, navbars)</li>
+                            <li>Icons from library</li>
+                            <li>Images from computer or stock</li>
+                        </ul>
+                    </li>
+                    <li>Duplicate screens to build flow</li>
+                </ol>
+                
+                <h4>Method 2: Import from Design Tools</h4>
+                <ol>
+                    <li>Design in Figma, Sketch, or Adobe XD</li>
+                    <li>Export artboards as PNG/JPG</li>
+                    <li>Upload to Marvel project</li>
+                    <li>Marvel automatically creates screens</li>
+                </ol>
+                
+                <div class="key-point">
+                    Marvel has plugins for Figma, Sketch, and XD that sync automatically - no manual export needed!
+                </div>
+                
+                <h3>Organizing Projects</h3>
+                
+                <h4>Project Structure:</h4>
+                <ul>
+                    <li><strong>Screens:</strong> Individual pages/states</li>
+                    <li><strong>Sections:</strong> Group related screens</li>
+                    <li><strong>Flows:</strong> Different user journeys</li>
+                    <li><strong>Assets:</strong> Reusable images and components</li>
+                </ul>
+                
+                <h4>Naming Conventions:</h4>
+                <ul>
+                    <li>Use clear, descriptive names</li>
+                    <li>Group with prefixes (01-Home, 02-Profile)</li>
+                    <li>Include screen states (Button-Default, Button-Hover)</li>
+                    <li>Be consistent across project</li>
+                </ul>
+                
+                <h3>Adding Interactive Elements</h3>
+                
+                <h4>Hotspots (Clickable Areas):</h4>
+                <ol>
+                    <li>Click "Prototype" mode</li>
+                    <li>Click "Add Hotspot" or draw rectangle</li>
+                    <li>Select destination screen</li>
+                    <li>Choose transition type</li>
+                    <li>Set gesture (tap, double tap, swipe)</li>
+                </ol>
+                
+                <h4>Gestures Available:</h4>
+                <ul>
+                    <li><strong>Tap:</strong> Single click/tap</li>
+                    <li><strong>Double Tap:</strong> Quick two taps</li>
+                    <li><strong>Long Press:</strong> Tap and hold</li>
+                    <li><strong>Swipe:</strong> Left, right, up, down</li>
+                    <li><strong>Hover:</strong> Mouse over (web only)</li>
+                </ul>
+                
+                <h4>Transition Types:</h4>
+                <ul>
+                    <li>Instant - No animation</li>
+                    <li>Slide - Left, right, up, down</li>
+                    <li>Fade - Dissolve between screens</li>
+                    <li>Pop - Scale up from center</li>
+                    <li>Flow - Push screens aside</li>
+                </ul>
+                
+                <h3>Previewing and Testing</h3>
+                
+                <h4>Preview Modes:</h4>
+                <ul>
+                    <li><strong>Web Preview:</strong> Click play button, opens in browser</li>
+                    <li><strong>Mobile App:</strong> Download Marvel app, scan QR code</li>
+                    <li><strong>Presentation Mode:</strong> Full screen for clients</li>
+                </ul>
+                
+                <h4>Testing Features:</h4>
+                <ul>
+                    <li>Hotspot hints (show clickable areas)</li>
+                    <li>Comment mode (stakeholders can leave feedback)</li>
+                    <li>Grid overlay (check alignment)</li>
+                    <li>Status bar (iOS/Android)</li
+<script data-zica-note='{"slug": "uiux-foundations", "family": "uiux", "author_name": "Chaitanya Jadkar", "author_role": "Academic Head", "centre": "ZICA Pune Kothrud"}' src="../assets/zica-note.js?v=1"></script>

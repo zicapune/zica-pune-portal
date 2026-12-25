@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CorelDRAW — Assignment Booklet · ZICA Pune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════ TOKENS ══════════════ */
+:root {
+  --cream: #F7F3EE;
+  --cream2: #EDE8E0;
+  --cream3: #E3DDD4;
+  --white: #FFFFFF;
+  --ink: #1A1612;
+  --ink2: #3D342A;
+  --ink3: #6B5E52;
+  --ink4: #9C8E84;
+  --ink5: #C4B8B0;
+  --cdr: #E8520A;
+  --cdr-l: rgba(232,82,10,0.09);
+  --cdr-m: rgba(232,82,10,0.18);
+  --navy: #1C2B4A;
+  --navy-l: rgba(28,43,74,0.07);
+  --teal: #0D7C6E;
+  --teal-l: rgba(13,124,110,0.08);
+  --gold: #B8860A;
+  --gold-l: rgba(184,134,10,0.09);
+  --green: #1E7A45;
+  --green-l: rgba(30,122,69,0.09);
+  --red: #C0392B;
+  --red-l: rgba(192,57,43,0.09);
+  --purple: #6B3FA0;
+  --purple-l: rgba(107,63,160,0.09);
+  --shadow: 0 2px 16px rgba(26,22,18,0.08);
+  --shadow2: 0 4px 32px rgba(26,22,18,0.12);
+  --r: 10px;
+  --r2: 6px;
+}
+
+/* ══════════════ RESET ══════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════ PROGRESS BAR ══════════════ */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--cdr), #FF8C42, var(--cdr));
+  z-index: 1000; transition: width 0.1s;
+}
+
+/* ══════════════ HEADER ══════════════ */
+.site-header {
+  background: var(--ink);
+  position: sticky; top: 0; z-index: 500;
+  border-bottom: 3px solid var(--cdr);
+}
+.header-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.header-brand { display: flex; align-items: center; gap: 14px; }
+.header-logo {
+  width: 46px; height: 46px;
+  background: var(--cdr);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 13px;
+  color: #fff; letter-spacing: -0.5px; flex-shrink: 0;
+}
+.header-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; color: #fff; line-height: 1.1; }
+.header-sub { font-size: 0.68rem; color: rgba(255,255,255,0.4); font-family: 'JetBrains Mono', monospace; margin-top: 2px; letter-spacing: 1px; }
+.header-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.hpill {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+  padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.55); letter-spacing: 0.5px;
+}
+.hpill.accent { background: rgba(232,82,10,0.2); border-color: rgba(232,82,10,0.4); color: #FF8C42; }
+
+/* ══════════════ LAYOUT ══════════════ */
+.page-shell {
+  max-width: 1280px; margin: 0 auto; padding: 36px 28px 80px;
+  display: grid; grid-template-columns: 240px 1fr; gap: 40px;
+}
+
+/* ══════════════ SIDEBAR ══════════════ */
+.sidebar {
+  position: sticky; top: 76px;
+  height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-track { background: var(--cream2); }
+.sidebar::-webkit-scrollbar-thumb { background: var(--cdr-m); border-radius: 2px; }
+.sb-section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink4); padding: 12px 8px 4px; display: block;
+}
+.sb-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 6px;
+  text-decoration: none; color: var(--ink3); font-size: 0.8rem;
+  transition: all 0.2s; border-left: 2px solid transparent; margin-bottom: 1px;
+}
+.sb-link:hover { background: var(--cream2); color: var(--ink); border-left-color: var(--cdr); }
+.sb-link.active { background: var(--cdr-l); color: var(--cdr); border-left-color: var(--cdr); font-weight: 600; }
+.sb-num {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.62rem;
+  color: var(--ink5); min-width: 20px;
+}
+.sb-link.active .sb-num { color: var(--cdr); }
+.sb-final-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 10px; border-radius: 6px;
+  text-decoration: none; font-size: 0.82rem; font-weight: 600;
+  background: linear-gradient(135deg, var(--cdr-l), rgba(28,43,74,0.06));
+  border: 1px solid var(--cdr-m); color: var(--cdr); margin-top: 8px;
+  transition: all 0.2s;
+}
+.sb-final-link:hover { background: var(--cdr); color: #fff; border-color: var(--cdr); }
+
+/* ══════════════ MAIN CONTENT ══════════════ */
+.main-content { min-width: 0; }
+
+/* ══════════════ SECTION DIVIDER ══════════════ */
+.phase-divider {
+  display: flex; align-items: center; gap: 14px;
+  margin: 48px 0 24px;
+}
+.phase-divider:first-child { margin-top: 0; }
+.pd-line { height: 1px; flex: 1; background: var(--cream3); }
+.pd-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--ink); border-radius: 100px;
+  padding: 6px 16px;
+  font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700;
+  color: #fff; letter-spacing: 0.5px; white-space: nowrap;
+}
+.pd-num { color: var(--cdr); margin-right: 2px; }
+
+/* ══════════════ INSTRUCTIONS PANEL ══════════════ */
+.instructions-panel {
+  background: var(--ink);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+.ip-header {
+  background: var(--cdr);
+  padding: 18px 24px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer; user-select: none;
+}
+.ip-header-icon { font-size: 1.4rem; }
+.ip-header-text { flex: 1; }
+.ip-header h2 { font-family: 'Syne', sans-serif; font-size: 1.1rem; color: #fff; font-weight: 800; }
+.ip-header p { font-size: 0.72rem; color: rgba(255,255,255,0.7); margin-top: 2px; }
+.ip-chevron { color: rgba(255,255,255,0.7); font-size: 1rem; transition: transform 0.3s; }
+.ip-chevron.open { transform: rotate(180deg); }
+.ip-body { padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+.ip-block {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r2);
+  padding: 16px 18px;
+}
+.ip-block-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.63rem; letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 10px; padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.ip-block-title.orange { color: #FF8C42; }
+.ip-block-title.teal { color: #4EC9B8; }
+.ip-block-title.blue { color: #7CB9F4; }
+.ip-block-title.green { color: #6DB88A; }
+.ip-block-title.red { color: #F4836A; }
+.ip-block-title.purple { color: #C49BF5; }
+.ip-block ul { list-style: none; }
+.ip-block li {
+  font-size: 0.82rem; color: rgba(255,255,255,0.62);
+  padding: 3px 0 3px 14px; position: relative; line-height: 1.6;
+}
+.ip-block li::before { content: '›'; position: absolute; left: 0; color: var(--cdr); }
+.ip-block li strong { color: rgba(255,255,255,0.9); }
+.ip-block li code {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+  background: rgba(232,82,10,0.15); color: #FF8C42;
+  padding: 1px 5px; border-radius: 3px; border: 1px solid rgba(232,82,10,0.25);
+}
+.naming-demo {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+.naming-format {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+  color: #FF8C42; letter-spacing: 0.3px; line-height: 1.8;
+}
+.naming-eg { font-size: 0.7rem; color: rgba(255,255,255,0.35); margin-top: 6px; }
+.naming-eg span { color: #4EC9B8; }
+
+/* ══════════════ COLOUR MODE BANNER ══════════════ */
+.mode-banner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3px; border-radius: var(--r);
+  overflow: hidden; margin-bottom: 40px;
+  border: 1px solid var(--cream3);
+}
+.mode-panel { padding: 18px 20px; display: flex; align-items: flex-start; gap: 14px; }
+.mode-panel.cmyk { background: linear-gradient(135deg, #EBF4FF, #E0EFFF); }
+.mode-panel.rgb  { background: linear-gradient(135deg, #FFF0EB, #FFE8E0); }
+.mode-icon {
+  width: 42px; height: 42px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.mode-panel.cmyk .mode-icon { background: rgba(28,43,74,0.12); }
+.mode-panel.rgb  .mode-icon { background: rgba(232,82,10,0.12); }
+.mode-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; }
+.mode-panel.cmyk .mode-title { color: var(--navy); }
+.mode-panel.rgb  .mode-title { color: var(--cdr); }
+.mode-desc { font-size: 0.78rem; color: var(--ink3); margin-top: 3px; line-height: 1.55; }
+.mode-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.mtag {
+  font-size: 0.61rem; padding: 2px 7px; border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.mode-panel.cmyk .mtag { background: rgba(28,43,74,0.1); color: var(--navy); border: 1px solid rgba(28,43,74,0.15); }
+.mode-panel.rgb  .mtag { background: rgba(232,82,10,0.09); color: var(--cdr); border: 1px solid rgba(232,82,10,0.2); }
+
+/* ══════════════ ASSIGNMENT CARD ══════════════ */
+.card {
+  background: var(--white);
+  border: 1px solid var(--cream3);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.card:hover { box-shadow: var(--shadow2); transform: translateY(-1px); }
+.card-header {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  border-bottom: 1px solid var(--cream3);
+}
+.card-num-block {
+  background: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 16px 0; gap: 2px; border-right: none;
+}
+.card-num-label { font-family: 'JetBrains Mono', monospace; font-size: 0.52rem; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 1.5px; }
+.card-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.1rem; color: var(--cdr); line-height: 1; }
+.card-title-block { padding: 14px 20px; border-left: 4px solid var(--cream3); }
+.card.phase-1 .card-title-block { border-left-color: var(--teal); }
+.card.phase-2 .card-title-block { border-left-color: var(--purple); }
+.card.phase-3 .card-title-block { border-left-color: var(--gold); }
+.card.phase-4 .card-title-block { border-left-color: var(--cdr); }
+.card.phase-5 .card-title-block { border-left-color: var(--navy); }
+.card.phase-6 .card-title-block { border-left-color: var(--green); }
+.card-phase-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+.card.phase-1 .card-phase-tag { color: var(--teal); }
+.card.phase-2 .card-phase-tag { color: var(--purple); }
+.card.phase-3 .card-phase-tag { color: var(--gold); }
+.card.phase-4 .card-phase-tag { color: var(--cdr); }
+.card.phase-5 .card-phase-tag { color: var(--navy); }
+.card.phase-6 .card-phase-tag { color: var(--green); }
+.card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--ink); line-height: 1.15; }
+.card-subtitle { font-size: 0.8rem; color: var(--ink4); margin-top: 3px; font-style: italic; }
+.card-badges { padding: 14px 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; justify-content: center; }
+.badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.58rem;
+  padding: 3px 8px; border-radius: 3px; white-space: nowrap; font-weight: 500;
+}
+.badge.cmyk { background: rgba(28,43,74,0.08); color: var(--navy); border: 1px solid rgba(28,43,74,0.18); }
+.badge.rgb  { background: var(--cdr-l); color: var(--cdr); border: 1px solid var(--cdr-m); }
+.badge.both { background: var(--gold-l); color: var(--gold); border: 1px solid rgba(184,134,10,0.2); }
+.badge.print { background: var(--green-l); color: var(--green); border: 1px solid rgba(30,122,69,0.2); }
+.badge.digital { background: var(--purple-l); color: var(--purple); border: 1px solid rgba(107,63,160,0.2); }
+
+/* ══════════════ CARD SECTIONS ══════════════ */
+.cs { padding: 18px 22px; border-bottom: 1px solid var(--cream2); }
+.cs:last-child { border-bottom: none; }
+.cs-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--ink4);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 7px;
+}
+.cs-label::after { content: ''; flex: 1; height: 1px; background: var(--cream3); }
+
+/* CLIENT BRIEF */
+.brief-text { font-size: 0.86rem; color: var(--ink2); line-height: 1.78; }
+.brief-text + .brief-text { margin-top: 8px; }
+.brief-text strong { color: var(--ink); }
+.brief-text em { color: var(--ink3); font-style: italic; }
+.client-name-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--cdr-l); border: 1px solid var(--cdr-m);
+  border-radius: 4px; padding: 3px 9px;
+  font-size: 0.78rem; font-weight: 600; color: var(--cdr); margin-bottom: 10px;
+}
+
+/* FILE SETTINGS GRID */
+.settings-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 0; border: 1px solid var(--cream3); border-radius: var(--r2); overflow: hidden;
+}
+.sg-item {
+  padding: 11px 14px;
+  border-right: 1px solid var(--cream3); border-bottom: 1px solid var(--cream3);
+}
+.sg-item:nth-last-child(-n+3) { border-bottom: none; }
+.sg-item:nth-child(3n) { border-right: none; }
+.sg-label { font-family: 'JetBrains Mono', monospace; font-size: 0.57rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink5); margin-bottom: 4px; }
+.sg-value { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+.sg-value.orange { color: var(--cdr); }
+.sg-value.navy   { color: var(--navy); }
+.sg-value.teal   { color: var(--teal); }
+.sg-value.red    { color: var(--red); }
+.sg-value.green  { color: var(--green); }
+.sg-value.gold   { color: var(--gold); }
+
+/* TASK LIST */
+.task-list { display: grid; gap: 7px; }
+.task-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--cream); border: 1px solid var(--cream3);
+  border-radius: 6px; padding: 10px 13px;
+  transition: border-color 0.2s;
+}
+.task-item:hover { border-color: var(--cdr-m); }
+.task-num {
+  width: 22px; height: 22px; border-radius: 5px;
+  background: var(--cdr); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 500;
+  flex-shrink: 0; margin-top: 1px;
+}
+.task-text { font-size: 0.83rem; color: var(--ink2); line-height: 1.6; }
+.task-text strong { color: var(--ink); }
+.task-text em { color: var(--ink4); font-size: 0.78rem; }
+
+/* WHY BOX */
+.why-box {
+  background: linear-gradient(135deg, var(--cream), var(--cream2));
+  border-left: 3px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  padding: 9px 13px; margin-top: 8px;
+}
+.why-label { font-size: 0.6rem; font-weight: 600; color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 3px; }
+.why-text { font-size: 0.79rem; color: var(--ink3); line-height: 1.6; }
+
+/* CALLOUT / NOTE */
+.note {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: linear-gradient(135deg, #FFFBF0, #FFF8E8);
+  border: 1px solid rgba(184,134,10,0.25); border-radius: 6px;
+  padding: 11px 14px; margin-top: 12px;
+}
+.note.info { background: linear-gradient(135deg, #F0F6FF, #E8F2FF); border-color: rgba(28,43,74,0.2); }
+.note.warn { background: linear-gradient(135deg, #FFF4F0, #FFEAE0); border-color: var(--cdr-m); }
+.note.tip  { background: linear-gradient(135deg, #F0FFF8, #E8FFF4); border-color: rgba(30,122,69,0.2); }
+.note-icon { font-size: 1rem; flex-shrink: 0; }
+.note-text { font-size: 0.81rem; color: var(--ink2); line-height: 1.65; }
+.note-text strong { color: var(--ink); }
+.note-text code { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; background: rgba(0,0,0,0.06); padding: 1px 5px; border-radius: 3px; }
+
+/* OUTPUT FILES */
+.output-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.output-file {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 14px; border-radius: 6px;
+  border: 1px solid var(--cream3); background: var(--cream);
+  transition: border-color 0.2s;
+}
+.output-file:hover { border-color: var(--cdr-m); }
+.of-ext {
+  font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 0.72rem;
+  padding: 2px 6px; border-radius: 3px;
+}
+.of-cdr  { background: rgba(232,82,10,0.1); color: var(--cdr); border: 1px solid var(--cdr-m); }
+.of-pdf  { background: var(--red-l); color: var(--red); border: 1px solid rgba(192,57,43,0.2); }
+.of-jpg  { background: var(--teal-l); color: var(--teal); border: 1px solid rgba(13,124,110,0.2); }
+.of-png  { background: var(--green-l); color: var(--green); border: 1px solid rgba(30,122,69,0.2); }
+.of-info { font-size: 0.78rem; color: var(--ink3); }
+.of-name { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--ink4); display: block; margin-top: 2px; }
+
+/* TOPICS ROW */
+.topics-row { display: flex; flex-wrap: wrap; gap: 5px; padding: 12px 22px; background: var(--cream); border-top: 1px solid var(--cream2); }
+.topic-chip {
+  font-size: 0.67rem; padding: 3px 8px; border-radius: 100px;
+  background: var(--cream2); border: 1px solid var(--cream3); color: var(--ink3);
+}
+
+/* ══════════════ FINAL PROJECT ══════════════ */
+.final-card {
+  background: var(--ink);
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 2px solid var(--cdr);
+  margin-bottom: 40px;
+  box-shadow: 0 8px 40px rgba(232,82,10,0.18);
+}
+.fc-top {
+  padding: 28px;
+  background: linear-gradient(135deg, rgba(232,82,10,0.15), rgba(28,43,74,0.2));
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.fc-badge {
+  display: inline-block;
+  background: var(--cdr); color: #fff;
+  font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 4px; margin-bottom: 12px;
+}
+.fc-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; color: #fff; line-height: 1.1; }
+.fc-subtitle { font-size: 0.85rem; color: rgba(255,255,255,0.5); margin-top: 6px; }
+.fc-body { padding: 24px; }
+.fc-brief { font-size: 0.86rem; color: rgba(255,255,255,0.65); line-height: 1.75; margin-bottom: 20px; }
+.fc-brief strong { color: #fff; }
+.fc-deliverables { display: grid; gap: 8px; margin-bottom: 20px; }
+.fc-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 7px; padding: 11px 14px;
+}
+.fc-item-num {
+  width: 24px; height: 24px; border-radius: 5px; background: var(--cdr);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; color: #fff; flex-shrink: 0;
+}
+.fc-item-text { font-size: 0.83rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+.fc-item-text strong { color: rgba(255,255,255,0.9); }
+.fc-marks {
+  background: rgba(232,82,10,0.12); border: 1px solid rgba(232,82,10,0.25);
+  border-radius: 7px; padding: 14px 18px;
+}
+.fc-marks-title { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: #FF8C42; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+.marks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.marks-item { display: flex; align-items: center; gap: 8px; }
+.marks-pct { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem; color: #FF8C42; min-width: 44px; }
+.marks-label { font-size: 0.77rem; color: rgba(255,255,255,0.55); line-height: 1.4; }
+
+/* ══════════════ FOOTER ══════════════ */
+.site-footer {
+  border-top: 2px solid var(--cream3);
+  padding: 28px;
+  text-align: center;
+  color: var(--ink4); font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px; line-height: 1.8;
+}
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media (max-width: 900px) {
+  .page-shell { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .header-pills { display: none; }
+}
+@media (max-width: 640px) {
+  .page-shell { padding: 20px 16px 60px; }
+  .header-inner { padding: 12px 16px; }
+  .card-header { grid-template-columns: 56px 1fr; }
+  .card-badges { display: none; }
+  .card-title { font-size: 1.1rem; }
+  .settings-grid { grid-template-columns: 1fr 1fr; }
+  .mode-banner { grid-template-columns: 1fr; }
+  .fc-title { font-size: 1.5rem; }
+  .marks-grid { grid-template-columns: 1fr 1fr; }
+  .ip-body { grid-template-columns: 1fr; }
+}
+@media print {
+  .site-header, .sidebar, #progress-bar { display: none !important; }
+  .page-shell { grid-template-columns: 1fr; padding: 20px; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+}
+section { scroll-margin-top: 80px; }
+</style>
+
+<!-- ZICA house style: loaded after the note's own styles so it retones it -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/zica-note.css?v=1">
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">CDR</div>
+      <div>
+        <div class="header-name">CorelDRAW — Assignment Booklet</div>
+        <div class="header-sub">Graphic Design Programme · 2024–25</div>
+      </div>
+    </div>
+    <div class="header-pills">
+      <span class="hpill accent">12 Assignments</span>
+      <span class="hpill">+ 1 Final Project</span>
+      <span class="hpill">CorelDRAW 2021–2024</span>
+      <span class="hpill">Print &amp; Digital</span>
+    </div>
+  </div>
+</header>
+
+<div class="page-shell">
+<!-- SIDEBAR -->
+<aside class="sidebar" aria-label="Navigation">
+  <span class="sb-section-label">Getting Started</span>
+  <a class="sb-link" href="#instructions"><span class="sb-num">📋</span> Instructions &amp; Rules</a>
+  <a class="sb-link" href="#colour-modes"><span class="sb-num">🎨</span> CMYK vs RGB</a>
+
+  <span class="sb-section-label">Phase 1 — Foundations</span>
+  <a class="sb-link" href="#a01"><span class="sb-num">01</span> Workspace &amp; Document Setup</a>
+  <a class="sb-link" href="#a02"><span class="sb-num">02</span> Shapes, Tools &amp; Colour</a>
+
+  <span class="sb-section-label">Phase 2 — Drawing & Illustration</span>
+  <a class="sb-link" href="#a03"><span class="sb-num">03</span> Drawing Tools &amp; Tracing</a>
+  <a class="sb-link" href="#a04"><span class="sb-num">04</span> Artistic Media &amp; Illustration</a>
+
+  <span class="sb-section-label">Phase 3 — Typography</span>
+  <a class="sb-link" href="#a05"><span class="sb-num">05</span> Typography &amp; Text Poster</a>
+
+  <span class="sb-section-label">Phase 4 — Effects & Bitmap</span>
+  <a class="sb-link" href="#a06"><span class="sb-num">06</span> Masking, Effects &amp; Clone</a>
+  <a class="sb-link" href="#a07"><span class="sb-num">07</span> Bitmap, Trace &amp; Table</a>
+
+  <span class="sb-section-label">Phase 5 — Page Layout</span>
+  <a class="sb-link" href="#a08"><span class="sb-num">08</span> Magazine Spread Layout</a>
+  <a class="sb-link" href="#a09"><span class="sb-num">09</span> Newspaper Front Page</a>
+
+  <span class="sb-section-label">Phase 6 — Print Design</span>
+  <a class="sb-link" href="#a10"><span class="sb-num">10</span> Poster Campaign (Print + Digital)</a>
+  <a class="sb-link" href="#a11"><span class="sb-num">11</span> Tri-fold Brochure</a>
+  <a class="sb-link" href="#a12"><span class="sb-num">12</span> Advertisement Campaign</a>
+  <a class="sb-link" href="#a13"><span class="sb-num">13</span> Packaging Design</a>
+  <a class="sb-link" href="#a14"><span class="sb-num">14</span> Import, Export &amp; Print Prep</a>
+
+  <a class="sb-final-link" href="#final">★ Final Project</a>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+
+<!-- ══ INSTRUCTIONS ══ -->
+<section id="instructions">
+<div class="instructions-panel">
+  <div class="ip-header" onclick="toggleIP(this)">
+    <div class="ip-header-icon">📋</div>
+    <div class="ip-header-text">
+      <h2>GENERAL INSTRUCTIONS — READ BEFORE YOU BEGIN</h2>
+      <p>File naming · Colour modes · Export rules · Submission checklist · Mandatory for all students</p>
+    </div>
+    <div class="ip-chevron open">▼</div>
+  </div>
+  <div class="ip-body" id="ip-body">
+
+    <div class="ip-block">
+      <div class="ip-block-title orange">📁 File Naming Convention</div>
+      <p style="font-size:0.79rem;color:rgba(255,255,255,0.5);margin-bottom:10px">Use this exact format for every file you submit:</p>
+      <div class="naming-demo">
+        <div class="naming-format">CDR_[A##]_[YourName]_[RollNo].[ext]</div>
+        <div class="naming-eg" style="margin-top:8px;">Examples:</div>
+        <div class="naming-eg"><span>CDR_A01_PriyaSharma_R001.cdr</span></div>
+        <div class="naming-eg"><span>CDR_A05_RahulMehta_R012.pdf</span></div>
+        <div class="naming-eg"><span>CDR_A10_AnushkaPatel_R007_Print.jpg</span></div>
+        <div class="naming-eg"><span>CDR_A10_AnushkaPatel_R007_Digital.jpg</span></div>
+      </div>
+      <ul style="margin-top:10px">
+        <li>Use <strong>no spaces</strong> — CamelCase only</li>
+        <li>Multiple outputs from one assignment: add suffix <code>_Print</code>, <code>_Digital</code>, <code>_Front</code>, <code>_Back</code>, <code>_v1</code></li>
+        <li>Submit all files in a <strong>single zipped folder</strong> named same as your CDR file</li>
+        <li>Inside the folder: separate subfolders for <code>CDR/</code>, <code>PDF/</code>, <code>JPG/</code>, <code>PNG/</code></li>
+      </ul>
+    </div>
+
+    <div class="ip-block">
+      <div class="ip-block-title teal">🎨 Colour Mode Rules</div>
+      <ul>
+        <li>Set colour mode at <strong>New Document</strong> — not after design is complete</li>
+        <li><strong>CMYK</strong> for all print work: posters, brochures, packaging, newspapers, stationery</li>
+        <li><strong>RGB</strong> for all digital/screen work: social media, web banners, digital ads</li>
+        <li>When both are required: create <strong>two separate pages</strong> in one CDR file</li>
+        <li>Never use <strong>RGB images</strong> inside a CMYK document without converting first</li>
+        <li>Rich Black for large print areas: <code>C:60 M:50 Y:40 K:100</code> (not 100% K only)</li>
+      </ul>
+    </div>
+
+    <div class="ip-block">
+      <div class="ip-block-title blue">⚙️ Document Setup Standards</div>
+      <ul>
+        <li><strong>Print resolution:</strong> 300 DPI minimum — no exceptions</li>
+        <li><strong>Screen/digital resolution:</strong> 72 DPI or 96 DPI</li>
+        <li><strong>Bleed (all print work):</strong> 3 mm on all sides. For newspapers: 5 mm</li>
+        <li><strong>Safe zone / margin:</strong> Keep all content 5 mm inside the trim edge</li>
+        <li><strong>Units:</strong> Millimetres (mm) for print · Pixels (px) for digital</li>
+        <li><strong>Font export:</strong> Always convert text to curves (<code>Ctrl+Q</code>) before final PDF export</li>
+      </ul>
+    </div>
+
+    <div class="ip-block">
+      <div class="ip-block-title green">📤 Output &amp; Export Rules</div>
+      <ul>
+        <li><strong>.CDR master</strong> is mandatory for every single assignment — no exceptions</li>
+        <li><strong>PDF (print-ready):</strong> Use "Press Quality" preset. Include bleed + crop marks</li>
+        <li><strong>PDF (digital):</strong> Use "PDF for Web" — smaller file size, no printer marks</li>
+        <li><strong>.JPG for print preview:</strong> 300 DPI, trimmed to page boundary (no bleed)</li>
+        <li><strong>.JPG for digital use:</strong> 72–96 DPI, sRGB colour profile</li>
+        <li><strong>.PNG:</strong> Use only when transparent background is required (logos, icons)</li>
+        <li>Do a final <strong>spell-check</strong> and <strong>alignment check</strong> before any export</li>
+      </ul>
+    </div>
+
+    <div class="ip-block">
+      <div class="ip-block-title red">🚫 Common Mistakes — Avoid These</div>
+      <ul>
+        <li>Do NOT place <strong>low-resolution images</strong> in print documents</li>
+        <li>Do NOT forget to add <strong>3 mm bleed</strong> on any print file</li>
+        <li>Do NOT submit <strong>only a JPG</strong> — CDR master is always required</li>
+        <li>Do NOT use <strong>RGB colours</strong> in CMYK print files</li>
+        <li>Do NOT leave <strong>fonts unembedded</strong> in PDF exports</li>
+        <li>Do NOT set inkjet DPI (72 DPI) for offset print work</li>
+        <li><strong>Save your CDR file every 10 minutes</strong> — CorelDRAW can crash</li>
+      </ul>
+    </div>
+
+    <div class="ip-block">
+      <div class="ip-block-title purple">💡 Version &amp; Technical Notes</div>
+      <ul>
+        <li>These assignments target <strong>CorelDRAW 2021, 2022, 2023, or 2024</strong></li>
+        <li>Compatible with <strong>X7 / X8</strong> with minor UI differences</li>
+        <li>Save a <strong>CDR X7 backup</strong> if sharing with students on older versions</li>
+        <li>Use <strong>PANTONE or CMYK process</strong> swatches only — no Hex in print files</li>
+        <li>Always check: <code>Object Properties → Colour Model</code> before exporting</li>
+        <li>Total ink coverage for offset print: <strong>max 300%</strong>. Newspaper: <strong>max 240%</strong></li>
+      </ul>
+    </div>
+
+  </div><!-- /ip-body -->
+</div><!-- /instructions-panel -->
+</section>
+
+<!-- COLOUR MODE BANNER -->
+<section id="colour-modes">
+<div class="mode-banner">
+  <div class="mode-panel cmyk">
+    <div class="mode-icon">🖨️</div>
+    <div>
+      <div class="mode-title">CMYK — For Print</div>
+      <div class="mode-desc">Cyan · Magenta · Yellow · Key (Black). Used in all commercial offset and digital printing. Set this in New Document → Colour Mode before starting any print project.</div>
+      <div class="mode-tags">
+        <span class="mtag">Posters</span>
+        <span class="mtag">Brochures</span>
+        <span class="mtag">Packaging</span>
+        <span class="mtag">Newspaper</span>
+        <span class="mtag">Business Cards</span>
+        <span class="mtag">Letterhead</span>
+        <span class="mtag">Stickers</span>
+      </div>
+    </div>
+  </div>
+  <div class="mode-panel rgb">
+    <div class="mode-icon">🖥️</div>
+    <div>
+      <div class="mode-title">RGB — For Digital Screens</div>
+      <div class="mode-desc">Red · Green · Blue. Used for everything that will appear on a screen. Wider colour gamut than CMYK. Converting to CMYK later causes visible colour shifts — always set correctly at the start.</div>
+      <div class="mode-tags">
+        <span class="mtag">Social Media</span>
+        <span class="mtag">Web Banners</span>
+        <span class="mtag">Digital Ads</span>
+        <span class="mtag">Email Graphics</span>
+        <span class="mtag">App UI</span>
+        <span class="mtag">Presentations</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 1 — FOUNDATIONS
+══════════════════════════════════════════ -->
+<div class="phase-divider">
+  <div class="pd-line"></div>
+  <div class="pd-badge"><span class="pd-num">01</span> Phase 1 — Foundations</div>
+  <div class="pd-line"></div>
+</div>
+
+<!-- ASSIGNMENT 01 -->
+<section id="a01">
+<div class="card phase-1">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">01</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Workspace · New Document · Layers · Layout Menu</div>
+      <div class="card-title">Stationery Setup File — Document Organisation</div>
+      <div class="card-subtitle">Build a professional multi-page document with correct settings, layers, and guides from scratch</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge print">Print Ready</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">🏢 Vikram Enterprises Pvt. Ltd. — Pune</div>
+    <p class="brief-text">You have been hired by <strong>Vikram Enterprises Pvt. Ltd.</strong>, a logistics and supply chain company based in Pune. Their design team needs a properly structured CorelDRAW master file to start designing their corporate stationery set — letterhead, visiting card, envelope, and compliment slip. You are not designing the final artwork in this assignment. Your job is to create the correctly configured file framework: right document settings, layers, guides, and page structure. This tests your ability to set up a professional file from scratch.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Page Size</div><div class="sg-value">A4 — 210 × 297 mm</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">No. of Pages</div><div class="sg-value">4 pages</div></div>
+      <div class="sg-item"><div class="sg-label">Bleed</div><div class="sg-value red">3 mm all sides</div></div>
+      <div class="sg-item"><div class="sg-label">Units</div><div class="sg-value">Millimetres (mm)</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text">Open CorelDRAW → <strong>File → New Document</strong>. Set: A4 size, Portrait, CMYK colour mode, 300 DPI resolution, 3 mm bleed on all four sides. Click OK.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text">Add 3 more pages using <strong>Layout → Insert Pages</strong>. Name each page via the page tab: Page 1 = <em>Letterhead</em>, Page 2 = <em>Visiting Card</em>, Page 3 = <em>Envelope DL</em>, Page 4 = <em>Compliment Slip</em>.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text">Open the <strong>Layers panel</strong> (Object → Object Manager). Create 5 named layers on each page: <em>Background, Images, Graphics, Text, Guides &amp; Safe Zone</em>. Lock the Guides layer.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text">On each page, set ruler guides: <strong>15 mm margins</strong> from all four sides using <strong>Edit → Guidelines</strong>. These define the safe content area inside the bleed.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text">On each page's Background layer, draw a rectangle matching the page size exactly (bleed to bleed). Fill it with a placeholder CMYK colour — choose two brand colours for Vikram Enterprises and note their CMYK values in a text label on the pasteboard.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text">Demonstrate layer visibility: toggle each layer's eye icon. Lock at least 2 layers. Take a screenshot of your Layers panel and paste it on Page 4 as a reference image.</div></div>
+      <div class="task-item"><div class="task-num">7</div><div class="task-text">Save the file. Export a PDF of all 4 pages using <strong>File → Publish to PDF → Press Quality</strong>. Enable "Bleed" and "Crop Marks" in the PDF settings.</div></div>
+    </div>
+    <div class="note info"><div class="note-icon">💡</div><div class="note-text"><strong>Why layers matter:</strong> Professional print studios use named layers so multiple designers can work on the same file without disturbing each other's elements. A client sends back a proof asking to "change only the text" — if text is on its own layer, that change takes 30 seconds.</div></div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">Master file — all 4 pages with layers intact</div><div class="of-name">CDR_A01_PriyaSharma_R001.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">All 4 pages — bleed + crop marks enabled</div><div class="of-name">CDR_A01_PriyaSharma_R001.pdf</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">New Document</span><span class="topic-chip">Paper Size &amp; Units</span><span class="topic-chip">Colour Mode</span><span class="topic-chip">Resolution 300 DPI</span><span class="topic-chip">Bleed Setup</span><span class="topic-chip">Layers Panel</span><span class="topic-chip">Object Manager</span><span class="topic-chip">Ruler Guides</span><span class="topic-chip">Layout Menu</span>
+  </div>
+</div>
+</section>
+
+<!-- ASSIGNMENT 02 -->
+<section id="a02">
+<div class="card phase-1">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">02</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Pick Tool · Transform · Basic Shapes · Shape Tool · Colour Theory · Gradients</div>
+      <div class="card-title">Geometric Logo + Colour Palette Board</div>
+      <div class="card-subtitle">Create a vector logo using basic shapes + transforms, and a colour reference board with the full colour wheel and gradients</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge print">Print</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">💻 Suresh Tech Solutions — Bengaluru</div>
+    <p class="brief-text"><strong>Suresh Tech Solutions</strong>, a software startup in Bengaluru, needs a geometric logo mark (the icon symbol of a logo — not full logotype text). The logo must be modern, minimal, and fully scalable for business cards, letterhead, and mobile app icons. It must be constructed <strong>entirely from basic shapes</strong> (rectangle, ellipse, polygon, star) modified with the Shape tool. No freehand drawing allowed here.</p>
+    <p class="brief-text" style="margin-top:8px">Alongside the logo, you must also create a <strong>Colour Theory Reference Board</strong> — a 12-step colour wheel with harmony examples and all four gradient types. This board will be used for your own professional reference throughout this course.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Page 1 — Logo</div><div class="sg-value">A4 Portrait</div></div>
+      <div class="sg-item"><div class="sg-label">Page 2 — Colour Board</div><div class="sg-value">A3 Landscape</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK throughout</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Max Logo Colours</div><div class="sg-value">3 CMYK colours</div></div>
+      <div class="sg-item"><div class="sg-label">Logo PNG Export</div><div class="sg-value">500 × 500 px</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text"><strong>Page 1 — Logo Construction:</strong> Sketch your logo concept on paper first. In CorelDRAW, build it using minimum 3 basic shape tools (Rectangle, Ellipse, Polygon or Star). Only basic shapes — no freehand or Pen tool.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text">Use the <strong>Shape tool (F10)</strong> to modify at least one shape: add nodes, delete nodes, convert segments from straight to curved. Show before and after states side-by-side on the canvas.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text">Use the <strong>Transform Docker</strong> (Window → Dockers → Transform) to precisely position, rotate, and scale logo elements. Demonstrate: rotate an element exactly 45°, scale uniformly to exactly 80%.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text">Apply CMYK fills. Write the exact CMYK values (e.g., C:85 M:20 Y:0 K:0) as text labels beside each coloured element on the pasteboard. <strong>No RGB or Spot colours.</strong></div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text">Show the logo at <strong>3 sizes</strong> on the canvas: 200 mm (large), 50 mm (standard), 15 mm (small — simulating a favicon). All must look equally clean to prove it is 100% vector.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text"><strong>Page 2 — Colour Wheel:</strong> Create a 12-segment colour wheel (Primary, Secondary, Tertiary) using fan-shaped wedges. Label each colour with its CMYK values. Use exact complementary/analogous segments.</div></div>
+      <div class="task-item"><div class="task-num">7</div><div class="task-text">Create <strong>4 Colour Harmony Swatch Rows</strong>: Complementary, Analogous, Triadic, Split-Complementary. Label each. Show how each harmony relates to the wheel above.</div></div>
+      <div class="task-item"><div class="task-num">8</div><div class="task-text">Create a <strong>Gradient Samples row</strong> showing all four CorelDRAW gradient types: Linear, Radial, Conical, and Square/Rectangular. Apply each to a 50×50 mm square, label clearly.</div></div>
+    </div>
+    <div class="note warn"><div class="note-icon">⚠️</div><div class="note-text"><strong>Before export:</strong> Convert all text to curves (Ctrl+Q) in the file you export. Always keep a separate version with live text. This ensures the logo prints correctly if the font is missing on the printer's machine.</div></div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">2-page master — Logo + Colour Board</div><div class="of-name">CDR_A02_RahulMehta_R012.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Vector PDF — both pages, scalable</div><div class="of-name">CDR_A02_RahulMehta_R012.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-png">.PNG</span><div><div class="of-info">Logo on transparent bg — 500×500 px</div><div class="of-name">CDR_A02_RahulMehta_R012_Logo.png</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Colour Board preview — 300 DPI</div><div class="of-name">CDR_A02_RahulMehta_R012_ColourBoard.jpg</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Pick Tool</span><span class="topic-chip">Transform Docker</span><span class="topic-chip">Basic Shapes</span><span class="topic-chip">Shape Tool (F10)</span><span class="topic-chip">Node Editing</span><span class="topic-chip">Grouping</span><span class="topic-chip">Colour Theory</span><span class="topic-chip">Colour Wheel</span><span class="topic-chip">Linear Gradient</span><span class="topic-chip">Radial Gradient</span><span class="topic-chip">Conical Gradient</span>
+  </div>
+</div>
+</section>
+
+<!-- ══ PHASE 2 ══ -->
+<div class="phase-divider">
+  <div class="pd-line"></div>
+  <div class="pd-badge"><span class="pd-num">02</span> Phase 2 — Drawing, Tracing &amp; Illustration</div>
+  <div class="pd-line"></div>
+</div>
+
+<!-- ASSIGNMENT 03 -->
+<section id="a03">
+<div class="card phase-2">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">03</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Drawing Tools — Freehand · 2-Point Line · Pen · Bézier · Logo Tracing · Cartoon Tracing</div>
+      <div class="card-title">Manual Vector Trace — Logo &amp; Cartoon</div>
+      <div class="card-subtitle">Manually trace a raster logo and cartoon reference using the Pen/Bézier tool — no auto-trace allowed</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge print">Print + Digital</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">👗 Neeta Fashions — Jaipur</div>
+    <p class="brief-text"><strong>Neeta Fashions</strong>, a boutique clothing brand from Jaipur, has an old logo that exists only as a low-resolution JPG scan (72 DPI). They need it re-created as a clean, scalable vector file for use on signage, hangtags, and packaging. Separately, they want a simple illustrated peacock icon (their brand mascot) for social media use — drawn in a sketch/line-art style using CorelDRAW's drawing tools.</p>
+    <p class="brief-text" style="margin-top:8px"><strong>Critical rule:</strong> The logo must be traced manually using the <strong>Pen / Bézier tool</strong>. PowerTRACE (auto-trace) is <em>not allowed</em> in this assignment. PowerTRACE is covered in Assignment 07. This assignment builds the fundamental skill of manual path construction.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Page 1 — Logo</div><div class="sg-value">A4 Portrait</div></div>
+      <div class="sg-item"><div class="sg-label">Page 2 — Cartoon</div><div class="sg-value">A4 Portrait</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Reference Image</div><div class="sg-value red">Locked layer</div></div>
+      <div class="sg-item"><div class="sg-label">PNG Export</div><div class="sg-value">1000 × 1000 px</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text"><strong>Page 1 — Setup:</strong> Place your reference logo JPG on a locked layer named "Reference". Set the reference image opacity to 40% so your traced paths are visible above it. Create a new layer "Trace" above it for drawing.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text">Use the <strong>Bézier tool</strong> to trace the outer outline of the logo. Then trace each interior shape on the same Trace layer. Use smooth nodes (S) for curves and cusp nodes (C) for sharp corners.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text">Demonstrate using all <strong>three Pen/line tools</strong> for different parts of the logo: Bézier (complex curves), 3-Point Curve (arcs), 2-Point Line (straight edges). Label which tool was used where with a small text note on the pasteboard.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text">Apply correct CMYK fills to match the original. Hide the Reference layer to see your trace alone. Place original and trace side-by-side for comparison. They should be indistinguishable.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text"><strong>Page 2 — Cartoon Peacock:</strong> Using the <strong>Freehand tool</strong>, draw a simplified peacock illustration (body, neck, tail feathers) in a clean outline style. Focus on fluid, confident strokes rather than complex detail.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text">Colour the peacock using flat CMYK fills. Group all parts. Show the peacock at two sizes (150 mm and 30 mm) to confirm it scales cleanly as a vector — no pixellation at any size.</div></div>
+    </div>
+    <div class="note tip"><div class="note-icon">📌</div><div class="note-text"><strong>Tracing Tip:</strong> Reduce the reference image opacity to 35–40%. Zoom into 400–600% when drawing curves. Use the minimum number of nodes needed — a curve with 4 well-placed nodes looks better and is more professional than one with 40 nodes fighting each other.</div></div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">2-page master — Logo Trace + Cartoon</div><div class="of-name">CDR_A03_AnushkaPatel_R007.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Vector PDF — both pages</div><div class="of-name">CDR_A03_AnushkaPatel_R007.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-png">.PNG</span><div><div class="of-info">Logo — transparent bg, 1000×1000 px</div><div class="of-name">CDR_A03_AnushkaPatel_R007_Logo.png</div></div></div>
+      <div class="output-file"><span class="of-ext of-png">.PNG</span><div><div class="of-info">Cartoon — transparent bg, 800×800 px</div><div class="of-name">CDR_A03_AnushkaPatel_R007_Cartoon.png</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Pen Tool</span><span class="topic-chip">Bézier Tool</span><span class="topic-chip">Freehand Tool</span><span class="topic-chip">2-Point Line</span><span class="topic-chip">3-Point Curve</span><span class="topic-chip">Manual Tracing</span><span class="topic-chip">Node Editing</span><span class="topic-chip">Smooth vs Cusp Nodes</span><span class="topic-chip">Locked Layers</span>
+  </div>
+</div>
+</section>
+
+<!-- ASSIGNMENT 04 -->
+<section id="a04">
+<div class="card phase-2">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">04</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Artistic Media Tool — Brush · Spray · Calligraphic · Expression</div>
+      <div class="card-title">Artistic Illustration with Media Brushes</div>
+      <div class="card-subtitle">Create a decorative illustration using CorelDRAW's Artistic Media tool to simulate painted, calligraphic, and hand-drawn textures</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge digital">Digital + Print</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">🍵 Chai Tapri Café — Pune</div>
+    <p class="brief-text"><strong>Chai Tapri Café</strong>, a cosy chai and snacks café in Koregaon Park, Pune, wants a hand-crafted decorative illustration for their café wall and social media — a warm, artistic depiction of a chai glass with steam, a few leaves, and decorative swirls. The illustration must feel handmade — not like geometric vector art. The café's personality is earthy, warm, and artisanal.</p>
+    <p class="brief-text" style="margin-top:8px">All textures and brush strokes must be created using CorelDRAW's <strong>Artistic Media tool</strong> — Brush, Spray, Calligraphic, and Pressure presets. This tests your ability to use Artistic Media beyond just a single preset.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Canvas Size</div><div class="sg-value">A4 Portrait</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Media Types Used</div><div class="sg-value">Min 4 different</div></div>
+      <div class="sg-item"><div class="sg-label">Brush Presets</div><div class="sg-value">Min 3 presets</div></div>
+      <div class="sg-item"><div class="sg-label">Export (digital)</div><div class="sg-value">1080 × 1080 px RGB</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text">First, sketch your composition lightly: chai glass at centre, steam rising, 2–3 leaves on one side, decorative swirls in background corners. Draw the rough layout in CorelDRAW using simple shapes first as a guide.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text">Select the <strong>Artistic Media tool (I key)</strong>. Switch to <strong>Brush mode</strong>. Use a natural-looking brush preset from the preset list to paint the chai glass body. Experiment with width to get variation in stroke weight.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text">Use <strong>Spray mode</strong> to add a decorative leaf or petal pattern around the composition. Adjust the spacing and rotation randomness for a natural scattered effect.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text">Use <strong>Calligraphic mode</strong> to draw the steam wisps rising from the glass — calligraphic strokes naturally vary in width and look elegant for this purpose.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text">Use <strong>Pressure or Expression mode</strong> to add the decorative border or swirl elements around the edges of the composition.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text">Apply CMYK colours (warm earthy tones: browns, oranges, teal accents) to all strokes. Group the final artwork. Create a second copy resized to 1080×1080 px on Page 2 for the social media version. Change colour mode of Page 2 to RGB.</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">Master — Page 1 CMYK Print + Page 2 RGB Digital</div><div class="of-name">CDR_A04_DivyaRao_R015.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Print version — A4 CMYK, 300 DPI</div><div class="of-name">CDR_A04_DivyaRao_R015_Print.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Instagram square — 1080×1080 px, RGB</div><div class="of-name">CDR_A04_DivyaRao_R015_Digital.jpg</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Artistic Media Tool</span><span class="topic-chip">Brush Presets</span><span class="topic-chip">Spray Mode</span><span class="topic-chip">Calligraphic Mode</span><span class="topic-chip">Pressure/Expression</span><span class="topic-chip">Stroke Width Control</span><span class="topic-chip">CMYK Earthy Palette</span>
+  </div>
+</div>
+</section>
+
+<!-- ══ PHASE 3 ══ -->
+<div class="phase-divider">
+  <div class="pd-line"></div>
+  <div class="pd-badge"><span class="pd-num">03</span> Phase 3 — Typography</div>
+  <div class="pd-line"></div>
+</div>
+
+<!-- ASSIGNMENT 05 -->
+<section id="a05">
+<div class="card phase-3">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">05</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Typography Theory · Artistic Text · Paragraph Text · Text on Path · Alignment &amp; Shaping</div>
+      <div class="card-title">Typographic Event Poster</div>
+      <div class="card-subtitle">Design a type-driven A2 poster using only typography — no photos. Demonstrate text on path, paragraph frames, alignment, and shaping</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge print">Print</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">📚 Pune Literature Festival 2025</div>
+    <p class="brief-text">The <strong>Pune Literature Festival 2025</strong> is an annual literary and cultural event hosted by Balgandharva Rang Mandir, Pune. They require a bold typographic poster — <em>typography only, no photographs</em> — that communicates the event powerfully through type alone. The design must reflect the literary spirit of the festival: expressive, cultured, and striking.</p>
+    <p class="brief-text" style="margin-top:8px"><strong>Event details to include:</strong> Pune Literature Festival · 14–16 February 2025 · Balgandharva Rang Mandir, Pune · Theme: "Voices of the New India" · Free Entry · Register at punelitfest.in</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Poster Size</div><div class="sg-value">A2 — 420 × 594 mm Portrait</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Bleed</div><div class="sg-value red">3 mm all sides</div></div>
+      <div class="sg-item"><div class="sg-label">Max Font Families</div><div class="sg-value">3 fonts</div></div>
+      <div class="sg-item"><div class="sg-label">Max CMYK Colours</div><div class="sg-value">4 colours</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text">Set up the A2 canvas with CMYK, 300 DPI, 3 mm bleed. Enable View → Guidelines to show bleed and safe zone. Choose a colour palette of max 4 CMYK colours and note their values on the pasteboard.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text"><strong>Artistic Text:</strong> Type the headline "PUNE LITERATURE FESTIVAL 2025" as Artistic Text (click once, don't drag). Apply a large display font. Adjust <strong>kerning</strong> (space between letter pairs) and <strong>tracking</strong> (overall letter spacing) manually.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text"><strong>Paragraph Text Frame:</strong> Drag a text frame for the event description. Apply 2-column layout to the frame. Set paragraph spacing, first-line indent, and justified alignment.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text"><strong>Text on Path:</strong> Draw a circle or wave curve. Select it, then use <strong>Text → Fit Text to Path</strong>. Type the festival theme "Voices of the New India" along the path.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text"><strong>Alignment:</strong> Use the <strong>Align and Distribute docker</strong> (Shift+P) to align at least 5 text/design elements: align centres, distribute spacing evenly. Show before/after states on pasteboard.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text"><strong>Shaping:</strong> Create a decorative element by Welding two shapes, or Trim text from a background shape to create a cut-out effect. Label this on the pasteboard.</div></div>
+      <div class="task-item"><div class="task-num">7</div><div class="task-text">Save original CDR with live fonts. Save a second CDR copy with all text converted to curves (Ctrl+A → Ctrl+Q). The curves version is for the printer; the live version is for future editing.</div></div>
+    </div>
+    <div class="note"><div class="note-icon">💡</div><div class="note-text"><strong>Typography rule for this poster:</strong> Use only commercially free fonts. Download from Google Fonts (recommended: Playfair Display for headlines, Raleway or Cormorant Garamond for body). Always document which fonts you used in a text note on the pasteboard — the printer needs to know.</div></div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">Live fonts version — editable</div><div class="of-name">CDR_A05_NeelamJoshi_R003.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">Curves version — text converted for print</div><div class="of-name">CDR_A05_NeelamJoshi_R003_Curves.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Press-ready — bleed + crop marks + fonts embedded</div><div class="of-name">CDR_A05_NeelamJoshi_R003.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Screen preview — 150 DPI, trimmed to page</div><div class="of-name">CDR_A05_NeelamJoshi_R003_Preview.jpg</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Typography Theory</span><span class="topic-chip">Artistic Text</span><span class="topic-chip">Paragraph Text</span><span class="topic-chip">Text on Path</span><span class="topic-chip">Kerning</span><span class="topic-chip">Tracking</span><span class="topic-chip">Column Layout</span><span class="topic-chip">Align &amp; Distribute</span><span class="topic-chip">Weld / Trim / Intersect</span><span class="topic-chip">Convert to Curves</span>
+  </div>
+</div>
+</section>
+
+<!-- ══ PHASE 4 ══ -->
+<div class="phase-divider">
+  <div class="pd-line"></div>
+  <div class="pd-badge"><span class="pd-num">04</span> Phase 4 — Effects, Masking &amp; Bitmap Work</div>
+  <div class="pd-line"></div>
+</div>
+
+<!-- ASSIGNMENT 06 -->
+<section id="a06">
+<div class="card phase-4">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">06</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Masking (PowerClip) · Special Effects · Copy Effects · Clone Effects</div>
+      <div class="card-title">Festival Greeting Card with Native Effects</div>
+      <div class="card-subtitle">Create a Diwali greeting card using PowerClip masking, blend, contour, drop shadow, and clone pattern — all native CorelDRAW effects</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge print">Print</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">🪔 Asha Greetings Pvt. Ltd. — Ahmedabad</div>
+    <p class="brief-text"><strong>Asha Greetings Pvt. Ltd.</strong>, a greeting card manufacturer from Ahmedabad, needs a premium Diwali greeting card for their corporate gifting range. The card must feel rich and layered — with glowing light effects, decorative motifs, and textured backgrounds. <strong>All effects must be created using CorelDRAW's native tools only</strong> — no external Photoshop compositing.</p>
+    <p class="brief-text" style="margin-top:8px">The card should include: a diya or rangoli motif built from shapes, a masked texture, a blend effect for glow, drop shadow on the title, and a repeated pattern created with Clone effects.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Card Size</div><div class="sg-value">A5 — 148 × 210 mm Portrait</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Bleed</div><div class="sg-value red">3 mm all sides</div></div>
+      <div class="sg-item"><div class="sg-label">Effects Required</div><div class="sg-value gold">Min 5 different</div></div>
+      <div class="sg-item"><div class="sg-label">Pages</div><div class="sg-value">1 (front only)</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text"><strong>PowerClip (Masking):</strong> Import a decorative texture or gradient-fill a large rectangle. Draw a custom silhouette shape (diya outline). Select the texture, go to <strong>Effects → PowerClip → Place Inside Frame</strong>, click the silhouette shape. The texture appears only inside the shape.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text"><strong>Blend Effect:</strong> Draw a small golden star (5 mm) and a large golden star (40 mm). Select both, go to <strong>Effects → Blend</strong>. Set 20 steps. This creates a light trail between the two stars — simulating a Diwali sparkle or deepam glow.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text"><strong>Contour:</strong> Select the "Happy Diwali" headline text. Apply <strong>Effects → Contour</strong> outward, 3 steps, increasing spacing, colour shifting from dark to gold. This creates a halo glow effect around the text.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text"><strong>Drop Shadow:</strong> Select the main title text object. Apply <strong>Effects → Drop Shadow</strong>. Set: Direction = bottom-right, Offset = 3 mm, Feathering = 8, Opacity = 60%, Shadow Colour = dark brown. This adds realistic depth.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text"><strong>Clone Effects:</strong> Draw a small decorative leaf or petal shape. Go to <strong>Edit → Clone</strong>. Move the clone to a different position. Rotate it 30°. Clone again. Repeat to build a border pattern of 12–16 clones. Note: editing the master shape updates all clones automatically.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text"><strong>Copy Properties:</strong> Select an element with Drop Shadow already applied. Select another object. Go to <strong>Edit → Copy Properties From</strong>, click the first object. Choose "Effects" in the dialog. The Drop Shadow copies across instantly — no need to reapply manually.</div></div>
+      <div class="task-item"><div class="task-num">7</div><div class="task-text">On the pasteboard, create a labelled <strong>Effects Reference Guide</strong>: a small diagram showing each effect used, the object it was applied to, and the menu path used to apply it. This proves you applied each effect intentionally.</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">Master with all live effects</div><div class="of-name">CDR_A06_KavyaShankar_R019.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Print-ready — bleed + crop marks</div><div class="of-name">CDR_A06_KavyaShankar_R019.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Preview — 300 DPI, trimmed to card size</div><div class="of-name">CDR_A06_KavyaShankar_R019.jpg</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">PowerClip Masking</span><span class="topic-chip">Blend Effect</span><span class="topic-chip">Contour Effect</span><span class="topic-chip">Drop Shadow</span><span class="topic-chip">Clone</span><span class="topic-chip">Copy Properties</span><span class="topic-chip">Transparency</span>
+  </div>
+</div>
+</section>
+
+<!-- ASSIGNMENT 07 -->
+<section id="a07">
+<div class="card phase-4">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">07</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Vector vs Raster · Bitmap Effects · PowerTRACE Raster Tracing · Table Tool</div>
+      <div class="card-title">Comparison Board + PowerTRACE + Pricing Table</div>
+      <div class="card-subtitle">Demonstrate the vector-raster difference visually, use PowerTRACE on raster artwork, and build a functional data table</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge print">Reference + Print</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">🖨️ Srishti Print House — Chennai</div>
+    <p class="brief-text"><strong>Srishti Print House, Chennai</strong> runs client education workshops for business owners who don't understand why a WhatsApp-downloaded logo won't print well. You must create a 3-page educational reference document that: (1) visually explains vector vs raster at multiple zoom levels, (2) demonstrates bitmap effects on a photo, (3) shows PowerTRACE converting raster to vector with before/after comparisons, and (4) includes a complete services price list built using CorelDRAW's Table tool.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Size</div><div class="sg-value">A3 Landscape — 3 pages</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Trace Method</div><div class="sg-value gold">PowerTRACE — 3 presets</div></div>
+      <div class="sg-item"><div class="sg-label">Table Size</div><div class="sg-value">Min 8 rows × 5 cols</div></div>
+      <div class="sg-item"><div class="sg-label">Bleed</div><div class="sg-value">3 mm</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text"><strong>Page 1 — Vector vs Raster:</strong> Place the same graphic in vector form (your traced logo from A03) and raster form (a 72 DPI JPG of the same). Show both at 100%, 400%, and 1600% zoom. Screenshot or use export previews. The vector must remain crisp; the raster must show visible pixellation. Label clearly.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text"><strong>Bitmap Effects Demo:</strong> Import any photo (e.g., a food or landscape image from Unsplash). Make 6 copies. Apply a different bitmap effect to each copy via <strong>Effects → Bitmap Effects</strong>: Gaussian Blur, Sharpen Edge, Emboss, Add Noise, Canvas Texture, and Pixelate. Label each with the effect name and menu path.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text"><strong>Page 2 — PowerTRACE:</strong> Import a raster logo or photo (JPG/PNG). Select it. Go to <strong>Bitmaps → Trace → Quick Trace</strong> (or Centerline/Outline Trace). Run the same raster through 3 different presets: <em>Line Art</em>, <em>Logo</em>, and <em>Detailed Logo</em>. Show the original and all 3 results side-by-side.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text">Select the best trace result. Open the <strong>Shape tool</strong> and manually clean it up: remove unnecessary nodes, fix any stray paths, and re-colour to match the original. Compare before-cleanup vs after-cleanup traces.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text"><strong>Page 3 — Table:</strong> Use <strong>Table tool</strong> from the toolbox (not text boxes!) to insert a table. Minimum 8 rows, 5 columns. Header row: Service / Size / Quantity / Price per Unit / Total. Design: alternating row background colours, merged header row, left-aligned text in column 1, right-aligned numbers in pricing columns.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text">Style the table header row: apply a dark CMYK background fill, white text, bold font. Add visible cell borders. Demonstrate cell padding by increasing the space between text and cell borders via <strong>Table → Cell Properties</strong>.</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">3-page master file</div><div class="of-name">CDR_A07_SureshKumar_R008.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">All 3 pages — press quality</div><div class="of-name">CDR_A07_SureshKumar_R008.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">3 separate JPGs — one per page, 200 DPI</div><div class="of-name">CDR_A07_SureshKumar_R008_P1.jpg etc.</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Vector vs Raster</span><span class="topic-chip">Resolution Comparison</span><span class="topic-chip">Bitmap Effects</span><span class="topic-chip">PowerTRACE</span><span class="topic-chip">Trace Presets</span><span class="topic-chip">Node Cleanup</span><span class="topic-chip">Table Tool</span><span class="topic-chip">Cell Merge</span><span class="topic-chip">Cell Padding</span>
+  </div>
+</div>
+</section>
+
+<!-- ══ PHASE 5 ══ -->
+<div class="phase-divider">
+  <div class="pd-line"></div>
+  <div class="pd-badge"><span class="pd-num">05</span> Phase 5 — Page Layout &amp; Editorial Design</div>
+  <div class="pd-line"></div>
+</div>
+
+<!-- ASSIGNMENT 08 -->
+<section id="a08">
+<div class="card phase-5">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">08</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Page Layout 1 &amp; 2 — Magazine Spread · Master Pages · Linked Text Frames</div>
+      <div class="card-title">4-Page Magazine Feature Article Layout</div>
+      <div class="card-subtitle">Design a complete multi-page editorial feature with master pages, linked text frames, image placement, and typographic hierarchy</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge print">Print</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">📰 Zindagi+ Magazine — New Delhi</div>
+    <p class="brief-text"><strong>Uday Publications, New Delhi</strong> publishes a lifestyle magazine called <em>Zindagi+</em>. You must design a 4-page feature article layout for the article: <strong>"The New Face of Indian Street Food"</strong>. The layout must follow a professional 3-column editorial grid and be ready for commercial printing.</p>
+    <p class="brief-text" style="margin-top:8px"><strong>Content to include:</strong> Headline, Byline (Author: Meera Nair), 600+ words body copy (Lorem Ipsum acceptable), pull quote, minimum 4 food photographs (source from Unsplash.com — free to use), image captions, page numbers, and a running header with the magazine name <em>Zindagi+</em>.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Page Size</div><div class="sg-value">A4 Portrait — 4 pages</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Bleed</div><div class="sg-value red">3 mm + Slug 10 mm</div></div>
+      <div class="sg-item"><div class="sg-label">Grid</div><div class="sg-value">3-column grid</div></div>
+      <div class="sg-item"><div class="sg-label">Master Page</div><div class="sg-value green">Yes — header + folio</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text"><strong>Master Page:</strong> In the Object Manager, right-click → Add Master Page. On the Master, place: magazine logo/name top-left, article title (running header) top-right, page number bottom-outside corner. Apply the master to Pages 2–4.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text">Set up a <strong>3-column grid</strong> with guidelines: 15 mm outer margins, 5 mm column gutter. Use Layout → Guidelines Setup to set consistent guides across all pages.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text"><strong>Page 1 — Opening spread:</strong> Full-bleed hero food photograph (use PowerClip to extend to bleed edge). Large display headline overlaid. Byline and intro paragraph in a narrow column at bottom.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text"><strong>Pages 2–3 — Body text:</strong> Draw text frames snapped to the 3-column grid. <strong>Link the frames</strong> so text flows from the end of one column into the next (click the text overflow arrow → click the next frame). Include: mid-article image spanning 2 columns, a pull quote breaking the grid, and image captions in a smaller font.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text"><strong>Page 4 — Closing page:</strong> About-the-author sidebar box, social media call-to-action, and a secondary story teaser in a 1-column narrow box. Use the Shaping tools to create a decorative horizontal rule separator.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text">Apply consistent <strong>type hierarchy</strong> across all pages: H1 headline (38–48pt), H2 section head (22–28pt), Body text (9–10pt / 14pt leading), Caption (7–8pt), Running head (7pt). Use paragraph styles to apply this consistently.</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">Live text + master pages — editable</div><div class="of-name">CDR_A08_ArjunSingh_R022.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Press-ready — bleed, crop marks, fonts embedded</div><div class="of-name">CDR_A08_ArjunSingh_R022.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">4 page previews — individual JPGs, 150 DPI each</div><div class="of-name">CDR_A08_ArjunSingh_R022_P1.jpg etc.</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Page Layout 1 &amp; 2</span><span class="topic-chip">Master Pages</span><span class="topic-chip">3-Column Grid</span><span class="topic-chip">Linked Text Frames</span><span class="topic-chip">Full Bleed Image</span><span class="topic-chip">Type Hierarchy</span><span class="topic-chip">Pull Quote</span><span class="topic-chip">Running Header</span><span class="topic-chip">Paragraph Styles</span>
+  </div>
+</div>
+</section>
+
+<!-- ASSIGNMENT 09 -->
+<section id="a09">
+<div class="card phase-5">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">09</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Page Layout — Newspaper Front Page · 6-Column Grid · Editorial Conventions</div>
+      <div class="card-title">Newspaper Front Page Layout</div>
+      <div class="card-subtitle">Design a complete broadsheet/tabloid newspaper front page with masthead, 6-column grid, lead story, secondary stories, and an advertisement</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge print">Newspaper Print</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">🗞️ Bharat Samachar (English Edition)</div>
+    <p class="brief-text">A regional English newspaper, <strong>Bharat Samachar</strong>, is redesigning their front page. You must create a single front-page layout for a fictional edition. The design must follow standard newspaper grid conventions: masthead (flag), skybox, above-the-fold lead story, below-the-fold secondary stories, and a display advertisement. Headlines and stories can be realistic fiction. Minimum 1 lead photo and 2 secondary photos (use Unsplash.com).</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Page Size</div><div class="sg-value">Tabloid 280 × 430 mm</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Bleed</div><div class="sg-value red">5 mm (newspaper standard)</div></div>
+      <div class="sg-item"><div class="sg-label">Grid</div><div class="sg-value">6-column, 4 mm gutters</div></div>
+      <div class="sg-item"><div class="sg-label">Total Ink Limit</div><div class="sg-value red">Max 240% (newsprint)</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text"><strong>Masthead (Flag):</strong> Design the newspaper nameplate "BHARAT SAMACHAR" in a strong Slab Serif or Serif typeface. Include: date, volume/edition number, price (₹4.00), and a narrow "skybox" strip above the masthead with a top news teaser.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text">Set up the <strong>6-column grid</strong> with exactly 4 mm gutters between columns. All content must snap to this grid — no floating elements that ignore the grid structure.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text"><strong>Lead Story:</strong> Spans 4 columns. Headline 52pt Serif bold. Lead photo spanning all 4 columns. Body text: 2 columns of 9pt text below the photo. Include a pull quote in italics.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text"><strong>Two Secondary Stories:</strong> Each 1 column wide on the right side. Smaller headlines (28pt), thumbnail photos (optional), 3–4 paragraphs of 9pt body text each. Separate stories with a hairline 0.25pt column rule.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text"><strong>News Briefs column:</strong> 1-column box below the fold — 4–5 very short news items, each separated by a hairline rule. Use a small bold label "BRIEFS" as a section header.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text"><strong>Advertisement:</strong> Quarter-page ad (2 columns × approx. 100 mm tall) in the bottom-right corner. Design a simple print ad for a fictional brand. Must look clearly distinct from editorial content (use a border box).</div></div>
+    </div>
+    <div class="note warn"><div class="note-icon">⚠️</div><div class="note-text"><strong>Newspaper Ink Limit:</strong> Total ink coverage (C+M+Y+K combined) must not exceed 240% for newsprint. Use Rich Black for headlines: <code>C:60 M:50 Y:40 K:100</code>. Avoid using 100% of all 4 inks — this causes ink smearing on newsprint.</div></div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">Master layout file</div><div class="of-name">CDR_A09_PriyaSharma_R001.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Press PDF — bleed + printer marks</div><div class="of-name">CDR_A09_PriyaSharma_R001.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Full page preview — 200 DPI</div><div class="of-name">CDR_A09_PriyaSharma_R001.jpg</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Newspaper Layout</span><span class="topic-chip">6-Column Grid</span><span class="topic-chip">Masthead Design</span><span class="topic-chip">Above/Below Fold</span><span class="topic-chip">Column Rules</span><span class="topic-chip">CMYK Ink Limits</span><span class="topic-chip">Ad Integration</span><span class="topic-chip">Bleed 5mm</span>
+  </div>
+</div>
+</section>
+
+<!-- ══ PHASE 6 ══ -->
+<div class="phase-divider">
+  <div class="pd-line"></div>
+  <div class="pd-badge"><span class="pd-num">06</span> Phase 6 — Poster, Brochure, Ads, Packaging &amp; Production</div>
+  <div class="pd-line"></div>
+</div>
+
+<!-- ASSIGNMENT 10 -->
+<section id="a10">
+<div class="card phase-6">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">10</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Poster Design 1 &amp; 2 — A3 Print (CMYK) + Instagram Square (RGB)</div>
+      <div class="card-title">Event Poster Campaign — Print + Digital Versions</div>
+      <div class="card-subtitle">Design one creative concept in two formats: an A3 CMYK print poster and a 1080×1080 px RGB social media post for the same event</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge both">CMYK + RGB</span>
+      <span class="badge print">Print</span>
+      <span class="badge digital">Digital</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">🎵 Riya Events &amp; Entertainment — Hyderabad</div>
+    <p class="brief-text"><strong>Riya Events &amp; Entertainment, Hyderabad</strong> is organising a music concert: <em>"Taal — A Night of Tabla &amp; Jazz Fusion"</em>. Saturday, 28 September 2024. Shilparamam Open Air Theatre, Hyderabad. Gates open: 6:30 PM. Tickets: ₹499 onwards. Book at bookmyshow.com.</p>
+    <p class="brief-text" style="margin-top:8px">They need two poster versions for the same campaign: (1) A3 print poster for physical distribution (CMYK, 300 DPI), and (2) Instagram post (1080×1080 px, RGB, 72 DPI) for digital campaign. <strong>Both must feel like the same campaign</strong> — consistent visual identity, different format adaptation. Print version first, then adapt for digital.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings — Two Pages in One CDR</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Page 1 — Print</div><div class="sg-value">A3 — 297 × 420 mm Portrait</div></div>
+      <div class="sg-item"><div class="sg-label">Page 1 Colour Mode</div><div class="sg-value navy">CMYK — 300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Page 1 Bleed</div><div class="sg-value red">3 mm all sides</div></div>
+      <div class="sg-item"><div class="sg-label">Page 2 — Digital</div><div class="sg-value">1080 × 1080 px</div></div>
+      <div class="sg-item"><div class="sg-label">Page 2 Colour Mode</div><div class="sg-value orange">RGB — 72 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Max Font Families</div><div class="sg-value">2 fonts only</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text"><strong>Design the A3 Print Poster first</strong> (Page 1, CMYK). Build a strong visual hierarchy: Event Name → Date &amp; Venue → Supporting Info → Ticket Call-to-Action. Every element must have a clear reason to exist at its current size and position.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text">Create a central visual element (an abstract or geometric illustration representing the tabla/jazz fusion theme) <strong>built in CorelDRAW</strong> — not a downloaded image. Use shapes, blends, or gradient mesh to achieve this.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text">Apply at least one <strong>Special Effect</strong> creatively: Lens effect (Fisheye/Magnify), Mesh Fill for background, or Transparency overlay on a shape. Label which effect on the pasteboard.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text">Add a <strong>Page 2</strong> in the CDR file. Change its dimensions to 1080×1080 px and colour mode to RGB. Copy the key design elements from Page 1, adapt to the square format. Simplify text — everything must be legible on a phone screen at thumb size.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text">Add a QR code placeholder box (a designed frame, not a real QR) labelled "Scan to Book Tickets" on both versions.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text">On the pasteboard: write a <strong>Format Adaptation Note</strong> explaining exactly what you changed between print and digital versions and <em>why</em> — font size, image cropping, text simplification, colour adjustments. This note is part of the submission.</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">2-page master — Print (CMYK) + Digital (RGB)</div><div class="of-name">CDR_A10_RahulMehta_R012.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">A3 Print version — bleed + crop marks</div><div class="of-name">CDR_A10_RahulMehta_R012_Print.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Print version — 300 DPI preview</div><div class="of-name">CDR_A10_RahulMehta_R012_Print.jpg</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Instagram version — 1080×1080 px sRGB</div><div class="of-name">CDR_A10_RahulMehta_R012_Instagram.jpg</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Poster Design 1 &amp; 2</span><span class="topic-chip">Visual Hierarchy</span><span class="topic-chip">CMYK vs RGB Modes</span><span class="topic-chip">Format Adaptation</span><span class="topic-chip">Special Effects</span><span class="topic-chip">Mesh Fill</span><span class="topic-chip">Print to Digital</span>
+  </div>
+</div>
+</section>
+
+<!-- ASSIGNMENT 11 -->
+<section id="a11">
+<div class="card phase-6">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">11</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Brochure Design — DL Tri-Fold · Both Sessions Combined · 6 Panels</div>
+      <div class="card-title">Company Tri-Fold Brochure — Inside &amp; Outside</div>
+      <div class="card-subtitle">Design a complete DL tri-fold brochure for a real-world client — both inside and outside, 6 panels, print-ready with fold marks</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge print">Print Ready</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">🌿 Arogya Wellness Clinic — Pune</div>
+    <p class="brief-text"><strong>Arogya Wellness Clinic</strong>, a chain of Ayurvedic wellness centres in Pune, needs a DL tri-fold brochure to hand out at health expos and in-clinic reception areas. The brochure must introduce the clinic, list services, include client testimonials, and provide contact information. The design must feel premium, calm, and trustworthy — using earthy tones, clean typography, and natural imagery.</p>
+    <p class="brief-text" style="margin-top:8px"><strong>Design both sides:</strong> <em>Outside</em> = Cover panel (front face) + Back panel + Inside flap. <em>Inside</em> = About panel + Services panel + Contact &amp; CTA panel. Both sides must feel cohesive as one unfolded sheet.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Each Panel Size</div><div class="sg-value">99 × 210 mm (DL)</div></div>
+      <div class="sg-item"><div class="sg-label">Full Sheet (flat)</div><div class="sg-value">297 × 210 mm (A4 Landscape)</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Bleed</div><div class="sg-value red">3 mm outer edges only</div></div>
+      <div class="sg-item"><div class="sg-label">Pages in CDR</div><div class="sg-value">2 pages — Inside + Outside</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text">Set up 2 A4 Landscape pages (297×210 mm). Draw vertical panel guides at 99 mm and 198 mm to divide each page into 3 equal DL panels. These guides define the fold lines. <strong>Bleed only on the outer 4 edges of the sheet — not on the fold lines.</strong></div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text"><strong>Outside Page — Cover Panel (rightmost when folded):</strong> Clinic name, tagline ("Heal Naturally. Live Fully."), main logo, and a full-bleed background image using PowerClip (use a nature/wellness photo from Unsplash).</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text"><strong>Outside Page — Back Panel (left panel):</strong> Clinic address, phone, email, website, Google Maps QR code placeholder, and social media handles. Keep it clean — this is the back face when brochure is closed.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text"><strong>Outside Page — Inside Flap (centre panel):</strong> An introductory paragraph about the clinic, a quote from the founder, and a small headshot placeholder.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text"><strong>Inside Page — 3 inner panels:</strong> Panel 1 (About): mission, founding year, 2–3 doctor names. Panel 2 (Services): 6+ services with small icons and brief descriptions. Panel 3 (Contact + CTA): Appointment booking info, testimonial quote, call-to-action.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text">Verify: text stays 5 mm away from all fold lines. Export two PDFs separately — <code>_Outside.pdf</code> and <code>_Inside.pdf</code> — each with "Fold Marks" enabled in the PDF settings (not crop marks — fold marks tell the printer where to score).</div></div>
+    </div>
+    <div class="note"><div class="note-icon">📌</div><div class="note-text"><strong>Print Setup Note:</strong> When exporting for commercial printing, export each side as a separate PDF. Specify <strong>Fold Marks</strong> (not just Crop Marks). This tells the press operator exactly where to score and fold the brochure. Label files clearly: <code>_Outside.pdf</code> and <code>_Inside.pdf</code>.</div></div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">2-page master — Inside + Outside</div><div class="of-name">CDR_A11_DivyaRao_R015.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Outside spread — bleed + fold marks</div><div class="of-name">CDR_A11_DivyaRao_R015_Outside.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Inside spread — bleed + fold marks</div><div class="of-name">CDR_A11_DivyaRao_R015_Inside.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Flat preview both sides — 150 DPI</div><div class="of-name">CDR_A11_DivyaRao_R015_Preview.jpg</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Brochure Design</span><span class="topic-chip">Tri-Fold Structure</span><span class="topic-chip">DL Panel Guides</span><span class="topic-chip">Bleed on Folds</span><span class="topic-chip">PowerClip Images</span><span class="topic-chip">Fold Marks Export</span><span class="topic-chip">6-Panel Layout</span>
+  </div>
+</div>
+</section>
+
+<!-- ASSIGNMENT 12 -->
+<section id="a12">
+<div class="card phase-6">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">12</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Create Advertisements (Both Sessions) · Print Ad · Digital Banner Campaign</div>
+      <div class="card-title">Integrated Advertisement Campaign — 4 Formats</div>
+      <div class="card-subtitle">Design a cohesive ad campaign across 4 industry-standard sizes: 2 print formats (CMYK) and 2 digital banner formats (RGB)</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge both">CMYK + RGB</span>
+      <span class="badge print">Print</span>
+      <span class="badge digital">Digital</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">☕ Zara Chai Co. — Kolkata</div>
+    <p class="brief-text"><strong>Zara Chai Co.</strong>, a premium packaged masala chai brand from Kolkata, is launching a campaign with headline: <em>"Every Cup, a Story."</em> You must design 4 ad formats that form a consistent visual campaign — same brand colours, fonts, and visual language across all formats, each adapted for its specific medium.</p>
+    <p class="brief-text" style="margin-top:8px"><strong>4 formats required:</strong> (1) Full-page magazine print ad — A4, CMYK. (2) Quarter-page newspaper ad — 135×195 mm, CMYK. (3) Digital Leaderboard banner — 728×90 px, RGB. (4) Digital Medium Rectangle banner — 300×250 px, RGB.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings — 4 Pages in One CDR</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Format 1</div><div class="sg-value">A4 Magazine — CMYK 300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Format 2</div><div class="sg-value">135×195 mm — CMYK 300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Format 3</div><div class="sg-value">728×90 px — RGB 72 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Format 4</div><div class="sg-value">300×250 px — RGB 72 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Pages in CDR</div><div class="sg-value">4 pages — one per format</div></div>
+      <div class="sg-item"><div class="sg-label">Bleed</div><div class="sg-value red">3 mm on print formats only</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text">Create a <strong>Campaign Style Guide box</strong> on the CDR pasteboard before designing. Document: 2 brand CMYK colours + 1 accent, 2 font families and their weights, headline tone, and visual style direction. Everything you design must follow this guide.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text"><strong>Format 1 — Full-Page Magazine Ad (A4 CMYK):</strong> Large product visual, headline, tagline, brand logo, website URL, and a barcode or QR placeholder. 3 mm bleed on all sides. This is your reference design — all other formats adapt from this one.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text"><strong>Format 2 — Newspaper Quarter-Page (135×195 mm CMYK):</strong> Adapt Format 1. Newspaper printing is lower quality — design must remain impactful even if slightly degraded. Bold headline, strong product shot, minimal text. Keep ink coverage under 240%.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text"><strong>Format 3 — Leaderboard (728×90 px RGB):</strong> Horizontal digital banner. Extremely limited space — must include brand logo + tagline + CTA button only. Design for static JPG export. Use RGB — bright, saturated colours work better on screen.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text"><strong>Format 4 — Medium Rectangle (300×250 px RGB):</strong> More square format with room for a product image, headline, and CTA button. Think of this as a mini-version of the magazine ad adapted for web.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text">Arrange thumbnail previews of all 4 formats side-by-side in a <strong>Campaign Overview board</strong> on the pasteboard to demonstrate brand consistency.</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">4-page master + campaign board on pasteboard</div><div class="of-name">CDR_A12_KavyaShankar_R019.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Magazine ad — press quality with bleed</div><div class="of-name">CDR_A12_KavyaShankar_R019_MagAd.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Newspaper ad — CMYK print-ready</div><div class="of-name">CDR_A12_KavyaShankar_R019_NewspAd.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Leaderboard — 728×90 px, sRGB</div><div class="of-name">CDR_A12_KavyaShankar_R019_728x90.jpg</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Medium Rectangle — 300×250 px, sRGB</div><div class="of-name">CDR_A12_KavyaShankar_R019_300x250.jpg</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Advertisement Design</span><span class="topic-chip">Campaign Consistency</span><span class="topic-chip">Print Ad Specs</span><span class="topic-chip">Digital Banner Sizes</span><span class="topic-chip">CMYK Print Ads</span><span class="topic-chip">RGB Digital Banners</span><span class="topic-chip">CTA Design</span><span class="topic-chip">Style Guide</span>
+  </div>
+</div>
+</section>
+
+<!-- ASSIGNMENT 13 -->
+<section id="a13">
+<div class="card phase-6">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">13</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">Packaging Design (Both Sessions) — Dieline Construction + Artwork Application</div>
+      <div class="card-title">Product Packaging — Box Dieline + Full Artwork</div>
+      <div class="card-subtitle">Build a complete die-line for a product carton box, then apply full packaging artwork across all 6 faces — including mandatory legal information</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge print">Print Ready</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">🍬 Mishri Sweet Co. — Varanasi</div>
+    <p class="brief-text"><strong>Mishri Sweet Co., Varanasi</strong> produces premium dry-fruit ladoos for the gifting segment. You must design packaging for their <em>"Kaju Badam Ladoo — Gift Pack"</em> (250g, single carton box). The box will be printed on 350 GSM art board and professionally die-cut. <strong>Session 1 (A13a):</strong> Build the dieline with all fold and cut lines. <strong>Session 2 (A13b):</strong> Apply the full artwork on all 6 faces of the dieline.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Box Inside Dims</div><div class="sg-value">100 × 100 × 60 mm</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Bleed</div><div class="sg-value red">3 mm — cut edges only, not folds</div></div>
+      <div class="sg-item"><div class="sg-label">Cut Lines</div><div class="sg-value red">Spot Colour "CutLine"</div></div>
+      <div class="sg-item"><div class="sg-label">Fold Lines</div><div class="sg-value navy">Spot Colour "FoldLine" dashed</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text"><strong>Session A — Dieline Construction:</strong> Draw the flat die-cut layout for a 100×100×60 mm box with one glue tab. Calculate each panel dimension mathematically before drawing. Label all 6 faces on the dieline: Top, Bottom, Front, Back, Left Side, Right Side.</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text">Place all dieline lines on a dedicated layer. <strong>Cut lines</strong>: create a Spot Colour swatch named "CutLine" (Red), stroke weight 0.25pt hairline. <strong>Fold lines</strong>: Spot Colour "FoldLine" (Blue), 0.25pt dashed stroke. These layers are NOT printed — they guide the die-cutting machine.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text">Physically print and fold a test copy of the dieline to verify it folds into a correct box. Take a photo of the folded test and attach it to your submission folder as <code>FoldTest.jpg</code>.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text"><strong>Session B — Artwork Application:</strong> Save a copy of the dieline CDR. Lock the dieline layer. On the Artwork layer below it, design the full packaging for all 6 faces. The front face is the hero — most detailed. Top/bottom can be simpler.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text"><strong>Mandatory packaging information</strong> (must appear on the artwork — industry/legal requirement): Brand name + logo, Product name + variant, Net weight: 250g, Best Before: [date placeholder], Ingredients list [placeholder], Barcode placeholder, FSSAI logo placeholder, MRP: ₹250 incl. of all taxes, Manufactured by address.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text">On Page 2 of the CDR, create a simple <strong>flat mockup illustration</strong> showing what the assembled box looks like (a 3D-perspective flat illustration — not a 3D render). Use shading and perspective to give depth.</div></div>
+    </div>
+    <div class="note warn"><div class="note-icon">⚠️</div><div class="note-text"><strong>Industry Standard:</strong> Dieline/cut lines must be on a <strong>separate spot colour layer</strong> that is not printed as artwork. Never apply fills to dieline strokes. Stroke weight must be 0.25pt hairline. Printers use these lines to program the die-cutting machine — if you use the wrong weight or layer, the cutting guide is wrong.</div></div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">Session A — Dieline only, no artwork</div><div class="of-name">CDR_A13a_NeelamJoshi_R003_Dieline.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">Session B — Full artwork on dieline</div><div class="of-name">CDR_A13b_NeelamJoshi_R003_Artwork.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Artwork PDF — press quality, dieline visible</div><div class="of-name">CDR_A13b_NeelamJoshi_R003.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Flat mockup + fold test photo</div><div class="of-name">CDR_A13b_NeelamJoshi_R003_Mockup.jpg</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">Packaging Design</span><span class="topic-chip">Dieline Construction</span><span class="topic-chip">Cut Lines</span><span class="topic-chip">Fold Lines</span><span class="topic-chip">Spot Colour Layers</span><span class="topic-chip">Mandatory Label Info</span><span class="topic-chip">FSSAI Compliance</span><span class="topic-chip">Box Mockup</span>
+  </div>
+</div>
+</section>
+
+<!-- ASSIGNMENT 14 -->
+<section id="a14">
+<div class="card phase-6">
+  <div class="card-header">
+    <div class="card-num-block">
+      <div class="card-num-label">Asgn.</div>
+      <div class="card-num">14</div>
+    </div>
+    <div class="card-title-block">
+      <div class="card-phase-tag">AutoCAD to CorelDRAW · Import/Export · Publishing · Printing Techniques</div>
+      <div class="card-title">Floor Plan Import, Redesign + Print Techniques Reference Sheet</div>
+      <div class="card-subtitle">Import a DWG floor plan, apply professional visual styling and export in 4 formats. Create a printing techniques reference sheet as a career resource</div>
+    </div>
+    <div class="card-badges">
+      <span class="badge cmyk">CMYK</span>
+      <span class="badge digital">Technical</span>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Client Brief</div>
+    <div class="client-name-tag">🏠 Priya Interiors — Bengaluru</div>
+    <p class="brief-text"><strong>Priya Interiors, Bengaluru</strong>, an interior design studio, receives AutoCAD DWG floor plans from their architects. Your job is to import a DWG into CorelDRAW, apply professional visual styling (colour-coded rooms, furniture symbols, dimension labels, legend), and export it in multiple formats for different delivery channels — client PDF, website preview, and digital share.</p>
+    <p class="brief-text" style="margin-top:8px">If you do not have access to an AutoCAD DWG file, your instructor will provide one, or you may draw a basic floor plan manually in CorelDRAW (minimum 4 rooms: Bedroom, Living Room, Kitchen, Bathroom) and treat it as the imported AutoCAD content. Alongside this, create a <strong>Printing Techniques Reference Sheet</strong> for your personal professional use.</p>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">File Settings</div>
+    <div class="settings-grid">
+      <div class="sg-item"><div class="sg-label">Canvas Size</div><div class="sg-value">A3 Landscape</div></div>
+      <div class="sg-item"><div class="sg-label">Colour Mode</div><div class="sg-value navy">CMYK</div></div>
+      <div class="sg-item"><div class="sg-label">Scale</div><div class="sg-value">1:50</div></div>
+      <div class="sg-item"><div class="sg-label">Resolution</div><div class="sg-value orange">300 DPI</div></div>
+      <div class="sg-item"><div class="sg-label">Export Formats</div><div class="sg-value teal">PDF, JPG, PNG</div></div>
+      <div class="sg-item"><div class="sg-label">Units</div><div class="sg-value">Millimetres</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Tasks</div>
+    <div class="task-list">
+      <div class="task-item"><div class="task-num">1</div><div class="task-text"><strong>Import DWG/DXF:</strong> Go to <strong>File → Import</strong>, select DWG/DXF file. In the import dialog, set: units = Millimetres, scale = 1:50, import all layers. After import, note on the pasteboard any issues found (line weights lost, missing hatches, text substitutions).</div></div>
+      <div class="task-item"><div class="task-num">2</div><div class="task-text">Apply <strong>colour coding</strong> to rooms: Bedroom (warm beige fill), Living Room (light blue-grey), Kitchen (soft yellow), Bathroom (pale teal), Walls (dark charcoal). All colours must be CMYK values — note each in a legend box.</div></div>
+      <div class="task-item"><div class="task-num">3</div><div class="task-text">Add basic <strong>furniture symbols</strong> (simple geometric shapes): double bed, sofa, dining table + 4 chairs, kitchen counter/slab, wardrobe. Label each room clearly with a text label at 8pt inside each room space.</div></div>
+      <div class="task-item"><div class="task-num">4</div><div class="task-text">Add a <strong>Scale Bar</strong> (e.g., ━━ = 2 metres), a <strong>North Arrow</strong>, and a <strong>Legend/Key box</strong> explaining the room colour coding. These are standard on all professional floor plan drawings.</div></div>
+      <div class="task-item"><div class="task-num">5</div><div class="task-text"><strong>Export in 3 formats</strong> and document the purpose of each: PDF (vector, client presentation), JPG (300 DPI, for print handout), PNG (72 DPI, transparent background for website/email). Write a "Format Comparison Note" on the pasteboard explaining what each format preserves and what it sacrifices.</div></div>
+      <div class="task-item"><div class="task-num">6</div><div class="task-text"><strong>Page 2 — Printing Techniques Reference Sheet (A4 CMYK 300 DPI):</strong> Create a well-designed 1-page reference comparing: Offset Lithography vs Digital Print vs Screen Print vs Flexography. Include: how each process works (1 sentence each), ideal use cases, paper types, and a GSM Guide table (flyer/brochure/business card/poster/packaging GSM ranges). Add finishing options: Gloss Lam, Matte Lam, Spot UV, Embossing, Foil Stamping. This reference card is for your own career — design it to be easy to scan quickly.</div></div>
+    </div>
+  </div>
+
+  <div class="cs">
+    <div class="cs-label">Required Output Files</div>
+    <div class="output-row">
+      <div class="output-file"><span class="of-ext of-cdr">.CDR</span><div><div class="of-info">2-page master — Floor Plan + Print Reference</div><div class="of-name">CDR_A14_ArjunSingh_R022.cdr</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Floor plan — vector PDF, client presentation quality</div><div class="of-name">CDR_A14_ArjunSingh_R022_FloorPlan.pdf</div></div></div>
+      <div class="output-file"><span class="of-ext of-jpg">.JPG</span><div><div class="of-info">Floor plan — 300 DPI print handout</div><div class="of-name">CDR_A14_ArjunSingh_R022_FloorPlan.jpg</div></div></div>
+      <div class="output-file"><span class="of-ext of-png">.PNG</span><div><div class="of-info">Floor plan — transparent bg, 72 DPI web</div><div class="of-name">CDR_A14_ArjunSingh_R022_FloorPlan.png</div></div></div>
+      <div class="output-file"><span class="of-ext of-pdf">.PDF</span><div><div class="of-info">Print Reference Sheet — press ready A4</div><div class="of-name">CDR_A14_ArjunSingh_R022_PrintRef.pdf</div></div></div>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic-chip">AutoCAD DWG/DXF Import</span><span class="topic-chip">Import Settings</span><span class="topic-chip">Scale Drawing</span><span class="topic-chip">Colour-Coded Floor Plan</span><span class="topic-chip">Multi-Format Export</span><span class="topic-chip">PDF vs JPG vs PNG</span><span class="topic-chip">Publishing</span><span class="topic-chip">Printing Techniques</span><span class="topic-chip">Paper GSM Guide</span><span class="topic-chip">Finishing Options</span>
+  </div>
+</div>
+</section>
+
+<!-- ══ FINAL PROJECT ══ -->
+<div class="phase-divider" id="final">
+  <div class="pd-line"></div>
+  <div class="pd-badge"><span class="pd-num">★</span> Final Project</div>
+  <div class="pd-line"></div>
+</div>
+
+<div class="final-card">
+  <div class="fc-top">
+    <div class="fc-badge">★ Final Assessment — Full Marks Project</div>
+    <div class="fc-title">Complete Brand Identity Package</div>
+    <div class="fc-subtitle">Demonstrate mastery of all 14 assignments in one cohesive, industry-standard brand deliverable — your portfolio piece</div>
+  </div>
+  <div class="fc-body">
+    <p class="fc-brief">You have been commissioned by <strong>a client of your own choosing</strong> — a small Indian business (restaurant, fashion label, sports club, NGO, startup, salon, school, or any real/fictional brand) to design their complete visual identity and core print/digital collateral — all produced in CorelDRAW. This is your <strong>portfolio piece</strong>. Treat it as a real client project going to a design agency interview. Every file must be print-ready, properly named, and professionally presented.</p>
+
+    <div class="fc-deliverables">
+      <div class="fc-item"><div class="fc-item-num">1</div><div class="fc-item-text"><strong>Brand Style Guide (A4, 4 pages, CMYK):</strong> Logo mark + logotype on white + dark backgrounds, brand colours with CMYK + HEX + RGB values, typography system (headline font, body font, sizes), do's and don'ts page.</div></div>
+      <div class="fc-item"><div class="fc-item-num">2</div><div class="fc-item-text"><strong>Logo Files Set:</strong> CDR master (editable), PDF (vector), PNG (transparent bg, 1000×1000 px), JPG (white background, 1000×1000 px). Logo must work at all sizes — from favicon (16px) to billboard.</div></div>
+      <div class="fc-item"><div class="fc-item-num">3</div><div class="fc-item-text"><strong>Visiting Card — Both Sides (90×54 mm, CMYK, 300 DPI, 3 mm bleed):</strong> Front = brand identity. Back = contact details. Must demonstrate professional grid and typography hierarchy.</div></div>
+      <div class="fc-item"><div class="fc-item-num">4</div><div class="fc-item-text"><strong>Letterhead (A4, CMYK, 300 DPI):</strong> Full professional layout with logo, address, website, email, phone. Designed for actual corporate correspondence use.</div></div>
+      <div class="fc-item"><div class="fc-item-num">5</div><div class="fc-item-text"><strong>DL Tri-Fold Brochure — Both Sides (297×210 mm flat, CMYK, 300 DPI, 3 mm bleed):</strong> Full 6-panel design, print-ready PDFs with fold marks. Inside + Outside as separate PDFs.</div></div>
+      <div class="fc-item"><div class="fc-item-num">6</div><div class="fc-item-text"><strong>A3 Promotional Poster (CMYK, 300 DPI, 3 mm bleed):</strong> One seasonal or campaign poster using all your design skills — typography, imagery, effects.</div></div>
+      <div class="fc-item"><div class="fc-item-num">7</div><div class="fc-item-text"><strong>Social Media Kit (RGB, 72 DPI):</strong> Instagram Post (1080×1080 px), Instagram Story (1080×1920 px), Facebook Cover (820×312 px). All three must be a consistent campaign set.</div></div>
+      <div class="fc-item"><div class="fc-item-num">8</div><div class="fc-item-text"><strong>BONUS (+10 marks) — Product Packaging:</strong> Any appropriate packaging (box, pouch shape, or label) with complete dieline + artwork + flat mockup illustration. Mandatory legal info must be included.</div></div>
+    </div>
+
+    <div class="fc-marks">
+      <div class="fc-marks-title">Evaluation Criteria</div>
+      <div class="marks-grid">
+        <div class="marks-item"><div class="marks-pct">30%</div><div class="marks-label">Design Quality &amp; Creativity</div></div>
+        <div class="marks-item"><div class="marks-pct">25%</div><div class="marks-label">Technical Accuracy (CMYK, DPI, Bleed, File Settings)</div></div>
+        <div class="marks-item"><div class="marks-pct">20%</div><div class="marks-label">Brand Consistency Across All Deliverables</div></div>
+        <div class="marks-item"><div class="marks-pct">15%</div><div class="marks-label">File Organisation &amp; Naming Convention</div></div>
+        <div class="marks-item"><div class="marks-pct">10%</div><div class="marks-label">Submission Completeness</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</main><!-- /main-content -->
+</div><!-- /page-shell -->
+
+<footer class="site-footer">
+  <div>CorelDRAW Assignment Booklet · Graphic Design Programme · Academic Year 2024–25</div>
+  <div style="margin-top:4px;color:var(--ink5)">14 Core Assignments + 1 Final Project · CMYK for Print · RGB for Digital · Always submit CDR master files</div>
+  <div style="margin-top:4px;color:var(--ink5)">Compatible with CorelDRAW X7, X8, 2019, 2020, 2021, 2022, 2023, 2024</div>
+</footer>
+
+<script>
+// ── Progress bar ──
+window.addEventListener('scroll', () => {
+  const doc = document.documentElement;
+  const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// ── Active sidebar links ──
+const sections = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.sb-link[href^="#"]');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector('.sb-link[href="#' + e.target.id + '"]');
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => io.observe(s));
+
+// ── Instructions toggle ──
+function toggleIP(header) {
+  const body = document.getElementById('ip-body');
+  const chevron = header.querySelector('.ip-chevron');
+  const isOpen = body.style.display !== 'none';
+  body.style.display = isOpen ? 'none' : 'grid';
+  chevron.classList.toggle('open', !isOpen);
+}
+
+// ── Card entrance animation ──
+if ('IntersectionObserver' in window) {
+  const cards = document.querySelectorAll('.card, .final-card');
+  cards.forEach(c => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(20px)';
+    c.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
+  });
+  const cardIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        cardIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  cards.forEach(c => cardIO.observe(c));
+}
+</script>
+
+<script data-zica-note='{"slug": "coreldraw-assignment-booklet", "family": "design", "author_name": "Chaitanya Jadkar", "author_role": "Academic Head", "centre": "ZICA Pune Kothrud"}' src="../assets/zica-note.js?v=1"></script>
+</body>
+</html>
