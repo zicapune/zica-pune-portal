@@ -65,9 +65,59 @@
     return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length < 0.22;
   }
 
+  // Hue of a colour, 0-360, or null when it is a grey or see-through.
+  function hue(c) {
+    var m = /rgba?\(([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?/.exec(c || '');
+    if (!m) return null;
+    if (m[4] !== undefined && parseFloat(m[4]) < 0.5) return null;
+    var r = +m[1] / 255, g = +m[2] / 255, b = +m[3] / 255;
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (d < 0.14) return null;                               // grey enough to leave
+    var h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h = Math.round(h * 60); return h < 0 ? h + 360 : h;
+  }
+  var ZICA_HUE = 22;
+  function offPalette(h) {
+    if (h === null) return false;
+    var d = Math.abs(h - ZICA_HUE); d = Math.min(d, 360 - d);
+    return d > 26;                                           // not an orange
+  }
+
   function normalise() {
     var all = document.body.querySelectorAll('*');
     var dark = [];
+
+    /* Two of the nine notes write their colours literally rather than through
+       custom properties, so remapping cannot reach them and they arrive in
+       magenta or cyan. Large decorative surfaces and link text in a hue that
+       is not ZICA's are brought across here. Small badges are left alone:
+       in a quiz, green and red carry meaning. */
+    for (var j = 0; j < all.length; j++) {
+      var e = all[j], s = getComputedStyle(e);
+
+      if (e.tagName === 'A' && offPalette(hue(s.color))) {
+        e.style.setProperty('color', '#c4541a', 'important');
+      }
+
+      // thick accent rules — a coloured bar under a heading, a bar down a panel
+      ['Top', 'Right', 'Bottom', 'Left'].forEach(function (side) {
+        if (parseFloat(s['border' + side + 'Width']) < 2.5) return;
+        if (!offPalette(hue(s['border' + side + 'Color']))) return;
+        e.style.setProperty('border-' + side.toLowerCase() + '-color', '#ec6a22', 'important');
+      });
+
+      var grad = s.backgroundImage && s.backgroundImage !== 'none';
+      var hb = hue(grad ? s.backgroundImage : s.backgroundColor);
+      if (!offPalette(hb)) continue;
+      if (darkImage(s.backgroundImage)) continue;            // a dark band, handled below
+      var bl = lum(s.backgroundColor);
+      if (!grad && bl !== null && bl < 0.17) continue;
+      var rr = e.getBoundingClientRect();
+      if (rr.width * rr.height < 20000) continue;            // a chip keeps its meaning
+      e.style.setProperty('background-image',
+        'linear-gradient(118deg,#ec6a22,#ff9a4d)', 'important');
+      e.style.setProperty('background-color', 'transparent', 'important');
+    }
 
     for (var i = 0; i < all.length; i++) {
       var el = all[i];
@@ -93,6 +143,15 @@
     dark.forEach(function (band) {
       if (dark.some(function (o) { return o !== band && o.contains(band); })) return;
       band.setAttribute('data-zica-dark', '');
+
+      // a dark opening in somebody else's blue or purple becomes a dark
+      // opening in ZICA's, so every note starts the same way
+      var bs = getComputedStyle(band);
+      if (offPalette(hue(bs.backgroundImage !== 'none' ? bs.backgroundImage : bs.backgroundColor))) {
+        band.style.setProperty('background-image',
+          'linear-gradient(118deg,#191c23 0%,#2b1a0f 58%,#7a3b14 140%)', 'important');
+        band.style.setProperty('background-color', '#191c23', 'important');
+      }
       var kids = band.querySelectorAll('*');
       [band].concat([].slice.call(kids)).forEach(function (el) {
         var es = getComputedStyle(el);
