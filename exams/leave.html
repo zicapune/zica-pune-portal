@@ -284,7 +284,14 @@ async function go(submit){
     if(F.proof){
       const {data:{user}} = await sb.auth.getUser();
       const ext=(F.proofName.split('.').pop()||'bin').toLowerCase().slice(0,5);
-      path = `${user.id}/${Date.now()}.${ext}`;
+      // A folder of 1735240000000.jpg tells nobody anything. Name the file
+      // the way someone opening it would want to read it.
+      const safe = t => String(t||'').normalize('NFKD').replace(/[^\w\s.-]/g,'')
+                        .trim().replace(/\s+/g,' ').slice(0,60);
+      const who  = safe((ME&&ME.name)||'Student');
+      const what = F.kind==='online'?'online request':F.kind==='late'?'late arrival':'leave';
+      const span = F.range&&F.to!==F.from ? `${F.from} to ${F.to}` : F.from;
+      path = `${user.id}/${span} ${who} - ${what} proof.${ext}`;
       const {error:ue} = await sb.storage.from('leave-proof')
         .upload(path, F.proof, {contentType:F.proof.type, upsert:false});
       if(ue){ toast('The file would not upload: '+(ue.message||'please try again')); return; }

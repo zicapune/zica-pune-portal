@@ -60,6 +60,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .grp>h2{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
   color:#6b7180;display:flex;align-items:center;gap:10px;padding-bottom:7px;border-bottom:1px solid #e6e0d6}
 .grp.extra>h2{color:#a8780a}
+.grp.shared>h2{color:#0b7f99}
+.grp.shared .note{color:#15607a;background:rgba(11,127,153,.07);border-left:3px solid #0b7f99;padding:9px 12px;border-radius:0 8px 8px 0}
 .grp .note{margin-top:9px;font-size:12.5px;color:#6b7180;line-height:1.55}
 .grp.extra .note{color:#8a6a1a;background:rgba(168,120,10,.07);border-left:3px solid #a8780a;
   padding:9px 12px;border-radius:0 8px 8px 0}
@@ -168,13 +170,14 @@ function render(){
 
   if(!S||!S.topics){
     $('#app').innerHTML=topbar()+`<div class="wrap">${picker}
-      <div class="empty">Pick a subject to see its syllabus.</div></div>`;
+      <div class="empty">${esc((S&&S.why)||'Pick a subject to see its syllabus.')}</div></div>`;
     return wire();
   }
 
   const deg=S.topics.filter(t=>t.origin==='degree');
   const extra=S.topics.filter(t=>t.origin==='zica_extra');
-  const plain=S.topics.filter(t=>t.origin!=='degree'&&t.origin!=='zica_extra');
+  const shared=S.topics.filter(t=>t.origin==='shared');
+  const plain=S.topics.filter(t=>t.origin!=='degree'&&t.origin!=='zica_extra'&&t.origin!=='shared');
   const c=S.codes||{};
 
   $('#app').innerHTML=topbar()+`<div class="wrap">
@@ -193,6 +196,12 @@ function render(){
           <div class="note">These are the chapters set by the university. Your examination is
             written from this list.</div>
           ${deg.map(topicRow).join('')}</div>`:''}
+
+        ${shared.length?`<div class="grp shared"><h2>As ZICA teaches it</h2>
+          <div class="note">The university sets this subject but prints only a short chapter list.
+            What follows is how <b>ZICA</b> teaches the software, which is wider. Learn all of it —
+            but when you revise for the written paper, go by the university's own list, not this one.</div>
+          ${shared.map(topicRow).join('')}</div>`:''}
 
         ${plain.length?`<div class="grp"><h2>${deg.length?'Course syllabus':'Syllabus'}</h2>
           ${plain.map(topicRow).join('')}</div>`:''}

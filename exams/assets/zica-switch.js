@@ -132,13 +132,29 @@
            ' stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
   }
 
-  // Is the page we are sitting on a light one? Decides the switcher's theme.
-  function pageIsLight() {
+  // Is the bar we are sitting IN a light one? Reading the page body was
+  // wrong: the Production Portal's header is yellow, or navy, or white,
+  // depending on which world you are in, while the body behind it is
+  // something else entirely — so the button came out black on black. Walk
+  // up from where we are actually mounted and use the first real colour.
+  function nearestBg(el) {
+    for (var n = el; n && n !== document.documentElement; n = n.parentElement) {
+      var cs = getComputedStyle(n);
+      var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)(?:[,\s/]+([\d.]+))?/.exec(cs.backgroundColor);
+      if (m && (m[4] === undefined || parseFloat(m[4]) > 0.35)) return m;
+      // a header painted with a gradient rather than a flat colour
+      var g = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(cs.backgroundImage || '');
+      if (g) return g;
+    }
+    return /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(
+      getComputedStyle(document.body).backgroundColor) || null;
+  }
+
+  function placeIsLight(el) {
     try {
-      var bg = getComputedStyle(document.body).backgroundColor;
-      var m = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(bg);
+      var m = nearestBg(el);
       if (!m) return false;
-      return (0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3]) > 140;
+      return (0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3]) > 145;
     } catch (e) { return false; }
   }
 
@@ -178,8 +194,9 @@
       '<div class="ft">Signed in once — the same account works across all of them.</div>' +
       '</div></div>';
 
-    if (pageIsLight()) host.classList.add('light');
-    (opts.into || document.body).appendChild(host);
+    var parent = opts.into || document.body;
+    parent.appendChild(host);
+    if (placeIsLight(parent)) host.classList.add('light');
 
     var btn = sr.querySelector('.btn');
     var sheet = sr.querySelector('.sheet');

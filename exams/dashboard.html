@@ -101,6 +101,23 @@ input,textarea{font:inherit;color:var(--ink)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:18px 20px}
 
 
+
+/* typing a name beats hunting one down a list of three hundred */
+.vfind{position:relative;flex:1 1 260px;max-width:360px}
+.vfind input{width:100%;height:34px;padding:0 11px;border-radius:9px;background:var(--card2);
+  border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:13.5px}
+.vfind input::placeholder{color:var(--dim)}
+.vhits{position:absolute;left:0;right:0;top:38px;z-index:40;background:var(--card);
+  border:1px solid var(--line2);border-radius:11px;overflow:hidden;
+  box-shadow:0 18px 44px -16px rgba(0,0,0,.65);max-height:300px;overflow-y:auto}
+.vhit{display:block;width:100%;text-align:left;padding:8px 12px;border:0;background:none;
+  cursor:pointer;border-top:1px solid var(--line)}
+.vhit:first-child{border-top:0}
+.vhit:hover{background:var(--card2)}
+.vhit b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}
+.vhit span{display:block;font-size:11.5px;color:var(--mute);margin-top:1px}
+.vnone{padding:10px 12px;font-size:12.5px;color:var(--dim)}
+
 /* topics waiting on the student's word */
 .ackp{margin-top:12px}
 .ackl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
@@ -374,7 +391,7 @@ const DEMO_D={ok:true,me:{name:'Asha Example',code:'000001',org:'ZICA',status:'I
  live:[{subject_id:'maya',tab:'3 PM Maya Oct 2026',faculty:'A. Example',starts:'2026-10-16',ends:'2026-11-04',planned_end:null,attendance:42,sessions:5,open_ack:11},
        {subject_id:'audition',tab:'12 PM Audition Oct 2026',faculty:'A. Example',starts:'2026-10-16',ends:'2026-11-18',planned_end:'2027-02-12',attendance:55,sessions:9,open_ack:2}]};
 
-let ME=null,D=null,EDIT=false,VOPTS=null,VIEWING=null,ALERTS=[],MG=null,EX=null,DEG=null,DEGSEM=null,UNACK=[];
+let ME=null,D=null,EDIT=false,VOPTS=null,VIEWING=null,ALERTS=[],MG=null,EX=null,DEG=null,DEGSEM=null,UNACK=[],VQ='';
 
 /* Preview only. Invented staff names and invented figures — this file is served
    publicly, and real attendance percentages against named faculty would be
@@ -447,31 +464,67 @@ async function boot(){
 
 function viewBar(){
   if(!ME||!ME.is_admin||!VOPTS) return '';
-  const f=(VOPTS.faculty||[]).map(x=>
-    `<option value="faculty:${esc(x.email)}" ${VIEWING&&VIEWING.staff_email===x.email?'selected':''}>${esc(x.name)}${x.batches?` (${x.batches})`:''}</option>`).join('');
-  const s=(VOPTS.students||[]).map(x=>
-    `<option value="student:${esc(x.id)}" ${VIEWING&&VIEWING.student_id===x.id?'selected':''}>${esc(x.name)}${x.code?` · ${esc(x.code)}`:''}</option>`).join('');
+
+  // Hunting a name down a dropdown of three hundred students is no way to
+  // find anyone. Type instead; the list narrows as you go.
+  const all = []
+    .concat((VOPTS.faculty||[]).map(x=>({k:'faculty:'+x.email, n:x.name,
+            sub:'Faculty'+(x.batches?` · ${x.batches} batch${x.batches>1?'es':''}`:'')})))
+    .concat((VOPTS.students||[]).map(x=>({k:'student:'+x.id, n:x.name,
+            sub:'Student'+(x.code?` · ${x.code}`:'')+(x.course?` · ${x.course}`:'')})));
+
+  const q=(VQ||'').trim().toLowerCase();
+  const hits = q ? all.filter(x=>x.n.toLowerCase().includes(q)
+                               || (x.sub||'').toLowerCase().includes(q)).slice(0,10) : [];
   const on=!!VIEWING;
+
   return `<div class="vbar ${on?'on':''}">
     <span class="lbl">View as</span>
-    <select id="vas">
+    <div class="vfind">
+      <input id="vq" type="text" value="${esc(VQ||'')}" autocomplete="off" spellcheck="false"
+             placeholder="Type a student or faculty name…">
+      ${hits.length?`<div class="vhits">${hits.map(x=>
+        `<button class="vhit" data-as="${esc(x.k)}"><b>${esc(x.n)}</b><span>${esc(x.sub)}</span></button>`).join('')}</div>`:''}
+      ${q&&!hits.length?`<div class="vhits"><div class="vnone">Nobody by that name.</div></div>`:''}
+    </div>
+    <select id="vas" title="Or pick a role">
+      <option value="">Or a role…</option>
       <option value="self">Myself — Academic Head</option>
-      <optgroup label="Roles">
-        <option value="management" ${VIEWING&&VIEWING.kind==='management'?'selected':''}>Management</option>
-        <option value="sales" ${VIEWING&&VIEWING.kind==='sales'?'selected':''}>Sales</option>
-      </optgroup>
-      <optgroup label="Faculty">${f}</optgroup>
-      <optgroup label="Students">${s}</optgroup>
+      <option value="management" ${VIEWING&&VIEWING.kind==='management'?'selected':''}>Management</option>
+      <option value="sales" ${VIEWING&&VIEWING.kind==='sales'?'selected':''}>Sales</option>
     </select>
     ${on?`<span class="vnote">Seeing the portal as ${esc(VIEWING.label||VIEWING.kind)} — read only</span>
           <div class="sp"></div><button class="btn" id="vclr">Back to myself</button>`
-        :`<span class="tiny dim">Your Academic Head accounts only. Nothing can be edited while viewing.</span>`}
+        :`<span class="tiny dim">Nothing can be edited while viewing.</span>`}
   </div>`;
 }
 
+async function switchTo(value){
+  const [kind,val]=String(value).split(':');
+  if(!kind) return;
+  if(!DEMO&&sb){
+    const {error}=await sb.rpc('acad_view_as_set',{p_kind:kind,
+      p_staff_email:kind==='faculty'?val:null, p_student:kind==='student'?val:null});
+    if(error) return alert('Could not switch: '+(error.message||'please try again'));
+  }
+  VQ=''; D=null; boot();
+}
+
 function wireViewBar(){
+  const q=$('#vq');
+  if(q){
+    q.oninput=()=>{VQ=q.value;render();
+      const n=$('#vq'); if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length);}};
+    q.onkeydown=e=>{
+      if(e.key==='Escape'){VQ='';render();}
+      if(e.key==='Enter'){const h=document.querySelector('.vhit'); if(h) switchTo(h.dataset.as);}
+    };
+  }
+  document.querySelectorAll('.vhit').forEach(b=>b.onclick=()=>switchTo(b.dataset.as));
+
   const sel=$('#vas');
   if(sel) sel.onchange=async()=>{
+    if(!sel.value) return;
     const [kind,val]=sel.value.split(':');
     if(!DEMO&&sb){
       const {error}=await sb.rpc('acad_view_as_set',{p_kind:kind,
