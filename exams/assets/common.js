@@ -15,6 +15,32 @@ export const sb = window.supabase
     })
   : null;
 
+/* The sign-in library comes from a CDN. On a college network that blocks it,
+   or a phone on a bad connection, it simply is not there — and every call
+   below then fails on a null, leaving the student looking at a blank page
+   with nothing to go on. Say what happened instead. */
+if (!sb && !DEMO) {
+  const say = () => {
+    document.body.innerHTML =
+      '<div style="min-height:100dvh;display:grid;place-items:center;padding:28px;' +
+      'font-family:Figtree,system-ui,sans-serif;background:#121419;color:#f1efea;text-align:center">' +
+      '<div style="max-width:420px">' +
+      '<h1 style="font-family:Jost,Figtree,sans-serif;font-weight:500;font-size:22px;margin:0 0 10px">' +
+      'The portal could not finish loading</h1>' +
+      '<p style="color:#97948c;font-size:14.5px;line-height:1.6;margin:0 0 18px">' +
+      'Part of the page was blocked on its way here. This is usually a network that filters ' +
+      'outside addresses, or a weak connection.</p>' +
+      '<p style="color:#97948c;font-size:14.5px;line-height:1.6;margin:0 0 18px">' +
+      'Try again on mobile data or another network. If it keeps happening at the institute, ' +
+      'tell the Academic Head — it is the network, not your account.</p>' +
+      '<button onclick="location.reload()" style="height:40px;padding:0 20px;border:0;border-radius:10px;' +
+      'background:linear-gradient(140deg,#ec6a22,#ff8a4c);color:#fff;font:600 14px Figtree,sans-serif;' +
+      'cursor:pointer">Try again</button></div></div>';
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', say);
+  else say();
+}
+
 const ERR = {
   exam_finished: 'This exam has already finished.',
   already_finished: 'This exam has already finished — it cannot be reopened.',

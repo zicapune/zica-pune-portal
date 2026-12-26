@@ -304,6 +304,7 @@ const DEMO = new URLSearchParams(location.search).has('demo')
 const LOGO='assets/brand/zica-horizontal-dark.png';
 const LINKS={exams:'./',ack:'./ack.html',faculty:'./faculty-syllabus.html',
              notes:'./notes.html', leave:'./leave.html', courses:'./courses.html',
+             syllabus:'./syllabus.html',
              production:'https://zicapune.github.io/zica-production-portal/'};
 
 const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
@@ -802,6 +803,8 @@ function render(){
   const links=[
     isStu?q(LINKS.ack,'vfx',I.ack,'Syllabus acknowledgement',openAck?'Confirm what was covered in class.':'Nothing waiting just now.',openAck||0,false):'',
     teaches?q(LINKS.faculty,'motion',I.teach,'Syllabus coverage','Mark what you have taught.',0,false):'',
+    isStu ? q(LINKS.syllabus,'uiux',I.notes,'My syllabus',
+      'What you are taught, yours to print and keep.',0,false) : '',
     q(LINKS.notes,'design',I.notes,'Notes & material',
       isStu?'Read the notes for your subjects.':'See what students have been given.',0,false),
     !isStu ? q(LINKS.courses,'game',I.map,'Courses & software flow',

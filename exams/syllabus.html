@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My syllabus · ZICA Pune</title>
+<link rel="icon" href="assets/brand/icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121419;--card:#1b1e25;--card2:#21252e;--line:#262a33;--line2:#333845;
+  --ink:#f1efea;--ink2:#cfccc4;--mute:#97948c;--dim:#6a6863;
+  --zica:#ec6a22;--zica2:#ff8a4c;--ok:#2bbd62;
+  --r:12px;--r2:16px;
+  --font:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --disp:'Jost','Figtree',system-ui,sans-serif;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+#app{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.01em;font-weight:600}
+h1{font-weight:500}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--zica2);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.small{font-size:13px}.tiny{font-size:12px}.mute{color:var(--mute)}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(18,20,25,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px;max-width:980px}
+.brand img{height:32px;display:block}
+.tag{font-family:var(--disp);font-size:13.5px;font-weight:500;color:var(--ink2);padding-left:13px;border-left:1px solid var(--line2);line-height:1.15}
+.tag b{display:block;font-weight:600;color:var(--ink)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:9px;border:1px solid var(--line2);font-weight:600;font-size:13px;transition:.16s}
+.btn:hover{border-color:var(--zica);color:var(--zica2)}
+.btn.go{background:linear-gradient(140deg,var(--zica),var(--zica2));border-color:transparent;color:#fff}
+.btn.go:hover{filter:brightness(1.07);color:#fff}
+
+.picker{margin-top:22px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.picker select{height:40px;padding:0 12px;border-radius:11px;background:var(--card);
+  border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:14.5px;flex:1 1 280px;max-width:420px}
+
+/* the sheet itself — light, because this is meant to be printed */
+.sheet{margin-top:18px;background:#fffdf8;color:#16181d;border-radius:var(--r2);overflow:hidden;
+  box-shadow:0 20px 50px -24px rgba(0,0,0,.6)}
+.shd{padding:26px 30px 20px;border-bottom:2px solid #ec6a22;
+  background:linear-gradient(135deg,rgba(236,106,34,.09),transparent 65%)}
+.shd .org{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9aa0ad}
+.shd h1{font-size:26px;color:#16181d;margin:6px 0 4px}
+.shd .cds{font-size:13px;color:#6b7180;font-family:ui-monospace,Menlo,monospace}
+.shd .who{margin-top:11px;font-size:13px;color:#3a3f49}
+.shd .who b{font-weight:650}
+
+.body{padding:8px 30px 30px}
+.grp{margin-top:22px}
+.grp>h2{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:#6b7180;display:flex;align-items:center;gap:10px;padding-bottom:7px;border-bottom:1px solid #e6e0d6}
+.grp.extra>h2{color:#a8780a}
+.grp .note{margin-top:9px;font-size:12.5px;color:#6b7180;line-height:1.55}
+.grp.extra .note{color:#8a6a1a;background:rgba(168,120,10,.07);border-left:3px solid #a8780a;
+  padding:9px 12px;border-radius:0 8px 8px 0}
+
+.t{margin-top:15px;break-inside:avoid}
+.t .th{display:flex;align-items:baseline;gap:9px}
+.t .n{font-size:11.5px;font-weight:700;color:#9aa0ad;min-width:22px}
+.t .tt{font-size:15.5px;font-weight:650;color:#16181d;flex:1}
+.t .hr{font-size:11.5px;color:#9aa0ad;white-space:nowrap}
+.t .ck{font-size:11px;font-weight:700;color:#1f9e52;white-space:nowrap}
+.t ul{margin:6px 0 0 31px;padding:0;list-style:none}
+.t li{position:relative;padding:2px 0 2px 16px;font-size:13.5px;color:#3a3f49;line-height:1.5}
+.t li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:#d4ccc0}
+.t li.done::before{background:#1f9e52}
+.t li.x{color:#6b7180}
+.t li.x::before{background:#e0c070}
+
+.foot{padding:16px 30px 22px;border-top:1px solid #e6e0d6;background:#faf8f5;
+  font-size:11.5px;color:#8a8f99;line-height:1.6}
+.foot b{color:#3a3f49}
+
+.empty{margin-top:22px;padding:26px;border:1px dashed var(--line2);border-radius:var(--r2);text-align:center;color:var(--mute)}
+.gate{min-height:100vh;display:grid;place-items:center;padding:28px;text-align:center}
+.gate h1{font-size:23px;margin-bottom:8px}.gate p{color:var(--mute);max-width:40ch}
+.gbtn{margin-top:18px;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:11px;background:#fff;color:#1a1a1a;font-weight:600}
+.spin{width:26px;height:26px;border:2.5px solid var(--line2);border-top-color:var(--zica);border-radius:50%;animation:sp .7s linear infinite;margin:90px auto}
+@keyframes sp{to{transform:rotate(1turn)}}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);font-size:12.5px}
+
+/* A syllabus is meant to be carried about, so unlike the notes this prints. */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff}
+  .top,.picker,footer,.noprint{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .sheet{box-shadow:none;border-radius:0;margin:0}
+  .shd{padding:0 0 14px}.body{padding:0}.foot{padding:12px 0 0;background:none}
+  .t{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="spin"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/zica-switch.js?v=1"></script>
+<script src="assets/zica-preview.js?v=1"></script>
+<script>
+const CFG={url:'https://nyqqfzdxzelweyztqoad.supabase.co',
+  key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55cXFmemR4emVsd2V5enRxb2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTU5MDMsImV4cCI6MjEwODUzMTkwM30.1o1oSCLwLcVigSszc-LmFhotoifcVcjjScff7kjn5a4'};
+const DEMO=new URLSearchParams(location.search).has('demo')||!/(^|\.)github\.io$/.test(location.hostname);
+const LOGO='assets/brand/zica-horizontal-dark.png';
+const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
+  {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'zp-exams-auth'}}):null;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ME=null, S=null, SUBS=[], PICK=new URLSearchParams(location.search).get('s')||'';
+
+const DEMO_S={ok:true,is_degree:true,subject:'Sculpting (Mudbox)',subject_id:'app_mudbox',
+  codes:{sem:5,theory:'VAAA 2122',prac:'VAAA 2125'},centre:'ZICA Pune Kothrud',
+  student:{name:'Asha Example',code:'400001',org:'ZICA'},
+  subjects:[{subject_id:'app_mudbox',subject:'Sculpting (Mudbox)',degree:true,topics:12}],
+  topics:[
+   {title:'Introduction to Sculpting',origin:'degree',hours:0,covered:true,points:[]},
+   {title:'The Mudbox Interface',origin:'degree',hours:0,covered:true,points:[]},
+   {title:'Tools in Mudbox',origin:'degree',hours:0,covered:false,points:[]},
+   {title:'Texture and Lighting in Mudbox',origin:'degree',hours:0,covered:false,points:[]},
+   {title:'Import, Export and Rendering',origin:'degree',hours:0,covered:false,points:[]},
+   {title:'ZBrush — Getting Started',origin:'zica_extra',hours:0,covered:true,
+    points:[{title:'The ZBrush interface',origin:'zica_extra',covered:true},
+            {title:'Subtools and layers',origin:'zica_extra',covered:false}]}]};
+
+function topbar(){
+  return `<div class="top"><div class="wrap">
+    <a class="brand" href="./dashboard.html"><img src="${LOGO}" alt="ZICA" onerror="this.style.display='none'"></a>
+    <a class="tag" href="./syllabus.html">My<b>Syllabus</b></a>
+    <div class="sp"></div><span id="sw"></span>
+    <a class="btn" href="./notes.html">Notes</a></div></div>`;
+}
+
+function topicRow(t,i){
+  const pts=(t.points||[]);
+  return `<div class="t">
+    <div class="th"><span class="n">${i+1}.</span><span class="tt">${esc(t.title)}</span>
+      ${t.hours?`<span class="hr">${t.hours} lectures</span>`:''}
+      ${t.covered?`<span class="ck">✓ covered</span>`:''}</div>
+    ${pts.length?`<ul>${pts.map(p=>`<li class="${p.covered?'done':''} ${p.origin==='zica_extra'?'x':''}">${esc(p.title)}</li>`).join('')}</ul>`:''}
+  </div>`;
+}
+
+function render(){
+  if(!SUBS.length){
+    $('#app').innerHTML=topbar()+`<div class="wrap"><div class="empty">
+      No syllabus is attached to your subjects yet. Your faculty or the Academic Head can add one.
+    </div></div>`;
+    return wire();
+  }
+
+  const picker=`<div class="picker noprint">
+    <select id="pick">
+      ${SUBS.map(s=>`<option value="${esc(s.subject_id)}" ${PICK===s.subject_id?'selected':''}>
+        ${esc(s.subject)}${s.degree?' · degree':''}${s.topics?` (${s.topics})`:''}</option>`).join('')}
+    </select>
+    <button class="btn go" id="dl">Download or print</button>
+  </div>`;
+
+  if(!S||!S.topics){
+    $('#app').innerHTML=topbar()+`<div class="wrap">${picker}
+      <div class="empty">Pick a subject to see its syllabus.</div></div>`;
+    return wire();
+  }
+
+  const deg=S.topics.filter(t=>t.origin==='degree');
+  const extra=S.topics.filter(t=>t.origin==='zica_extra');
+  const plain=S.topics.filter(t=>t.origin!=='degree'&&t.origin!=='zica_extra');
+  const c=S.codes||{};
+
+  $('#app').innerHTML=topbar()+`<div class="wrap">
+    ${picker}
+    <div class="sheet">
+      <div class="shd">
+        <div class="org">${esc(S.centre||'ZICA Pune Kothrud')}</div>
+        <h1>${esc(S.subject||'')}</h1>
+        ${c.theory||c.prac?`<div class="cds">Semester ${c.sem||'—'} · ${esc(c.theory||'')}${c.prac?' · '+esc(c.prac):''}</div>`:''}
+        <div class="who"><b>${esc((S.student||{}).name||'')}</b>
+          ${(S.student||{}).code?` · ${esc(S.student.code)}`:''}
+          ${(S.student||{}).org?` · ${esc(S.student.org)}`:''}</div>
+      </div>
+      <div class="body">
+        ${deg.length?`<div class="grp"><h2>The university syllabus</h2>
+          <div class="note">These are the chapters set by the university. Your examination is
+            written from this list.</div>
+          ${deg.map(topicRow).join('')}</div>`:''}
+
+        ${plain.length?`<div class="grp"><h2>${deg.length?'Course syllabus':'Syllabus'}</h2>
+          ${plain.map(topicRow).join('')}</div>`:''}
+
+        ${extra.length?`<div class="grp extra"><h2>Taught at ZICA beyond the syllabus</h2>
+          <div class="note">ZICA teaches these alongside, and they may be asked in your practical
+            examination. They are <b>not</b> part of the university's printed syllabus, so do not
+            go looking for them in it.</div>
+          ${extra.map(topicRow).join('')}</div>`:''}
+      </div>
+      <div class="foot">
+        <b>${esc(S.centre||'ZICA Pune Kothrud')}</b> · syllabus for ${esc((S.student||{}).name||'')}
+        · printed ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}<br>
+        A tick means your faculty has marked that topic as covered in your batch. If something is
+        ticked that you have not been taught, say so on the portal.
+      </div>
+    </div>
+  </div><footer class="noprint"><div class="wrap">Your notes stay on the portal; your syllabus is yours to keep.</div></footer>`;
+  wire();
+}
+
+function wire(){
+  if(window.ZicaSwitch&&$('#sw'))
+    ZicaSwitch.mount({here:'notes',role:(ME&&(ME.is_admin?'admin':ME.role))||'student',into:$('#sw')});
+  const p=$('#pick'); if(p) p.onchange=()=>{PICK=p.value;load();};
+  const d=$('#dl'); if(d) d.onclick=()=>window.print();
+}
+
+function gate(m){
+  $('#app').innerHTML=`<div class="gate"><div><h1>My syllabus</h1>
+    <p>${m||'Please sign in with the email registered with the institute.'}</p>
+    <button class="gbtn" id="gi">Continue with Google</button></div></div>`;
+  $('#gi').onclick=()=>sb&&sb.auth.signInWithOAuth({provider:'google',
+    options:{redirectTo:location.href.split('?')[0],queryParams:{prompt:'select_account'}}});
+}
+
+async function load(){
+  const {data}=await sb.rpc('acad_my_syllabus',{p_subject:PICK||null});
+  if(!data||!data.ok) return gate('Your syllabus is not available yet.');
+  SUBS=data.subjects||[];
+  if(!PICK&&SUBS.length){ PICK=SUBS[0].subject_id; return load(); }
+  S=data.topics?data:null;
+  render();
+  if(PICK) history.replaceState(null,'','?s='+encodeURIComponent(PICK));
+}
+
+async function boot(){
+  if(DEMO){ S=DEMO_S; SUBS=DEMO_S.subjects; PICK='app_mudbox'; ME={role:'student'}; return render(); }
+  if(!sb) return gate('The sign-in library did not load. Check your connection and refresh.');
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session) return gate();
+  const {data:me}=await sb.rpc('acad_whoami'); ME=me||{};
+  if(window.ZicaPreview) ZicaPreview.show(ME, sb);
+  await load();
+}
+boot();
+</script>
+</body>
+</html>
