@@ -122,6 +122,25 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .tp:last-child{border-bottom:0}
 .tp .ti{font-weight:600;font-size:15.5px}
 .pts{margin:7px 0 0;padding-left:18px;color:var(--mute);font-size:13px;line-height:1.6}
+
+/* the points a heading breaks into, each marked on its own */
+.kc{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:6px;font-size:11px;
+  font-weight:700;color:var(--mute);background:rgba(255,255,255,.05);border:1px solid var(--line2);
+  vertical-align:middle}
+.kc.all{color:#6fe09b;background:rgba(43,189,98,.13);border-color:rgba(43,189,98,.3)}
+.micro{margin:9px 0 0;border-left:2px solid var(--line2);padding-left:11px}
+.mi{display:flex;align-items:center;gap:10px;padding:4px 0;min-height:28px}
+.mi.hide{display:none}
+.mtt{flex:1;font-size:13px;color:var(--ink2);line-height:1.45}
+.mseg{flex:none;display:inline-flex;border:1px solid var(--line2);border-radius:7px;overflow:hidden}
+.mseg button{width:26px;height:22px;font-size:12px;line-height:1;color:var(--dim);
+  background:transparent;border:0;border-left:1px solid var(--line2);cursor:pointer;transition:.13s}
+.mseg button:first-child{border-left:0}
+.mseg button:hover{color:var(--ink2);background:rgba(255,255,255,.05)}
+.mseg button[aria-pressed=true]{color:#fff;background:var(--a1)}
+.mseg button[data-v=covered][aria-pressed=true]{background:#2bbd62}
+.mseg button[data-v=in_progress][aria-pressed=true]{background:#e5a033}
+@media (max-width:560px){.mtt{font-size:12.5px}}
 .pts li.hide{display:none}
 .tgl{font-size:12.5px;color:var(--a1);font-weight:600;margin-top:5px;display:inline-block;cursor:pointer;padding:3px 9px;border-radius:8px;border:1px solid transparent;transition:.15s}
 .tgl:hover{background:color-mix(in srgb,var(--a1) 14%,transparent);border-color:color-mix(in srgb,var(--a1) 35%,transparent)}
@@ -373,7 +392,7 @@ const DEMO_ATT = {
 };
 
 let ME=null, BATCHES=[], CUR=null, TOPICS=[], ALERTS=[], ATT=null;
-let VIEW='syllabus', DAY=null, REGISTER=false, TOPICS_TAB=null;
+let VIEW='syllabus', DAY=null, REGISTER=false, TOPICS_TAB=null, MICRO={};
 let VOPTS=null, VIEWING=null, CARD=null;
 
 const DEMO_VOPTS = {
@@ -773,13 +792,27 @@ async function loadTopics(tab){
       course_names:COURSES_DEMO, ack_total:0, ack_covered:0, ack_partial:0, ack_not:0,
       taught_by: r[5]==='covered' && r[0].match(/Modelling|Texturing/) ? 'Previous faculty (before handover)' : null
     }));
+    // in the preview, show the points broken out the way the live page does
+    MICRO = {};
+    TOPICS.forEach(t=>{
+      if (Array.isArray(t.points) && t.points.length){
+        MICRO[t.topic_id] = t.points.map((p,j)=>({
+          id: t.topic_id*100+j, title: p, seq: j,
+          state: t.state==='covered' ? 'covered' : (j===0 && t.state==='in_progress' ? 'covered' : 'upcoming')
+        }));
+      }
+    });
     TOPICS_TAB = tab;
     return renderBatch();
   }
   $('#app').innerHTML = topbar()+`<div class="wrap"><div class="hero"><span class="spin"></span></div></div>`;
-  const {data, error} = await sb.rpc('acad_batch_topics', {p_tab: tab});
+  const [{data, error}, {data: micro}] = await Promise.all([
+    sb.rpc('acad_batch_topics', {p_tab: tab}),
+    sb.rpc('acad_batch_micro',  {p_tab: tab})
+  ]);
   if (error) return message('Could not load that batch','Please go back and try again.');
   TOPICS = data || [];
+  MICRO  = micro || {};
   TOPICS_TAB = tab;
   renderBatch();
 }
@@ -1041,13 +1074,34 @@ function topicRow(t){
   const who = n===0 ? 'In no one’s syllabus here'
             : n===tot ? `In all ${tot} students’ syllabus`
             : `In ${n} of ${tot} students’ syllabus`;
-  const pts = Array.isArray(t.points) && t.points.length;
   const st = t.state || 'upcoming';
   const ack = t.ack_total > 0;
+
+  // The points this heading breaks down into. Each is a topic in its own
+  // right and is marked on its own, because "covered the whole of Image
+  // Editing" is not something anyone can honestly tick in one go.
+  const kids = MICRO[t.topic_id] || [];
+  const kdone = kids.filter(k=>k.state==='covered').length;
+  const pts = !kids.length && Array.isArray(t.points) && t.points.length;
+
+  const micro = kids.length ? `<div class="micro">
+      ${kids.map((k,i)=>`<div class="mi ${i>2?'more hide':''}" data-topic="${k.id}">
+        <span class="mtt">${esc(k.title)}</span>
+        <span class="mseg">
+          <button data-v="upcoming"    aria-pressed="${(k.state||'upcoming')==='upcoming'}"    title="Planned">·</button>
+          <button data-v="in_progress" aria-pressed="${k.state==='in_progress'}" title="In progress">½</button>
+          <button data-v="covered"     aria-pressed="${k.state==='covered'}"     title="Covered">✓</button>
+        </span>
+      </div>`).join('')}
+      ${kids.length>3?`<button type="button" class="tgl">+${kids.length-3} more points</button>`:''}
+    </div>` : '';
+
   return `<div class="tp" data-topic="${t.topic_id}">
     <div>
-      <div class="ti">${esc(t.title)}</div>
+      <div class="ti">${esc(t.title)}
+        ${kids.length?`<span class="kc ${kdone===kids.length?'all':''}">${kdone}/${kids.length}</span>`:''}</div>
       ${t.taught_by?`<div class="tiny dim" style="margin-top:4px">Taught by ${esc(t.taught_by)}</div>`:''}
+      ${micro}
       ${pts?`<ul class="pts">${t.points.map((p,i)=>`<li class="${i>1?'more hide':''}">${esc(p)}</li>`).join('')}</ul>
         ${t.points.length>2?`<button type="button" class="tgl">+${t.points.length-2} more</button>`:''}`:''}
       <div class="who2">
@@ -1075,13 +1129,29 @@ function wireRows(){
     const id = Number(tp.dataset.topic);
     const tgl = tp.querySelector('.tgl');
     if (tgl){
-      const more = tp.querySelectorAll('.pts li.more');
+      const more = tp.querySelectorAll('.pts li.more, .micro .mi.more');
+      const word = tp.querySelector('.micro') ? ' more points' : ' more';
       tgl.onclick = () => {
         const hid = more[0].classList.contains('hide');
         more.forEach(li=>li.classList.toggle('hide', !hid));
-        tgl.textContent = hid ? 'Show less' : `+${more.length} more`;
+        tgl.textContent = hid ? 'Show less' : `+${more.length}${word}`;
       };
     }
+
+    // each point under the heading is marked on its own
+    tp.querySelectorAll('.mi').forEach(mi=>{
+      const kid = Number(mi.dataset.topic);
+      mi.querySelectorAll('.mseg button').forEach(b=>{
+        b.onclick = () => {
+          mi.querySelectorAll('.mseg button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+          mark(mi, kid, b.dataset.v);
+          const all = tp.querySelectorAll('.mi').length;
+          const done = tp.querySelectorAll('.mseg button[data-v=covered][aria-pressed=true]').length;
+          const kc = tp.querySelector('.kc');
+          if (kc){ kc.textContent = done+'/'+all; kc.classList.toggle('all', done===all); }
+        };
+      });
+    });
     tp.querySelectorAll('.seg button').forEach(b=>{
       b.onclick = () => {
         tp.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
@@ -1105,6 +1175,13 @@ function wireRows(){
 async function mark(tp, topic_id, state){
   const row = TOPICS.find(t=>t.topic_id===topic_id);
   if (row) row.state = state;
+  else {
+    // a point under a heading: remember it so a re-render keeps the tick
+    for (const k in MICRO){
+      const kid = (MICRO[k]||[]).find(x=>x.id===topic_id);
+      if (kid){ kid.state = state; break; }
+    }
+  }
   const di = tp.querySelector('.dt input');
   const on = state==='covered' ? (di ? di.value : today()) : null;
   if (!DEMO && sb){
@@ -1112,8 +1189,9 @@ async function mark(tp, topic_id, state){
       {p_tab: CUR.tab, p_topic_id: topic_id, p_state: state, p_on: on, p_note: null});
     if (error){ alert('That did not save: ' + (error.message||'please try again')); return; }
   }
-  const s = tp.querySelector('.saved');
-  s.classList.add('show'); setTimeout(()=>s.classList.remove('show'),1300);
+  // a point under a heading has no badge of its own; show the heading's
+  const s = tp.querySelector('.saved') || tp.closest('.tp')?.querySelector('.saved');
+  if (s){ s.classList.add('show'); setTimeout(()=>s.classList.remove('show'),1300); }
 }
 
 async function markModule(module, state){
