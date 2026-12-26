@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Requests desk · ZICA Pune</title>
+<link rel="icon" href="assets/brand/icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121419;--card:#1b1e25;--card2:#21252e;--line:#262a33;--line2:#333845;
+  --ink:#f1efea;--ink2:#cfccc4;--mute:#97948c;--dim:#6a6863;
+  --zica:#ec6a22;--zica2:#ff8a4c;--ok:#2bbd62;--warn:#e5a033;--bad:#f0556f;--info:#5aa9e6;
+  --r:12px;--r2:16px;
+  --font:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --disp:'Jost','Figtree',system-ui,sans-serif;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 88% -14%,rgba(236,106,34,.11),transparent 60%)}
+#app{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.01em;font-weight:600}
+h1{font-weight:500}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--zica2);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.small{font-size:13px}.tiny{font-size:12px}.mute{color:var(--mute)}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(18,20,25,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.brand img{height:32px;display:block}
+.tag{font-family:var(--disp);font-size:13.5px;font-weight:500;color:var(--ink2);padding-left:13px;border-left:1px solid var(--line2);line-height:1.15}
+.tag b{display:block;font-weight:600;color:var(--ink)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:9px;border:1px solid var(--line2);font-weight:600;font-size:13px;transition:.16s}
+.btn:hover{border-color:var(--zica);color:var(--zica2)}
+.btn.go{background:linear-gradient(140deg,var(--zica),var(--zica2));border-color:transparent;color:#fff}
+.btn.go:hover{filter:brightness(1.07);color:#fff}
+.btn.no{border-color:rgba(240,85,111,.35);color:#ff8ea0}
+.btn.no:hover{border-color:var(--bad);color:#ff8ea0}
+.btn.sm{height:30px;padding:0 11px;font-size:12.5px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.lede{margin-top:24px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--r2);
+  background:linear-gradient(135deg,rgba(236,106,34,.10),transparent 58%),var(--card)}
+.lede h1{font-size:24px}
+.lede p{margin:8px 0 0;color:var(--ink2);max-width:66ch;font-size:14.5px}
+
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.st{padding:13px 15px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.st b{display:block;font-family:var(--disp);font-size:25px;font-weight:500;line-height:1.1}
+.st span{display:block;font-size:12px;color:var(--mute);margin-top:3px}
+.st.hot{border-color:rgba(236,106,34,.4);background:rgba(236,106,34,.08)}
+.st.hot b{color:var(--zica2)}
+.st.bad{border-color:rgba(240,85,111,.35);background:rgba(240,85,111,.07)}
+.st.bad b{color:#ff8ea0}
+
+section{margin-top:30px}
+section>h2{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:11px}
+section>h2::after{content:"";flex:1;height:1px;background:var(--line)}
+section>h2 .n{color:var(--zica2)}
+
+.row{margin-top:11px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}
+.row.act{border-color:rgba(236,106,34,.33)}
+.rh{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.rh b{font-size:16px;font-weight:600}
+.rh .code{font-size:12px;color:var(--dim)}
+.pill{height:22px;padding:0 9px;border-radius:7px;display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill.wait{background:rgba(229,160,51,.14);border:1px solid rgba(229,160,51,.32);color:#f0c070}
+.pill.ok{background:rgba(43,189,98,.14);border:1px solid rgba(43,189,98,.32);color:#6fe09b}
+.pill.bad{background:rgba(240,85,111,.13);border:1px solid rgba(240,85,111,.3);color:#ff8ea0}
+.pill.info{background:rgba(90,169,230,.13);border:1px solid rgba(90,169,230,.3);color:#8cc6f0}
+.rh .sp{flex:1;min-width:10px}
+.meta{margin-top:7px;font-size:13px;color:var(--mute)}
+.detail{margin-top:10px;padding:11px 13px;border-radius:10px;background:var(--card2);border:1px solid var(--line);
+  font-size:13.5px;color:var(--ink2);white-space:pre-wrap}
+.acts{margin-top:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink2);cursor:pointer;user-select:none}
+.chk input{width:16px;height:16px;accent-color:var(--zica)}
+.note{flex:1;min-width:180px;height:32px;padding:0 11px;border-radius:9px;background:var(--card2);
+  border:1px solid var(--line2);color:var(--ink);font-size:13.5px}
+.note::placeholder{color:var(--dim)}
+.warnline{margin-top:9px;font-size:13px;color:#f0c070}
+
+.empty{margin-top:11px;padding:24px;border:1px dashed var(--line2);border-radius:var(--r2);text-align:center;color:var(--mute);font-size:14px}
+.gate{min-height:100vh;display:grid;place-items:center;padding:28px;text-align:center}
+.gate h1{font-size:23px;margin-bottom:8px}
+.gate p{color:var(--mute);max-width:40ch}
+.gbtn{margin-top:18px;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:11px;background:#fff;color:#1a1a1a;font-weight:600}
+.spin{width:26px;height:26px;border:2.5px solid var(--line2);border-top-color:var(--zica);border-radius:50%;animation:sp .7s linear infinite;margin:90px auto}
+@keyframes sp{to{transform:rotate(1turn)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  background:#22262f;border:1px solid var(--line2);border-radius:11px;padding:11px 16px;font-size:13.5px;
+  color:var(--ink2);box-shadow:0 18px 44px -16px rgba(0,0,0,.6);transition:.22s;max-width:min(92vw,460px);z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:50px;border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);font-size:12.5px}
+@media (max-width:620px){.rh b{font-size:15px}.note{min-width:100%}}
+</style>
+</head>
+<body>
+<div id="app"><div class="spin"></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/zica-switch.js?v=1"></script>
+<script>
+const CFG={url:'https://nyqqfzdxzelweyztqoad.supabase.co',
+  key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55cXFmemR4emVsd2V5enRxb2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTU5MDMsImV4cCI6MjEwODUzMTkwM30.1o1oSCLwLcVigSszc-LmFhotoifcVcjjScff7kjn5a4'};
+const DEMO=new URLSearchParams(location.search).has('demo')||!/(^|\.)github\.io$/.test(location.hostname);
+const LOGO='assets/brand/zica-horizontal-dark.png';
+const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
+  {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'zp-exams-auth'}}):null;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+let ME=null,D=null,BUSY=false;
+
+function toast(m,ms=3400){const t=$('#toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms);}
+
+/* Preview data — invented names, because this page is served publicly. */
+const DEMO_D={ok:true,can_verify:true,is_head:true,
+ leave:[{id:1,student:'A. Example',code:'400001',kind:'leave',reason:'illness',
+   detail:'Fever since Thursday, doctor has advised rest for three days.',
+   when:'28 Dec to 30 Dec 2026 (3 days)',status:'submitted',proof:true,proof_name:'certificate.pdf',
+   parent_name:'Parent Example',parent_phone:'9000000001',parent_on_record:true,
+   parent_called:false,parent_confirmed:null,waiting_days:2,whose_move:'manager'},
+  {id:2,student:'B. Sample',code:'400002',kind:'online',reason:'travel',
+   detail:'Out of Pune for a family function, would like to join online.',
+   when:'Monday 28 December 2026',status:'parent_verified',proof:false,
+   parent_name:'Parent Sample',parent_phone:'9000000002',parent_on_record:true,
+   parent_called:true,parent_confirmed:true,verify_note:'Parent confirmed on call.',
+   verified_by:'manager',waiting_days:1,whose_move:'head'}],
+ accounts:[{email:'someone@example.com',waiting_days:4,guess:null}],
+ held:[{subject:'Adobe Photoshop',student:'C. Specimen',attempt_id:9,days:58,percent:71,reason:null}],
+ contact_gaps:{no_parent_phone:56,unverified:39,no_parent_email:62},
+ mail:{queued:0,failed:0,check:0,sent_24h:1,sending_on:true}};
+
+function topbar(){
+  return `<div class="top"><div class="wrap">
+    <a class="brand" href="./dashboard.html"><img src="${LOGO}" alt="ZICA" onerror="this.style.display='none'"></a>
+    <a class="tag" href="./requests.html">Requests<b>Desk</b></a>
+    <div class="sp"></div><span id="sw"></span>
+    <button class="btn" id="out">Sign out</button></div></div>`;
+}
+
+function leaveRow(l){
+  const mine = (l.whose_move==='manager' && D.can_verify) || (l.whose_move==='head' && D.is_head);
+  const kindWord = l.kind==='online'?'Online lecture':l.kind==='late'?'Late arrival':'Leave';
+  const state = l.status==='submitted'
+      ? `<span class="pill wait">Waiting for parent check</span>`
+      : `<span class="pill ok">Parent verified</span>`;
+
+  let acts='';
+  if(l.whose_move==='manager' && D.can_verify){
+    acts = `<div class="acts">
+      <label class="chk"><input type="checkbox" id="c${l.id}"> I called the parent</label>
+      <input class="note" id="n${l.id}" placeholder="What the parent said (optional)">
+      <button class="btn go sm" data-v="${l.id}" data-ok="1">Parent confirms</button>
+      <button class="btn no sm" data-v="${l.id}" data-ok="0">Could not confirm</button>
+    </div>`;
+    if(!l.parent_on_record) acts += `<div class="warnline">No parent number on record — add it before calling.</div>`;
+  } else if(l.whose_move==='head' && D.is_head){
+    acts = `<div class="acts">
+      <input class="note" id="n${l.id}" placeholder="A note for the student (optional)">
+      <button class="btn go sm" data-d="${l.id}" data-ok="1">Approve</button>
+      <button class="btn no sm" data-d="${l.id}" data-ok="0">Decline</button>
+    </div>`;
+  } else if(l.whose_move==='manager'){
+    acts = `<div class="warnline">Waiting for the manager to call the parent.</div>`;
+  }
+
+  return `<div class="row ${mine?'act':''}">
+    <div class="rh">
+      <b>${esc(l.student)}</b><span class="code">${esc(l.code||'')}</span>
+      <span class="sp"></span>
+      <span class="pill info">${esc(kindWord)}</span>${state}
+      ${l.proof?`<span class="pill ok">Proof attached</span>`:`<span class="pill bad">No proof</span>`}
+    </div>
+    <div class="meta">${esc(l.when)} · ${esc(l.reason)} · waiting ${plural(l.waiting_days,'day')}
+      ${l.parent_name?` · parent ${esc(l.parent_name)}`:''}${l.parent_phone?` ${esc(l.parent_phone)}`:''}</div>
+    <div class="detail">${esc(l.detail)}</div>
+    ${l.verify_note?`<div class="meta">Manager's note: ${esc(l.verify_note)}</div>`:''}
+    ${acts}</div>`;
+}
+
+function render(){
+  const L=D.leave||[], A=D.accounts||[], H=D.held||[], G=D.contact_gaps||{}, M=D.mail||{};
+  const forMe = L.filter(l=>(l.whose_move==='manager'&&D.can_verify)||(l.whose_move==='head'&&D.is_head)).length;
+
+  const tiles = `<div class="sum">
+    <div class="st ${forMe?'hot':''}"><b>${forMe}</b><span>Needs you now</span></div>
+    <div class="st"><b>${L.length}</b><span>Leave applications open</span></div>
+    ${D.is_head?`<div class="st ${A.length?'hot':''}"><b>${A.length}</b><span>Accounts to approve</span></div>
+    <div class="st ${H.length?'bad':''}"><b>${H.length}</b><span>Results held back</span></div>
+    <div class="st ${M.failed||M.check?'bad':''}"><b>${(M.queued||0)}</b><span>Emails waiting to go</span></div>`:''}
+  </div>`;
+
+  const leaveSec = `<section><h2>Leave &amp; online requests ${L.length?`<span class="n">${L.length}</span>`:''}</h2>
+    ${L.length?L.map(leaveRow).join(''):`<div class="empty">Nothing waiting. When a student applies it appears here and an email goes out.</div>`}</section>`;
+
+  let headSecs='';
+  if(D.is_head){
+    headSecs += `<section><h2>People waiting to be let in ${A.length?`<span class="n">${A.length}</span>`:''}</h2>
+      ${A.length?A.map(a=>`<div class="row act"><div class="rh"><b>${esc(a.email)}</b>
+        <span class="sp"></span><span class="pill wait">Waiting ${plural(a.waiting_days,'day')}</span></div>
+        <div class="meta">${a.guess?`Looks like <b>${esc(a.guess)}</b> on the roll.`:'No student on the roll uses this address — check who it is before approving.'}</div>
+        <div class="acts"><span class="tiny mute">Approving accounts from this screen is coming next; for now tell me and I will link it.</span></div>
+        </div>`).join('')
+      :`<div class="empty">Nobody waiting.</div>`}</section>`;
+
+    if(H.length) headSecs += `<section><h2>Results held back <span class="n">${H.length}</span></h2>
+      <div class="row"><div class="rh"><b>${plural(H.length,'result')} not released</b>
+        <span class="sp"></span><span class="pill bad">Oldest ${Math.max(...H.map(h=>h.days))} days</span></div>
+        <div class="meta">Students sat these and are still waiting. No hold reason is recorded on any of them.</div>
+        <div class="detail">${H.slice(0,8).map(h=>`${esc(h.student)} — ${esc(h.subject)} — ${h.days} days`).join('\n')}${H.length>8?`\n… and ${H.length-8} more`:''}</div>
+      </div></section>`;
+
+    const gaps=(G.no_parent_phone||0)+(G.unverified||0);
+    if(gaps) headSecs += `<section><h2>Parents we cannot reach</h2>
+      <div class="row"><div class="meta">Absence alerts and leave verification both depend on these.</div>
+      <div class="sum" style="margin-top:12px">
+        <div class="st bad"><b>${G.no_parent_phone||0}</b><span>No parent number</span></div>
+        <div class="st"><b>${G.unverified||0}</b><span>Number never verified</span></div>
+        <div class="st"><b>${G.no_parent_email||0}</b><span>No parent email</span></div>
+      </div></div></section>`;
+
+    headSecs += `<section><h2>The postman</h2>
+      <div class="row"><div class="rh">
+        <b>Sending is ${M.sending_on?'on':'off'}</b><span class="sp"></span>
+        <span class="pill ${M.sending_on?'ok':'wait'}">${M.sending_on?'Live':'Paused'}</span></div>
+        <div class="meta">${M.sent_24h||0} sent in the last day · ${M.queued||0} waiting
+          ${M.failed?` · <b style="color:#ff8ea0">${M.failed} gave up</b>`:''}
+          ${M.check?` · ${M.check} need a look`:''}</div>
+      </div></section>`;
+  }
+
+  $('#app').innerHTML = topbar() + `<div class="wrap">
+    <div class="lede"><h1>Requests desk</h1>
+      <p>Everything waiting on a person, in one place — so nothing sits unseen again.
+         ${D.can_verify&&!D.is_head?'You verify with parents; the Academic Head decides after you.':''}</p></div>
+    ${tiles}${leaveSec}${headSecs}
+  </div><footer><div class="wrap">ZICA Pune Kothrud · Requests desk</div></footer>`;
+
+  wire();
+}
+
+function wire(){
+  const o=$('#out'); if(o) o.onclick=async()=>{if(sb)await sb.auth.signOut();location.reload();};
+  if(window.ZicaSwitch&&$('#sw'))
+    ZicaSwitch.mount({here:'dashboard',role:D.is_head?'admin':'management',into:$('#sw')});
+
+  document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>act(async()=>{
+    const id=+b.dataset.v, ok=b.dataset.ok==='1';
+    const called=(document.getElementById('c'+id)||{}).checked||false;
+    const note=(document.getElementById('n'+id)||{}).value||null;
+    if(ok&&!called&&!confirm('You have not ticked that you called the parent. Mark it verified anyway?')) return false;
+    const {data}=await sb.rpc('acad_leave_verify',
+      {p_id:id,p_called:called,p_confirmed:ok,p_note:note});
+    if(!data||!data.ok){toast((data&&data.why)||'Could not save that.');return false;}
+    toast(ok?'Verified. The Academic Head has been told.':'Recorded as not confirmed.');
+    return true;
+  }));
+
+  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>act(async()=>{
+    const id=+b.dataset.d, ok=b.dataset.ok==='1';
+    const note=(document.getElementById('n'+id)||{}).value||null;
+    if(!confirm(ok?'Approve this leave? The student, the parent, the manager and the faculty are all told.'
+                  :'Decline this leave? The student and parent are told.')) return false;
+    const {data}=await sb.rpc('acad_leave_decide',{p_id:id,p_approve:ok,p_note:note});
+    if(!data||!data.ok){toast((data&&data.why)||'Could not save that.');return false;}
+    toast(ok?'Approved, and everyone has been told.':'Declined.');
+    return true;
+  }));
+}
+
+async function act(fn){
+  if(BUSY) return; BUSY=true;
+  document.querySelectorAll('.btn.go,.btn.no').forEach(x=>x.disabled=true);
+  try{
+    if(DEMO){toast('This is the preview — nothing was changed.');return;}
+    if(await fn()) await load();
+  }catch(e){ toast('Something went wrong. Nothing was changed.'); }
+  finally{
+    BUSY=false;
+    document.querySelectorAll('.btn.go,.btn.no').forEach(x=>x.disabled=false);
+  }
+}
+
+function gate(m){
+  $('#app').innerHTML=`<div class="gate"><div><h1>Requests desk</h1>
+    <p>${m||'This desk is for the Academic Head and the manager. Please sign in.'}</p>
+    <button class="gbtn" id="gi">Continue with Google</button></div></div>`;
+  $('#gi').onclick=()=>sb&&sb.auth.signInWithOAuth({provider:'google',
+    options:{redirectTo:location.href.split('?')[0],queryParams:{prompt:'select_account'}}});
+}
+
+async function load(){
+  const {data}=await sb.rpc('acad_requests_desk');
+  if(!data||!data.ok) return gate((data&&data.why)||'You do not have access to this desk.');
+  D=data; render();
+}
+
+async function boot(){
+  if(DEMO){D=DEMO_D;ME={is_admin:true};return render();}
+  if(!sb) return gate('The sign-in library did not load. Check your connection and refresh.');
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session) return gate();
+  await load();
+}
+boot();
+</script>
+</body>
+</html>

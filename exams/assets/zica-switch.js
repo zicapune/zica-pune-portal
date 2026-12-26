@@ -42,6 +42,10 @@
       url: BASE + '/zica-pune-portal/exams/faculty-syllabus.html',
       roles: ['faculty', 'admin', 'management'] },
 
+    { id: 'requests', name: 'Requests desk', note: 'Leave, approvals, anything waiting',
+      url: BASE + '/zica-pune-portal/exams/requests.html',
+      roles: ['admin', 'management'] },
+
     { id: 'production', name: 'Production Portal', note: 'War rooms and showcases',
       url: BASE + '/zica-production-portal/',
       roles: ['student', 'faculty', 'admin', 'management', 'sales'] }
@@ -52,6 +56,7 @@
     notes: 'M4 4.5A1.5 1.5 0 0 1 5.5 3H17l3 3v14.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5zM8 9h7M8 13h8M8 17h5',
     exams: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2zM9 7h7',
     syllabus: 'M22 10 12 5 2 10l10 5 10-5zM6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5',
+    requests: 'M9 4.5h6a1.5 1.5 0 0 1 1.5 1.5v.5h2A1.5 1.5 0 0 1 20 8v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20V8a1.5 1.5 0 0 1 1.5-1.5h2V6A1.5 1.5 0 0 1 9 4.5zM8.5 13l2.5 2.5 4.5-5',
     production: 'M2.5 4h19v16h-19zM7 4v16M17 4v16M2.5 12h19M2.5 8h4.5M2.5 16h4.5M17 8h4.5M17 16h4.5'
   };
 
