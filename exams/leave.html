@@ -112,6 +112,7 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:18px 0 40px;colo
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="assets/zica-switch.js?v=1"></script>
+<script src="assets/zica-preview.js?v=1"></script>
 <script>
 const CFG={url:'https://nyqqfzdxzelweyztqoad.supabase.co',
   key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55cXFmemR4emVsd2V5enRxb2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTU5MDMsImV4cCI6MjEwODUzMTkwM30.1o1oSCLwLcVigSszc-LmFhotoifcVcjjScff7kjn5a4'};
@@ -333,6 +334,7 @@ async function boot(){
   if(!session) return gate();
   const {data:me}=await sb.rpc('acad_whoami');
   ME=me||{};
+  if(window.ZicaPreview) ZicaPreview.show(ME, sb);
   if(!ME.signed_in) return gate();
   if(ME.role!=='student'&&!ME.is_admin)
     return gate('This page is for students. Staff see applications on the requests desk.');

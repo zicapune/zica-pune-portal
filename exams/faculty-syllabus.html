@@ -333,6 +333,7 @@ footer{padding:34px 0 50px;color:var(--dim);font-size:12.5px;text-align:center;l
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="assets/zica-switch.js?v=1"></script>
+<script src="assets/zica-preview.js?v=1"></script>
 <script>
 const CFG = {
   url: 'https://nyqqfzdxzelweyztqoad.supabase.co',
@@ -565,6 +566,7 @@ function foot(){
   </div></footer>`;
 }
 function wireTop(){
+  if(window.ZicaPreview) ZicaPreview.show(ME||{}, sb);
   if(window.ZicaSwitch&&$('#sw'))
     ZicaSwitch.mount({here:'syllabus',
       role:(ME&&(ME.is_admin?'admin':ME.role))||'faculty',into:$('#sw')});

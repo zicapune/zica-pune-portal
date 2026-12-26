@@ -110,6 +110,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:20px 0 40px;colo
 <div id="app"><div class="spin"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/zica-switch.js?v=1"></script>
+<script src="assets/zica-preview.js?v=1"></script>
 <script>
 const CFG={url:'https://nyqqfzdxzelweyztqoad.supabase.co',
   key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55cXFmemR4emVsd2V5enRxb2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTU5MDMsImV4cCI6MjEwODUzMTkwM30.1o1oSCLwLcVigSszc-LmFhotoifcVcjjScff7kjn5a4'};
@@ -217,6 +218,7 @@ async function boot(){
   if(!session) return gate();
   const {data:me}=await sb.rpc('acad_whoami');
   ME=me||{};
+  if(window.ZicaPreview) ZicaPreview.show(ME, sb);
   if(!ME.signed_in) return gate();
   if(ME.status==='pending') { $('#app').innerHTML=topbar()+
     `<div class="wrap"><div class="lede"><h1>Almost there</h1>

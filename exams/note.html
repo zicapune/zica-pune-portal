@@ -71,6 +71,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="assets/zica-switch.js?v=1"></script>
+<script src="assets/zica-preview.js?v=1"></script>
 <script>
 const CFG={url:'https://nyqqfzdxzelweyztqoad.supabase.co',
   key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55cXFmemR4emVsd2V5enRxb2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTU5MDMsImV4cCI6MjEwODUzMTkwM30.1o1oSCLwLcVigSszc-LmFhotoifcVcjjScff7kjn5a4'};
@@ -140,6 +141,7 @@ async function boot(){
   $('#pad').replaceWith(f);
 
   const who=(await sb.rpc('acad_whoami')).data||{};
+  if(window.ZicaPreview) ZicaPreview.show(who, sb);
   if(window.ZicaSwitch) ZicaSwitch.mount({here:'notes',
     role:who.is_admin?'admin':(who.role||'student'),into:$('#sw')});
 }
