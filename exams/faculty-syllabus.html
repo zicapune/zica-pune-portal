@@ -209,6 +209,43 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .tdy{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--a2);
   border:1px solid color-mix(in srgb,var(--a1) 40%,transparent);border-radius:7px;padding:3px 9px}
 .nolec{font-size:12px;color:#f0c070;white-space:nowrap}
+
+/* topics taught but never acknowledged, current batches and finished ones */
+.unk{margin-top:16px;padding:14px 18px;border:1px solid rgba(229,160,51,.3);border-radius:var(--r2);
+  background:rgba(229,160,51,.07)}
+.unh{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#f0c070}
+.unl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.uni{text-align:left;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--card);cursor:pointer;transition:.15s}
+.uni:hover{border-color:#e5a033}
+.uni b{display:block;font-size:13.5px;font-weight:600}
+.uni span{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+.unn{margin-top:10px;font-size:12.5px;color:var(--mute)}
+
+
+/* what was taught today, recorded where the register is marked */
+.tgt{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--card2)}
+.tgh{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.tgd{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.tgc{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:8px;font-size:12.5px;
+  background:rgba(43,189,98,.12);border:1px solid rgba(43,189,98,.3);color:#9fe8bb;cursor:pointer}
+.tgc i{font-style:normal;opacity:.65}
+.tgc b{font-weight:700;opacity:.6}
+.tgc:hover b{opacity:1;color:#ff8ea0}
+.tge{margin-top:8px;font-size:12.5px;color:var(--dim)}
+.tgs{margin-top:11px}
+.tgs input{width:100%;height:34px;padding:0 11px;border-radius:9px;background:var(--card);
+  border:1px solid var(--line2);color:var(--ink);font:inherit;font-size:13.5px}
+.tgs input::placeholder{color:var(--dim)}
+.tgl{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tgi{padding:5px 10px;border-radius:8px;font-size:12.5px;border:1px solid var(--line2);
+  color:var(--ink2);background:transparent;cursor:pointer;transition:.14s;text-align:left}
+.tgi:hover{border-color:var(--a1);color:var(--ink)}
+.tgi i{font-style:normal;color:var(--dim)}
+.tgi em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--a2);margin-left:5px}
+.tgi.rep{opacity:.72}
+.tgi[disabled]{opacity:.4}
 .adot{width:9px;height:9px;border-radius:50%;background:var(--bad);flex:none;
   box-shadow:0 0 0 0 rgba(255,77,106,.6);animation:pulse 2.4s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,77,106,0)}100%{box-shadow:0 0 0 0 rgba(255,77,106,0)}}
@@ -433,6 +470,8 @@ let ME=null, BATCHES=[], CUR=null, TOPICS=[], ALERTS=[], ATT=null;
 let VIEW='syllabus', DAY=null, REGISTER=false, TOPICS_TAB=null, MICRO={};
 let VOPTS=null, VIEWING=null, CARD=null;
 let ALSHOW=false, ALOPEN=null;   // the call strip starts closed
+let TAUGHT=false, TQ='', DAYTOPICS=[];   // what was taught on the day on screen
+let UNACK=[];   // batches, current or finished, with topics nobody acknowledged
 
 const DEMO_VOPTS = {
   faculty:[{email:'f1@example.com',name:'A. Example',batches:4},
@@ -444,8 +483,12 @@ const DEMO_VOPTS = {
 };
 
 async function boot(){
-  if (DEMO){ ME=DEMO_ME; BATCHES=DEMO_BATCHES; ALERTS=DEMO_ALERTS;
-             VOPTS=DEMO_VOPTS; return renderList(); }
+  if (DEMO){ ME=DEMO_ME; BATCHES=DEMO_BATCHES; ALERTS=DEMO_ALERTS; VOPTS=DEMO_VOPTS;
+             UNACK=[{tab:'3 PM Maya Oct 2026',subject:'Autodesk Maya',topics_taught:11,
+                     students_missing:14,finished:false},
+                    {tab:'11 AM Blender Jul 2026',subject:'Blender',topics_taught:6,
+                     students_missing:9,finished:true}];
+             return renderList(); }
   if (!sb) return gate('Could not load the sign-in library. Check your connection and refresh.');
   const {data:{session}} = await sb.auth.getSession();
   if (!session) return gate();
@@ -462,13 +505,15 @@ async function boot(){
         ? 'Your sign-in is waiting for the Academic Head to approve it.'
         : 'If you teach a batch and are seeing this, please tell the Academic Head so your access can be set.');
   }
-  const [{data:bs, error:e2}, {data:al}] = await Promise.all([
+  const [{data:bs, error:e2}, {data:al}, {data:un}] = await Promise.all([
     sb.rpc('acad_batches_for_me'),
-    sb.rpc('acad_my_alerts')
+    sb.rpc('acad_my_alerts'),
+    sb.rpc('acad_unacked_for_faculty')
   ]);
   if (e2) return message('Could not load your batches', e2.message || 'Please refresh in a moment.');
   BATCHES = bs || [];
   ALERTS  = al || [];
+  UNACK   = (un && un.rows) || [];
   if (ME.is_admin) await loadViewAs();
   renderList();
 }
@@ -607,6 +652,26 @@ function tile(b){
   </button>`;
 }
 
+
+/* A batch ending does not settle whether what was taught actually landed.
+   These are topics marked covered that no student has acknowledged — the
+   finished ones included, because those are the ones that get forgotten. */
+function unackStrip(){
+  if (!UNACK.length) return '';
+  const old = UNACK.filter(u=>u.finished);
+  return `<div class="unk">
+    <div class="unh">Topics still waiting to be acknowledged</div>
+    <div class="unl">${UNACK.slice(0,8).map(u=>`
+      <button class="uni" data-tab="${esc(u.tab)}">
+        <b>${esc(u.subject||u.tab)}</b>
+        <span>${u.topics_taught} topic${u.topics_taught>1?'s':''} ·
+              ${u.students_missing} student${u.students_missing>1?'s':''}${u.finished?' · finished':''}</span>
+      </button>`).join('')}</div>
+    ${old.length?`<div class="unn">${old.length} of these ${old.length>1?'are':'is'} a batch that has
+      already finished. Students can still acknowledge; nothing closes them out.</div>`:''}
+  </div>`;
+}
+
 function renderList(){
   const live = BATCHES.filter(b=>!b.finished);
   const done = BATCHES.filter(b=> b.finished);
@@ -628,11 +693,13 @@ function renderList(){
                :'Nobody needs a call right now.'}</p>
     </div>
     ${viewBar()}
+    ${unackStrip()}
     ${body}
   </div>`+foot();
   wireTop();
   wireViewBar();
   document.querySelectorAll('.bcard').forEach(c => c.onclick = () => openBatch(c.dataset.tab));
+  document.querySelectorAll('.uni').forEach(c => c.onclick = () => openBatch(c.dataset.tab));
 }
 
 /* ---- students to ring ---------------------------------------------------- */
@@ -655,6 +722,51 @@ function waText(a){
 }
 
 let PANEL = [];
+/* Marking who was there and recording what was taught are the same moment,
+   so they belong on the same screen. A topic already covered still appears:
+   teaching it again is revision, not a mistake, and the register should be
+   able to say so. */
+function taughtStrip(){
+  if (!TOPICS.length) return `<div class="tgt"><span class="tiny dim">Loading the syllabus…</span></div>`;
+  const q = (TQ||'').trim().toLowerCase();
+
+  const flat = [];
+  TOPICS.forEach(t=>{
+    flat.push({id:t.topic_id, title:t.title, parent:null, state:t.state});
+    (MICRO[t.topic_id]||[]).forEach(k=>
+      flat.push({id:k.id, title:k.title, parent:t.title, state:k.state}));
+  });
+
+  const hits = q
+    ? flat.filter(x=>x.title.toLowerCase().includes(q)
+                   || (x.parent||'').toLowerCase().includes(q)).slice(0,14)
+    : flat.filter(x=>x.state!=='covered').slice(0,10);
+
+  const done = (DAYTOPICS||[]);
+
+  return `<div class="tgt">
+    <div class="tgh">Taught on ${esc(niceDay(DAY))}</div>
+    ${done.length?`<div class="tgd">${done.map(d=>`<span class="tgc" data-un="${d.topic_id}">
+        ${d.parent?`<i>${esc(d.parent)} ·</i> `:''}${esc(d.title)}<b>×</b></span>`).join('')}</div>`
+      :`<div class="tge">Nothing recorded for this day yet.</div>`}
+    <div class="tgs">
+      <input id="tq" type="text" value="${esc(TQ||'')}" autocomplete="off" spellcheck="false"
+             placeholder="Search the syllabus, or pick from what is still uncovered">
+    </div>
+    <div class="tgl">
+      ${hits.length?hits.map(x=>`<button class="tgi ${x.state==='covered'?'rep':''}" data-tg="${x.id}">
+          ${x.parent?`<i>${esc(x.parent)} ·</i> `:''}${esc(x.title)}
+          ${x.state==='covered'?'<em>again</em>':''}</button>`).join('')
+        :`<span class="tiny dim">Nothing matches that.</span>`}
+    </div></div>`;
+}
+
+function niceDay(d){
+  const t=new Date(d+'T00:00:00');
+  if(isNaN(t)) return d;
+  return t.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+}
+
 /* The syllabus view used to open on the call list, which is the wrong thing
    to look at when you came to mark what you taught. It now opens on what is
    actually unmarked. */
@@ -822,6 +934,22 @@ async function openBatch(tab){
   return loadTopics(tab);
 }
 
+// fetch the syllabus without leaving the register
+async function loadTopicsQuiet(tab){
+  if (DEMO){ buildDemoTopics(tab); TOPICS_TAB = tab; return; }
+  const [{data}, {data:micro}] = await Promise.all([
+    sb.rpc('acad_batch_topics', {p_tab: tab}),
+    sb.rpc('acad_batch_micro',  {p_tab: tab})
+  ]);
+  TOPICS = data || []; MICRO = micro || {}; TOPICS_TAB = tab;
+}
+
+async function loadDayTopics(){
+  if (DEMO){ DAYTOPICS = []; return; }
+  const {data} = await sb.rpc('acad_day_topics', {p_tab: CUR.tab, p_on: DAY});
+  DAYTOPICS = (data && data.taught) || [];
+}
+
 // redraw whichever of the two views is on screen, without reloading
 function renderCurrent(){
   return VIEW === 'attendance' ? openAttendance(CUR.tab) : renderBatch();
@@ -899,8 +1027,8 @@ function showView(v){
   return renderBatch();
 }
 
-async function loadTopics(tab){
-  if (DEMO){
+// The preview's topics, built the same way in both places that need them.
+function buildDemoTopics(tab){
     TOPICS = (DEMO_TOPICS[tab]||[]).map((r,i)=>({
       module:r[0], topic_id:900+i, title:r[1], points:r[2],
       applies_n:r[3], batch_n:r[4], state:r[5],
@@ -917,9 +1045,10 @@ async function loadTopics(tab){
         }));
       }
     });
-    TOPICS_TAB = tab;
-    return renderBatch();
-  }
+}
+
+async function loadTopics(tab){
+  if (DEMO){ buildDemoTopics(tab); TOPICS_TAB = tab; return renderBatch(); }
   $('#app').innerHTML = topbar()+`<div class="wrap"><div class="hero"><span class="spin"></span></div></div>`;
   const [{data, error}, {data: micro}] = await Promise.all([
     sb.rpc('acad_batch_topics', {p_tab: tab}),
@@ -1013,6 +1142,7 @@ function renderAttendance(){
         ${newDay?`<span class="nolec" title="No lecture has been recorded on this date yet">
           ${days.length?'No lecture recorded on this date':'No lectures recorded yet'}</span>`:''}
         <button class="btn sm" id="regt">${REGISTER?'Mark today':'Full register'}</button>
+        <button class="btn sm" id="taughtt">${TAUGHT?'Hide topics':'What did you teach?'}</button>
         <div class="sp"></div>
         <div class="legend">
           <span><i class="i-P"></i>Present</span><span><i class="i-O"></i>Online</span>
@@ -1020,6 +1150,8 @@ function renderAttendance(){
           <span><i class="i-N"></i>Not marked</span>
         </div>
       </div>
+
+      ${TAUGHT ? taughtStrip() : ''}
 
       ${REGISTER ? register : (studs.length ? todayRows
         : '<div style="padding:22px">No students are listed in this batch.</div>')}
@@ -1040,6 +1172,43 @@ function renderAttendance(){
   if (ds) ds.onchange = () => { DAY = ds.value; renderAttendance(); };
   const gt = $('#gotoday');
   if (gt) gt.onclick = () => { DAY = today(); renderAttendance(); };
+  const tt = $('#taughtt');
+  if (tt) tt.onclick = async () => {
+    TAUGHT = !TAUGHT;
+    if (TAUGHT) {
+      if (TOPICS_TAB !== CUR.tab) { await loadTopicsQuiet(CUR.tab); }
+      await loadDayTopics();
+    }
+    renderAttendance();
+  };
+
+  // tapping a topic records it as taught on the day on screen
+  document.querySelectorAll('[data-tg]').forEach(b=>b.onclick=async()=>{
+    const id = Number(b.dataset.tg);
+    b.disabled = true;
+    if (!DEMO && sb) await sb.rpc('acad_mark_topic',
+      {p_tab:CUR.tab, p_topic_id:id, p_state:'covered', p_on:DAY, p_note:null});
+    const row = TOPICS.find(t=>t.topic_id===id);
+    if (row) row.state='covered';
+    for (const k in MICRO){ const kid=(MICRO[k]||[]).find(x=>x.id===id); if(kid){kid.state='covered';break;} }
+    TQ=''; await loadDayTopics(); renderAttendance();
+  });
+
+  // removing one that was recorded by mistake
+  document.querySelectorAll('[data-un]').forEach(b=>b.onclick=async()=>{
+    const id = Number(b.dataset.un);
+    if (!confirm('Take this topic off ' + niceDay(DAY) + '? It stays in the syllabus.')) return;
+    if (!DEMO && sb) await sb.rpc('acad_mark_topic',
+      {p_tab:CUR.tab, p_topic_id:id, p_state:'upcoming', p_on:null, p_note:null});
+    await loadDayTopics(); renderAttendance();
+  });
+
+  const tq = $('#tq');
+  if (tq){
+    tq.oninput = () => { TQ = tq.value; renderAttendance();
+      const n=$('#tq'); if(n){ n.focus(); n.setSelectionRange(n.value.length,n.value.length); } };
+  }
+
   const rg = $('#regt');
   if (rg) rg.onclick = () => { REGISTER = !REGISTER; renderAttendance(); };
   const cd = $('#closed');

@@ -100,6 +100,16 @@ input,textarea{font:inherit;color:var(--ink)}
 @media (max-width:820px){.cols{grid-template-columns:1fr}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:18px 20px}
 
+
+/* topics waiting on the student's word */
+.ackp{margin-top:12px}
+.ackl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.acki{display:block;padding:10px 13px;border-radius:11px;border:1px solid var(--line2);
+  background:var(--card2);transition:.15s;min-width:150px}
+.acki:hover{border-color:var(--a1);transform:translateY(-1px)}
+.acki b{display:block;font-size:13.5px;font-weight:600}
+.acki span{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+
 /* Your degree — six semesters, and where they actually are in them */
 .dgp{margin-top:12px}
 .dstabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
@@ -363,7 +373,7 @@ const DEMO_D={ok:true,me:{name:'Asha Example',code:'000001',org:'ZICA',status:'I
  live:[{subject_id:'maya',tab:'3 PM Maya Oct 2026',faculty:'A. Example',starts:'2026-10-16',ends:'2026-11-04',planned_end:null,attendance:42,sessions:5,open_ack:11},
        {subject_id:'audition',tab:'12 PM Audition Oct 2026',faculty:'A. Example',starts:'2026-10-16',ends:'2026-11-18',planned_end:'2027-02-12',attendance:55,sessions:9,open_ack:2}]};
 
-let ME=null,D=null,EDIT=false,VOPTS=null,VIEWING=null,ALERTS=[],MG=null,EX=null,DEG=null,DEGSEM=null;
+let ME=null,D=null,EDIT=false,VOPTS=null,VIEWING=null,ALERTS=[],MG=null,EX=null,DEG=null,DEGSEM=null,UNACK=[];
 
 /* Preview only. Invented staff names and invented figures — this file is served
    publicly, and real attendance percentages against named faculty would be
@@ -386,7 +396,10 @@ const DEMO_VOPTS={faculty:[{email:'f1@example.com',name:'A. Example',batches:4},
                   roles:['management','sales'],current:null};
 
 async function boot(){
-  if(DEMO){ME=DEMO_ME;D=DEMO_D;VOPTS=DEMO_VOPTS;ALERTS=DEMO_ALERTS;MG=DEMO_MG;EX=DEMO_EX;DEG=DEMO_DEG;DEGSEM=5;return render();}
+  if(DEMO){ME=DEMO_ME;D=DEMO_D;VOPTS=DEMO_VOPTS;ALERTS=DEMO_ALERTS;MG=DEMO_MG;EX=DEMO_EX;DEG=DEMO_DEG;DEGSEM=5;
+    UNACK=[{tab:'t1',subject:'Autodesk Maya',family:'anim',open:11,finished:false},
+           {tab:'t2',subject:'Adobe Photoshop',family:'design',open:4,finished:true}];
+    return render();}
   if(!sb) return gate('Could not load the sign-in library. Check your connection and refresh.');
   const {data:{session}}=await sb.auth.getSession();
   if(!session) return gate();
@@ -410,7 +423,9 @@ async function boot(){
   jobs.push(oversees    ? sb.rpc('acad_management_overview') : Promise.resolve({data:null}));
   jobs.push(sb.rpc('acad_my_exams'));
   jobs.push(sb.rpc('acad_my_degree'));
-  const [vo,al,dd,mg,ex,dg]=await Promise.all(jobs);
+  jobs.push(sb.rpc('acad_unacked_for_me'));
+  const [vo,al,dd,mg,ex,dg,un]=await Promise.all(jobs);
+  UNACK=(un&&un.data&&un.data.rows)||[];
   EX=(ex&&ex.data&&ex.data.role==='student')?ex.data:null;
   DEG=(dg&&dg.data&&dg.data.is_degree)?dg.data:null;
   if(DEG&&DEGSEM===null) DEGSEM=DEG.cur_sem||1;
@@ -504,6 +519,27 @@ function wireTop(){
       role:(ME&&(ME.is_admin?'admin':ME.role))||'student',into:$('#sw')});
 }
 function msg(t,b){$('#app').innerHTML=topbar()+`<div class="wrap"><div class="prof"><div><h1>${esc(t)}</h1><p class="muted" style="margin:8px 0 0">${esc(b)}</p></div></div></div>`+foot();wireTop();}
+
+
+/* Topics a student was taught and has never said landed. Finished batches
+   are included on purpose: those are the ones that quietly go unanswered,
+   and the faculty's coverage figure means little without the other half. */
+function ackPanel(){
+  if(!UNACK.length || (ME && ME.role!=='student')) return '';
+  const total=UNACK.reduce((n,u)=>n+(u.open||0),0);
+  const old=UNACK.filter(u=>u.finished).length;
+  return `<div class="panel ackp">
+    <div class="ph"><h2>Say whether these landed</h2>
+      <span class="r">${total} topic${total>1?'s':''} across ${UNACK.length} subject${UNACK.length>1?'s':''}</span></div>
+    <div class="ackl">${UNACK.slice(0,8).map(u=>`
+      <a class="acki" href="${LINKS.ack}?tab=${encodeURIComponent(u.tab)}" data-fam="${esc(u.family||'design')}">
+        <b>${esc(u.subject||u.tab)}</b>
+        <span>${u.open} topic${u.open>1?'s':''}${u.finished?' · batch finished':''}</span>
+      </a>`).join('')}</div>
+    <div class="exnote">Your faculty marked these as taught. Telling them whether it landed is how
+      the next class gets planned${old?', and a finished batch is still worth answering':''}.</div>
+  </div>`;
+}
 
 /* ---- the degree, semester by semester ----------------------------------
    A B.Voc student had no semester, no syllabus and no sense of where they
@@ -846,7 +882,7 @@ function render(){
   }).join(''):`<div class="ev"><div>Your curriculum has not reached the portal yet. It arrives from the Subject Ledger feed.</div></div>`;
 
   $('#app').innerHTML=topbar()+`<div class="wrap">
-    ${prof}${viewBar()}${mgmtPanel()}${ringStrip()}${stats}${examPanel()}${degPanel()}<div class="qs">${links}</div>${panels}
+    ${prof}${viewBar()}${mgmtPanel()}${ringStrip()}${stats}${ackPanel()}${examPanel()}${degPanel()}<div class="qs">${links}</div>${panels}
     ${isStu?`<div class="sec"><div class="shd"><h2>My course timeline</h2>
       <span class="tiny dim">in progress first, then what is still to come</span></div>
       <div class="tl">${tl}</div></div>`:''}
