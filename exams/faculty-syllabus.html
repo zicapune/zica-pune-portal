@@ -170,8 +170,45 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 /* ---- attention: students to ring ---------------------------------------- */
 .alerts{margin-top:18px;border:1px solid color-mix(in srgb,var(--bad) 38%,transparent);
   border-radius:var(--r2);background:linear-gradient(180deg,rgba(255,77,106,.09),var(--card));overflow:hidden}
-.alerts .ahd{display:flex;align-items:center;gap:11px;padding:15px 20px;border-bottom:1px solid var(--line)}
-.alerts .ahd h2{font-size:16px}
+.alerts .ahd{display:flex;align-items:center;gap:11px;padding:13px 18px;border-bottom:1px solid var(--line);
+  width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer}
+.alerts .ahd:hover{background:rgba(255,255,255,.03)}
+.alerts .ahd h2{font-size:15.5px}
+.alerts .ahd .cv{margin-left:auto;color:var(--mute);font-size:13px}
+.alerts .ahd .warn{color:#f0c070}
+.alerts.shut .albody{display:none}
+.alerts.shut{background:linear-gradient(180deg,rgba(255,77,106,.06),var(--card))}
+.alerts.shut .ahd{border-bottom:0}
+@media (max-width:760px){.alerts .ahd .hidesm{display:none}}
+
+/* one student, one short row, opening only when you pick them */
+.alh{display:flex;align-items:center;gap:9px;width:100%;padding:10px 18px;text-align:left;
+  background:none;border:0;cursor:pointer;font:inherit;color:inherit;min-height:42px}
+.alh:hover{background:rgba(255,255,255,.035)}
+.alh .nm{font-weight:600;font-size:14.5px;white-space:nowrap}
+.alh .why{font-size:12.5px;color:#ff9db0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alh .sabs{font-size:11px;font-weight:700;color:#ff8095;border:1px solid rgba(255,128,149,.35);
+  border-radius:6px;padding:1px 7px;white-space:nowrap}
+.alh .pc{font-size:12px;color:var(--mute);margin-left:auto;white-space:nowrap}
+.alh .dn{font-size:11px;font-weight:700;color:#6fe09b;border:1px solid rgba(43,189,98,.3);
+  border-radius:6px;padding:1px 7px;white-space:nowrap}
+.alh .cv{color:var(--mute);font-size:12px;transition:transform .18s}
+.al.open .alh .cv{transform:rotate(180deg)}
+.al .alb{display:none;padding:2px 18px 15px}
+.al.open .alb{display:block}
+.al.open{background:rgba(255,255,255,.025)}
+.tick.vrf.on{opacity:.75}
+@media (max-width:620px){.alh .why,.alh .pc{display:none}}
+
+/* what is still unmarked, shown where the marking happens */
+.mstrip{margin-top:16px;padding:12px 16px;border-radius:var(--r2);background:var(--card2);
+  border:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
+.mstrip b{color:var(--ink)}
+.mstrip span{display:block;margin-top:3px;font-size:12.5px;color:var(--mute)}
+.mstrip.all{border-color:rgba(43,189,98,.3);background:rgba(43,189,98,.07)}
+.tdy{font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--a2);
+  border:1px solid color-mix(in srgb,var(--a1) 40%,transparent);border-radius:7px;padding:3px 9px}
+.nolec{font-size:12px;color:#f0c070;white-space:nowrap}
 .adot{width:9px;height:9px;border-radius:50%;background:var(--bad);flex:none;
   box-shadow:0 0 0 0 rgba(255,77,106,.6);animation:pulse 2.4s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,77,106,0)}100%{box-shadow:0 0 0 0 rgba(255,77,106,0)}}
@@ -394,6 +431,7 @@ const DEMO_ATT = {
 let ME=null, BATCHES=[], CUR=null, TOPICS=[], ALERTS=[], ATT=null;
 let VIEW='syllabus', DAY=null, REGISTER=false, TOPICS_TAB=null, MICRO={};
 let VOPTS=null, VIEWING=null, CARD=null;
+let ALSHOW=false, ALOPEN=null;   // the call strip starts closed
 
 const DEMO_VOPTS = {
   faculty:[{email:'f1@example.com',name:'A. Example',batches:4},
@@ -615,56 +653,126 @@ function waText(a){
 }
 
 let PANEL = [];
+/* The syllabus view used to open on the call list, which is the wrong thing
+   to look at when you came to mark what you taught. It now opens on what is
+   actually unmarked. */
+function missingStrip(){
+  if (!TOPICS.length) return '';
+  const left = TOPICS.filter(t=>(t.state||'upcoming')==='upcoming').length;
+  const part = TOPICS.filter(t=>t.state==='in_progress').length;
+  const done = TOPICS.length - left - part;
+  if (!left && !part) return `<div class="mstrip all">
+    <b>All ${TOPICS.length} topics marked.</b> Nothing outstanding on this batch.</div>`;
+  return `<div class="mstrip">
+    <b>${left} not marked yet</b>${part?` · ${part} part-way`:''} · ${done} covered
+    <span>Tap a topic below to say where it stands. Each point is marked on its own.</span></div>`;
+}
+
+/* The call list used to be a column of full-width tiles, one screen each, so
+   three students meant three screens of scrolling. It is now a collapsed
+   strip you open when you are ready to make calls, and each student is one
+   short row that opens only when you pick them. */
 function alertPanel(list){
   PANEL = list || [];
   if (!PANEL.length) return '';
+
   const rows = PANEL.map((a,i)=>{
     const lc = a.last_contact;
     const sp = String(a.student_phone||'').replace(/\D/g,'');
     const pp = String(a.parent_phone||'').replace(/\D/g,'');
     const wa = waLink(pp, waText(a));
-    return `<div class="al" data-i="${i}">
-      <div class="r1">
+    const done = !!lc;
+    return `<div class="al ${ALOPEN===i?'open':''}" data-i="${i}">
+      <button class="alh" data-open="${i}">
         <span class="nm">${esc(a.name)}</span>
         <span class="tiny dim">${esc(a.code||'')}</span>
         <span class="why">${esc(a.why||'')}</span>
+        ${a.still_absent?`<span class="sabs">still absent</span>`:''}
+        ${a.batch_pct!=null?`<span class="pc">${a.batch_pct}%</span>`:''}
+        ${done?`<span class="dn" title="Someone has already called">called</span>`:''}
+        <span class="cv">▾</span>
+      </button>
+      <div class="alb">
+        <div class="sub">${esc(a.subject||'')} · ${esc(a.tab)}${
+          Array.isArray(a.absent_on)&&a.absent_on.length
+            ? ` · absent on ${esc(a.absent_on.join(', '))}`:''}</div>
+        <div class="calls">
+          <a class="call ${sp?'':'off'}" href="${sp?'tel:+91'+sp:'#'}">
+            ☎ Student${sp?' · '+esc(sp):' · no number'}</a>
+          <a class="call ${pp?'':'off'}" href="${pp?'tel:+91'+pp:'#'}">
+            ☎ Parent${pp?' · '+esc(pp):' · no number'}</a>
+          ${wa?`<a class="call wa" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>`:''}
+        </div>
+        <div class="ticks">
+          <button class="tick" data-t="student" aria-pressed="false"><span class="bx">✓</span>Called the student</button>
+          <button class="tick" data-t="parent"  aria-pressed="false"><span class="bx">✓</span>Called the parent</button>
+          <button class="tick" data-t="report"  aria-pressed="false"><span class="bx">✓</span>Problem reported</button>
+        </div>
+        ${pp?`<div class="ticks">
+          <button class="tick vrf ${a.parent_verified?'on':''}" data-vrf="${i}"
+                  aria-pressed="${a.parent_verified?'true':'false'}"
+                  ${a.parent_verified?'disabled':''}><span class="bx">✓</span>${
+            a.parent_verified
+              ? 'This is confirmed as the parent'
+              : 'I confirmed this really is the parent'}</button>
+        </div>`:''}
+        <div class="rmk">
+          <textarea rows="2" placeholder="What did they say? (optional)"></textarea>
+          <button class="btn sm pri save">Save</button>
+        </div>
+        <div class="logd hide"></div>
+        ${lc?`<div class="prev">Last contact ${esc(new Date(lc.at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}))} by ${esc(lc.by||'—')}${
+          lc.student?' · student called':''}${lc.parent?' · parent called':''}${lc.reported?' · problem reported':''}${
+          lc.remark?`<br>“${esc(lc.remark)}”`:''}</div>`:''}
       </div>
-      <div class="sub">${esc(a.subject||'')} · ${esc(a.tab)}${
-        a.batch_pct!=null?` · ${a.batch_pct}% in this batch`:''}${
-        a.still_absent?' · <span style="color:#ff8095">still absent</span>':''}</div>
-      ${Array.isArray(a.absent_on)&&a.absent_on.length
-        ? `<div class="sub">Absent on ${esc(a.absent_on.join(', '))}</div>`:''}
-      <div class="calls">
-        <a class="call ${sp?'':'off'}" href="${sp?'tel:+91'+sp:'#'}">
-          ☎ Student${sp?' · '+esc(sp):' · no number'}</a>
-        <a class="call ${pp?'':'off'}" href="${pp?'tel:+91'+pp:'#'}">
-          ☎ Parent${pp?' · '+esc(pp):' · no number'}${a.parent_verified?' ✓':''}</a>
-        ${wa?`<a class="call wa" href="${wa}" target="_blank" rel="noopener">WhatsApp the parent</a>`:''}
-      </div>
-      <div class="ticks">
-        <button class="tick" data-t="student" aria-pressed="false"><span class="bx">✓</span>Called the student</button>
-        <button class="tick" data-t="parent"  aria-pressed="false"><span class="bx">✓</span>Called the parent</button>
-        <button class="tick" data-t="report"  aria-pressed="false"><span class="bx">✓</span>Problem reported</button>
-      </div>
-      <div class="rmk">
-        <textarea placeholder="What did they say? (optional)"></textarea>
-        <button class="btn sm pri save">Save</button>
-      </div>
-      <div class="logd hide"></div>
-      ${lc?`<div class="prev">Last contact ${esc(new Date(lc.at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}))} by ${esc(lc.by||'—')}${
-        lc.student?' · student called':''}${lc.parent?' · parent called':''}${lc.reported?' · problem reported':''}${
-        lc.remark?`<br>“${esc(lc.remark)}”`:''}</div>`:''}
     </div>`;
   }).join('');
 
-  return `<section class="alerts">
-    <div class="ahd"><span class="adot"></span>
+  const nover = PANEL.filter(a=>a.parent_phone && !a.parent_verified).length;
+
+  return `<section class="alerts ${ALSHOW?'':'shut'}">
+    <button class="ahd" id="altog">
+      <span class="adot"></span>
       <h2>${PANEL.length} student${PANEL.length>1?'s':''} to ring</h2>
-      <span class="tiny dim" style="margin-left:auto">3 absences in a week, 3 in a row, or 3 of the last 7</span>
-    </div>${rows}</section>`;
+      ${nover?`<span class="tiny warn">${nover} parent number${nover>1?'s':''} not yet confirmed</span>`:''}
+      <span class="tiny dim hidesm">3 absences in a week, 3 in a row, or 3 of the last 7</span>
+      <span class="cv">${ALSHOW?'▴':'▾'}</span>
+    </button>
+    <div class="albody">${rows}</div></section>`;
 }
 
 function wireAlerts(){
+  const tog = $('#altog');
+  if (tog) tog.onclick = () => { ALSHOW = !ALSHOW; renderCurrent(); };
+
+  document.querySelectorAll('[data-open]').forEach(b=>{
+    b.onclick = () => {
+      const i = Number(b.dataset.open);
+      ALOPEN = (ALOPEN === i) ? null : i;
+      renderCurrent();
+    };
+  });
+
+  // confirming the number really belongs to the parent, from the call itself
+  document.querySelectorAll('[data-vrf]').forEach(b=>{
+    b.onclick = async () => {
+      const a = PANEL[Number(b.dataset.vrf)];
+      if (!a) return;
+      if (!confirm('Confirm that ' + (a.parent_phone||'this number') +
+                   ' really is ' + a.name + "'s parent?\n\n" +
+                   'Your name is recorded against it, and the whole portal will treat it as verified.')) return;
+      b.disabled = true;
+      if (!DEMO && sb){
+        const {data} = await sb.rpc('acad_verify_contact',
+          {p_student:a.student_id, p_what:'parent_phone', p_ok:true,
+           p_note:'Confirmed while calling about absence'});
+        if (!data || !data.ok){ b.disabled=false; alert((data&&data.why)||'That did not save.'); return; }
+      }
+      a.parent_verified = true;
+      renderCurrent();
+    };
+  });
+
   document.querySelectorAll('.al').forEach(el=>{
     const a = PANEL[Number(el.dataset.i)];
     if (!a) return;
@@ -712,6 +820,11 @@ async function openBatch(tab){
   return loadTopics(tab);
 }
 
+// redraw whichever of the two views is on screen, without reloading
+function renderCurrent(){
+  return VIEW === 'attendance' ? openAttendance(CUR.tab) : renderBatch();
+}
+
 function renderBatch(){
   const b = CUR;
   const marked = TOPICS.filter(t=>t.state==='covered'||t.state==='in_progress').length;
@@ -743,7 +856,7 @@ function renderBatch(){
   $('#app').innerHTML = topbar()+`<div class="wrap">
     <button class="btn sm" id="back" style="margin-top:18px">← All my batches</button>
     ${batchTabs('syllabus')}
-    ${alertPanel(ALERTS.filter(a=>a.tab===CUR.tab))}
+    ${missingStrip()}
     <section class="sheet" data-fam="${esc(b.family||'')}">
       <div class="shd">
         <div class="sq">${esc(b.short||'')}</div>
@@ -844,7 +957,11 @@ function renderAttendance(){
   if (!A) return message('No attendance yet','Nothing has been synced for this batch.');
 
   const days = (A.days||[]).map(x=>x.d);
-  if (!DAY) DAY = days.includes(today()) ? today() : (days[days.length-1] || today());
+  // Today, always, even on a batch marked done — a faculty opening the
+  // register is nearly always here to mark today, and jumping them to
+  // whenever the last lecture happened made them hunt for the date.
+  if (!DAY) DAY = today();
+  const newDay = !days.includes(DAY);
   const may = A.may_mark !== false;
 
   const studs = A.students || [];
@@ -889,6 +1006,10 @@ function renderAttendance(){
       <div class="daybar">
         <label class="small muted" for="dsel">Day</label>
         <input type="date" id="dsel" value="${esc(DAY)}" max="${today()}">
+        ${DAY===today()?`<span class="tdy">Today</span>`:
+          `<button class="btn sm" id="gotoday">Back to today</button>`}
+        ${newDay?`<span class="nolec" title="No lecture has been recorded on this date yet">
+          ${days.length?'No lecture recorded on this date':'No lectures recorded yet'}</span>`:''}
         <button class="btn sm" id="regt">${REGISTER?'Mark today':'Full register'}</button>
         <div class="sp"></div>
         <div class="legend">
@@ -915,6 +1036,8 @@ function renderAttendance(){
 
   const ds = $('#dsel');
   if (ds) ds.onchange = () => { DAY = ds.value; renderAttendance(); };
+  const gt = $('#gotoday');
+  if (gt) gt.onclick = () => { DAY = today(); renderAttendance(); };
   const rg = $('#regt');
   if (rg) rg.onclick = () => { REGISTER = !REGISTER; renderAttendance(); };
   const cd = $('#closed');
