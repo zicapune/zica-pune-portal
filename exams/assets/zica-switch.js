@@ -34,6 +34,10 @@
       url: BASE + '/zica-pune-portal/exams/notes.html',
       roles: ['student', 'faculty', 'admin', 'management'] },
 
+    { id: 'leave', name: 'Leave & online', note: 'Apply, attach proof, follow it',
+      url: BASE + '/zica-pune-portal/exams/leave.html',
+      roles: ['student'] },
+
     { id: 'exams', name: 'Software exams', note: 'Book and sit your exams',
       url: BASE + '/zica-pune-portal/exams/',
       roles: ['student', 'faculty', 'admin', 'management'] },
@@ -54,6 +58,7 @@
   var ICON = {
     dashboard: 'M3 10.5 12 3l9 7.5M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5',
     notes: 'M4 4.5A1.5 1.5 0 0 1 5.5 3H17l3 3v14.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5zM8 9h7M8 13h8M8 17h5',
+    leave: 'M3.5 5h17v16h-17zM8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4',
     exams: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2zM9 7h7',
     syllabus: 'M22 10 12 5 2 10l10 5 10-5zM6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5',
     requests: 'M9 4.5h6a1.5 1.5 0 0 1 1.5 1.5v.5h2A1.5 1.5 0 0 1 20 8v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20V8a1.5 1.5 0 0 1 1.5-1.5h2V6A1.5 1.5 0 0 1 9 4.5zM8.5 13l2.5 2.5 4.5-5',

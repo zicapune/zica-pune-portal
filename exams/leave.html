@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leave &amp; online lectures · ZICA Pune</title>
+<link rel="icon" href="assets/brand/icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121419;--card:#1b1e25;--card2:#21252e;--line:#262a33;--line2:#333845;
+  --ink:#f1efea;--ink2:#cfccc4;--mute:#97948c;--dim:#6a6863;
+  --zica:#ec6a22;--zica2:#ff8a4c;--ok:#2bbd62;--warn:#e5a033;--bad:#f0556f;
+  --r:12px;--r2:16px;
+  --font:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --disp:'Jost','Figtree',system-ui,sans-serif;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 88% -14%,rgba(236,106,34,.10),transparent 60%)}
+#app{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.01em;font-weight:600}
+h1{font-weight:500}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--zica2);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+.small{font-size:13px}.tiny{font-size:12px}.mute{color:var(--mute)}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(18,20,25,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px;max-width:980px}
+.brand img{height:32px;display:block}
+.tag{font-family:var(--disp);font-size:13.5px;font-weight:500;color:var(--ink2);padding-left:13px;border-left:1px solid var(--line2);line-height:1.15}
+.tag b{display:block;font-weight:600;color:var(--ink)}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;
+  border-radius:10px;border:1px solid var(--line2);font-weight:600;font-size:14px;transition:.16s}
+.btn:hover{border-color:var(--zica);color:var(--zica2)}
+.btn.go{background:linear-gradient(140deg,var(--zica),var(--zica2));border-color:transparent;color:#fff}
+.btn.go:hover{filter:brightness(1.07);color:#fff}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.lede{margin-top:24px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--r2);
+  background:linear-gradient(135deg,rgba(236,106,34,.10),transparent 58%),var(--card)}
+.lede h1{font-size:23px}
+.lede p{margin:8px 0 0;color:var(--ink2);font-size:14.5px}
+
+.card{margin-top:16px;padding:20px 22px;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}
+.fld{margin-top:16px}
+.fld:first-child{margin-top:0}
+.fld > label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:7px}
+.fld .hint{font-size:12.5px;color:var(--dim);margin-top:5px}
+input[type=text],input[type=date],select,textarea{
+  width:100%;background:var(--card2);border:1px solid var(--line2);color:var(--ink);
+  border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px}
+textarea{resize:vertical;min-height:92px;line-height:1.55}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+
+.seg{display:flex;gap:7px;flex-wrap:wrap}
+.seg button{height:36px;padding:0 14px;border-radius:9px;border:1px solid var(--line2);
+  font-size:13.5px;font-weight:600;color:var(--mute);transition:.15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:rgba(236,106,34,.14);border-color:rgba(236,106,34,.45);color:var(--zica2)}
+.dates{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.dates > div{flex:1 1 150px}
+
+.drop{border:1.5px dashed var(--line2);border-radius:12px;padding:18px;text-align:center;
+  color:var(--mute);font-size:13.5px;transition:.15s;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--zica);color:var(--ink2);background:rgba(236,106,34,.05)}
+.drop b{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
+.gotf{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:10px;
+  background:rgba(43,189,98,.09);border:1px solid rgba(43,189,98,.3);font-size:13.5px}
+.gotf b{color:#6fe09b}
+
+.acts{margin-top:20px;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.note{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--card2);
+  border:1px solid var(--line);font-size:13px;color:var(--ink2);line-height:1.6}
+.note.warn{background:rgba(229,160,51,.08);border-color:rgba(229,160,51,.28);color:#f0c070}
+
+.hrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.hrow:first-of-type{border-top:0}
+.hrow .hb{flex:1;min-width:0}
+.hrow .hb b{display:block;font-size:14.5px;font-weight:600}
+.hrow .hb span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.pill{flex:none;height:23px;padding:0 10px;border-radius:7px;display:inline-flex;align-items:center;
+  font-size:11.5px;font-weight:700}
+.pill.draft{background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--mute)}
+.pill.wait{background:rgba(229,160,51,.14);border:1px solid rgba(229,160,51,.32);color:#f0c070}
+.pill.ok{background:rgba(43,189,98,.14);border:1px solid rgba(43,189,98,.32);color:#6fe09b}
+.pill.no{background:rgba(240,85,111,.13);border:1px solid rgba(240,85,111,.3);color:#ff8ea0}
+
+.gate{min-height:100vh;display:grid;place-items:center;padding:28px;text-align:center}
+.gate h1{font-size:23px;margin-bottom:8px}
+.gate p{color:var(--mute);max-width:40ch}
+.gbtn{margin-top:18px;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:11px;background:#fff;color:#1a1a1a;font-weight:600}
+.spin{width:26px;height:26px;border:2.5px solid var(--line2);border-top-color:var(--zica);border-radius:50%;animation:sp .7s linear infinite;margin:90px auto}
+@keyframes sp{to{transform:rotate(1turn)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  background:#22262f;border:1px solid var(--line2);border-radius:11px;padding:12px 16px;font-size:13.5px;
+  color:var(--ink2);box-shadow:0 18px 44px -16px rgba(0,0,0,.6);transition:.22s;max-width:min(92vw,460px);z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:46px;border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);font-size:12.5px}
+</style>
+</head>
+<body>
+<div id="app"><div class="spin"></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/zica-switch.js?v=1"></script>
+<script>
+const CFG={url:'https://nyqqfzdxzelweyztqoad.supabase.co',
+  key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55cXFmemR4emVsd2V5enRxb2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTU5MDMsImV4cCI6MjEwODUzMTkwM30.1o1oSCLwLcVigSszc-LmFhotoifcVcjjScff7kjn5a4'};
+const DEMO=new URLSearchParams(location.search).has('demo')||!/(^|\.)github\.io$/.test(location.hostname);
+const LOGO='assets/brand/zica-horizontal-dark.png';
+const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
+  {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'zp-exams-auth'}}):null;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+
+let ME=null, ROWS=[], BUSY=false;
+let F={kind:'leave', reason:'illness', detail:'', from:today(), to:today(),
+       range:false, proof:null, proofName:null};
+
+function toast(m,ms=4200){const t=$('#toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms);}
+
+const REASONS=[['illness','Not well'],['family','Family reason'],['travel','Out of town'],
+               ['exam','Another exam or college work'],['work','Work or internship'],
+               ['transport','Transport or weather'],['other','Something else']];
+const KINDS=[['leave','Leave'],['online','Join online instead'],['late','Arriving late']];
+const STATE={draft:['draft','Draft'],submitted:['wait','With the manager'],
+             parent_verified:['wait','With the Academic Head'],
+             approved:['ok','Approved'],rejected:['no','Not approved'],
+             withdrawn:['draft','Withdrawn']};
+
+const DEMO_ROWS=[{id:1,kind:'leave',reason:'illness',when:'20 Dec to 22 Dec 2026 (3 days)',
+  status:'approved',proof:true,detail:'Fever, doctor advised rest.',parent_confirmed:true}];
+
+function topbar(){
+  return `<div class="top"><div class="wrap">
+    <a class="brand" href="./dashboard.html"><img src="${LOGO}" alt="ZICA" onerror="this.style.display='none'"></a>
+    <a class="tag" href="./leave.html">Leave &amp;<b>Online lectures</b></a>
+    <div class="sp"></div><span id="sw"></span>
+    <a class="btn sm" href="./dashboard.html">Dashboard</a></div></div>`;
+}
+
+function form(){
+  const multi=F.range;
+  return `<div class="card">
+    <div class="fld"><label>What are you asking for?</label>
+      <div class="seg" id="kseg">${KINDS.map(([v,l])=>
+        `<button data-k="${v}" aria-pressed="${F.kind===v}">${l}</button>`).join('')}</div></div>
+
+    <div class="fld"><label for="rsn">Why?</label>
+      <select id="rsn">${REASONS.map(([v,l])=>
+        `<option value="${v}" ${F.reason===v?'selected':''}>${l}</option>`).join('')}</select></div>
+
+    <div class="fld"><label for="det">Tell us in your own words</label>
+      <textarea id="det" placeholder="A sentence or two is enough. Your faculty and the Academic Head will read this.">${esc(F.detail)}</textarea>
+      <div class="hint">Be straightforward. This is kept on your record.</div></div>
+
+    <div class="fld"><label>Which days?</label>
+      <div class="seg" id="rseg" style="margin-bottom:10px">
+        <button data-r="0" aria-pressed="${!multi}">One day</button>
+        <button data-r="1" aria-pressed="${multi}">A range of days</button>
+      </div>
+      <div class="dates">
+        <div><label class="tiny mute" for="d1">${multi?'First day':'Day'}</label>
+          <input type="date" id="d1" value="${esc(F.from)}"></div>
+        ${multi?`<div><label class="tiny mute" for="d2">Last day</label>
+          <input type="date" id="d2" value="${esc(F.to)}"></div>`:''}
+      </div></div>
+
+    <div class="fld"><label>Proof</label>
+      ${F.proofName
+        ? `<div class="gotf"><b>✓ Attached</b> ${esc(F.proofName)}
+             <button class="btn sm" id="rmf" style="margin-left:auto">Remove</button></div>`
+        : `<div class="drop" id="drop"><b>Attach a photo or PDF</b>
+             A medical certificate, a ticket, a letter — whatever supports what you have said.
+             <input type="file" id="file" accept="image/*,application/pdf" hidden></div>`}
+      <div class="hint">Only the Academic Head and the manager can open it. Up to 8 MB.</div></div>
+
+    <div class="note">Here is what happens next. The manager calls your parent to confirm they
+      know about this. Once she has, the Academic Head approves or declines it. Your faculty is
+      told at each step. You will get an email when it is decided.</div>
+
+    ${F.kind==='online'?`<div class="note warn">Joining online is not automatic. Only ask for it
+      when you genuinely cannot be in the building — attendance in person is what your
+      certificate is based on.</div>`:''}
+
+    <div class="acts">
+      <button class="btn go" id="send">Send it</button>
+      <button class="btn" id="save">Save as a draft</button>
+      <span class="tiny mute" id="busy"></span>
+    </div>
+  </div>`;
+}
+
+function history(){
+  if(!ROWS.length) return '';
+  return `<div class="card"><h2 style="font-size:16px;margin-bottom:6px">What you have asked for before</h2>
+    ${ROWS.map(r=>{
+      const [cls,word]=STATE[r.status]||['draft',r.status];
+      return `<div class="hrow">
+        <div class="hb"><b>${esc(r.when)}</b>
+          <span>${esc((KINDS.find(k=>k[0]===r.kind)||[,r.kind])[1])} ·
+            ${esc((REASONS.find(x=>x[0]===r.reason)||[,r.reason])[1])}${
+            r.proof?' · proof attached':' · no proof'}${
+            r.parent_confirmed?' · parent confirmed':''}</span></div>
+        <span class="pill ${cls}">${esc(word)}</span>
+      </div>`;}).join('')}</div>`;
+}
+
+function render(){
+  $('#app').innerHTML = topbar() + `<div class="wrap">
+    <div class="lede"><h1>Leave and online lectures</h1>
+      <p>Tell us what you need and attach something that backs it up.
+         Nothing is approved until your parent has been spoken to.</p></div>
+    ${form()}${history()}
+  </div><footer><div class="wrap">ZICA Pune Kothrud</div></footer>`;
+  wire();
+}
+
+function wire(){
+  if(window.ZicaSwitch&&$('#sw')) ZicaSwitch.mount({here:'dashboard',role:'student',into:$('#sw')});
+
+  document.querySelectorAll('#kseg button').forEach(b=>b.onclick=()=>{F.kind=b.dataset.k;grab();render();});
+  document.querySelectorAll('#rseg button').forEach(b=>b.onclick=()=>{
+    F.range=b.dataset.r==='1'; grab(); if(!F.range) F.to=F.from; render();});
+
+  const d=$('#drop'), f=$('#file');
+  if(d&&f){
+    d.onclick=()=>f.click();
+    d.ondragover=e=>{e.preventDefault();d.classList.add('over');};
+    d.ondragleave=()=>d.classList.remove('over');
+    d.ondrop=e=>{e.preventDefault();d.classList.remove('over');take(e.dataTransfer.files[0]);};
+    f.onchange=()=>take(f.files[0]);
+  }
+  const rm=$('#rmf'); if(rm) rm.onclick=()=>{F.proof=null;F.proofName=null;render();};
+
+  $('#send').onclick=()=>go(true);
+  $('#save').onclick=()=>go(false);
+}
+
+function grab(){
+  const g=id=>{const e=$('#'+id);return e?e.value:null;};
+  F.detail=g('det')??F.detail;
+  F.reason=g('rsn')??F.reason;
+  F.from=g('d1')??F.from;
+  F.to=F.range?(g('d2')??F.to):(g('d1')??F.from);
+}
+
+function take(file){
+  if(!file) return;
+  if(file.size>8*1024*1024) return toast('That file is over 8 MB. Please send a smaller photo or PDF.');
+  if(!/^image\/|application\/pdf/.test(file.type)) return toast('Only a photo or a PDF, please.');
+  grab(); F.proof=file; F.proofName=file.name; render();
+}
+
+async function go(submit){
+  if(BUSY) return;
+  grab();
+  if(!F.detail.trim()) return toast('Please say why, in your own words.');
+  if(F.range && F.to < F.from) return toast('The last day cannot be before the first day.');
+  if(submit && !F.proof && !confirm(
+     'You have not attached any proof.\n\nIt can still be sent, but it is much more likely to be '+
+     'approved with something attached. Send it anyway?')) return;
+
+  BUSY=true; $('#send').disabled=true; $('#save').disabled=true;
+  $('#busy').textContent = F.proof ? 'Uploading…' : 'Saving…';
+
+  try{
+    if(DEMO){ toast('This is the preview — nothing was sent.'); return; }
+
+    let path=null;
+    if(F.proof){
+      const {data:{user}} = await sb.auth.getUser();
+      const ext=(F.proofName.split('.').pop()||'bin').toLowerCase().slice(0,5);
+      path = `${user.id}/${Date.now()}.${ext}`;
+      const {error:ue} = await sb.storage.from('leave-proof')
+        .upload(path, F.proof, {contentType:F.proof.type, upsert:false});
+      if(ue){ toast('The file would not upload: '+(ue.message||'please try again')); return; }
+    }
+
+    const {data} = await sb.rpc('acad_leave_save',{
+      p_id:null, p_kind:F.kind, p_reason:F.reason, p_detail:F.detail.trim(),
+      p_from:F.from, p_to:F.range?F.to:F.from,
+      p_proof_path:path, p_proof_name:F.proofName});
+    if(!data||!data.ok){ toast((data&&data.why)||'That did not save.'); return; }
+
+    if(!submit){ toast('Saved as a draft. It has not been sent yet.'); }
+    else {
+      const {data:s} = await sb.rpc('acad_leave_submit',{p_id:data.id});
+      if(!s||!s.ok){ toast((s&&s.why)||'Saved, but it would not send. Try again from your history.'); }
+      else toast('Sent. The manager will call your parent to confirm it.');
+    }
+    F={kind:'leave',reason:'illness',detail:'',from:today(),to:today(),range:false,proof:null,proofName:null};
+    await load();
+  } catch(e){
+    toast('Something went wrong. Nothing was sent.');
+  } finally {
+    BUSY=false;
+    const a=$('#send'), b=$('#save'), c=$('#busy');
+    if(a)a.disabled=false; if(b)b.disabled=false; if(c)c.textContent='';
+  }
+}
+
+function gate(m){
+  $('#app').innerHTML=`<div class="gate"><div><h1>Leave and online lectures</h1>
+    <p>${m||'Please sign in with the email registered with the institute.'}</p>
+    <button class="gbtn" id="gi">Continue with Google</button></div></div>`;
+  $('#gi').onclick=()=>sb&&sb.auth.signInWithOAuth({provider:'google',
+    options:{redirectTo:location.href.split('?')[0],queryParams:{prompt:'select_account'}}});
+}
+
+async function load(){
+  const {data}=await sb.rpc('acad_leave_mine');
+  ROWS=(data&&data.rows)||[];
+  render();
+}
+
+async function boot(){
+  if(DEMO){ ROWS=DEMO_ROWS; return render(); }
+  if(!sb) return gate('The sign-in library did not load. Check your connection and refresh.');
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session) return gate();
+  const {data:me}=await sb.rpc('acad_whoami');
+  ME=me||{};
+  if(!ME.signed_in) return gate();
+  if(ME.role!=='student'&&!ME.is_admin)
+    return gate('This page is for students. Staff see applications on the requests desk.');
+  await load();
+}
+boot();
+</script>
+</body>
+</html>
