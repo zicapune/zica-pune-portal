@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Artist of the Month · ZICA Pune</title>
+<link rel="icon" href="assets/brand/icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121419;--card:#1b1e25;--card2:#21252e;--line:#262a33;--line2:#333845;
+  --ink:#f1efea;--ink2:#cfccc4;--mute:#97948c;--dim:#6a6863;
+  --zica:#ec6a22;--zica2:#ff8a4c;--ok:#2bbd62;--warn:#e5a033;--bad:#f0556f;
+  --r:12px;--r2:16px;
+  --font:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --disp:'Jost','Figtree',system-ui,sans-serif;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 520px at 88% -14%,rgba(236,106,34,.10),transparent 60%)}
+#app{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.01em;font-weight:600}
+h1{font-weight:500}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--zica2);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:14px;padding:16px 0 10px}
+.top img{height:30px;display:block}
+.tag{font-family:var(--disp);font-size:12px;line-height:1.15;color:var(--ink2);
+  padding-left:13px;border-left:1px solid var(--line2);opacity:.9}
+.tag b{display:block;font-weight:600;color:var(--ink)}
+.sp{flex:1}
+h1{font-size:clamp(23px,3.6vw,32px);margin:18px 0 4px}
+.lede{color:var(--mute);font-size:14px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:20px 22px;margin-top:16px}
+.hero{background:linear-gradient(140deg,#2a1a0d,#191c23 58%);border-color:#3a2a18}
+.theme{font-family:var(--disp);font-size:clamp(20px,3vw,27px);font-weight:600;color:var(--zica2);letter-spacing:.01em}
+.due{display:inline-flex;align-items:center;gap:7px;margin-top:10px;background:#2a1d10;border:1px solid #6b4a1e;
+  color:#f0b86a;font-size:12.5px;padding:6px 12px;border-radius:9px;font-weight:600}
+.due.hot{background:#2c1418;border-color:#6d2b36;color:#f58a9c}
+.sec{font-size:11px;text-transform:uppercase;letter-spacing:1.7px;color:var(--zica);font-weight:700;margin:26px 0 10px}
+label{display:block;font-size:12.5px;color:var(--ink2);font-weight:600;margin:14px 0 6px}
+select,input[type=text],textarea{width:100%;background:var(--card2);border:1px solid var(--line2);color:var(--ink);
+  border-radius:10px;padding:11px 13px;font:inherit;font-size:14px}
+textarea{min-height:76px;resize:vertical}
+.hint{font-size:12px;color:var(--dim);margin-top:5px;line-height:1.5}
+.drop{margin-top:6px;border:1.5px dashed var(--line2);border-radius:12px;padding:16px;text-align:center;
+  background:#1e222a;transition:.16s}
+.drop.on{border-color:var(--zica);background:#23201d}
+.drop .big{font-weight:600;font-size:13.5px}
+.drop .sm{font-size:12px;color:var(--dim);margin-top:3px}
+.files{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.frow{display:flex;align-items:center;gap:9px;background:#1e222a;border:1px solid var(--line);
+  border-radius:9px;padding:8px 11px;font-size:12.5px}
+.frow .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}
+.frow .sz{color:var(--dim);font-size:11.5px}
+.frow .x{color:var(--dim);font-size:16px;line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:11px;
+  background:var(--zica);color:#1a1206;font-weight:700;font-size:14.5px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#20242c;border:1px solid var(--line2);color:var(--ink2);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.ent{display:flex;gap:13px;align-items:flex-start;background:#1e222a;border:1px solid var(--line);
+  border-radius:12px;padding:13px 15px;margin-top:9px}
+.pill{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.pill.wait{background:#2a2412;color:#e5a033}.pill.ok{background:#102a1a;color:#4cd184}
+.pill.no{background:#2c1418;color:#f58a9c}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:10px}
+.g{background:#1e222a;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.g .im{aspect-ratio:4/3;background:#191c23 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:11.5px}
+.g .b{padding:9px 11px}
+.g .t{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g .s{font-size:11px;color:var(--dim);margin-top:2px}
+.open{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.open span{font-size:12px;background:#20242c;border:1px solid var(--line2);color:var(--ink2);padding:5px 11px;border-radius:999px}
+.win{display:flex;gap:11px;align-items:center;background:#1e1b17;border:1px solid #3a2a18;border-radius:11px;padding:11px 14px;margin-top:8px}
+.win .y{font-size:11px;color:var(--zica2);font-weight:700;letter-spacing:.6px}
+.rules{background:#2c1418;border:1px solid #6d2b36;border-radius:11px;padding:13px 15px;margin-top:14px;font-size:13px;color:#f3b9c4}
+.rules b{color:#ff8fa3}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13px;color:var(--ink2)}
+.chk input{margin-top:3px;accent-color:var(--zica);width:16px;height:16px}
+.gate{max-width:440px;margin:12vh auto;text-align:center}
+.gbtn{margin-top:18px;display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:11px;background:#fff;color:#1a1a1a;font-weight:600}
+.spin{width:26px;height:26px;border:2.5px solid var(--line2);border-top-color:var(--zica);border-radius:50%;animation:sp .7s linear infinite;margin:90px auto}
+@keyframes sp{to{transform:rotate(1turn)}}
+.bar{height:5px;background:#20242c;border-radius:4px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:var(--zica);width:0;transition:width .2s}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+  background:#22262f;border:1px solid var(--line2);border-radius:11px;padding:12px 16px;font-size:13.5px;
+  color:var(--ink2);box-shadow:0 18px 44px -16px rgba(0,0,0,.6);transition:.22s;max-width:min(92vw,460px);z-index:60}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:46px;border-top:1px solid var(--line);padding:18px 0 40px;color:var(--dim);font-size:12.5px}
+footer b{color:var(--zica)}
+</style>
+</head>
+<body>
+<div id="app"><div class="spin"></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="assets/zica-switch.js?v=1"></script>
+<script src="assets/zica-preview.js?v=1"></script>
+<script>
+const CFG={url:'https://nyqqfzdxzelweyztqoad.supabase.co',
+  key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55cXFmemR4emVsd2V5enRxb2FkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI5NTU5MDMsImV4cCI6MjEwODUzMTkwM30.1o1oSCLwLcVigSszc-LmFhotoifcVcjjScff7kjn5a4'};
+const DEMO=new URLSearchParams(location.search).has('demo')||!/(^|\.)github\.io$/.test(location.hostname);
+const LOGO='assets/brand/zica-horizontal-dark.png';
+const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file';
+const ACADEMICS='academics.zicapune@gmail.com';
+const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
+  {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'zp-exams-auth'}}):null;
+
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function toast(m,ms=4600){const t=$('#toast');t.textContent=m;t.classList.add('on');
+  clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms);}
+
+let ME=null, D=null, BUSY=false;
+let F={category:'', title:'', note:'', source:'', final:null, breakdown:[], agree:false};
+
+/* ---------- per-category breakdown guidance, from head office's "break-up" ask ---------- */
+const GUIDE={
+  manual:   ['Flat, evenly lit photo or a scan of the artwork','Progress shots of the same piece as it developed'],
+  illus:    ['Final illustration, full resolution','Sketch, line, flats, render — 3 to 5 stages'],
+  painting: ['Final painting, full resolution','Sketch, blockout, render, final — 3 to 5 stages'],
+  matte:    ['Final matte painting','Plate, blockout, paint-over, grade — 3 to 5 stages'],
+  photo:    ['Full resolution JPG with EXIF left intact','Straight out of camera next to your graded version'],
+  theme:    ['Your finished piece for this month\u2019s theme','3 to 5 stages showing how you built it'],
+  arch:     ['Final render','Wireframe, clay, lighting pass'],
+  prop:     ['Final render','Wireframe, clay, UV layout, texture sheet'],
+  charmodel:['Final render','Wireframe, clay, UV layout'],
+  lighting: ['Final render','Light-only pass, AOVs, before and after'],
+  charanim: ['Final video','Playblast, key poses, a look at the rig'],
+  roto:     ['Final video','Matte pass and a before/after'],
+  mograph:  ['Final video','Node or layer graph, pre-comp stages'],
+  tracking: ['Final video','Tracked points, matte pass, before and after'],
+  fx:       ['Final video','Simulation stages, node graph, before and after']
+};
+const VIDEO=new Set(['charanim','roto','mograph','tracking','fx']);
+
+/* ---------------------------- Google Drive ---------------------------- */
+async function driveToken(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(session&&session.provider_token) return session.provider_token;
+  return null;
+}
+async function askDrive(){
+  sessionStorage.setItem('aotm-return','1');
+  await sb.auth.signInWithOAuth({provider:'google',options:{
+    scopes:DRIVE_SCOPE, redirectTo:location.href,
+    queryParams:{access_type:'online',prompt:'consent'}}});
+}
+async function driveFolder(tok){
+  let id=localStorage.getItem('aotm-folder');
+  if(id) return id;
+  try{
+    const r=await fetch('https://www.googleapis.com/drive/v3/files',{method:'POST',
+      headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},
+      body:JSON.stringify({name:'ZICA Artist of the Month',mimeType:'application/vnd.google-apps.folder'})});
+    if(!r.ok) return null;
+    const j=await r.json(); localStorage.setItem('aotm-folder',j.id); return j.id;
+  }catch(e){ return null; }
+}
+async function driveUpload(tok,file,name,folder,onPct){
+  const meta={name}; if(folder) meta.parents=[folder];
+  const start=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable',{
+    method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json; charset=UTF-8'},
+    body:JSON.stringify(meta)});
+  if(!start.ok) throw new Error('Google Drive refused the upload ('+start.status+').');
+  const url=start.headers.get('Location');
+  const id=await new Promise((res,rej)=>{
+    const x=new XMLHttpRequest();
+    x.open('PUT',url,true);
+    x.setRequestHeader('Content-Type',file.type||'application/octet-stream');
+    x.upload.onprogress=e=>{ if(e.lengthComputable&&onPct) onPct(e.loaded/e.total); };
+    x.onload=()=>{ try{ res(JSON.parse(x.responseText).id); }catch(e){ rej(new Error('Upload did not finish.')); } };
+    x.onerror=()=>rej(new Error('The upload was interrupted. Check your connection and try again.'));
+    x.send(file);
+  });
+  // let the academics account read it, quietly
+  try{
+    await fetch('https://www.googleapis.com/drive/v3/files/'+id+'/permissions?sendNotificationEmail=false',{
+      method:'POST',headers:{Authorization:'Bearer '+tok,'Content-Type':'application/json'},
+      body:JSON.stringify({role:'reader',type:'user',emailAddress:ACADEMICS})});
+  }catch(e){}
+  return id;
+}
+
+/* ------------------------------- views -------------------------------- */
+function head(){
+  return `<div class="top">
+    <a href="dashboard.html" aria-label="Back to your ZICA dashboard"><img src="${LOGO}" alt="ZICA"></a>
+    <a href="aotm.html" class="tag">Artist<b>of the Month</b></a>
+    <div class="sp"></div><div id="sw"></div></div>`;
+}
+function daysLeft(d){ const t=new Date(d+'T23:59:59')-new Date(); return Math.ceil(t/864e5); }
+
+function render(){
+  const m=D.month||{}, left=m.deadline?daysLeft(m.deadline):null;
+  const mine=D.mine||[], cats=D.categories||[], taken=new Set(mine.map(e=>e.category));
+  const wins=(D.wins||[]), untaken=(D.untaken||[]);
+  const closed=left!==null&&left<0;
+
+  let h=head()+`<h1>Artist of the Month</h1>
+  <p class="lede">Judged nationally, across every ZICA centre in India. Your faculty reviews what you send,
+  and approved work goes from the Academic Head to head office.</p>
+
+  <div class="card hero">
+    <div style="font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);font-weight:700">
+      ${esc(m.label||'')} &middot; theme</div>
+    <div class="theme">${esc(m.theme||'Open')}</div>
+    ${m.theme_note?`<p class="lede" style="margin-top:8px">${esc(m.theme_note)}</p>`:''}
+    ${left===null?'':closed
+      ? `<div class="due hot">Entries closed on ${new Date(m.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</div>`
+      : `<div class="due${left<=2?' hot':''}">${left===0?'Last day — entries close tonight'
+          :left===1?'1 day left':left+' days left'} &middot; closes ${new Date(m.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'long'})}</div>`}
+  </div>`;
+
+  if(wins.length){
+    h+=`<div class="sec">Won by this centre</div>`;
+    h+=wins.map(w=>`<div class="win"><div class="y">${esc(String(w.ym||'').replace('-',' · '))}</div>
+      <div><b>${esc(w.student)}</b> &middot; ${esc(w.category)}
+      ${w.mine?' <span class="pill ok" style="margin-left:6px">you</span>':''}
+      ${w.feedback?`<div style="font-size:12px;color:var(--dim)">${esc(w.feedback)}</div>`:''}</div></div>`).join('');
+  }
+  if(untaken.length){
+    h+=`<div class="sec">Nobody from here has won these yet</div>
+      <p class="lede" style="font-size:13px">Open ground. ${untaken.length} of the ${cats.length} categories.</p>
+      <div class="open">${untaken.map(n=>`<span>${esc(n)}</span>`).join('')}</div>`;
+  }
+
+  /* ---- my entries ---- */
+  if(mine.length){
+    h+=`<div class="sec">What you have sent this month</div>`;
+    h+=mine.map(e=>{
+      const p=e.status==='approved'?['ok','Approved — going to head office']
+            :e.status==='rejected'?['no','Not approved']:['wait','With your faculty'];
+      return `<div class="ent"><span class="pill ${p[0]}">${p[1]}</span>
+        <div style="flex:1"><b>${esc(e.cat_name)}</b>${e.title?' — '+esc(e.title):''}
+        <div style="font-size:12px;color:var(--dim)">${(e.files||[]).length} file(s) &middot; sent
+        ${new Date(e.submitted_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>
+        ${e.decide_note?`<div style="font-size:12.5px;color:var(--ink2);margin-top:5px">${esc(e.decide_note)}</div>`:''}</div></div>`;
+    }).join('');
+  }
+
+  /* ---- the form ---- */
+  if(!closed && ME && ME.role==='student'){
+    const grouped={}; cats.forEach(c=>{ (grouped[c.grp||'']=grouped[c.grp||'']||[]).push(c); });
+    const opts=Object.keys(grouped).map(g=>{
+      const inner=grouped[g].map(c=>`<option value="${c.code}"${F.category===c.code?' selected':''}
+        ${taken.has(c.code)?'':''}>${esc(c.name)}${taken.has(c.code)?' — already sent, this will replace it':''}
+        ${D.counts&&D.counts[c.code]?' ('+D.counts[c.code]+' so far)':''}</option>`).join('');
+      return g?`<optgroup label="${esc(g)}">${inner}</optgroup>`:inner;
+    }).join('');
+    const g=GUIDE[F.category]||['Your finished piece','3 to 5 stages showing how you made it'];
+
+    h+=`<div class="sec">Send an entry</div><div class="card">
+      <label for="cat">Which category</label>
+      <select id="cat"><option value="">Choose a category…</option>${opts}</select>
+      <div class="hint">Pick by what the work <i>is</i>, not by your course. A graphic design student can enter Digital Photography.</div>
+
+      <label for="ttl">Title of the piece</label>
+      <input type="text" id="ttl" maxlength="80" value="${esc(F.title)}" placeholder="What do you call it?">
+
+      <label for="nte">How you made it — two lines</label>
+      <textarea id="nte" maxlength="600" placeholder="What you were going for, and how you got there.">${esc(F.note)}</textarea>
+      <div class="hint">Your faculty reads this when judging, and it goes in the note to head office.</div>
+
+      <label>${esc(g[0])}${VIDEO.has(F.category)?' — MP4':''}</label>
+      <div class="drop" id="dz1"><div class="big">Choose your final file</div>
+        <div class="sm">${VIDEO.has(F.category)?'MP4, up to about 200 MB':'JPG or PNG, full resolution'}</div></div>
+      <input type="file" id="f1" hidden accept="${VIDEO.has(F.category)?'video/*':'image/*'}">
+      <div class="files" id="l1"></div>
+
+      <label>Breakdown — ${esc(g[1])}</label>
+      <div class="drop" id="dz2"><div class="big">Choose 3 to 5 breakdown images</div>
+        <div class="sm">Head office asks for the break-up with every entry</div></div>
+      <input type="file" id="f2" hidden multiple accept="image/*">
+      <div class="files" id="l2"></div>
+
+      <label for="src">Link to your working file</label>
+      <input type="text" id="src" value="${esc(F.source)}" placeholder="Google Drive link to your PSD, project or scene file">
+      <div class="hint">Share it so anyone with the link can view. A layered working file is the clearest proof the work is yours.</div>
+
+      <div class="rules"><b>Two rules from head office, and they are strict.</b><br>
+        No AI anywhere in the work. Nothing copied or duplicated. Either one disqualifies the entry.</div>
+      <div class="chk"><input type="checkbox" id="agree"${F.agree?' checked':''}>
+        <label for="agree" style="margin:0;font-weight:500">This is my own original work. I did not use AI to make it,
+        and I have not copied it from anyone.</label></div>
+
+      <div class="row"><button class="btn" id="go">Send my entry</button>
+        <span class="hint" id="prog" style="margin:0"></span></div>
+      <div class="bar" id="bar" style="display:none"><i></i></div>
+    </div>`;
+  } else if(closed){
+    h+=`<div class="card"><b>Entries for ${esc(m.label||'this month')} are closed.</b>
+      <p class="lede" style="margin-top:6px">The next month opens as soon as head office announces the theme.
+      Keep making work in the meantime — the strongest entries are never made in the last two days.</p></div>`;
+  }
+
+  /* ---- gallery ---- */
+  h+=`<div class="sec">Sent in so far this month</div>
+    <p class="lede" style="font-size:13px">Every entry shows the moment it arrived. See what your centre is making —
+    then make something only you could have made.</p>
+    <div class="gal" id="gal"><div class="hint">Loading…</div></div>`;
+
+  h+=`<footer><div>Artist of the Month runs every month across all ZICA centres.
+    Entries close on the 4th. &middot; Portal by <b>Chaitanya Jadkar</b>, Academic Head — ZICA Pune Kothrud</div></footer>`;
+
+  $('#app').innerHTML=`<div class="wrap">${h}</div>`;
+  wire();
+}
+
+function fileRows(sel,arr,onX){
+  const el=$(sel); if(!el) return;
+  el.innerHTML=arr.map((f,i)=>`<div class="frow"><span class="nm">${esc(f.name)}</span>
+    <span class="sz">${kb(f.size)}</span><button class="x" data-i="${i}" title="Remove">&times;</button></div>`).join('');
+  el.querySelectorAll('.x').forEach(b=>b.onclick=()=>onX(+b.dataset.i));
+}
+
+function wire(){
+  if(window.ZicaSwitch&&$('#sw')) ZicaSwitch.mount({here:'aotm',role:(ME&&ME.role)||'student',into:$('#sw')});
+  const cat=$('#cat');
+  if(cat) cat.onchange=()=>{ F.category=cat.value; render(); };
+  const ttl=$('#ttl'); if(ttl) ttl.oninput=()=>F.title=ttl.value;
+  const nte=$('#nte'); if(nte) nte.oninput=()=>F.note=nte.value;
+  const src=$('#src'); if(src) src.oninput=()=>F.source=src.value;
+  const ag=$('#agree'); if(ag) ag.onchange=()=>F.agree=ag.checked;
+
+  const hook=(dz,inp,multi,set)=>{
+    const z=$(dz),i=$(inp); if(!z||!i) return;
+    z.onclick=()=>i.click();
+    i.onchange=()=>{ set([...i.files]); };
+    ['dragenter','dragover'].forEach(e=>z.addEventListener(e,ev=>{ev.preventDefault();z.classList.add('on');}));
+    ['dragleave','drop'].forEach(e=>z.addEventListener(e,ev=>{ev.preventDefault();z.classList.remove('on');}));
+    z.addEventListener('drop',ev=>{ set([...ev.dataTransfer.files]); });
+  };
+  hook('#dz1','#f1',false,fs=>{ F.final=fs[0]||null; fileRows('#l1',F.final?[F.final]:[],()=>{F.final=null;fileRows('#l1',[],()=>{});}); });
+  hook('#dz2','#f2',true,fs=>{ F.breakdown=[...F.breakdown,...fs].slice(0,5);
+    fileRows('#l2',F.breakdown,i=>{F.breakdown.splice(i,1);fileRows('#l2',F.breakdown,()=>{});}); });
+  fileRows('#l1',F.final?[F.final]:[],()=>{F.final=null;render();});
+  fileRows('#l2',F.breakdown,i=>{F.breakdown.splice(i,1);render();});
+
+  const go=$('#go'); if(go) go.onclick=submit;
+  loadGallery();
+}
+
+async function loadGallery(){
+  const el=$('#gal'); if(!el) return;
+  let rows=[];
+  if(DEMO){ rows=[{category:'Digital Painting',student:'A student',title:'Night market',submitted_at:new Date().toISOString()}]; }
+  else { const {data}=await sb.rpc('acad_aotm_gallery',{p_ym:null}); rows=data||[]; }
+  if(!rows.length){ el.innerHTML=`<div class="hint">Nothing yet this month. Be the first — the gallery is empty and every category is open.</div>`; return; }
+  el.innerHTML=rows.map(r=>`<div class="g">
+    <div class="im">${r.final?'':'preview on approval'}</div>
+    <div class="b"><div class="t">${esc(r.title||r.category)}</div>
+    <div class="s">${esc(r.student)} &middot; ${esc(r.category)}</div>
+    <div class="s">${new Date(r.submitted_at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>
+    </div></div>`).join('');
+}
+
+async function submit(){
+  if(BUSY) return;
+  if(!F.category) return toast('Choose a category first.');
+  if(!F.final) return toast('Your final piece is missing.');
+  if(F.breakdown.length<3) return toast('Head office asks for the break-up — add at least 3 breakdown images.');
+  if(!F.agree) return toast('Please confirm the work is your own.');
+  if(DEMO) return toast('Demo mode — sign in on the live portal to send an entry.');
+
+  BUSY=true; $('#go').disabled=true;
+  const bar=$('#bar'), fill=bar.querySelector('i'), prog=$('#prog');
+  bar.style.display='block';
+  const step=(t,p)=>{ prog.textContent=t; fill.style.width=Math.round(p*100)+'%'; };
+
+  try{
+    let tok=await driveToken();
+    if(!tok){ step('Asking Google for permission…',.02); await askDrive(); return; }
+
+    step('Recording your entry…',.04);
+    const {data:eid,error:se}=await sb.rpc('acad_aotm_submit',
+      {p_category:F.category,p_title:F.title,p_note:F.note,p_source_link:F.source});
+    if(se) throw se;
+
+    const folder=await driveFolder(tok);
+    const total=1+F.breakdown.length; let done=0;
+    const put=async(file,kind,seq)=>{
+      const ext=(file.name.split('.').pop()||'jpg').toLowerCase();
+      const {data:fname,error:fe}=await sb.rpc('acad_aotm_file',
+        {p_entry:eid,p_kind:kind,p_seq:seq,p_ext:ext,p_drive_id:null,p_bytes:file.size});
+      if(fe) throw fe;
+      step('Uploading '+fname,(done+.05)/total);
+      const id=await driveUpload(tok,file,fname,folder,p=>step('Uploading '+fname,(done+p)/total));
+      await sb.rpc('acad_aotm_file',{p_entry:eid,p_kind:kind,p_seq:seq,p_ext:ext,p_drive_id:id,p_bytes:file.size});
+      done++;
+    };
+    await put(F.final,'final',1);
+    for(let i=0;i<F.breakdown.length;i++) await put(F.breakdown[i],'breakdown',i+1);
+
+    step('Sent.',1);
+    toast('Your entry is in. Your faculty will review it before the 4th.',7000);
+    F={category:'',title:'',note:'',source:'',final:null,breakdown:[],agree:false};
+    await load();
+  }catch(e){
+    console.error(e);
+    toast((e&&e.message)||'Something went wrong. Nothing was lost — try again.',8000);
+  }finally{ BUSY=false; const g=$('#go'); if(g) g.disabled=false; }
+}
+
+/* ------------------------------- boot --------------------------------- */
+async function load(){
+  if(DEMO){
+    ME={role:'student',name:'Demo student'};
+    D={month:{ym:'2027-01',label:'January 2027',theme:'NEW YEAR 2027',
+        theme_note:'Fresh beginnings, bold ideas, creative aspirations.',deadline:'2027-01-04'},
+       categories:[{code:'painting',name:'Digital Painting',grp:null,final_kind:'image'},
+                   {code:'matte',name:'Matte Painting',grp:null,final_kind:'image'},
+                   {code:'arch',name:'Architectural Visualisation',grp:'3D Artworks',final_kind:'image'},
+                   {code:'mograph',name:'Motion Graphics',grp:'Visual Effects',final_kind:'video'}],
+       mine:[], wins:[], untaken:['Lighting and Rendering','Game Prop'], counts:{}};
+    render(); return;
+  }
+  const {data:me}=await sb.rpc('acad_whoami'); ME=me||null;
+  if(window.ZicaPreview&&ME) ZicaPreview.show(ME,sb);
+  const {data,error}=await sb.rpc('acad_aotm_home');
+  if(error){ $('#app').innerHTML=`<div class="wrap">${head()}<div class="card">
+    <b>This page could not load.</b><p class="lede" style="margin-top:6px">${esc(error.message)}</p></div></div>`; return; }
+  D=data||{}; render();
+}
+
+async function boot(){
+  if(DEMO){ await load(); return; }
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){
+    $('#app').innerHTML=`<div class="wrap">${head()}<div class="gate">
+      <h1>Artist of the Month</h1>
+      <p class="lede" style="margin:10px auto">Sign in with your ZICA email to send an entry.</p>
+      <button class="gbtn" id="si">Continue with Google</button></div></div>`;
+    $('#si').onclick=()=>sb.auth.signInWithOAuth({provider:'google',
+      options:{scopes:DRIVE_SCOPE,redirectTo:location.href}});
+    return;
+  }
+  await load();
+  if(sessionStorage.getItem('aotm-return')){ sessionStorage.removeItem('aotm-return');
+    toast('Google access granted. Choose your files again and send.',6000); }
+}
+boot();
+</script>
+</body>
+</html>

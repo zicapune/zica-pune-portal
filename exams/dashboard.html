@@ -85,6 +85,16 @@ input,textarea{font:inherit;color:var(--ink)}
 .st .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--zica),var(--zica2))}
 
 .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin-top:12px}
+.pnag{margin-top:16px;background:linear-gradient(135deg,#2a1d10,#1e1b17);border:1px solid #6b4a1e;
+  border-radius:14px;padding:16px 18px}
+.pnag .pn-h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.pnag .pn-h b{font-size:15px;color:#f0b86a}
+.pnag .pn-h span{font-size:12.5px;color:#b99766}
+.pnag p{margin:7px 0 0;font-size:13px;color:#cfc3b2;line-height:1.55;max-width:70ch}
+.pnag .pn-l{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.pnag .pn-l span{font-size:12px;background:#3a2a18;border:1px solid #6b4a1e;color:#f0b86a;
+  padding:4px 11px;border-radius:999px}
+.pnag .btn{margin-top:13px}
 .q{position:relative;display:flex;gap:13px;align-items:flex-start;padding:15px 16px;background:var(--card);
   border:1px solid var(--line);border-radius:var(--r);transition:.16s}
 .q:hover{border-color:var(--a1);background:var(--card2)}
@@ -321,7 +331,7 @@ const DEMO = new URLSearchParams(location.search).has('demo')
 const LOGO='assets/brand/zica-horizontal-dark.png';
 const LINKS={exams:'./',ack:'./ack.html',faculty:'./faculty-syllabus.html',
              notes:'./notes.html', leave:'./leave.html', courses:'./courses.html',
-             syllabus:'./syllabus.html',
+             syllabus:'./syllabus.html', aotm:'./aotm.html',
              production:'https://zicapune.github.io/zica-production-portal/'};
 
 const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
@@ -337,6 +347,7 @@ const dmy=d=>{ if(!d) return null; const t=new Date(d); return isNaN(t)?String(d
 
 const sw=`stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"`;
 const I={
+ trophy:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>`,
  ack:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
  exam:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7"/></svg>`,
  film:`<svg width="17" height="17" viewBox="0 0 24 24" ${sw}><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M7 4v16M17 4v16M2.5 12h19M2.5 8h4.5M2.5 16h4.5M17 8h4.5M17 16h4.5"/></svg>`,
@@ -853,6 +864,15 @@ function render(){
       <div class="st"><div class="v">${d.presentations||0}</div><div class="k">presentations given</div></div>
     </div>`:'';
 
+  const missing=fields.filter(f=>!p[f[0]]);
+  const profNag=(isStu&&missing.length)?`<div class="pnag">
+    <div class="pn-h"><b>Your profile is ${pct}% complete.</b>
+      <span>${missing.length} thing${missing.length>1?'s':''} still missing</span></div>
+    <p>These go on your certificate and into the file we send for job assistance.
+      An incomplete profile means your certificate cannot be issued and you will not be put forward for placements.</p>
+    <div class="pn-l">${missing.map(f=>`<span>${esc(f[1])}</span>`).join('')}</div>
+    <button class="btn pri" id="pnfix">Complete it now</button></div>`:'';
+
   const links=[
     isStu?q(LINKS.ack,'vfx',I.ack,'Syllabus acknowledgement',openAck?'Confirm what was covered in class.':'Nothing waiting just now.',openAck||0,false):'',
     teaches?q(LINKS.faculty,'motion',I.teach,'Syllabus coverage','Mark what you have taught.',0,false):'',
@@ -864,6 +884,8 @@ function render(){
       'Every course as a line of software, and who has finished what.',0,false) : '',
     q(LINKS.leave,'vfx',I.leave,'Leave & online lectures',
       isStu?'Apply, attach proof, follow where it is.':'Applications come to the requests desk.',0,false),
+    q(LINKS.aotm,'anim',I.trophy,'Artist of the Month',
+      isStu?'Send your work. Judged nationally, every ZICA centre.':'Entries, approvals and what goes to head office.',0,false),
     q(LINKS.exams,'motion',I.exam,'Exams & assignments','Book exams, get assignment sheets.',0,false),
     q(LINKS.production,'anim',I.film,'Production projects','3D War Room and 2D Movie Fiesta.',0,false),
     q('#','uiux',I.pc,'Lab support','Report a lab PC problem. Not switched on yet.',0,true),
@@ -938,7 +960,7 @@ function render(){
   }).join(''):`<div class="ev"><div>Your curriculum has not reached the portal yet. It arrives from the Subject Ledger feed.</div></div>`;
 
   $('#app').innerHTML=topbar()+`<div class="wrap">
-    ${prof}${viewBar()}${mgmtPanel()}${ringStrip()}${stats}${ackPanel()}${examPanel()}${degPanel()}<div class="qs">${links}</div>${panels}
+    ${prof}${viewBar()}${profNag}${mgmtPanel()}${ringStrip()}${stats}${ackPanel()}${examPanel()}${degPanel()}<div class="qs">${links}</div>${panels}
     ${isStu?`<div class="sec"><div class="shd"><h2>My course timeline</h2>
       <span class="tiny dim">in progress first, then what is still to come</span></div>
       <div class="tl">${tl}</div></div>`:''}
@@ -947,6 +969,9 @@ function render(){
 
   const ed=$('#edp');
   if(ed) ed.onclick=()=>{EDIT=!EDIT;render();};
+  const pn=$('#pnfix');
+  if(pn) pn.onclick=()=>{EDIT=true;render();
+    setTimeout(()=>{const f=$('#frm');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});},60);};
   const sp=$('#svp');
   if(sp) sp.onclick=async()=>{
     const v=id=>{const e=$('#'+id);return e?e.value.trim():null;};
