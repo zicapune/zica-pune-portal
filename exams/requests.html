@@ -79,6 +79,12 @@ section>h2 .n{color:var(--zica2)}
 .meta{margin-top:7px;font-size:13px;color:var(--mute)}
 .detail{margin-top:10px;padding:11px 13px;border-radius:10px;background:var(--card2);border:1px solid var(--line);
   font-size:13.5px;color:var(--ink2);white-space:pre-wrap}
+.rsn{flex:1;min-width:180px;background:#1e222a;border:1px solid var(--line2);color:var(--ink);
+  border-radius:9px;padding:8px 11px;font:inherit;font-size:12.5px}
+.b{height:34px;padding:0 14px;border-radius:9px;font-size:12.5px;font-weight:700;border:1px solid var(--line2);background:#20242c;color:var(--ink2)}
+.b.ok{background:var(--zica);border-color:var(--zica);color:#1a1206}
+.b.no{background:#2c1418;border-color:#6d2b36;color:#f58a9c}
+.b[disabled]{opacity:.45}
 .acts{margin-top:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .chk{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink2);cursor:pointer;user-select:none}
 .chk input{width:16px;height:16px;accent-color:var(--zica)}
@@ -119,7 +125,7 @@ const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
-let ME=null,D=null,BUSY=false;
+let ME=null,D=null,BUSY=false,AOTM=[];
 
 function toast(m,ms=3400){const t=$('#toast');t.textContent=m;t.classList.add('on');
   clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms);}
@@ -190,6 +196,31 @@ function leaveRow(l){
     ${acts}</div>`;
 }
 
+function aotmSec(){
+  const Q=AOTM||[];
+  const rows=Q.map(e=>`<div class="row act" data-aid="${e.id}">
+    <div class="rh"><b>${esc(e.student)}</b>
+      <span class="pill wait">${esc(e.category)}</span>
+      <span class="sp"></span>
+      <span class="tiny mute">${new Date(e.submitted_at).toLocaleString('en-GB',
+        {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span></div>
+    ${e.title?`<div class="meta"><b>${esc(e.title)}</b></div>`:''}
+    ${e.note?`<div class="meta">${esc(e.note)}</div>`:''}
+    <div class="meta">${(e.files||[]).map(f=>f.drive_id
+        ? `<a href="https://drive.google.com/file/d/${esc(f.drive_id)}/view" target="_blank" rel="noopener"
+             style="color:var(--zica2);margin-right:12px">${esc(f.kind)}</a>`
+        : `<span class="tiny mute" style="margin-right:12px">${esc(f.kind)} — not uploaded</span>`).join('')}</div>
+    <div class="acts">
+      <button class="b ok" data-ay="${e.id}">Approve for head office</button>
+      <button class="b no" data-an="${e.id}">Not this one</button>
+      <input class="rsn" data-ar="${e.id}" placeholder="A line back to the student (optional)">
+    </div></div>`).join('');
+  return `<section><h2>Artist of the Month — waiting on you
+    ${Q.length?`<span class="n">${Q.length}</span>`:''}</h2>
+    ${Q.length?rows:`<div class="empty">No entries waiting. Approved work goes into this month's Drive folder,
+      ready for the Academic Head to forward before the 4th.</div>`}</section>`;
+}
+
 function render(){
   const L=D.leave||[], A=D.accounts||[], H=D.held||[], G=D.contact_gaps||{}, M=D.mail||{};
   const forMe = L.filter(l=>(l.whose_move==='manager'&&D.can_verify)||(l.whose_move==='head'&&D.is_head)).length;
@@ -245,7 +276,7 @@ function render(){
     <div class="lede"><h1>Requests desk</h1>
       <p>Everything waiting on a person, in one place — so nothing sits unseen again.
          ${D.can_verify&&!D.is_head?'You verify with parents; the Academic Head decides after you.':''}</p></div>
-    ${tiles}${leaveSec}${headSecs}
+    ${tiles}${aotmSec()}${leaveSec}${headSecs}
   </div><footer><div class="wrap">ZICA Pune Kothrud · Requests desk</div></footer>`;
 
   wire();
@@ -255,6 +286,16 @@ function wire(){
   const o=$('#out'); if(o) o.onclick=async()=>{if(sb)await sb.auth.signOut();location.reload();};
   if(window.ZicaSwitch&&$('#sw'))
     ZicaSwitch.mount({here:'dashboard',role:D.is_head?'admin':'management',into:$('#sw')});
+
+  document.querySelectorAll('[data-ay],[data-an]').forEach(b=>b.onclick=()=>act(async()=>{
+    const id=+(b.dataset.ay||b.dataset.an), ok=!!b.dataset.ay;
+    const box=document.querySelector(`.rsn[data-ar="${id}"]`);
+    const {error}=await sb.rpc('acad_aotm_decide',
+      {p_entry:id,p_ok:ok,p_note:box?box.value.trim():null});
+    if(error){ toast(error.message); return false; }
+    toast(ok?'Approved. It goes to head office with the month.':'Marked as not approved.');
+    return true;
+  }));
 
   document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>act(async()=>{
     const id=+b.dataset.v, ok=b.dataset.ok==='1';
@@ -302,6 +343,7 @@ function gate(m){
 }
 
 async function load(){
+  try{ const {data:q}=await sb.rpc('acad_aotm_queue'); AOTM=q||[]; }catch(e){ AOTM=[]; }
   const {data}=await sb.rpc('acad_requests_desk');
   if(!data||!data.ok) return gate((data&&data.why)||'You do not have access to this desk.');
   D=data; render();
