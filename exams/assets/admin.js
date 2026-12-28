@@ -285,7 +285,15 @@ async function dash() {
     if (!S.toured) { S.toured = true; setTimeout(() => { if (!$('.ov') && !$('.drawer')) runTour(false); }, 1000); }
   };
   await draw();
-  timer = setInterval(() => { if (!$('.ov') && !$('.drawer') && S.tab === 'dash') draw(); }, 15000);
+  timer = setInterval(() => {
+  // never redraw out from under someone who is reading or typing
+  if ($('.ov') || $('.drawer')) return;
+  if (document.querySelector('details[open]')) return;
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+  if (window.getSelection && String(window.getSelection()).length > 2) return;
+  if (S.tab === 'dash') draw();
+}, 30000);
 }
 setInterval(() => $$('[data-dl]').forEach((b) => (b.textContent = mmss(Date.parse(b.dataset.dl) - Date.now()))), 1000);
 const feedCls = (k) => ({ violation: 'warn', paused: 'bad', finished: 'ok', start: 'info', absence_request: 'warn', booking_request: 'warn', booking_approved: 'ok', assignment_submit: 'info', claim: 'warn', admin: 'mark' }[k] || '');
