@@ -65,6 +65,9 @@ const STAFF_TABS = [['prac', 'Practical marking'], ['subs', 'Assignment reviews'
 const tabs = () => (META?.is_admin ? ADMIN_TABS : STAFF_TABS);
 function frame(inner) {
   const c = ME?.counts || {}, live = c.live || 0, req = (c.requests || 0) + (c.claims || 0), sub = c.submissions || 0;
+  (async () => { try {
+    if (window.ZicaPreview) { const { data } = await sb.rpc('acad_whoami'); if (data) window.ZicaPreview.show(data, sb); }
+  } catch (e) {} })();
   root.innerHTML = topBar({ email: ME.me, name: ME.me }, `<button class="btn sm ghost tourbtn" data-tour="tourbtn" title="Show me around">${svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9M12 17h.01"/>', 16)} Tour</button>` + (META.is_admin ? `<a class="btn sm ghost" href="./" target="_blank">Student view ↗</a>` : '<span class="pill">Faculty</span>')) +
     `<nav class="anav"><div class="wrap">${tabs().map(([k, t]) => `<a href="#/${k}" class="${S.tab === k ? 'on' : ''}">${t}${
       k === 'dash' && live ? `<span class="pill bad">${live} live</span>` : k === 'requests' && req ? `<span class="pill warn">${req}</span>` : k === 'subs' && sub ? `<span class="pill info">${sub}</span>` : ''}</a>`).join('')}</div></nav>

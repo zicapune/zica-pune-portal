@@ -182,10 +182,10 @@ export const GOOGLE_SVG = `<svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.
 const B = 'assets/brand/';
 export function topBar(user, extra = '', tag = 'Exam portal') {
   return `<header class="top"><div class="wrap">
-    <a class="brand" href="./" aria-label="ZICA Pune exam portal home">
+    <a class="brand" href="./dashboard.html" aria-label="Back to your ZICA dashboard">
       <img class="full" src="${B}zica-horizontal-dark.png" alt="ZICA — Zee Institute of Creative Art">
       <img class="markonly" src="${B}zica-mark.png" alt="ZICA">
-      <span class="tag"><b>Pune</b>${esc(tag)}</span></a>
+      </a><a class="tag" href="./" aria-label="Exam portal home"><b>Pune</b>${esc(tag)}</a>
     <div class="sp"></div>${extra}
     ${user ? `<div class="who"><span class="nm">${esc(user.name || user.email)}</span><div class="avatar">${esc(initials(user.name || user.email))}</div>
       <button class="btn sm ghost" data-signout title="Sign out">Sign out</button></div>` : ''}

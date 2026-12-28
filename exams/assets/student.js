@@ -71,10 +71,30 @@ async function boot() {
     if (ME.student) PR = (await api('exam_prac_me').catch(() => ({}))) || {};
     if (ME.student) contact().catch(() => {});
   } catch (e) { return fatal(errText(e)); }
+  showPreviewBar();
   if (!ME.student) return notRegistered();
   if (ME.student.blocked) return fatal('Your account is on hold. Please contact the Academic Head.');
   window.addEventListener('hashchange', route);
   route();
+}
+
+/* The "seeing the portal as X" bar follows you into the exam portal too. */
+async function showPreviewBar() {
+  try {
+    if (!window.ZicaPreview || DEMO) return;
+    const { data } = await sb.rpc('acad_whoami');
+    if (data) window.ZicaPreview.show(data, sb);
+  } catch (e) { /* the bar is never worth breaking the page for */ }
+}
+
+/* Shown when a student is behind on assignments. The exam is no longer
+   blocked, but they must understand what being behind costs them. */
+function asgWarn(A) {
+  if (!A || !A.req || (A.submitted || 0) >= Math.ceil(A.req / 2)) return '';
+  return `<div class="asgwarn"><b>You can still sit this exam.</b>
+    But your certificate and placement support need at least half your
+    assignments in — ${A.submitted || 0} of ${A.req} so far.
+    Speak to your faculty about what is outstanding.</div>`;
 }
 
 function bindTop() {
@@ -391,6 +411,7 @@ function subjectCard(c, s, i) {
       action = `<a class="btn pri sm" href="${href}">${s.best ? `Retake · ${left} left` : 'Start exam'}</a>`;
       if (s.slot) status += ` <span class="pill info">Till ${fmtTime(s.slot.ends_at)}</span>`; break;
     case 'book':
+      /* falls through to the usual booking card, with the warning above it */
       status = s.best ? `<span class="pill">Best ${s.best.score}/${s.best.max} · ${left} attempt${left === 1 ? '' : 's'} left</span>` : `<span class="pill ok">Eligible</span>`;
       action = `<div class="small muted" style="margin-bottom:8px">${s.interrupted ? 'Your last exam was ended early (camera / rules). You can book a retake now.' : `Pick a date and time within ${ME.settings.book_days || 30} days.`}</div>${bookBtn(s.best || s.interrupted ? 'Book a retake' : 'Book exam date')}`; break;
     case 'requested':
@@ -410,8 +431,8 @@ function subjectCard(c, s, i) {
       status = `<span class="pill">Next in line</span>`;
       action = `<div class="small muted">Exams follow your course order. Book a date for <b style="color:var(--ink)">${esc(s.seq_block)}</b> first — then you can book this one too (for a later date).</div>`; break;
     case 'assignments':
-      status = `<span class="pill warn">Assignments ${got}/${A.need} needed</span>`;
-      action = `<div class="small muted">Please submit at least ${A.need} of ${A.req} assignments, with at least one from every level, to open this exam.${lvMiss(A) ? `<br><b style="color:var(--ink2)">${lvMiss(A)}</b>` : ''}</div>`; break;
+      status = `<span class="pill warn">Assignments ${got}/${A.need}</span>`;
+      action = asgWarn(A) + bookBtn('Book your exam'); break;
     case 'held':
       status = `<span class="pill warn">⏳ Result on hold</span>`;
       action = `<div class="small muted" style="margin-bottom:8px">Exam written. Your result shows once you submit at least ${A.need || A.req} of ${A.req} assignments, with at least one from every level — ${A.submitted || 0} submitted so far.${lvMiss(A) ? `<br><b style="color:var(--ink2)">${lvMiss(A)}</b>` : ''}</div><button class="btn sm" data-book="${s.id}">🔁 Book a retake</button>`; break;
