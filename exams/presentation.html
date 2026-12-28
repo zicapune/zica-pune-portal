@@ -345,9 +345,8 @@ function won(s){
   const a=$('#wOpen');
   if(s.link){ a.href=s.link; a.style.display=''; } else { a.style.display='none'; }
   $('#ov').classList.add('on');
-  burst(); startClap();
   $('#wStop').style.display='';
-  $('#clapTxt').textContent='The room is clapping \u2014 stop it when they reach the front';
+  reveal(s);
 }
 $('#wStop').onclick=()=>{ stopClap(); $('#wStop').style.display='none';
   $('#clapTxt').textContent='Over to you, '+(SEL?SEL.name.split(' ')[0]:''); };
@@ -474,6 +473,7 @@ function startClap(){
   });
 }
 function stopClap(){
+  if(SEQ){ try{ SEQ.pause(); }catch(e){} SEQ=null; }
   if(CLAP){ clearInterval(CLAP); CLAP=null; }
   if(CLAPEL){ try{ CLAPEL.pause(); }catch(e){} CLAPEL=null; }
 }
@@ -491,6 +491,38 @@ function ticker(sec){
     }
   }catch(e){}
 }
+/* The reveal, in three beats:
+     "And the wheel has chosen..."   name holds back
+     a beat, and the name lands
+     "Please welcome, to the stage!" and the hall goes up          */
+const SFX={a:'assets/sfx/announcer-a.mp3', b:'assets/sfx/announcer-b.mp3'};
+let SEQ=null;
+function play(src){
+  return new Promise(res=>{
+    try{
+      const el=new Audio(src); el.volume=1;
+      el.onended=()=>res(); el.onerror=()=>res();
+      el.play().then(()=>{ SEQ=el; }).catch(()=>res());
+      setTimeout(res, 5000);                 // never hang the reveal on audio
+    }catch(e){ res(); }
+  });
+}
+async function reveal(s){
+  const h2=$('#wName'), cs=$('#wCourse'), tp=$('#wTopic');
+  h2.style.opacity='0'; cs.style.opacity='0'; tp.style.opacity='0';
+  $('#clapTxt').textContent='\u2026';
+  await play(SFX.a);                          // "And the wheel has chosen..."
+  await new Promise(r=>setTimeout(r,450));    // the beat
+  h2.style.transition='opacity .45s'; h2.style.opacity='1';
+  burst();
+  await new Promise(r=>setTimeout(r,520));
+  await play(SFX.b);                          // "Please welcome, to the stage!"
+  cs.style.transition=tp.style.transition='opacity .4s';
+  cs.style.opacity='1'; tp.style.opacity='1';
+  startClap(); burst();
+  $('#clapTxt').textContent='The room is clapping \u2014 stop it when they reach the front';
+}
+
 /* ring of marquee bulbs, chasing round the rim */
 (function bulbs(){
   const el=$('#bulbs'); if(!el) return;
