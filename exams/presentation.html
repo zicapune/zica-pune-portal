@@ -197,7 +197,8 @@ h1{font-family:var(--disp);font-size:clamp(32px,6vw,58px);font-weight:700;margin
   <div class="clap"><span id="clapTxt">The room is clapping</span>
     <span class="dots"><i></i><i></i><i></i></span></div>
   <div class="wbtns">
-    <a class="wb p" id="wOpen" target="_blank" rel="noopener">Open their presentation</a>
+    <button class="wb p" id="wStop">Let's start the presentation</button>
+    <a class="wb g" id="wOpen" target="_blank" rel="noopener">Open their presentation</a>
     <button class="wb g" id="wDone">They have presented</button>
   </div>
 </div></div>
@@ -270,7 +271,7 @@ function spin(){
   const live=POOL.filter(s=>!s.done);
   if(SPINNING||!live.length) return;
   SPINNING=true; $('#spin').disabled=true;
-  tick(live.length);
+  ticker(5.6);
   const n=live.length, step=360/n;
   const pick=Math.floor(Math.random()*n);
   // land the chosen wedge under the pointer at the top
@@ -295,14 +296,15 @@ function won(s){
   const a=$('#wOpen');
   if(s.link){ a.href=s.link; a.style.display=''; } else { a.style.display='none'; }
   $('#ov').classList.add('on');
-  burst(); applause(7);
-  let left=7; $('#clapTxt').textContent='The room is clapping';
-  const iv=setInterval(()=>{ if(--left<=0){ clearInterval(iv);
-    $('#clapTxt').textContent='Over to you, '+s.name.split(' ')[0]; } },1000);
+  burst(); startClap();
+  $('#wStop').style.display='';
+  $('#clapTxt').textContent='The room is clapping \u2014 stop it when they reach the front';
 }
-$('#wDone').onclick=()=>{ if(SEL){ SEL.done=true; SEL=null; }
+$('#wStop').onclick=()=>{ stopClap(); $('#wStop').style.display='none';
+  $('#clapTxt').textContent='Over to you, '+(SEL?SEL.name.split(' ')[0]:''); };
+$('#wDone').onclick=()=>{ stopClap(); if(SEL){ SEL.done=true; SEL=null; }
   $('#ov').classList.remove('on'); drawWheel(); renderList(); renderDone(); };
-$('#ov').onclick=e=>{ if(e.target.id==='ov') $('#ov').classList.remove('on'); };
+$('#ov').onclick=e=>{ if(e.target.id==='ov'){ stopClap(); $('#ov').classList.remove('on'); } };
 
 /* ------------------------------------------------------------ the list --- */
 function renderList(){
@@ -392,30 +394,54 @@ function run(){ if(running) return; running=true;
     else { cx.clearRect(0,0,innerWidth,innerHeight); running=false; }
   })();
 }
-/* clapping, made from noise — no audio files to load */
-let AC=null;
-function applause(sec){
-  try{
-    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
-    if(AC.state==='suspended') AC.resume();
-    const out=AC.createGain(); out.gain.value=.5; out.connect(AC.destination);
-    const n=Math.round(sec*34);
-    for(let i=0;i<n;i++){
-      const t=AC.currentTime+Math.random()*sec;
-      const len=0.035, buf=AC.createBuffer(1,AC.sampleRate*len,AC.sampleRate);
-      const d=buf.getChannelData(0);
-      for(let j=0;j<d.length;j++) d[j]=(Math.random()*2-1)*Math.pow(1-j/d.length,3);
-      const src=AC.createBufferSource(); src.buffer=buf;
-      const bp=AC.createBiquadFilter(); bp.type='bandpass';
-      bp.frequency.value=1100+Math.random()*2400; bp.Q.value=.8;
-      const g=AC.createGain(); g.gain.value=.08+Math.random()*.14;
-      src.connect(bp); bp.connect(g); g.connect(out); src.start(t);
-    }
-    const tail=AC.createGain(); tail.connect(AC.destination);
-    tail.gain.setValueAtTime(.001,AC.currentTime+sec-1);
-  }catch(e){ /* sound is a bonus, never a requirement */ }
+/* Clapping and ticking, synthesised here so there is no audio file to load.
+   Drop a real hall recording at assets/sfx/applause.mp3 and it is used instead. */
+let AC=null, CLAP=null, CLAPEL=null;
+const CLAP_SRC='assets/sfx/applause.mp3';
+
+function ac(){ AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==='suspended') AC.resume(); return AC; }
+
+function clapBurst(at,gain){
+  const a=ac(), len=0.04, buf=a.createBuffer(1,Math.floor(a.sampleRate*len),a.sampleRate);
+  const d=buf.getChannelData(0);
+  for(let j=0;j<d.length;j++) d[j]=(Math.random()*2-1)*Math.pow(1-j/d.length,2.6);
+  const src=a.createBufferSource(); src.buffer=buf;
+  const bp=a.createBiquadFilter(); bp.type='bandpass';
+  bp.frequency.value=900+Math.random()*2600; bp.Q.value=.7;
+  const g=a.createGain(); g.gain.value=gain;
+  src.connect(bp); bp.connect(g); g.connect(a.destination); src.start(at);
 }
 
+/* runs until the faculty stops it */
+function startClap(){
+  stopClap();
+  CLAPEL=new Audio(CLAP_SRC); CLAPEL.loop=true; CLAPEL.volume=.8;
+  CLAPEL.play().catch(()=>{
+    CLAPEL=null;
+    const step=()=>{ const a=ac(), now=a.currentTime;
+      for(let i=0;i<26;i++) clapBurst(now+Math.random()*0.5,.05+Math.random()*.12); };
+    try{ step(); CLAP=setInterval(step,500); }catch(e){}
+  });
+}
+function stopClap(){
+  if(CLAP){ clearInterval(CLAP); CLAP=null; }
+  if(CLAPEL){ try{ CLAPEL.pause(); }catch(e){} CLAPEL=null; }
+}
+
+/* the wheel ticking, each tick a little further apart as it coasts */
+function ticker(sec){
+  try{
+    const a=ac(), t0=a.currentTime; let t=0, gap=0.045;
+    while(t<sec){
+      const o=a.createOscillator(), g=a.createGain();
+      o.type='square'; o.frequency.value=1700+Math.random()*180;
+      g.gain.setValueAtTime(.045,t0+t); g.gain.exponentialRampToValueAtTime(.0005,t0+t+.028);
+      o.connect(g); g.connect(a.destination); o.start(t0+t); o.stop(t0+t+.032);
+      t+=gap; gap*=1.052;
+    }
+  }catch(e){}
+}
 drawWheel(); renderList(); renderDone();
 </script>
 </body>
