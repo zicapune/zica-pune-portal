@@ -87,6 +87,24 @@ body.live #liveBtn{background:#2c1418;border-color:#6d2b36;color:#f58a9c}
   background:radial-gradient(48% 42% at 50% 36%,rgba(255,206,126,.30),transparent 68%);
   filter:blur(16px)}
 .win h2{text-shadow:0 0 34px rgba(255,190,110,.5)}
+/* the full-screen burst that fires behind the name */
+#blast{position:fixed;inset:0;z-index:48;pointer-events:none;display:flex;
+  align-items:center;justify-content:center;overflow:hidden}
+#blast img{position:absolute;will-change:transform,opacity;opacity:0}
+@keyframes bOpen{0%{transform:scale(.06) rotate(var(--r0));opacity:0}
+  14%{opacity:1}45%{transform:scale(1.04) rotate(var(--r1));opacity:1}
+  100%{transform:scale(1.22) rotate(var(--r1));opacity:0}}
+@keyframes bDroop{0%{transform:scale(.1) translateY(-14vh);opacity:0}
+  18%{opacity:1}50%{transform:scale(1) translateY(0)}
+  100%{transform:scale(1.08) translateY(9vh);opacity:0}}
+@keyframes bFall{0%{transform:translateY(-62vh) scale(1.1);opacity:0}
+  12%{opacity:1}100%{transform:translateY(62vh) scale(1.1);opacity:0}}
+@keyframes bSpin{0%{transform:scale(.2) rotate(0);opacity:0}
+  16%{opacity:1}100%{transform:scale(1.3) rotate(260deg);opacity:0}}
+@keyframes bRays{0%{transform:scaleY(.1) scaleX(.6);opacity:0}
+  20%{opacity:1}100%{transform:scaleY(1.25) scaleX(1.1);opacity:0}}
+@keyframes bFly{0%{transform:translate(-62vw,34vh) scale(.5) rotate(-18deg);opacity:0}
+  15%{opacity:1}100%{transform:translate(58vw,-26vh) scale(1.15) rotate(14deg);opacity:0}}
 #wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 44px rgba(0,0,0,.6))}
 #rotor{transform-origin:260px 260px}
 .ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;
@@ -169,6 +187,7 @@ body.live #liveBtn{background:#2c1418;border-color:#6d2b36;color:#f58a9c}
 </head>
 <body>
 <div class="beams"><i class="beam a"></i><i class="beam b"></i><i class="beam c"></i></div>
+<div id="blast"></div>
 <canvas id="fx"></canvas>
 <div class="shell">
   <div class="top">
@@ -418,15 +437,52 @@ $('#spin').onclick=spin;
 /* ---------------------------------------------------- confetti + sound --- */
 const cv=$('#fx'), cx=cv.getContext('2d'); let bits=[];
 function size(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio;
-  cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px'; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+  cv.style.width=innerWidth+'px'; cv.style.height=innerHeight+'px';
+  cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
 addEventListener('resize',size); size();
+
+/* real confetti and petals, cut out of the artwork */
+const ATLAS=new Image(); ATLAS.src='assets/fx/confetti-atlas.webp';
+let SPR=[]; ATLAS.onerror=()=>{ ATLAS.src='assets/fx/confetti-atlas.png'; };
+fetch('assets/fx/confetti-atlas.json').then(r=>r.json()).then(j=>{SPR=j;}).catch(()=>{});
+
+/* fifteen different bursts, each moving the way its kind of firework moves */
+const FX=[
+ ['01-burst-chrysanthemum','bOpen',2600],['02-burst-willow','bDroop',3000],
+ ['03-burst-palm','bDroop',2900],      ['04-burst-ring','bOpen',2400],
+ ['05-burst-crossette','bOpen',2600],  ['06-burst-double','bOpen',2700],
+ ['07-confetti-rain','bFall',3400],    ['08-confetti-swirl','bSpin',3000],
+ ['09-streamers','bSpin',3000],        ['10-sparkle-shower','bFall',3200],
+ ['11-starburst','bOpen',2300],        ['12-glitter-cloud','bSpin',3200],
+ ['13-petals','bOpen',2800],           ['14-light-rays','bRays',2600],
+ ['15-spark-trail','bFly',2400]];
+let FXLAST=-1;
+function blast(){
+  const el=$('#blast'); if(!el) return;
+  let i; do { i=(Math.random()*FX.length)|0; } while(FX.length>1 && i===FXLAST);
+  FXLAST=i;
+  const [name,anim,ms]=FX[i];
+  const img=new Image();
+  img.src='assets/fx/'+name+'.webp';
+  img.onerror=()=>{ img.onerror=null; img.src='assets/fx/'+name+'.png'; };
+  const side=Math.min(innerWidth,innerHeight)*(anim==='bFall'||anim==='bRays'?1.5:1.15);
+  img.style.width=side+'px'; img.style.height=side+'px';
+  img.style.setProperty('--r0',(Math.random()*40-20)+'deg');
+  img.style.setProperty('--r1',(Math.random()*30-15)+'deg');
+  img.style.animation=`${anim} ${ms}ms cubic-bezier(.16,.84,.34,1) forwards`;
+  el.appendChild(img);
+  setTimeout(()=>img.remove(), ms+120);
+}
+
 function burst(){
-  const C=['#EC6A22','#FF9A4C','#F0CE7E','#FDE3C8','#C8942F'];
-  for(let i=0;i<190;i++) bits.push({
-    x:innerWidth/2+(Math.random()-.5)*160, y:innerHeight/2-40,
-    vx:(Math.random()-.5)*15, vy:-7-Math.random()*13,
-    w:5+Math.random()*7, h:8+Math.random()*10, r:Math.random()*6,
-    vr:(Math.random()-.5)*.4, c:C[(Math.random()*C.length)|0], life:1 });
+  blast();
+  const C=['#EC6A22','#FF9A4C','#F0CE7E','#FF4D8D','#3FD8E8','#9BE45B','#A86BFF'];
+  for(let i=0;i<210;i++) bits.push({
+    x:innerWidth/2+(Math.random()-.5)*210, y:innerHeight/2-30,
+    vx:(Math.random()-.5)*17, vy:-8-Math.random()*14,
+    w:7+Math.random()*12, r:Math.random()*6, vr:(Math.random()-.5)*.45,
+    c:C[(Math.random()*C.length)|0], life:1,
+    s:SPR.length?SPR[(Math.random()*SPR.length)|0]:null });
   if(bits.length) run();
 }
 let running=false;
@@ -434,10 +490,15 @@ function run(){ if(running) return; running=true;
   (function f(){
     cx.clearRect(0,0,innerWidth,innerHeight);
     bits=bits.filter(b=>b.life>0);
-    bits.forEach(b=>{ b.vy+=.34; b.x+=b.vx; b.y+=b.vy; b.vx*=.995; b.r+=b.vr;
-      if(b.y>innerHeight+40) b.life=0;
-      cx.save(); cx.translate(b.x,b.y); cx.rotate(b.r); cx.fillStyle=b.c;
-      cx.fillRect(-b.w/2,-b.h/2,b.w,b.h); cx.restore(); });
+    bits.forEach(b=>{ b.vy+=.33; b.x+=b.vx; b.y+=b.vy; b.vx*=.995; b.r+=b.vr;
+      if(b.y>innerHeight+50) b.life=0;
+      cx.save(); cx.translate(b.x,b.y); cx.rotate(b.r);
+      if(b.s && ATLAS.complete && ATLAS.naturalWidth){
+        const k=b.w/Math.max(b.s.w,b.s.h)*1.9;
+        cx.drawImage(ATLAS,b.s.x,b.s.y,b.s.w,b.s.h,
+          -b.s.w*k/2,-b.s.h*k/2,b.s.w*k,b.s.h*k);
+      } else { cx.fillStyle=b.c; cx.fillRect(-b.w/2,-b.w*1.4/2,b.w,b.w*1.4); }
+      cx.restore(); });
     if(bits.length) requestAnimationFrame(f);
     else { cx.clearRect(0,0,innerWidth,innerHeight); running=false; }
   })();
