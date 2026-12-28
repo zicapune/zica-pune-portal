@@ -41,6 +41,52 @@ h1{font-family:var(--disp);font-size:clamp(32px,6vw,58px);font-weight:700;margin
 .stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;
   display:flex;flex-direction:column;align-items:center}
 .wheelwrap{position:relative;width:min(100%,470px);aspect-ratio:1}
+/* ---- the hall: sweeping spotlights behind everything ---- */
+.beams{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.55}
+.beam{position:absolute;top:-30vh;left:50%;width:30vw;height:170vh;
+  background:linear-gradient(to bottom,rgba(255,200,120,.30),rgba(255,160,80,.07) 42%,transparent 72%);
+  filter:blur(26px);transform-origin:50% 0;mix-blend-mode:screen}
+.beam.a{animation:sweepA 11s ease-in-out infinite}
+.beam.b{animation:sweepB 14s ease-in-out infinite;background:linear-gradient(to bottom,rgba(255,140,70,.26),rgba(236,106,34,.06) 45%,transparent 72%)}
+.beam.c{animation:sweepC 17s ease-in-out infinite;width:18vw}
+@keyframes sweepA{0%,100%{transform:translateX(-62%) rotate(-26deg)}50%{transform:translateX(-30%) rotate(17deg)}}
+@keyframes sweepB{0%,100%{transform:translateX(-38%) rotate(22deg)}50%{transform:translateX(-70%) rotate(-19deg)}}
+@keyframes sweepC{0%,100%{transform:translateX(-50%) rotate(6deg)}50%{transform:translateX(-52%) rotate(-9deg)}}
+
+/* ---- marquee bulbs around the rim ---- */
+.bulbs{position:absolute;inset:4px;pointer-events:none}
+.bulbs i{position:absolute;width:11px;height:11px;border-radius:50%;left:50%;top:50%;margin:-5.5px;
+  background:radial-gradient(circle at 36% 32%,#fff8e2,#ffcf72 46%,#b9802a);
+  box-shadow:0 0 10px 3px rgba(255,196,96,.75);animation:chase 1.25s linear infinite}
+@keyframes chase{0%,45%{opacity:1;box-shadow:0 0 12px 4px rgba(255,200,100,.85)}
+  55%,100%{opacity:.26;box-shadow:0 0 5px 1px rgba(255,190,90,.3)}}
+.stage{position:relative;overflow:visible;
+  background:radial-gradient(130% 90% at 50% -12%,#2c1d10 0%,#1b1e25 58%);border-color:#4a3620}
+.stage::after{content:"";position:absolute;left:50%;bottom:-2px;width:72%;height:34px;
+  transform:translateX(-50%);background:radial-gradient(60% 100% at 50% 0,rgba(255,170,80,.26),transparent 70%);
+  filter:blur(10px);pointer-events:none}
+
+/* ---- live mode: the projector screen ---- */
+body.live .side,body.live .top,body.live .foot,body.live .counts{display:none}
+body.live .shell{max-width:none;padding:0;height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px}
+body.live .hero{padding:0 0 4px}
+body.live h1{font-size:clamp(32px,5vw,64px);margin:0}
+body.live .grid{display:block;margin:0}
+body.live .stage{background:none;border:0;padding:0}
+body.live .wheelwrap{width:min(66vh,620px)}
+body.live .go{height:66px;font-size:23px;padding:0 54px}
+body.live .beams{opacity:1}
+#liveBtn{position:fixed;right:16px;bottom:16px;z-index:45;background:#20242c;border:1px solid var(--line2);
+  color:var(--ink2);border-radius:11px;padding:10px 16px;font-weight:700;font-size:13px;cursor:pointer}
+body.live #liveBtn{background:#2c1418;border-color:#6d2b36;color:#f58a9c}
+
+/* ---- the reveal: a spotlight hits them ---- */
+.win::before{content:"";position:absolute;left:50%;top:-56%;width:150%;height:160%;
+  transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(48% 42% at 50% 36%,rgba(255,206,126,.30),transparent 68%);
+  filter:blur(16px)}
+.win h2{text-shadow:0 0 34px rgba(255,190,110,.5)}
 #wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 44px rgba(0,0,0,.6))}
 #rotor{transform-origin:260px 260px}
 .ptr{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:3;
@@ -122,6 +168,7 @@ h1{font-family:var(--disp);font-size:clamp(32px,6vw,58px);font-weight:700;margin
 </style>
 </head>
 <body>
+<div class="beams"><i class="beam a"></i><i class="beam b"></i><i class="beam c"></i></div>
 <canvas id="fx"></canvas>
 <div class="shell">
   <div class="top">
@@ -139,6 +186,7 @@ h1{font-family:var(--disp);font-size:clamp(32px,6vw,58px);font-weight:700;margin
   <div class="grid">
     <div class="stage">
       <div class="wheelwrap">
+        <div class="bulbs" id="bulbs"></div>
         <svg class="ptr" width="40" height="34" viewBox="0 0 40 34">
           <path d="M20 33 L3 2 Q20 10 37 2 Z" fill="url(#pg)"/>
           <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
@@ -186,6 +234,7 @@ h1{font-family:var(--disp);font-size:clamp(32px,6vw,58px);font-weight:700;margin
     </div>
   </div>
 
+  <button id="liveBtn">Go live on the big screen</button>
   <div class="foot">Presentation Day · Portal by <b>Chaitanya Jadkar</b>, Academic Head — ZICA Pune Kothrud</div>
 </div>
 
@@ -442,6 +491,39 @@ function ticker(sec){
     }
   }catch(e){}
 }
+/* ring of marquee bulbs, chasing round the rim */
+(function bulbs(){
+  const el=$('#bulbs'); if(!el) return;
+  const N=36, R=50;                       // percent of the box
+  let h='';
+  for(let i=0;i<N;i++){
+    const a=(i/N)*Math.PI*2-Math.PI/2;
+    h+=`<i style="left:${50+R*Math.cos(a)}%;top:${50+R*Math.sin(a)}%;
+        animation-delay:${(i*1.25/N).toFixed(3)}s"></i>`;
+  }
+  el.innerHTML=h;
+})();
+
+/* the big screen. Faculty presses it when the hall is watching. */
+$('#liveBtn').onclick=async()=>{
+  const on=document.body.classList.toggle('live');
+  $('#liveBtn').textContent=on?'Leave the big screen':'Go live on the big screen';
+  try{ if(on&&document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+       else if(!on&&document.exitFullscreen&&document.fullscreenElement) await document.exitFullscreen(); }
+  catch(e){}
+};
+document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement&&document.body.classList.contains('live')){
+    document.body.classList.remove('live');
+    $('#liveBtn').textContent='Go live on the big screen';
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+    e.preventDefault(); if(!SPINNING) spin();
+  }
+});
+
 drawWheel(); renderList(); renderDone();
 </script>
 </body>
