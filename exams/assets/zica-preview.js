@@ -20,6 +20,7 @@
 
   var CSS = [
     ':host{all:initial}',
+    '@media print{:host{display:none !important}.bar{display:none !important}}',
     '*{box-sizing:border-box;font-family:Figtree,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}',
     '.bar{position:fixed;left:0;right:0;top:0;z-index:2147483600;display:flex;align-items:center;',
     'gap:12px;padding:8px 14px;background:linear-gradient(90deg,#4c2a86,#6d4ee0);color:#fff;',
@@ -74,6 +75,13 @@
       '<button class="out" id="stop">Back to myself</button>' +
       '</div>';
 
+    host.setAttribute('data-noprint','1');
+    host.style.setProperty('--zp','1');
+    if(!document.getElementById('zp-print')){
+      var ps=document.createElement('style'); ps.id='zp-print';
+      ps.textContent='@media print{#zica-preview{display:none !important}}';
+      document.head.appendChild(ps);
+    }
     document.body.appendChild(host);
     // push the page down so a sticky header is not hidden behind the bar
     document.documentElement.style.paddingTop = '44px';
