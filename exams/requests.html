@@ -125,7 +125,7 @@ const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
-let ME=null,D=null,BUSY=false,AOTM=[],RENAMES=[],HEALTH=null;
+let ME=null,D=null,BUSY=false,AOTM=[],RENAMES=[],HEALTH=null,SYS=null;
 
 function toast(m,ms=3400){const t=$('#toast');t.textContent=m;t.classList.add('on');
   clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms);}
@@ -194,6 +194,26 @@ function leaveRow(l){
     <div class="detail">${esc(l.detail)}</div>
     ${l.verify_note?`<div class="meta">Manager's note: ${esc(l.verify_note)}</div>`:''}
     ${acts}</div>`;
+}
+
+function sysSec(){
+  const H=SYS; if(!H||!H.ok) return '';
+  const t=H.tally||{};
+  const line=`<span class="tiny dim">${t.linked} of ${t.batches} batches linked ·
+    ${t.with_id} of ${t.students} students carry an ID · ${t.sent_24h} report${t.sent_24h===1?'':'s'} sent today</span>`;
+  if(H.clean) return `<div class="sec"><div class="shd"><h2>System check</h2>${line}</div>
+    <p class="tiny" style="margin:0;color:var(--ok,#5bbf86)">Nothing has drifted. Everything the
+      portal checks for is in order.</p></div>`;
+  const ord={bad:0,warn:1,info:2};
+  const rows=(H.items||[]).slice().sort((a,b)=>(ord[a.level]??3)-(ord[b.level]??3)).map(i=>`
+    <div class="row">
+      <div class="rh"><span class="pill ${i.level==='bad'?'bad':i.level==='warn'?'wait':''}">${esc(i.area)}</span>
+        <b>${esc(i.what)}</b></div>
+      <div class="tiny mute" style="margin-top:3px">${esc(i.fix)}</div>
+    </div>`).join('');
+  return `<div class="sec"><div class="shd"><h2>System check</h2>${line}</div>
+    <p class="tiny mute" style="margin:0 0 10px">The portal watches itself. These are the things
+      drifting right now, worst first.</p>${rows}</div>`;
 }
 
 function healthSec(){
@@ -343,7 +363,7 @@ function render(){
     <div class="lede"><h1>Requests desk</h1>
       <p>Everything waiting on a person, in one place — so nothing sits unseen again.
          ${D.can_verify&&!D.is_head?'You verify with parents; the Academic Head decides after you.':''}</p></div>
-    ${tiles}${renameSec()}${healthSec()}${aotmSec()}${leaveSec}${headSecs}
+    ${tiles}${sysSec()}${renameSec()}${healthSec()}${aotmSec()}${leaveSec}${headSecs}
   </div><footer><div class="wrap">ZICA Pune Kothrud · Requests desk</div></footer>`;
 
   wire();
@@ -416,6 +436,7 @@ async function load(){
   try{ const {data:rn}=await sb.rpc('acad_rename_queue');
        RENAMES=(rn&&rn.ok&&rn.rows)?rn.rows:[]; }catch(e){ RENAMES=[]; }
   try{ const {data:hh}=await sb.rpc('acad_attendance_health'); HEALTH=hh||null; }catch(e){ HEALTH=null; }
+  try{ const {data:sy}=await sb.rpc('acad_system_health'); SYS=sy||null; }catch(e){ SYS=null; }
   const {data}=await sb.rpc('acad_requests_desk');
   if(!data||!data.ok) return gate((data&&data.why)||'You do not have access to this desk.');
   D=data; render();
