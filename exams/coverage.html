@@ -309,6 +309,8 @@ $('#em').onclick=async()=>{
       `<div><b>From</b> ZICA Pune Kothrud &lt;${esc(data.to)}&gt;</div>
        <div><b>To</b> ${esc(data.to)}</div>
        <div><b>Cc</b> ${(data.cc||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
+       ${(data.bcc||[]).length?`<div><b>Bcc</b> ${(data.bcc||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}
+         <span style="color:var(--mute)">— the faculty for this batch</span></div>`:''}
        <div style="margin-top:5px"><b>Subject</b> ${esc(data.subject)}</div>
        <div style="margin-top:4px;color:var(--mute)">Attached: the report as a PDF</div>`;
     $('#ovbody').innerHTML = data.html;
