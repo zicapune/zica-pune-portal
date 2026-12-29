@@ -162,6 +162,19 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .seg button[data-v=in_progress][aria-pressed=true]{background:var(--warn);color:#2a1a00}
 .seg button[data-v=upcoming][aria-pressed=true]{background:var(--line2);color:var(--ink)}
 .dt{font-size:12px;color:var(--mute)}
+.tdays{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px;
+  padding-top:9px;border-top:1px dashed var(--line2)}
+.tdays .spanlbl{font-size:11.5px;color:var(--zica2);font-weight:700;margin-right:4px}
+.tday{display:inline-flex;align-items:center;gap:5px;background:var(--bg2);
+  border:1px solid var(--line2);border-radius:999px;padding:3px 5px 3px 10px;font-size:11.5px;color:var(--ink2)}
+.tday button{background:none;border:0;color:var(--mute);font-size:14px;line-height:1;
+  cursor:pointer;padding:0 3px}
+.tday button:hover{color:var(--bad)}
+.addday{background:none;border:1px dashed var(--line2);color:var(--mute);border-radius:999px;
+  padding:3px 11px;font-size:11.5px;cursor:pointer}
+.addday:hover{border-color:var(--zica);color:var(--zica2)}
+.dayin{background:var(--bg2);border:1px solid var(--line2);color:var(--ink);
+  border-radius:8px;padding:3px 8px;font:inherit;font-size:11.5px}
 .dt input{background:var(--bg2);border:1px solid var(--line2);color:var(--ink);border-radius:8px;padding:4px 8px;font:inherit;font-size:12px}
 .saved{font-size:12px;color:var(--ok);opacity:0;transition:opacity .25s}
 .saved.show{opacity:1}
@@ -937,11 +950,13 @@ async function openBatch(tab){
 // fetch the syllabus without leaving the register
 async function loadTopicsQuiet(tab){
   if (DEMO){ buildDemoTopics(tab); TOPICS_TAB = tab; return; }
-  const [{data}, {data:micro}] = await Promise.all([
+  const [{data}, {data:micro}, {data:tdays}] = await Promise.all([
     sb.rpc('acad_batch_topics', {p_tab: tab}),
-    sb.rpc('acad_batch_micro',  {p_tab: tab})
+    sb.rpc('acad_batch_micro',  {p_tab: tab}),
+    sb.rpc('acad_topic_days',   {p_tab: tab})
   ]);
   TOPICS = data || []; MICRO = micro || {}; TOPICS_TAB = tab;
+  TDAYS = {}; (tdays||[]).forEach(r=>{ if (r && r.n) TDAYS[r.id] = r.days || []; });
 }
 
 async function loadDayTopics(){
@@ -1003,6 +1018,7 @@ function renderBatch(){
   wireTabs();
   wireAlerts();
   wireRows();
+  wireDays();
 }
 
 /* ---- attendance ---------------------------------------------------------- */
@@ -1050,13 +1066,15 @@ function buildDemoTopics(tab){
 async function loadTopics(tab){
   if (DEMO){ buildDemoTopics(tab); TOPICS_TAB = tab; return renderBatch(); }
   $('#app').innerHTML = topbar()+`<div class="wrap"><div class="hero"><span class="spin"></span></div></div>`;
-  const [{data, error}, {data: micro}] = await Promise.all([
+  const [{data, error}, {data: micro}, {data: tdays}] = await Promise.all([
     sb.rpc('acad_batch_topics', {p_tab: tab}),
-    sb.rpc('acad_batch_micro',  {p_tab: tab})
+    sb.rpc('acad_batch_micro',  {p_tab: tab}),
+    sb.rpc('acad_topic_days',   {p_tab: tab})
   ]);
   if (error) return message('Could not load that batch','Please go back and try again.');
   TOPICS = data || [];
   MICRO  = micro || {};
+  TDAYS  = {}; (tdays||[]).forEach(r=>{ if (r && r.n) TDAYS[r.id] = r.days || []; });
   TOPICS_TAB = tab;
   renderBatch();
 }
@@ -1415,7 +1433,59 @@ function topicRow(t){
       <div class="dt ${st==='covered'?'':'hide'}">on <input type="date" value="${esc(t.covered_on||today())}" max="${today()}"></div>
       <span class="saved">Saved</span>
     </div>
+    ${daysRow(t.topic_id)}
   </div>`;
+}
+
+/* Every day a topic was taught. A topic can run across several days —
+   add one for each, and the span shows itself. */
+let TDAYS = {};              // topic_id -> ['2026-10-16', ...]
+
+function niceD(d){
+  const x=new Date(d+'T00:00:00');
+  return x.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+}
+function daysRow(tid){
+  const d = (TDAYS[tid]||[]).slice().sort();
+  const span = d.length>1 ? `<b class="spanlbl">${niceD(d[0])} – ${niceD(d[d.length-1])} · ${d.length} days</b>` : '';
+  return `<div class="tdays" data-for="${tid}">
+    ${span}
+    ${d.map(x=>`<span class="tday">${niceD(x)}<button data-del="${x}" title="Remove this day">×</button></span>`).join('')}
+    <button class="addday" data-add="${tid}">+ taught on a day</button>
+    <input type="date" class="dayin hide" data-in="${tid}" max="${today()}">
+  </div>`;
+}
+
+async function toggleDay(tid, date, on){
+  if (!date) return;
+  TDAYS[tid] = TDAYS[tid] || [];
+  if (on){ if (!TDAYS[tid].includes(date)) TDAYS[tid].push(date); }
+  else   { TDAYS[tid] = TDAYS[tid].filter(d=>d!==date); }
+  const host = document.querySelector(`.tdays[data-for="${tid}"]`);
+  if (host) host.outerHTML = daysRow(tid);
+  wireDays();
+  if (!DEMO && sb){
+    const {error} = await sb.rpc('acad_topic_day',
+      {p_tab: CUR.tab, p_topic: tid, p_date: date, p_on: on});
+    if (error) alert('That day did not save: ' + (error.message||'please try again'));
+  }
+}
+
+function wireDays(){
+  document.querySelectorAll('.tdays').forEach(row=>{
+    const tid = +row.dataset.for;
+    const inp = row.querySelector('[data-in]');
+    const add = row.querySelector('[data-add]');
+    if (add) add.onclick = ()=>{
+      inp.classList.remove('hide');
+      inp.value = inp.value || today();
+      inp.focus();
+      if (inp.showPicker) { try{ inp.showPicker(); }catch(e){} }
+    };
+    if (inp) inp.onchange = ()=> toggleDay(tid, inp.value, true);
+    row.querySelectorAll('[data-del]').forEach(b=>
+      b.onclick = ()=> toggleDay(tid, b.dataset.del, false));
+  });
 }
 
 function wireRows(){
