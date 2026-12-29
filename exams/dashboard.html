@@ -323,6 +323,36 @@ footer{padding:34px 0 48px;color:var(--dim);font-size:12.5px;text-align:center;l
 .rw{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rgo{font-size:12px;font-weight:600;color:#ff8095;white-space:nowrap}
 @media (max-width:760px){.rw{display:none}.rs{max-width:none;flex:1}}
+/* ---- star request (students only) ---- */
+.stov{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;
+  padding:18px;background:rgba(8,9,12,.72);backdrop-filter:blur(6px)}
+.stov.on{display:flex}
+.stdlg{width:min(520px,100%);background:var(--card);border:1px solid var(--line2);border-radius:var(--r2);
+  box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden;animation:strise .22s ease both}
+@keyframes strise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.sthd{padding:20px 22px 0;display:flex;gap:13px;align-items:flex-start}
+.stmk{width:40px;height:40px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--a1),var(--a2));color:#140d07;font-size:20px;line-height:1}
+.sthd h3{font-size:17px}
+.sthd .sub{color:var(--mute);font-size:12.5px;margin-top:3px}
+.stbd{padding:14px 22px 4px;color:var(--ink2);font-size:14px;line-height:1.62}
+.stbd strong{color:var(--ink);font-weight:600}
+.stbd .fine{display:block;margin-top:11px;color:var(--dim);font-size:12.5px;line-height:1.5}
+.stft{padding:16px 22px 20px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.stgo{background:linear-gradient(140deg,var(--a1),var(--a2));color:#140d07;font-weight:650;
+  padding:10px 17px;border-radius:10px;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.stgo:hover{filter:brightness(1.06)}
+.stalt{padding:10px 14px;border-radius:10px;color:var(--ink2);font-size:13.5px;border:1px solid var(--line2)}
+.stalt:hover{background:var(--card2);color:var(--ink)}
+.stno{padding:10px 6px;color:var(--dim);font-size:12.5px;margin-left:auto}
+.stno:hover{color:var(--ink2);text-decoration:underline}
+.stdone{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;
+  background:rgba(43,189,98,.11);border:1px solid rgba(43,189,98,.3);color:var(--ok);font-size:12.5px;font-weight:550}
+@media(max-width:560px){
+  .stft{gap:8px}
+  .stgo,.stalt{width:100%;justify-content:center}
+  .stno{margin:2px auto 0}
+}
 </style>
 </head>
 <body>
@@ -859,6 +889,7 @@ function render(){
           ${me.org?`<span class="ch org">${esc(me.org)}</span>`:''}
           ${(d.programmes||[]).map(x=>`<span class="ch">${esc(x)}</span>`).join('')}
           ${me.status?`<span class="ch">${esc(me.status)}</span>`:''}
+          <span id="starslot"></span>
         </div></div>
       <div class="pr"><div class="ringv">${pct}%</div><div class="tiny dim">profile complete</div></div>
     </div>`
@@ -980,6 +1011,7 @@ function render(){
       <div class="tl">${tl}</div></div>`:''}
   </div>`+foot();
   wireTop();
+  try { if (typeof STAR !== 'undefined') STAR.paint(); } catch (e) {}
 
   const toTl=()=>{const t=document.querySelector('.sec .tl');
     if(!t) return;
@@ -1008,7 +1040,108 @@ function render(){
     EDIT=false; render();
   };
 }
-boot();
+/* ---------- star request: students only, at most three times, never nags ---------- */
+/* GitHub does not report who starred, so "I have starred it" is the student's own word.
+   That is why the admin side shows it as self-reported rather than verified. */
+const STAR = (function () {
+  let S = null, opened = false;
+
+  function shell() {
+    if ($('#stov')) return;
+    const d = document.createElement('div');
+    d.className = 'stov'; d.id = 'stov';
+    d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
+    d.setAttribute('aria-labelledby', 'sttl');
+    d.innerHTML =
+      '<div class="stdlg">' +
+        '<div class="sthd"><div class="stmk">\u2605</div>' +
+          '<div><h3 id="sttl">A small thing, if you have a minute</h3>' +
+          '<div class="sub">From Chaitanya Jadkar \u00b7 Academic Head, ZICA Pune</div></div>' +
+        '</div>' +
+        '<div class="stbd" id="stbd"></div>' +
+        '<div class="stft" id="stft"></div>' +
+      '</div>';
+    document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d) later(); });
+  }
+
+  function ask() {
+    $('#stbd').innerHTML =
+      'This portal \u2014 your attendance, your syllabus, your exams, your results \u2014 was designed ' +
+      'and built in-house by <strong>Chaitanya Jadkar, Academic Head at ZICA Pune</strong>, ' +
+      'and the code for it sits openly on GitHub.' +
+      '<span class="fine">If it has been useful to you, a star on the repository is a real help. ' +
+      'It is how work like this gets noticed. One click, and you will need a free GitHub account \u2014 ' +
+      'nothing more, and nothing of yours is shared.</span>';
+    $('#stft').innerHTML =
+      '<button class="stgo" id="stgo">\u2605 Open it on GitHub</button>' +
+      '<button class="stalt" id="stlater">Maybe later</button>' +
+      '<button class="stno" id="stnever">Please don\u2019t ask again</button>';
+    $('#stgo').onclick = go;
+    $('#stlater').onclick = later;
+    $('#stnever').onclick = never;
+  }
+
+  function back() {
+    $('#stbd').innerHTML =
+      'Thank you for going across.' +
+      '<span class="fine">If the star is done, say so below and this will not come up again. ' +
+      'If you would rather not, that is completely fine \u2014 it changes nothing here.</span>';
+    $('#stft').innerHTML =
+      '<button class="stgo" id="styes">Yes, it\u2019s done</button>' +
+      '<button class="stalt" id="stnot">Not yet</button>' +
+      '<button class="stno" id="stnever2">Please don\u2019t ask again</button>';
+    $('#styes').onclick = confirmed;
+    $('#stnot').onclick = later;
+    $('#stnever2').onclick = never;
+  }
+
+  function open(on) {
+    const d = $('#stov'); if (!d) return;
+    d.classList.toggle('on', !!on);
+    document.documentElement.style.overflow = on ? 'hidden' : '';
+    if (on) { const b = $('#stgo') || $('#styes'); if (b) setTimeout(() => b.focus(), 40); }
+  }
+
+  async function mark(a) { if (!DEMO && sb) { try { await sb.rpc('acad_star_mark', { p_action: a }); } catch (e) {} } }
+
+  function go() {
+    opened = true; mark('opened');
+    window.open((S && S.url) || 'https://github.com/zicapune/zica-pune-portal', '_blank', 'noopener');
+    back();
+  }
+  function later()     { mark('later');     open(false); }
+  function never()     { mark('never');     open(false); }
+  function confirmed() { mark('confirmed'); open(false); badge(true); }
+
+  let done = false;
+  function badge(on) {
+    if (on !== undefined) done = !!on;
+    const host = $('#starslot'); if (!host) return;
+    host.innerHTML = done
+      ? '<span class="stdone" title="Recorded from your own confirmation">\u2605 You starred the portal \u2014 thank you</span>'
+      : '';
+  }
+
+  return {
+    async init() {
+      if (DEMO || !sb) return;
+      if (!ME || ME.role !== 'student' || ME.is_admin) return;   // students only
+      let d = null;
+      try { const r = await sb.rpc('acad_star_prompt'); d = r.data; } catch (e) { return; }
+      if (!d || !d.ok) return;
+      S = d;
+      badge(d.state === 'done');
+      if (!d.show) return;
+      shell(); ask(); mark('shown');
+      setTimeout(() => open(true), 1400);       // let the dashboard settle first
+    },
+    paint()  { badge(); },
+    reopen() { if (!S) return; shell(); opened ? back() : ask(); open(true); }
+  };
+})();
+
+boot().then(() => { try { STAR.init(); } catch (e) {} });
 </script>
 </body>
 </html>
