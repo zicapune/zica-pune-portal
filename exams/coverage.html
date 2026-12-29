@@ -303,7 +303,8 @@ $('#em').onclick=async()=>{
   if(!tab||!sb) return;
   $('#em').disabled=true;
   try{
-    const {data}=await sb.rpc('acad_coverage_mail',{p_tab:tab,p_send:false,p_note:null});
+    const {data,error}=await sb.rpc('acad_coverage_mail',{p_tab:tab,p_send:false,p_note:null});
+    if(error){ alert('Could not build the draft — '+(error.message||'unknown error')); return; }
     if(!data||!data.ok){ alert((data&&data.why)||'Could not build the draft.'); return; }
     $('#ovhdr').innerHTML =
       `${data.mode==='test'?`<div style="background:#fff4f2;border:1px solid #e8a79a;border-radius:6px;
@@ -327,15 +328,26 @@ $('#ovgo').onclick=async()=>{
   const note=$('#ovnote').value.trim()||null;
   $('#ovgo').disabled=true; $('#ovmsg').textContent='Sending…';
   try{
-    const {data}=await sb.rpc('acad_coverage_mail',{p_tab:tab,p_send:true,p_note:note});
+    const {data,error}=await sb.rpc('acad_coverage_mail',{p_tab:tab,p_send:true,p_note:note});
+    // Say what actually went wrong. A silent "did not go through" wastes an evening.
+    if(error){
+      $('#ovmsg').textContent='Could not queue it — '+(error.message||error.hint||'unknown error');
+      console.error('acad_coverage_mail', error);
+      $('#ovgo').disabled=false; return;
+    }
     if(data&&data.ok){
-      $('#ovmsg').textContent='Sent from the academics account. It will appear in its Sent box.';
-      setTimeout(shut,2200);
+      $('#ovmsg').textContent = data.mode==='test'
+        ? 'Queued as a test. Run reportMailOnce in the Apps Script to send it.'
+        : 'Queued. It goes out on the next run of the mail script.';
+      setTimeout(shut,2600);
     } else {
       $('#ovmsg').textContent=(data&&data.why)||'That did not go through.';
       $('#ovgo').disabled=false;
     }
-  }catch(e){ $('#ovmsg').textContent='That did not go through.'; $('#ovgo').disabled=false; }
+  }catch(e){
+    $('#ovmsg').textContent='Could not queue it — '+(e&&e.message?e.message:'unknown error');
+    console.error(e); $('#ovgo').disabled=false;
+  }
 };
 boot();
 </script>
