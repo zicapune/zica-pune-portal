@@ -80,6 +80,16 @@ input,textarea{font:inherit;color:var(--ink)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:12px;margin-top:12px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px}
 .st .v{font-family:var(--disp);font-size:25px;font-weight:600;line-height:1}
+.st.act{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;
+  transition:border-color .15s,transform .15s}
+.st.act:hover{border-color:var(--zica);transform:translateY(-1px)}
+.st.act:focus-visible{outline:2px solid var(--zica2);outline-offset:2px}
+.st .k .go{display:block;font-style:normal;font-size:10.5px;letter-spacing:.3px;
+  color:var(--zica2);opacity:0;transition:opacity .15s;margin-top:2px}
+.st.act:hover .k .go,.st.act:focus-visible .k .go{opacity:1}
+@keyframes tlflash{0%{box-shadow:0 0 0 0 rgba(236,106,34,.55)}
+  100%{box-shadow:0 0 0 14px rgba(236,106,34,0)}}
+.tl.flash{animation:tlflash .9s ease-out 1;border-radius:var(--r)}
 .st .k{font-size:12px;color:var(--mute);margin-top:5px}
 .st .meter{height:4px;border-radius:99px;background:var(--line2);margin-top:10px;overflow:hidden}
 .st .meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--zica),var(--zica2))}
@@ -856,10 +866,14 @@ function render(){
       <div class="sub"><span class="ch org">${esc((roles[0]||ME.role||'staff').replace('_',' '))}</span></div></div></div>`;
 
   const stats=isStu?`<div class="stats">
-      <div class="st"><div class="v">${done}<span class="dim" style="font-size:15px">/${sws.length}</span></div>
-        <div class="k">softwares completed</div><div class="meter"><i style="width:${sws.length?Math.round(done*100/sws.length):0}%"></i></div></div>
-      <div class="st"><div class="v">${att==null?'—':att+'%'}</div><div class="k">average attendance</div>
-        <div class="meter"><i style="width:${att||0}%"></i></div></div>
+      <button class="st act" id="st-sw" title="See every batch you have been through">
+        <div class="v">${done}<span class="dim" style="font-size:15px">/${sws.length}</span></div>
+        <div class="k">softwares completed <i class="go">see my batches</i></div>
+        <div class="meter"><i style="width:${sws.length?Math.round(done*100/sws.length):0}%"></i></div></button>
+      <button class="st act" id="st-att" title="See your attendance batch by batch">
+        <div class="v">${att==null?'—':att+'%'}</div>
+        <div class="k">average attendance <i class="go">see my batches</i></div>
+        <div class="meter"><i style="width:${att||0}%"></i></div></button>
       <div class="st"><div class="v">${openAck}</div><div class="k">topics to confirm</div></div>
       <div class="st"><div class="v">${d.presentations||0}</div><div class="k">presentations given</div></div>
     </div>`:'';
@@ -966,6 +980,12 @@ function render(){
       <div class="tl">${tl}</div></div>`:''}
   </div>`+foot();
   wireTop();
+
+  const toTl=()=>{const t=document.querySelector('.sec .tl');
+    if(!t) return;
+    t.scrollIntoView({behavior:'smooth',block:'start'});
+    t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');};
+  ['#st-sw','#st-att'].forEach(id=>{const b=$(id); if(b) b.onclick=toTl;});
 
   const ed=$('#edp');
   if(ed) ed.onclick=()=>{EDIT=!EDIT;render();};

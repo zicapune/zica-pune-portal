@@ -135,7 +135,8 @@ function toast(m,ms=4200){const t=$('#toast');t.textContent=m;t.classList.add('o
 const REASONS=[['illness','Not well'],['family','Family reason'],['travel','Out of town'],
                ['exam','Another exam or college work'],['work','Work or internship'],
                ['transport','Transport or weather'],['other','Something else']];
-const KINDS=[['leave','Leave'],['online','Join online instead'],['late','Arriving late']];
+const KINDS=[['leave','Leave'],['online','Join online instead'],['late','Arriving late'],
+             ['recording','A recording of a class']];
 const STATE={draft:['draft','Draft'],submitted:['wait','With the manager'],
              parent_verified:['wait','With the Academic Head'],
              approved:['ok','Approved'],rejected:['no','Not approved'],
@@ -188,13 +189,21 @@ function form(){
              <input type="file" id="file" accept="image/*,application/pdf" hidden></div>`}
       <div class="hint">Only the Academic Head and the manager can open it. Up to 8 MB.</div></div>
 
-    <div class="note">Here is what happens next. The manager calls your parent to confirm they
+    ${F.kind==='recording'?`<div class="note">Here is what happens next. Your faculty decides this
+      one — not the office. They will look at whether your assignments for that class are in, and
+      whether you were there. You will get an email either way.</div>`
+    :`<div class="note">Here is what happens next. The manager calls your parent to confirm they
       know about this. Once she has, the Academic Head approves or declines it. Your faculty is
-      told at each step. You will get an email when it is decided.</div>
+      told at each step. You will get an email when it is decided.</div>`}
 
     ${F.kind==='online'?`<div class="note warn">Joining online is not automatic. Only ask for it
       when you genuinely cannot be in the building — attendance in person is what your
       certificate is based on.</div>`:''}
+
+    ${F.kind==='recording'?`<div class="note warn">A recording is not something you are owed, and
+      it is not a substitute for sitting in the class. Your faculty releases one only once your
+      assignments for that subject are submitted, and the decision is theirs alone. Ask for the
+      class you missed, say why, and give them a reason to say yes.</div>`:''}
 
     <div class="acts">
       <button class="btn go" id="send">Send it</button>
@@ -289,7 +298,8 @@ async function go(submit){
       const safe = t => String(t||'').normalize('NFKD').replace(/[^\w\s.-]/g,'')
                         .trim().replace(/\s+/g,' ').slice(0,60);
       const who  = safe((ME&&ME.name)||'Student');
-      const what = F.kind==='online'?'online request':F.kind==='late'?'late arrival':'leave';
+      const what = F.kind==='online'?'online request':F.kind==='late'?'late arrival'
+                  :F.kind==='recording'?'recording request':'leave';
       const span = F.range&&F.to!==F.from ? `${F.from} to ${F.to}` : F.from;
       path = `${user.id}/${span} ${who} - ${what} proof.${ext}`;
       const {error:ue} = await sb.storage.from('leave-proof')
