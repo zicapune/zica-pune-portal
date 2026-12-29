@@ -125,7 +125,7 @@ const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
-let ME=null,D=null,BUSY=false,AOTM=[];
+let ME=null,D=null,BUSY=false,AOTM=[],RENAMES=[];
 
 function toast(m,ms=3400){const t=$('#toast');t.textContent=m;t.classList.add('on');
   clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms);}
@@ -194,6 +194,50 @@ function leaveRow(l){
     <div class="detail">${esc(l.detail)}</div>
     ${l.verify_note?`<div class="meta">Manager's note: ${esc(l.verify_note)}</div>`:''}
     ${acts}</div>`;
+}
+
+function renameSec(){
+  const Q=RENAMES||[];
+  if(!Q.length) return '';
+  const rows=Q.map(r=>{
+    const e=r.evidence||{};
+    const moved = r.from_time && r.to_time && r.from_time!==r.to_time;
+    const head = moved
+      ? `moved from <b>${esc(r.from_time)}</b> to <b>${esc(r.to_time)}</b>`
+      : `renamed`;
+    return `<div class="row act" data-rid="${r.id}">
+      <div class="rh"><b>${esc(e.subject||'Batch')}</b>
+        <span class="pill wait">${esc(String(e.overlap_pct??'')).replace(/$/,'%')} same students</span>
+        <span class="sp"></span>
+        <span class="tiny mute">${r.shared} of ${r.from_students} carried over</span></div>
+      <p class="tiny" style="margin:6px 0 2px">This batch looks ${head}, and the old tab has
+        gone from the attendance sheet.</p>
+      <p class="tiny mute" style="margin:0 0 8px">
+        <s>${esc(r.from_tab)}</s> &nbsp;&rarr;&nbsp; <b>${esc(r.to_tab)}</b><br>
+        ran ${esc(e.old_ran||'')} &nbsp;&rarr;&nbsp; ${esc(e.new_ran||'')}
+        ${e.old_faculty!==e.new_faculty?`<br>faculty ${esc(e.old_faculty||'')} &rarr; ${esc(e.new_faculty||'')}`:''}</p>
+      <div class="acts">
+        <button class="b ok" data-rok="${r.id}">Yes, same batch &mdash; merge it</button>
+        <button class="b no" data-rno="${r.id}">No, these are different batches</button>
+      </div></div>`;}).join('');
+  return `<div class="sec"><div class="shd"><h2>Batches that look renamed</h2>
+    <span class="tiny dim">nothing is merged until you say so</span></div>${rows}</div>`;
+}
+
+function wireRenames(){
+  document.querySelectorAll('[data-rok],[data-rno]').forEach(b=>{
+    b.onclick=async()=>{
+      if(BUSY) return; BUSY=true; b.disabled=true;
+      const ok = b.hasAttribute('data-rok');
+      const id = +(b.getAttribute('data-rok')||b.getAttribute('data-rno'));
+      try{
+        const {data}=await sb.rpc('acad_rename_decide',{p_id:id,p_approve:ok,p_note:null});
+        if(data&&data.ok){ RENAMES=RENAMES.filter(x=>x.id!==id); await load(); }
+        else alert((data&&data.why)||'That did not go through.');
+      }catch(e){ alert('That did not go through.'); }
+      BUSY=false;
+    };
+  });
 }
 
 function aotmSec(){
@@ -276,7 +320,7 @@ function render(){
     <div class="lede"><h1>Requests desk</h1>
       <p>Everything waiting on a person, in one place — so nothing sits unseen again.
          ${D.can_verify&&!D.is_head?'You verify with parents; the Academic Head decides after you.':''}</p></div>
-    ${tiles}${aotmSec()}${leaveSec}${headSecs}
+    ${tiles}${renameSec()}${aotmSec()}${leaveSec}${headSecs}
   </div><footer><div class="wrap">ZICA Pune Kothrud · Requests desk</div></footer>`;
 
   wire();
@@ -286,6 +330,8 @@ function wire(){
   const o=$('#out'); if(o) o.onclick=async()=>{if(sb)await sb.auth.signOut();location.reload();};
   if(window.ZicaSwitch&&$('#sw'))
     ZicaSwitch.mount({here:'dashboard',role:D.is_head?'admin':'management',into:$('#sw')});
+
+  wireRenames();
 
   document.querySelectorAll('[data-ay],[data-an]').forEach(b=>b.onclick=()=>act(async()=>{
     const id=+(b.dataset.ay||b.dataset.an), ok=!!b.dataset.ay;
@@ -344,6 +390,8 @@ function gate(m){
 
 async function load(){
   try{ const {data:q}=await sb.rpc('acad_aotm_queue'); AOTM=q||[]; }catch(e){ AOTM=[]; }
+  try{ const {data:rn}=await sb.rpc('acad_rename_queue');
+       RENAMES=(rn&&rn.ok&&rn.rows)?rn.rows:[]; }catch(e){ RENAMES=[]; }
   const {data}=await sb.rpc('acad_requests_desk');
   if(!data||!data.ok) return gate((data&&data.why)||'You do not have access to this desk.');
   D=data; render();
