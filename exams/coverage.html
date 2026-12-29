@@ -64,6 +64,9 @@ tr{break-inside:avoid;page-break-inside:avoid}
 .dys{font-size:11px;color:var(--ink2)}
 .dys b{color:var(--zica);font-weight:600}
 .none{color:var(--faint)}
+.warn{margin:8px 0 0;font-size:10.5px;color:var(--part);background:#fdf8ee;
+  border-left:2px solid var(--part);padding:6px 9px;border-radius:0 4px 4px 0}
+.shift{font-size:10.5px;color:var(--zica);margin-top:3px;font-weight:600}
 .sign{margin-top:26px;display:flex;gap:30px;break-inside:avoid}
 .sign div{flex:1}
 .sign .ln{border-bottom:1px solid var(--rule2);height:30px}
@@ -126,6 +129,7 @@ function render(R){
         <div class="kick">Syllabus coverage report</div>
         <h1>${esc(b.subject||b.subject_id||'Subject')}</h1>
         <div class="sub">${esc(b.tab||'')}</div>
+        ${b.shift_note?`<div class="shift">${esc(b.shift_note)}</div>`:''}
       </div>
     </div>
 
@@ -135,6 +139,7 @@ function render(R){
       ${b.first_day?`<span>Ran <b>${nice(b.first_day)} – ${nice(b.last_day)}</b></span>`:''}
       ${b.lecture_days?`<span>Sessions <b>${b.lecture_days}</b></span>`:''}
       ${b.students?`<span>Students <b>${b.students}</b></span>`:''}
+      ${R.roll_avg!=null?`<span>Average attendance <b>${R.roll_avg}%</b></span>`:''}
       <span>Status <b>${esc(b.status||'—')}</b></span>
     </div>
 
@@ -145,6 +150,29 @@ function render(R){
       <div class="tl"><div class="n">${pct}%</div><div class="l">of ${t.total||0} topics</div></div>
       <div class="tl"><div class="n">${t.dated||0}</div><div class="l">with dates</div></div>
     </div>`;
+
+  const roll=R.roll||[];
+  if(roll.length){
+    const un=R.roll_unmarked||0;
+    h+=`<div class="mod"><h2>Who was in this batch</h2>
+      <table><thead><tr>
+        <th style="width:44%">Student</th><th style="width:14%">Sessions marked</th>
+        <th style="width:12%">Present</th><th style="width:12%">Online</th>
+        <th style="width:18%">Attendance</th>
+      </tr></thead><tbody>
+      ${roll.map(r=>`<tr>
+        <td class="tt">${esc(r.name)}</td>
+        <td class="dys">${r.marked||0}${b.lecture_days?` of ${b.lecture_days}`:''}</td>
+        <td class="dys">${r.present||0}</td>
+        <td class="dys">${r.online||0}</td>
+        <td class="st ${r.pct==null?'pe':r.pct>=75?'ok':r.pct>=50?'pa':'pe'}">${
+          r.pct==null?'<span class="none">not marked</span>':r.pct+'%'}</td></tr>`).join('')}
+      </tbody></table>
+      ${un?`<p class="warn">${un} student${un>1?'s have':' has'} no attendance recorded against
+        this batch at all. That is a gap in the attendance sheet, not a record of absence, and
+        ${un>1?'they are':'it is'} left out of the average above.</p>`:''}
+    </div>`;
+  }
 
   (R.modules||[]).forEach(m=>{
     h+=`<div class="mod"><h2>${esc(m.module)}</h2>

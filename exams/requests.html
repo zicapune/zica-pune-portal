@@ -125,7 +125,7 @@ const sb=(!DEMO&&window.supabase)?window.supabase.createClient(CFG.url,CFG.key,
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
-let ME=null,D=null,BUSY=false,AOTM=[],RENAMES=[];
+let ME=null,D=null,BUSY=false,AOTM=[],RENAMES=[],HEALTH=null;
 
 function toast(m,ms=3400){const t=$('#toast');t.textContent=m;t.classList.add('on');
   clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),ms);}
@@ -194,6 +194,29 @@ function leaveRow(l){
     <div class="detail">${esc(l.detail)}</div>
     ${l.verify_note?`<div class="meta">Manager's note: ${esc(l.verify_note)}</div>`:''}
     ${acts}</div>`;
+}
+
+function healthSec(){
+  const H=HEALTH; if(!H||!H.ok||!(H.rows||[]).length) return '';
+  const t=H.tally||{};
+  const rows=H.rows.map(r=>`<div class="row act">
+    <div class="rh"><b>${esc(r.tab)}</b>
+      <span class="sp"></span>
+      ${r.unmarked?`<span class="pill bad">${r.unmarked} of ${r.members} unmarked</span>`:''}
+      ${r.ghosts?`<span class="pill wait">${r.ghosts} not on the roll</span>`:''}</div>
+    <div class="meta">${esc(r.faculty||'')} · ${r.days} session${r.days===1?'':'s'} recorded</div>
+    ${r.who&&r.who.length?`<div class="detail">No attendance at all: ${r.who.map(esc).join(', ')}</div>`:''}
+    ${r.ghost_who&&r.ghost_who.length?`<div class="detail">Marked but not enrolled: ${r.ghost_who.map(esc).join(', ')}</div>`:''}
+    ${r.link?`<div class="acts"><a class="b" href="${esc(r.link)}" target="_blank" rel="noopener">Open the attendance sheet</a></div>`:''}
+  </div>`).join('');
+  return `<div class="sec"><div class="shd"><h2>Attendance that did not come across</h2>
+    <span class="tiny dim">${t.students_unmarked} student${t.students_unmarked===1?'':'s'} across
+      ${t.batches_affected} of ${t.with_attendance} batches</span></div>
+    <p class="tiny mute" style="margin:0 0 10px">These students are on the roll and the batch has
+      sessions recorded, but not one mark reached the portal for them. Usually the Student ID is
+      blank in the sheet, the name is spelt differently, or the sheet has been edited since the
+      last sync. It is not a record of absence.</p>
+    ${rows}</div>`;
 }
 
 function renameSec(){
@@ -320,7 +343,7 @@ function render(){
     <div class="lede"><h1>Requests desk</h1>
       <p>Everything waiting on a person, in one place — so nothing sits unseen again.
          ${D.can_verify&&!D.is_head?'You verify with parents; the Academic Head decides after you.':''}</p></div>
-    ${tiles}${renameSec()}${aotmSec()}${leaveSec}${headSecs}
+    ${tiles}${renameSec()}${healthSec()}${aotmSec()}${leaveSec}${headSecs}
   </div><footer><div class="wrap">ZICA Pune Kothrud · Requests desk</div></footer>`;
 
   wire();
@@ -392,6 +415,7 @@ async function load(){
   try{ const {data:q}=await sb.rpc('acad_aotm_queue'); AOTM=q||[]; }catch(e){ AOTM=[]; }
   try{ const {data:rn}=await sb.rpc('acad_rename_queue');
        RENAMES=(rn&&rn.ok&&rn.rows)?rn.rows:[]; }catch(e){ RENAMES=[]; }
+  try{ const {data:hh}=await sb.rpc('acad_attendance_health'); HEALTH=hh||null; }catch(e){ HEALTH=null; }
   const {data}=await sb.rpc('acad_requests_desk');
   if(!data||!data.ok) return gate((data&&data.why)||'You do not have access to this desk.');
   D=data; render();
