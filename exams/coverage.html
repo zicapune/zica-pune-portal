@@ -67,6 +67,13 @@ tr{break-inside:avoid;page-break-inside:avoid}
 .warn{margin:8px 0 0;font-size:10.5px;color:var(--part);background:#fdf8ee;
   border-left:2px solid var(--part);padding:6px 9px;border-radius:0 4px 4px 0}
 .shift{font-size:10.5px;color:var(--zica);margin-top:3px;font-weight:600}
+.ses{margin-top:12px;border:1px solid var(--rule);border-radius:9px;padding:9px 12px}
+.ses b{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:1.1px;
+  color:var(--mute);font-weight:600;margin-bottom:6px}
+.sx{display:inline-block;font-size:11px;color:var(--ink2);border:1px solid var(--rule);
+  border-radius:999px;padding:2px 9px;margin:0 5px 4px 0}
+.sx.t{border-color:var(--zica2);color:var(--zica)}
+.sx i{font-style:normal;font-weight:700;color:var(--ink)}
 .sign{margin-top:26px;display:flex;gap:30px;break-inside:avoid}
 .sign div{flex:1}
 .sign .ln{border-bottom:1px solid var(--rule2);height:30px}
@@ -150,6 +157,13 @@ function render(R){
       <div class="tl"><div class="n">${pct}%</div><div class="l">of ${t.total||0} topics</div></div>
       <div class="tl"><div class="n">${t.dated||0}</div><div class="l">with dates</div></div>
     </div>`;
+
+  const ses=R.sessions||[];
+  if(ses.length>1 || (ses.length===1 && ses[0].code!=='lecture')){
+    h+=`<div class="ses"><b>How the ${b.lecture_days||''} sessions were spent</b>
+      ${ses.map(x=>`<span class="sx ${x.teaches?'t':''}">${esc(x.label)} <i>${x.days}</i></span>`).join('')}
+    </div>`;
+  }
 
   const roll=R.roll||[];
   if(roll.length){
