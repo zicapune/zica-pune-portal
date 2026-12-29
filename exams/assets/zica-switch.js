@@ -100,7 +100,7 @@
     'box-shadow:0 24px 60px -18px rgba(0,0,0,.5);animation:p .18s cubic-bezier(.2,.9,.3,1) both}',
     '@keyframes p{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}',
 
-    '.hd{padding:14px 16px 11px;border-bottom:1px solid var(--zs-line);',
+    '.hd{position:relative;padding:14px 16px 11px;border-bottom:1px solid var(--zs-line);',
     'background:linear-gradient(135deg,rgba(236,106,34,.12),transparent 62%)}',
     '.hd b{display:block;font-family:Jost,Figtree,sans-serif;font-size:14.5px;font-weight:600;letter-spacing:-.01em}',
     '.hd span{display:block;margin-top:2px;font-size:11.5px;color:var(--zs-dim)}',
@@ -119,6 +119,20 @@
     '.now{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ec6a22}',
 
     '.ft{padding:9px 16px 12px;border-top:1px solid var(--zs-line);font-size:11px;color:var(--zs-dim)}',
+
+    /* On a phone the card becomes a sheet at the bottom, where the thumb is.
+       It also gets a grab handle so it reads as something you can dismiss. */
+    '@media(max-width:560px){',
+    '.card{left:0 !important;right:0 !important;bottom:0 !important;top:auto !important;',
+    'width:100%;border-radius:18px 18px 0 0;max-height:86vh;overflow:auto;',
+    'padding-bottom:env(safe-area-inset-bottom,0);animation:u .2s cubic-bezier(.2,.9,.3,1) both}',
+    '@keyframes u{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}',
+    '.hd{padding-top:18px}',
+    '.hd::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);',
+    'width:36px;height:4px;border-radius:99px;background:var(--zs-line)}',
+    'a.it{padding:12px 10px}',
+    'a.it .ic{width:36px;height:36px}',
+    '}',
 
     /* the component reads the page it is on, so it suits either theme */
     ':host{--zs-card:#1b1e25;--zs-ink:#f1efea;--zs-ink2:#cfccc4;--zs-dim:#97948c;',
@@ -196,7 +210,23 @@
 
     var parent = opts.into || document.body;
     parent.appendChild(host);
-    if (placeIsLight(parent)) host.classList.add('light');
+
+    // Read the theme now, and again whenever the page changes it, so the
+    // switcher never ends up dark text on a dark bar (or the reverse).
+    function matchTheme() {
+      var light = placeIsLight(parent);
+      host.classList.toggle('light', light);
+    }
+    matchTheme();
+    try {
+      var mo = new MutationObserver(matchTheme);
+      mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
+    } catch (e) {}
+    try {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', matchTheme);
+    } catch (e) {}
+    window.addEventListener('zica:theme', matchTheme);
 
     var btn = sr.querySelector('.btn');
     var sheet = sr.querySelector('.sheet');
@@ -226,6 +256,25 @@
       open(!sheet.classList.contains('on'));
     });
     sr.querySelector('.scrim').addEventListener('click', function () { open(false); });
+
+    // Choosing somewhere to go has to shut the sheet. It did not, and a
+    // student reported it: tapping the page you are already on navigates
+    // nowhere, so the sheet just sat there looking stuck. Even for a real
+    // destination, GitHub Pages takes a moment, and an open sheet over a
+    // page that is clearly loading reads as broken. Close it either way.
+    Array.prototype.forEach.call(sr.querySelectorAll('a.it'), function (a) {
+      a.addEventListener('click', function (e) {
+        var samePlace = a.hasAttribute('aria-current') ||
+                        a.getAttribute('href').split('#')[0] ===
+                        location.href.split('#')[0].replace(/index\.html$/, '');
+        if (samePlace) e.preventDefault();   // already here; just shut it
+        open(false);
+      });
+    });
+
+    // Coming back with the browser's Back button restores the page from
+    // cache with the sheet exactly as it was — open. Shut it on arrival.
+    window.addEventListener('pageshow', function () { open(false); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') open(false);
     });
