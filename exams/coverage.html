@@ -306,7 +306,10 @@ $('#em').onclick=async()=>{
     const {data}=await sb.rpc('acad_coverage_mail',{p_tab:tab,p_send:false,p_note:null});
     if(!data||!data.ok){ alert((data&&data.why)||'Could not build the draft.'); return; }
     $('#ovhdr').innerHTML =
-      `<div><b>From</b> ZICA Pune Kothrud &lt;${esc(data.to)}&gt;</div>
+      `${data.mode==='test'?`<div style="background:#fff4f2;border:1px solid #e8a79a;border-radius:6px;
+         padding:7px 10px;margin:-2px 0 9px;color:#b4452c"><b>Test mode.</b> This goes only to
+         ${esc(data.to)}. Nobody is copied and management will not see it.</div>`:''}
+       <div><b>From</b> ZICA Pune Kothrud &lt;academics.zicapune@gmail.com&gt;</div>
        <div><b>To</b> ${esc(data.to)}</div>
        <div><b>Cc</b> ${(data.cc||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
        ${(data.bcc||[]).length?`<div><b>Bcc</b> ${(data.bcc||[]).map(x=>`<span class="pill">${esc(x)}</span>`).join('')}
